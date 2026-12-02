@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lucciola</title>
+<meta name="theme-color" content="#FFC83D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Lucciola">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Lexend:wght@400..700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Layout: one-screen phone app (framed on desktop, full-bleed on phone); chunky tactile tiles, bottom tab bar. Single committed sunny look. */
+:root{
+  --night:#10163A; --bg:#FFF4D6; --card:#FFFFFF; --ink:#1C2340; --muted:#5B6280;
+  --glow:#FFC83D; --mint:#9FE3CF; --sky:#C9D3FF; --coral:#FFB4A6; --leaf:#1F8A6E; --red:#E2553F;
+  --body:#26305C; --press:0 5px 0 rgba(28,35,64,.22);
+  --f-display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --f-read:"Lexend","Verdana",sans-serif;
+  --ls:.02em; --fs:18px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 20% 20%,#232C66 0,transparent 40%),radial-gradient(circle at 80% 80%,#2A2357 0,transparent 45%),var(--night);color:var(--ink);font-family:var(--f-read);font-size:var(--fs);letter-spacing:var(--ls);line-height:1.6;display:grid;place-items:center;overflow:hidden}
+button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #4D6CF0;outline-offset:3px;border-radius:10px}
+.sky-fly{position:fixed;width:6px;height:6px;border-radius:50%;background:var(--glow);box-shadow:0 0 14px 4px var(--glow);opacity:.7;animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(40px,-60px);opacity:.2}}
+.phone{position:relative;width:min(420px,100%);height:min(880px,calc(100% - 40px));background:var(--bg);border-radius:44px;box-shadow:0 0 0 10px #0A0E26,0 40px 80px -20px #000;display:flex;flex-direction:column;overflow:hidden}
+@media (max-width:480px),(max-height:700px){.phone{width:100%;height:100%;border-radius:0;box-shadow:none}}
+.top{display:flex;align-items:center;gap:10px;padding:calc(16px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 10px max(18px,env(safe-area-inset-left,0px))}
+.top .logo{width:36px;height:36px}
+.top b{font-family:var(--f-display);font-size:1.3rem;font-weight:800;letter-spacing:-.02em}
+.stars{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--ink);color:#fff;padding:6px 12px;border-radius:999px;font-weight:700;font-size:.95rem;font-variant-numeric:tabular-nums}
+.stars i{width:12px;height:12px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px 2px var(--glow)}
+.stars.bump{animation:bump .5s}
+@keyframes bump{50%{transform:scale(1.25)}}
+.aa{width:42px;height:42px;border-radius:14px;background:var(--card);box-shadow:var(--press);font-family:var(--f-display);font-weight:800}
+main{flex:1;overflow-y:auto;padding:6px max(18px,env(safe-area-inset-right,0px)) 24px max(18px,env(safe-area-inset-left,0px));scrollbar-width:none}
+.scr{display:none;flex-direction:column;gap:16px}
+.scr.on{display:flex;animation:in .45s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes in{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+h1,h2{font-family:var(--f-display);margin:0;letter-spacing:-.02em;line-height:1.1}
+h1{font-size:1.9rem;font-weight:800}
+h2{font-size:1.3rem;font-weight:800}
+p{margin:0}
+.muted{color:var(--muted);font-size:.92rem}
+.tile{border-radius:24px;padding:18px;box-shadow:var(--press);transition:transform .12s,box-shadow .12s;text-align:left;display:flex;align-items:center;gap:14px;width:100%}
+.tile:active,.btn:active,.key:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(28,35,64,.22)}
+.tile .em{font-size:2.2rem;width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.6);display:grid;place-items:center;flex:none;font-family:var(--f-display);font-weight:800}
+.tile b{display:block;font-family:var(--f-display);font-size:1.15rem}
+.tile small{display:block;font-size:.85rem;color:var(--ink);opacity:.75;line-height:1.35}
+.y{background:var(--glow)}.m{background:var(--mint)}.s{background:var(--sky)}.c{background:var(--coral)}.w{background:var(--card)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:18px;font-weight:700;box-shadow:var(--press);transition:transform .12s,box-shadow .12s}
+.back{align-self:flex-start;padding:8px 14px;border-radius:14px;background:var(--card);box-shadow:var(--press);font-weight:600;font-size:.9rem}
+
+/* home */
+.hello{display:flex;align-items:flex-end;gap:10px}
+.hello svg{width:110px;flex:none;animation:bob 4s ease-in-out infinite;overflow:visible}
+@keyframes bob{50%{transform:translateY(-8px) rotate(3deg)}}
+.say{background:var(--card);border:2.5px solid var(--ink);border-radius:22px 22px 22px 6px;padding:12px 14px;font-size:.98rem;line-height:1.4;margin-bottom:40px;position:relative}
+.say .spk{position:absolute;right:-10px;bottom:-14px}
+.spk{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+.spk svg{width:16px;height:16px}
+.mission{background:var(--card);border-radius:24px;padding:18px;box-shadow:var(--press);display:grid;gap:10px}
+.mission li{list-style:none;display:flex;gap:12px;align-items:center;font-size:.95rem}
+.mission ul{margin:0;padding:0;display:grid;gap:10px}
+.mission .ck{width:28px;height:28px;border-radius:50%;border:2.5px solid var(--ink);flex:none;display:grid;place-items:center;font-weight:800;font-size:.9rem}
+.mission li.done .ck{background:var(--glow);border-color:var(--glow)}
+.mission li.done span{text-decoration:line-through;opacity:.6}
+.skyrow{display:flex;gap:6px;flex-wrap:wrap}
+.skyrow i{width:16px;height:16px;border-radius:50%;background:#E8DDB8}
+.skyrow i.lit{background:var(--glow);box-shadow:0 0 10px 2px var(--glow)}
+
+/* games */
+.stage{background:var(--card);border-radius:28px;box-shadow:var(--press);padding:20px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.bigletter{font-family:"Atkinson Hyperlegible",sans-serif;font-weight:700;font-size:9rem;line-height:1;width:180px;height:180px;display:grid;place-items:center;border-radius:28px;background:var(--bg);position:relative}
+.bigletter::after{content:"";position:absolute;left:18px;right:18px;top:118px;border-top:3px dashed rgba(28,35,64,.25)}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.key{height:72px;border-radius:20px;background:var(--sky);box-shadow:var(--press);font-family:"Atkinson Hyperlegible",sans-serif;font-weight:700;font-size:2.4rem;transition:transform .12s,box-shadow .12s}
+.key.good{background:var(--mint)}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.hintbox{min-height:3.2em;font-size:.95rem;background:var(--bg);border-radius:16px;padding:10px 14px;width:100%}
+.emoji{font-size:5rem;line-height:1}
+.slots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.slot{min-width:76px;height:58px;border-radius:16px;border:3px dashed rgba(28,35,64,.3);display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:1.4rem;padding:0 10px}
+.slot.full{border-style:solid;border-color:var(--leaf);background:var(--mint);animation:in .3s}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.chip{min-width:76px;height:58px;padding:0 14px;border-radius:16px;background:var(--glow);box-shadow:var(--press);font-family:var(--f-display);font-weight:800;font-size:1.4rem}
+.chip:disabled{opacity:.2;box-shadow:none}
+.frame{display:grid;grid-template-columns:repeat(5,44px);gap:8px;padding:12px;border:3px solid var(--ink);border-radius:16px}
+.frame i{width:44px;height:44px;border-radius:50%;background:#EEE6CC}
+.frame i.f{background:var(--coral);box-shadow:inset 0 -4px 0 rgba(0,0,0,.12);animation:in .3s both}
+.frame i.f.r2{background:#7E95F7}
+
+/* tools */
+.reader{background:var(--card);border-radius:22px;box-shadow:var(--press);padding:16px;display:grid;gap:12px}
+textarea{width:100%;min-height:110px;font:inherit;letter-spacing:inherit;border:2px solid #E6DDBF;border-radius:16px;padding:12px;background:var(--bg);color:var(--ink);resize:vertical}
+.spoken{font-size:1.1rem;line-height:1.9}
+.spoken span{border-radius:6px;padding:0 2px;transition:background .15s}
+.spoken span.now{background:var(--glow)}
+.range{display:flex;align-items:center;gap:10px;font-size:.88rem}
+.range input{flex:1;accent-color:var(--leaf)}
+.ruler{position:relative;background:var(--card);border-radius:22px;box-shadow:var(--press);padding:16px 18px;font-size:1.1rem;line-height:2.2em;overflow:hidden;touch-action:none}
+.ruler p{position:relative;z-index:1}
+.ruler .band{position:absolute;left:0;right:0;height:2.2em;background:rgba(255,200,61,.45);border-block:2px solid var(--glow);transition:top .12s;pointer-events:none}
+.ruler .shade{position:absolute;inset:0;background:rgba(28,35,64,.12);pointer-events:none;mask:linear-gradient(#000 0 0);}
+.grid10{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;background:var(--card);padding:8px;border-radius:20px;box-shadow:var(--press)}
+.grid10 button,.grid10 span{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-size:.8rem;font-weight:600;font-variant-numeric:tabular-nums;background:var(--bg)}
+.grid10 span{background:var(--ink);color:#fff;font-weight:800}
+.grid10 span.corner{background:transparent}
+.grid10 button.hl{background:var(--sky)}
+.grid10 button.pick{background:var(--glow);transform:scale(1.15);box-shadow:0 0 0 3px var(--ink);z-index:1}
+.result{font-family:var(--f-display);font-size:2rem;font-weight:800;text-align:center;min-height:1.3em}
+.opts{display:grid;gap:10px}
+.seg{display:flex;gap:6px;background:var(--bg);padding:5px;border-radius:16px}
+.seg button{flex:1;padding:10px 6px;border-radius:12px;font-weight:600;font-size:.88rem}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+/* chat */
+.chat{display:flex;flex-direction:column;gap:10px;min-height:100%}
+.msgs{display:flex;flex-direction:column;gap:10px;flex:1}
+.msg{max-width:86%;padding:12px 14px;border-radius:20px;font-size:.98rem;line-height:1.45;animation:in .35s both}
+.msg.me{align-self:flex-end;background:#4D6CF0;color:#fff;border-bottom-right-radius:6px}
+.msg.lu{align-self:flex-start;background:var(--card);border:2px solid var(--ink);border-bottom-left-radius:6px;display:grid;gap:10px}
+.msg.lu .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.act{padding:8px 12px;border-radius:12px;background:var(--glow);box-shadow:0 3px 0 rgba(28,35,64,.2);font-weight:700;font-size:.85rem}
+.typing{align-self:flex-start;display:flex;gap:5px;padding:14px;background:var(--card);border:2px solid var(--ink);border-radius:20px}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--ink);animation:ty 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes ty{50%{opacity:.2;transform:translateY(-3px)}}
+.quick{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.quick button{white-space:nowrap;padding:9px 14px;border-radius:999px;background:var(--card);border:2px solid var(--ink);font-size:.88rem;font-weight:600}
+.composer{display:flex;gap:8px;position:sticky;bottom:0;background:var(--bg);padding-top:6px}
+.composer input{flex:1;min-width:0;font:inherit;letter-spacing:inherit;padding:12px 16px;border-radius:18px;border:2.5px solid var(--ink);background:var(--card)}
+.composer button{width:52px;border-radius:18px;background:var(--glow);box-shadow:var(--press);font-size:1.3rem;font-weight:800}
+
+/* tab bar */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:2px solid #EFE5C5;padding:8px max(8px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;border-radius:16px;text-decoration:none;color:var(--muted);font-size:.75rem;font-weight:600}
+.tabs svg{width:26px;height:26px}
+.tabs a[aria-current]{color:var(--ink);background:var(--glow)}
+
+/* breathing + settings overlays */
+.ov{position:absolute;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px}
+.ov.on{display:flex;animation:in .3s}
+.breath{background:var(--night);color:#fff;text-align:center}
+.orb{width:120px;height:120px;border-radius:50%;background:var(--glow);box-shadow:0 0 60px 20px var(--glow);animation:breathe 8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.6)}50%{transform:scale(1.4)}}
+.breath h2{font-size:1.8rem}
+.sheet{background:rgba(16,22,58,.5);justify-content:flex-end;padding:0}
+.sheet .panel{background:var(--bg);width:100%;border-radius:28px 28px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom,0px));display:grid;gap:16px}
+.preview{background:var(--card);border-radius:18px;padding:14px;font-size:1.05rem;line-height:1.8}
+.burst{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--glow);box-shadow:0 0 12px 3px var(--glow);pointer-events:none;z-index:30}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="gg"><stop offset="0" stop-color="#FFC83D" stop-opacity=".95"/><stop offset="1" stop-color="#FFC83D" stop-opacity="0"/></radialGradient>
+  <symbol id="lu" viewBox="0 0 200 230">
+    <circle cx="100" cy="168" r="70" fill="url(#gg)"/>
+    <ellipse cx="58" cy="104" rx="40" ry="20" transform="rotate(-24 58 104)" fill="rgba(77,108,240,.3)"/>
+    <ellipse cx="142" cy="104" rx="40" ry="20" transform="rotate(24 142 104)" fill="rgba(77,108,240,.3)"/>
+    <ellipse cx="100" cy="165" rx="31" ry="35" fill="#FFC83D"/>
+    <ellipse cx="100" cy="120" rx="35" ry="38" fill="#26305C"/>
+    <path d="M82 46 Q74 24 60 22 M118 46 Q126 24 140 22" fill="none" stroke="#26305C" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="60" cy="22" r="6" fill="#FFC83D"/><circle cx="140" cy="22" r="6" fill="#FFC83D"/>
+    <circle cx="100" cy="72" r="32" fill="#26305C"/>
+    <ellipse cx="88" cy="70" rx="7.5" ry="9" fill="#fff"/><ellipse cx="112" cy="70" rx="7.5" ry="9" fill="#fff"/>
+    <circle cx="89.5" cy="72" r="4" fill="#1C2340"/><circle cx="113.5" cy="72" r="4" fill="#1C2340"/>
+    <circle cx="78" cy="84" r="5.5" fill="#F0604A" fill-opacity=".7"/><circle cx="122" cy="84" r="5.5" fill="#F0604A" fill-opacity=".7"/>
+    <path d="M91 86 Q100 95 109 86" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="spk" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<i class="sky-fly" style="left:12%;top:20%"></i><i class="sky-fly" style="left:85%;top:30%;animation-delay:-3s"></i><i class="sky-fly" style="left:20%;top:78%;animation-delay:-5s"></i><i class="sky-fly" style="left:75%;top:85%;animation-delay:-2s"></i>
+
+<div class="phone" id="phone">
+  <header class="top">
+    <svg class="logo" aria-hidden="true"><use href="#lu"/></svg>
+    <b>lucciola</b>
+    <span class="stars" id="stars" aria-label="Lucciole accese"><i></i><span id="starN">0</span></span>
+    <button class="aa" id="aaBtn" type="button" aria-label="Lettere comode: cambia carattere e spazi">Aa</button>
+  </header>
+
+  <main id="main">
+    <!-- CASA -->
+    <section class="scr" data-s="casa">
+      <div class="hello">
+        <svg viewBox="0 0 200 230" aria-hidden="true"><use href="#lu"/></svg>
+        <div class="say"><span id="greet">Ciao! Sono Lu. Oggi accendiamo tre lucciole insieme?</span><button class="spk" type="button" data-say="#greet" aria-label="Ascolta"><svg><use href="#spk"/></svg></button></div>
+      </div>
+      <div class="mission">
+        <h2>Missione di oggi</h2>
+        <ul id="mission">
+          <li data-m="bdpq"><span class="ck"></span><span>Gioca a “Specchio”</span></li>
+          <li data-m="syl"><span class="ck"></span><span>Costruisci una parola con le sillabe</span></li>
+          <li data-m="ten"><span class="ck"></span><span>Conta i pallini nella cornice</span></li>
+        </ul>
+        <p class="muted">Il tuo cielo</p>
+        <div class="skyrow" id="skyrow"></div>
+      </div>
+      <button class="tile y" type="button" data-open="giochi"><span class="em">🎲</span><span><b>Giochi</b><small>Tre minuti, una lucciola</small></span></button>
+      <button class="tile m" type="button" data-open="strumenti"><span class="em">🧰</span><span><b>Strumenti</b><small>Leggo io, conto io, ti aiuto io</small></span></button>
+      <button class="tile s" type="button" data-breathe><span class="em">🌙</span><span><b>Respira con Lu</b><small>Quando sei stanco o arrabbiato</small></span></button>
+    </section>
+
+    <!-- GIOCHI -->
+    <section class="scr" data-s="giochi">
+      <div data-sub="list" style="display:grid;gap:14px">
+        <h1>Giochi</h1>
+        <button class="tile y" type="button" data-game="bdpq"><span class="em">b d</span><span><b>Specchio</b><small>b, d, p o q? Trova la lettera giusta</small></span></button>
+        <button class="tile m" type="button" data-game="syl"><span class="em">🚂</span><span><b>Treno delle sillabe</b><small>Rimetti in fila i pezzi della parola</small></span></button>
+        <button class="tile c" type="button" data-game="ten"><span class="em">●●</span><span><b>Cornice del 10</b><small>Quanti pallini vedi?</small></span></button>
+      </div>
+      <div data-sub="bdpq" hidden style="display:grid;gap:14px">
+        <button class="back" type="button" data-backlist>← Giochi</button>
+        <div class="stage">
+          <h2>Che lettera è?</h2>
+          <div class="bigletter" id="bigL">b</div>
+          <div class="keys" id="bKeys"><button class="key">b</button><button class="key">d</button><button class="key">p</button><button class="key">q</button></div>
+          <p class="hintbox" id="bHint">Guarda bene dove sta la pancia della lettera.</p>
+        </div>
+      </div>
+      <div data-sub="syl" hidden style="display:grid;gap:14px">
+        <button class="back" type="button" data-backlist>← Giochi</button>
+        <div class="stage">
+          <h2>Metti in fila le sillabe</h2>
+          <div class="emoji" id="sEmoji">🍕</div>
+          <div class="slots" id="sSlots"></div>
+          <div class="chips" id="sChips"></div>
+          <p class="hintbox" id="sHint">Tocca le sillabe nell'ordine giusto.</p>
+        </div>
+      </div>
+      <div data-sub="ten" hidden style="display:grid;gap:14px">
+        <button class="back" type="button" data-backlist>← Giochi</button>
+        <div class="stage">
+          <h2>Quanti pallini?</h2>
+          <div class="frame" id="tFrame"></div>
+          <div class="keys" id="tKeys" style="grid-template-columns:repeat(3,1fr)"></div>
+          <p class="hintbox" id="tHint">Una riga piena fa 5!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRUMENTI -->
+    <section class="scr" data-s="strumenti">
+      <div data-tool="list" style="display:grid;gap:14px">
+        <h1>Strumenti</h1>
+        <button class="tile y" type="button" data-t="read"><span class="em">🔊</span><span><b>Leggi per me</b><small>Lu legge ad alta voce e colora le parole</small></span></button>
+        <button class="tile m" type="button" data-t="ruler"><span class="em">📏</span><span><b>Righello di lettura</b><small>Una riga alla volta, senza perdersi</small></span></button>
+        <button class="tile s" type="button" data-t="pita"><span class="em">▦</span><span><b>Tavola pitagorica</b><small>Tocca un numero e trovi il risultato</small></span></button>
+        <button class="tile c" type="button" data-t="font"><span class="em">Aa</span><span><b>Lettere comode</b><small>Scegli il carattere che leggi meglio</small></span></button>
+      </div>
+      <div data-tool="read" hidden style="display:grid;gap:14px">
+        <button class="back" type="button" data-backtool>← Strumenti</button>
+        <div class="reader">
+          <h2>Leggi per me</h2>
+          <label for="rText" class="muted">Scrivi o incolla qui il testo</label>
+          <textarea id="rText">La lucciola vola nel buio e accende una piccola luce. Così il bosco non fa più paura, e tutti vedono la strada.</textarea>
+          <div class="range"><span>🐢</span><input type="range" id="rRate" min="0.5" max="1.3" step="0.1" value="0.8" aria-label="Velocità di lettura"><span>🐇</span></div>
+          <button class="btn" style="background:var(--glow)" type="button" id="rGo">🔊 Leggi ad alta voce</button>
+          <div class="spoken" id="rOut" aria-live="polite"></div>
+        </div>
+      </div>
+      <div data-tool="ruler" hidden style="display:grid;gap:14px">
+        <button class="back" type="button" data-backtool>← Strumenti</button>
+        <h2>Righello di lettura</h2>
+        <p class="muted">Trascina il dito sul testo, o usa le frecce.</p>
+        <div class="ruler" id="ruler"><div class="band" id="band"></div><p>C'era una volta una lucciola che non riusciva a dormire. Ogni sera guardava le stelle e contava: una, due, tre. Poi si accorse che anche lei poteva brillare. Da quel giorno, quando un amico si perdeva nel bosco, lei accendeva la sua luce e lo accompagnava a casa.</p></div>
+        <div style="display:flex;gap:10px"><button class="btn w" style="flex:1" id="rUp" type="button">↑ Su</button><button class="btn y" style="flex:1" id="rDown" type="button">↓ Giù</button></div>
+      </div>
+      <div data-tool="pita" hidden style="display:grid;gap:14px">
+        <button class="back" type="button" data-backtool>← Strumenti</button>
+        <h2>Tavola pitagorica</h2>
+        <div class="result" id="pRes" aria-live="polite">Tocca un numero</div>
+        <div class="grid10" id="grid10"></div>
+      </div>
+      <div data-tool="font" hidden style="display:grid;gap:14px">
+        <button class="back" type="button" data-backtool>← Strumenti</button>
+        <div id="fontPanelHost"></div>
+      </div>
+    </section>
+
+    <!-- LU -->
+    <section class="scr" data-s="lu">
+      <div class="chat">
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <div class="quick" id="quick">
+          <button type="button">Non riesco a leggere</button><button type="button">Le tabelline!</button><button type="button">Sbaglio a scrivere</button><button type="button">Sono stanco</button><button type="button">Sono arrabbiato</button>
+        </div>
+        <form class="composer" id="composer"><input id="say" autocomplete="off" placeholder="Scrivi a Lu…" aria-label="Messaggio per Lu"><button type="submit" aria-label="Invia">➜</button></form>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Sezioni">
+    <a href="#casa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M10 20v-5h4v5"/></svg>Casa</a>
+    <a href="#giochi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 11v3M6.5 12.5h3" stroke-linecap="round"/><circle cx="16" cy="11.5" r="1" fill="currentColor"/><circle cx="17.5" cy="14" r="1" fill="currentColor"/></svg>Giochi</a>
+    <a href="#strumenti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/></svg>Strumenti</a>
+    <a href="#lu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><circle cx="9" cy="10.5" r="1" fill="currentColor"/><circle cx="15" cy="10.5" r="1" fill="currentColor"/></svg>Chiedi a Lu</a>
+  </nav>
+
+  <div class="ov breath" id="breath" role="dialog" aria-label="Respira con Lu">
+    <div class="orb"></div>
+    <h2 id="bTxt">Inspira…</h2>
+    <p style="opacity:.8;max-width:26ch">Segui la luce: si gonfia quando inspiri, si sgonfia quando espiri.</p>
+    <button class="btn" style="background:var(--glow);color:var(--ink)" type="button" id="bClose">Mi sento meglio</button>
+  </div>
+
+  <div class="ov sheet" id="sheet" role="dialog" aria-label="Lettere comode">
+    <div class="panel" id="fontPanel">
+      <h2>Lettere comode</h2>
+      <div><p class="muted" style="margin-bottom:6px">Carattere</p><div class="seg" id="fFam"><button type="button" data-v="lexend" aria-pressed="true">Lexend</button><button type="button" data-v="atk" aria-pressed="false">Atkinson</button><button type="button" data-v="std" aria-pressed="false">Classico</button></div></div>
+      <div class="range"><span>A</span><input type="range" id="fSize" min="16" max="24" step="1" value="18" aria-label="Grandezza delle lettere"><span style="font-size:1.4em">A</span></div>
+      <div class="range"><span>abc</span><input type="range" id="fSpace" min="0" max="0.14" step="0.02" value="0.02" aria-label="Spazio tra le lettere"><span>a b c</span></div>
+      <div class="preview">La lucciola Lu ha nove anni e una luce sulla coda.</div>
+      <button class="btn" style="background:var(--glow)" type="button" id="sheetClose">Fatto</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem('lu-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('lu-'+k,JSON.stringify(v))}catch(e){}}};
+const root=document.documentElement,phone=$('#phone');
+
+/* speech */
+function speak(text,opt={}){
+  if(!('speechSynthesis' in window))return false;
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='it-IT';u.rate=opt.rate||.9;u.pitch=1.15;
+  const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('it'));if(v)u.voice=v;
+  if(opt.onb)u.onboundary=opt.onb;if(opt.onend)u.onend=opt.onend;speechSynthesis.speak(u);return true;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){const t=b.dataset.say.startsWith('#')?$(b.dataset.say).textContent:b.dataset.say;speak(t)}});
+
+/* stars */
+let stars=store.get('stars',0),done=store.get('done',{});
+function paintStars(){$('#starN').textContent=stars;const row=$('#skyrow');row.innerHTML='';for(let i=0;i<12;i++){const d=document.createElement('i');if(i<stars%13||stars>=12)d.className='lit';row.appendChild(d)}
+  $$('#mission li').forEach(li=>li.classList.toggle('done',!!done[li.dataset.m]));$$('#mission .ck').forEach(c=>c.textContent=c.parentElement.classList.contains('done')?'✓':'')}
+function win(from,key){stars++;store.set('stars',stars);if(key){done[key]=true;store.set('done',done)}paintStars();
+  const st=$('#stars');st.classList.remove('bump');void st.offsetWidth;st.classList.add('bump');
+  const pr=phone.getBoundingClientRect(),r=(from||st).getBoundingClientRect();
+  for(let i=0;i<10;i++){const p=document.createElement('i');p.className='burst';phone.appendChild(p);
+    const x=r.left-pr.left+r.width/2,y=r.top-pr.top+r.height/2,a=Math.random()*6.28,d=60+Math.random()*80;
+    p.style.left=x+'px';p.style.top=y+'px';
+    p.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(.3)`,opacity:0}],{duration:800,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>p.remove()}}
+paintStars();
+
+/* routing */
+const scr=['casa','giochi','strumenti','lu'];
+function route(){const n=scr.includes(location.hash.slice(1))?location.hash.slice(1):'casa';
+  $$('.scr').forEach(s=>s.classList.toggle('on',s.dataset.s===n));
+  $$('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+n));
+  $('#main').scrollTop=0;if(n==='lu'&&!$('#msgs').children.length)luSay('Ciao! Sono qui. Cosa stai facendo adesso? Puoi scrivermi o toccare un pulsante qui sotto.');}
+addEventListener('hashchange',route);
+$$('[data-open]').forEach(b=>b.onclick=()=>location.hash=b.dataset.open);
+
+/* games: sub-views */
+function sub(n){$$('[data-sub]').forEach(d=>d.hidden=d.dataset.sub!==n);if(n!=='list')games[n]()}
+$$('[data-game]').forEach(b=>b.onclick=()=>sub(b.dataset.game));
+$$('[data-backlist]').forEach(b=>b.onclick=()=>sub('list'));
+
+const hintsB={b:'La b ha il bastone in alto e la pancia in basso, verso destra. Pensa a una “b”anana con la pancia avanti!',d:'La d ha la pancia a sinistra e il bastone in alto. Prima la pancia, poi il bastone: “d”ado.',p:'La p scende sotto la riga, con la pancia in alto a destra. Come una “p”aletta piantata nella sabbia.',q:'La q scende sotto la riga, con la pancia a sinistra. È la sorella della p allo specchio.'};
+let cur='b';
+const games={
+  bdpq(){const l=['b','d','p','q'];let n;do{n=l[Math.floor(Math.random()*4)]}while(n===cur);cur=n;$('#bigL').textContent=n;$('#bHint').textContent='Guarda bene dove sta la pancia della lettera.';$$('#bKeys .key').forEach(k=>k.classList.remove('good'))},
+  syl(){const W=[['🍕','PIZ','ZA'],['🐱','GAT','TO'],['🌙','LU','NA'],['🦋','FAR','FAL','LA'],['🍌','BA','NA','NA'],['🏠','CA','SA'],['🐭','TO','PO'],['🌻','GI','RA','SO','LE']];
+    const w=W[Math.floor(Math.random()*W.length)],parts=w.slice(1);let pos=0;$('#sEmoji').textContent=w[0];
+    $('#sSlots').innerHTML=parts.map(()=>'<span class="slot"></span>').join('');
+    const sh=parts.map((p,i)=>({p,i})).sort(()=>Math.random()-.5);
+    $('#sChips').innerHTML='';sh.forEach(o=>{const c=document.createElement('button');c.className='chip';c.type='button';c.textContent=o.p;
+      c.onclick=()=>{if(o.p===parts[pos]){const s=$$('#sSlots .slot')[pos];s.textContent=o.p;s.classList.add('full');c.disabled=true;pos++;speak(o.p.toLowerCase());
+        if(pos===parts.length){const word=parts.join('');$('#sHint').textContent='Bravissimo! '+word+' ✨';setTimeout(()=>speak(word.toLowerCase()),500);win(c,'syl');setTimeout(games.syl,2200)}}
+        else{c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');$('#sHint').textContent='Quasi! Ascolta la parola e pensa a come inizia: '+parts.slice(0,pos+1).join('-').toLowerCase()+'…'}};
+      $('#sChips').appendChild(c)});$('#sHint').textContent='Tocca le sillabe nell\'ordine giusto.'},
+  ten(){const n=1+Math.floor(Math.random()*10);const f=$('#tFrame');f.innerHTML='';
+    for(let i=0;i<10;i++){const d=document.createElement('i');if(i<n){d.className='f'+(i>=5?' r2':'');d.style.animationDelay=i*60+'ms'}f.appendChild(d)}
+    const set=new Set([n]);while(set.size<3){const k=Math.max(1,Math.min(10,n+Math.floor(Math.random()*5)-2));set.add(k)}
+    const k=$('#tKeys');k.innerHTML='';[...set].sort((a,b)=>a-b).forEach(v=>{const b=document.createElement('button');b.className='key';b.type='button';b.textContent=v;
+      b.onclick=()=>{if(v===n){b.classList.add('good');$('#tHint').textContent=n>5?'Sì! 5 nella prima riga e '+(n-5)+' nella seconda: '+n+'!':'Sì! Sono '+n+'!';speak(String(n));win(b,'ten');setTimeout(games.ten,1600)}
+        else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('#tHint').textContent=n>5?'Quasi! La prima riga è piena: fa 5. Poi conta quelli blu.':'Quasi! Prova a toccare i pallini uno alla volta con il dito.'}};k.appendChild(b)});
+    $('#tHint').textContent='Una riga piena fa 5!'}
+};
+$('#bKeys').addEventListener('click',e=>{const k=e.target.closest('.key');if(!k)return;
+  if(k.textContent===cur){k.classList.add('good');$('#bHint').textContent='Sì! È proprio la '+cur+' ✨';speak(cur);win(k,'bdpq');setTimeout(games.bdpq,1300)}
+  else{k.classList.remove('shake');void k.offsetWidth;k.classList.add('shake');$('#bHint').textContent='Quasi! '+hintsB[cur]}});
+
+/* tools */
+function tool(n){$$('[data-tool]').forEach(d=>d.hidden=d.dataset.tool!==n);if(n==='font')$('#fontPanelHost').appendChild($('#fontPanel'));}
+$$('[data-t]').forEach(b=>b.onclick=()=>tool(b.dataset.t));
+$$('[data-backtool]').forEach(b=>b.onclick=()=>{tool('list');$('#sheet').appendChild($('#fontPanel'))});
+// read aloud with word highlight
+$('#rGo').onclick=()=>{const t=$('#rText').value.trim();if(!t)return;const out=$('#rOut');
+  const words=[];let html='',re=/\S+/g,m;while((m=re.exec(t))){words.push(m.index);html+='<span>'+m[0].replace(/[<&]/g,c=>c==='<'?'&lt;':'&amp;')+'</span> '}
+  out.innerHTML=html;const sp=[...out.children];
+  const ok=speak(t,{rate:+$('#rRate').value,onb:e=>{let i=words.findIndex((w,j)=>e.charIndex>=w&&(j===words.length-1||e.charIndex<words[j+1]));sp.forEach((s,j)=>s.classList.toggle('now',j===i))},onend:()=>sp.forEach(s=>s.classList.remove('now'))});
+  if(!ok)out.textContent='Questo dispositivo non può leggere ad alta voce. Prova da un altro browser.'};
+// ruler
+const ruler=$('#ruler'),band=$('#band');let line=0;
+function lh(){return parseFloat(getComputedStyle(ruler).lineHeight)}
+function setLine(l){const p=ruler.querySelector('p'),max=Math.round(p.offsetHeight/lh())-1;line=Math.max(0,Math.min(max,l));band.style.top=(16+line*lh())+'px'}
+ruler.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons){const r=ruler.getBoundingClientRect();setLine(Math.floor((e.clientY-r.top-16)/lh()))}});
+ruler.addEventListener('pointerdown',e=>{const r=ruler.getBoundingClientRect();setLine(Math.floor((e.clientY-r.top-16)/lh()))});
+$('#rUp').onclick=()=>setLine(line-1);$('#rDown').onclick=()=>setLine(line+1);setLine(0);
+// pythagorean table
+const g=$('#grid10');g.innerHTML='<span class="corner">×</span>'+[...Array(10)].map((_,i)=>'<span>'+(i+1)+'</span>').join('');
+for(let r=1;r<=10;r++){g.insertAdjacentHTML('beforeend','<span>'+r+'</span>');for(let c=1;c<=10;c++){g.insertAdjacentHTML('beforeend',`<button type="button" data-r="${r}" data-c="${c}" aria-label="${r} per ${c}">${r*c}</button>`)}}
+g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=+b.dataset.r,c=+b.dataset.c;
+  g.querySelectorAll('button').forEach(x=>{x.classList.toggle('hl',(+x.dataset.r===r&&+x.dataset.c<=c)||(+x.dataset.c===c&&+x.dataset.r<=r));x.classList.remove('pick')});b.classList.add('pick');
+  $('#pRes').textContent=r+' × '+c+' = '+r*c;speak(r+' per '+c+' fa '+r*c)});
+// font settings
+const fam={lexend:'"Lexend","Verdana",sans-serif',atk:'"Atkinson Hyperlegible","Verdana",sans-serif',std:'Georgia,"Times New Roman",serif'};
+let pref=store.get('font',{f:'lexend',s:18,l:.02});
+function applyFont(){root.style.setProperty('--f-read',fam[pref.f]);root.style.setProperty('--fs',pref.s+'px');root.style.setProperty('--ls',pref.l+'em');
+  $$('#fFam button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===pref.f));$('#fSize').value=pref.s;$('#fSpace').value=pref.l;store.set('font',pref)}
+$('#fFam').onclick=e=>{const b=e.target.closest('button');if(b){pref.f=b.dataset.v;applyFont()}};
+$('#fSize').oninput=e=>{pref.s=+e.target.value;applyFont()};$('#fSpace').oninput=e=>{pref.l=+e.target.value;applyFont()};
+$('#aaBtn').onclick=()=>{$('#sheet').appendChild($('#fontPanel'));$('#sheet').classList.add('on')};
+$('#sheetClose').onclick=()=>{$('#sheet').classList.remove('on');if(!$('[data-tool="font"]').hidden)tool('list')};
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')$('#sheet').classList.remove('on')};
+applyFont();
+
+/* breathing */
+let bt;function breathe(){$('#breath').classList.add('on');let inh=true;$('#bTxt').textContent='Inspira…';clearInterval(bt);bt=setInterval(()=>{inh=!inh;$('#bTxt').textContent=inh?'Inspira…':'Espira…'},4000)}
+$$('[data-breathe]').forEach(b=>b.onclick=breathe);$('#bClose').onclick=()=>{$('#breath').classList.remove('on');clearInterval(bt);win($('#bClose'))};
+
+/* chat with Lu */
+const acts={read:['🔊 Leggi per me',()=>{location.hash='strumenti';tool('read')}],ruler:['📏 Righello',()=>{location.hash='strumenti';tool('ruler')}],pita:['▦ Tavola pitagorica',()=>{location.hash='strumenti';tool('pita')}],breathe:['🌙 Respira con me',breathe],games:['🎲 Giochi',()=>{location.hash='giochi';sub('list')}],syl:['🚂 Treno delle sillabe',()=>{location.hash='giochi';sub('syl')}]};
+const intents=[
+  [/triste|piang|stupid|nessuno|odio|paura|solo|sola/,'Mi dispiace che ti senti così. Non sei stupido: il tuo cervello impara in un modo diverso, e va benissimo. Ti va di dirlo anche a mamma, papà o a un grande di cui ti fidi? Intanto, respiriamo insieme.',['breathe']],
+  [/arrabbiat|rabbia|nervos/,'Capita anche a me quando una cosa non viene! Facciamo una pausa di un minuto: respiriamo insieme e poi riproviamo, più piano.',['breathe']],
+  [/stanc|basta|non ce la faccio|pausa|sonno/,'Hai lavorato tanto. Il cervello ha bisogno di pause: facciamo un minuto di respiro con la mia luce.',['breathe']],
+  [/legg|lettur|testo|lettere|libro|capisc/,'Ci sono! Facciamo così: prima te lo leggo io ad alta voce. Poi lo rileggi tu con il righello, una riga alla volta.',['read','ruler']],
+  [/tabellin|moltiplic|matemat|conti|numer|calcol|per\b|×|\bx\b/,'Le tabelline sono difficili da tenere a memoria, anche per me! Usiamo la tavola pitagorica: cerchi i due numeri e guardi dove si incontrano.',['pita']],
+  [/scriv|dettato|errori|sbagli|ortograf|parol/,'Trucco di Lu: scrivi piano, poi rileggi ad alta voce con me. Se una parola ti suona strana, dividila in sillabe: sc-uo-la, scuola con la C!',['read','syl']],
+  [/gioc|annoi/,'Evviva! Scegli un gioco: ognuno dura tre minuti e accende una lucciola.',['games']],
+  [/grazie/,'Di niente! Io faccio solo luce, la strada l\'hai fatta tu ✨',[]],
+  [/ciao|ehi|buongiorno|salve/,'Ciao! Che bello vederti. Su cosa stai lavorando? Leggere, scrivere o contare?',[]]
+];
+function luSay(text,a=[]){const box=$('#msgs');const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';box.appendChild(ty);scrollChat();
+  setTimeout(()=>{ty.remove();const m=document.createElement('div');m.className='msg lu';const p=document.createElement('p');p.textContent=text;m.appendChild(p);
+    const row=document.createElement('div');row.className='row';const s=document.createElement('button');s.className='spk';s.type='button';s.setAttribute('aria-label','Ascolta Lu');s.innerHTML='<svg><use href="#spk"/></svg>';s.onclick=()=>speak(text);row.appendChild(s);
+    a.forEach(k=>{const b=document.createElement('button');b.className='act';b.type='button';b.textContent=acts[k][0];b.onclick=acts[k][1];row.appendChild(b)});m.appendChild(row);box.appendChild(m);scrollChat()},800)}
+function scrollChat(){const mn=$('#main');mn.scrollTo({top:mn.scrollHeight,behavior:'smooth'})}
+function ask(t){if(!t.trim())return;const m=document.createElement('div');m.className='msg me';m.textContent=t;$('#msgs').appendChild(m);scrollChat();
+  const low=t.toLowerCase();const hit=intents.find(([re])=>re.test(low));
+  if(hit)luSay(hit[1],hit[2]);else luSay('Non ho capito bene, scusa! Mi dici cosa stai facendo? Leggere, scrivere o contare?',['games'])}
+$('#quick').onclick=e=>{const b=e.target.closest('button');if(b)ask(b.textContent)};
+$('#composer').onsubmit=e=>{e.preventDefault();ask($('#say').value);$('#say').value=''};
+
+route();
+})();
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}</script>
+</body>
+</html>
