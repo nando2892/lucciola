@@ -12,7 +12,12 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - run: npm install
       - run: npx cap add android
-      - run: npx -y @capacitor/assets generate --android --iconBackgroundColor '#FFF4D6' || true
+      - name: Icona di Lu
+        run: |
+          for d in android/app/src/main/res/mipmap-*dpi; do
+            for f in ic_launcher ic_launcher_round ic_launcher_foreground; do cp mobile/icons/icon-512.png "$d/$f.png"; done
+          done
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
       - run: npx cap sync android
       - run: cd android && ./gradlew assembleDebug
       - run: cp android/app/build/outputs/apk/debug/app-debug.apk Lucciola.apk
