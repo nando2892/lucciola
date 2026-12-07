@@ -77,6 +77,17 @@ function vai(){
     domande:apriDomande,report:apriReport})[v](resto);
 }
 
+/* WCAG 2.4.11/2.4.12 (LUC-169): scroll-padding non basta se l'elemento si vede già in parte (es. "Chiama il 114"):
+   lo si porta tutto sopra .ag-nav, anello del focus compreso (3px + 3px di offset), senza spingerlo sotto .ag-top */
+document.addEventListener('focusin',e=>{
+  const x=e.target,nav=document.querySelector('.ag-nav');
+  if(!nav||!x.closest?.('[data-view]')||nav.contains(x))return;
+  const r=x.getBoundingClientRect(),sotto=r.bottom+8-nav.getBoundingClientRect().top;
+  if(sotto<=0||!r.height)return;
+  const sopra=r.top-8-(document.querySelector('.ag-top')?.getBoundingClientRect().bottom||0);
+  if(sopra>0)window.scrollBy(0,Math.min(sotto,sopra));
+});
+
 /* ---------- offline (AG1) ---------- */
 function rete(){$('agOffline').hidden=navigator.onLine}
 addEventListener('online',()=>{rete();vai()});addEventListener('offline',rete);

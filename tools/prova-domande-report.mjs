@@ -70,6 +70,16 @@ await ok('Domande: numeri di aiuto dalla costante unica, contatore dal server',a
   assert.match(await testo('#agDomRestano'),/ancora 2 domande/);
   assert.match(await testo('#agDomMie'),/Non hai ancora fatto domande/);
 });
+await ok('con Tab ogni numero di aiuto resta tutto sopra la barra in basso, anello del focus compreso (LUC-169, LUC-131)',async()=>{
+  await page.evaluate(()=>{window.scrollTo(0,0);document.querySelector('#h-domande').focus({preventScroll:true})});
+  for(const num of ['112','19696','114','1522']){
+    for(let i=0;i<10&&await page.evaluate(()=>document.activeElement.getAttribute('href'))!=='tel:'+num;i++)await page.keyboard.press('Tab');
+    await pausa(100);
+    const m=await page.evaluate(()=>({href:document.activeElement.getAttribute('href'),sotto:document.activeElement.getBoundingClientRect().bottom+6,barra:document.querySelector('.ag-nav').getBoundingClientRect().top}));
+    assert.equal(m.href,'tel:'+num,'il Tab arriva a Chiama il '+num);
+    assert.ok(m.sotto<=m.barra,`Chiama il ${num}: finisce a ${m.sotto}px, la barra comincia a ${m.barra}px`);
+  }
+});
 await ok('nuova domanda: limiti, avviso sui dati e urgenze vengono prima di Invia (anche per il lettore di schermo)',async()=>{
   await tocca('#agDomNuovaVai a');await pausa(600);
   assert.equal(await page.evaluate(()=>location.hash),'#domande/nuova');
