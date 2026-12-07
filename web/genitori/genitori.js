@@ -1,4 +1,5 @@
-/* App genitori (LUC-118, docs/roadmap-v1.md §7): guscio, Oggi, Il mio bambino, guide, notizie, feedback, profilo.
+/* App genitori (LUC-118, docs/roadmap-v1.md §7): guscio, Oggi, Il mio bambino, guide, notizie, feedback, profilo,
+   Domande allo psicologo e Report per la scuola e lo specialista (LUC-165, piano di LUC-159, design LUC-162).
    La Piazza è js/piazza.js (stesso codice del sito). Abbinamento e cifratura: js/legame.js (LUC-117).
    Regole: testi solo da testi/ (G8); niente tracker; nessuna ora del riepilogo, solo settimane (TU2);
    il riepilogo resta in IndexedDB su questo telefono per 8 settimane (§0.1). Contratto API: docs/piazza-api.md. */
@@ -58,7 +59,7 @@ document.addEventListener('lu:link-inviato',({detail:{form,email}})=>{
 });
 
 /* ---------- navigazione ---------- */
-const VISTE=['oggi','bambino','piazza','guide','notizie','feedback','profilo'];
+const VISTE=['oggi','bambino','piazza','guide','notizie','feedback','profilo','domande','report'];
 let vista='';
 function vai(){
   const [v0,...resto]=location.hash.slice(1).split('/');
@@ -71,7 +72,9 @@ function vai(){
   document.title=(titolo?.textContent?titolo.textContent+' · ':'')+t('genitori.meta.titolo');
   /* js/piazza.js ascolta questo evento, come nel sito */
   document.dispatchEvent(new CustomEvent('lu:vista',{detail:{vista:v,resto}}));
-  ({oggi:apriOggi,bambino:apriBambino,piazza:apriPiazza,guide:apriGuide,notizie:apriNotizie,feedback:apriFeedback,profilo:apriProfilo})[v](resto);
+  if(v!=='report')dimenticaReport();   // note e nome del report non sopravvivono all'uscita (D1)
+  ({oggi:apriOggi,bambino:apriBambino,piazza:apriPiazza,guide:apriGuide,notizie:apriNotizie,feedback:apriFeedback,profilo:apriProfilo,
+    domande:apriDomande,report:apriReport})[v](resto);
 }
 
 /* ---------- offline (AG1) ---------- */
@@ -183,6 +186,7 @@ async function apriBambino(){
   $('h-bambino').textContent=nome?t('genitori.bambino.titolo.nome',{nome}):t('genitori.bambino.titolo');
   if(!lg)return;
   $('agNomeCampo').value=nome||'';
+  $('agReportVoceSi').hidden=!famigliaPlus();$('agReportVoceNo').hidden=famigliaPlus();
   await mostraSettimana();
   try{const n=await scarica();
     if(n==='chiuso'){stato($('agBStato'),t('genitori.scollega.chiuso'));return apriBambino()}
@@ -341,6 +345,8 @@ async function apriOggi(resto){
   if(resto[0]==='benvenuto'&&s)stato(st,t('piazza.benvenuto',{nome:s.nome}));
   if(resto[0]==='link-scaduto')stato(st,t('piazza.linkscaduto'),true);
   $('agOggiBambino').textContent=await fraseBambino();
+  $('agOggiReport').hidden=!(await legame())||!famigliaPlus();
+  schedaDomande(s);
   scarica().then(async n=>{if(n)$('agOggiBambino').textContent=await fraseBambino()}).catch(()=>{});
   presenza();ritrovo();
   /* discussioni nuove (solo iscritti), guide nuove, notizie */
@@ -512,6 +518,288 @@ fb.addEventListener('submit',async e=>{e.preventDefault();const st=fb.querySelec
     else stato(st,t('genitori.feedback.grazie'))}
   catch(err){stato(st,err.stato===404?t('genitori.app.nonpronto'):messaggioErrore(err),true)}
   if(b)b.disabled=false});
+
+/* ============ LUCCIOLA FAMIGLIA: interruttori (piano di LUC-159) ============ */
+/* famigliaPlus: nella prova acceso per tutti. Il valore vero arriva dal server (GET /domande/stato) e resta in memoria
+   sul telefono, così il report (che funziona anche offline) lo conosce. domandePsicologo vale solo lato server. */
+const FAMIGLIA='lu-genitori-famiglia';
+const famigliaPlus=()=>localStorage.getItem(FAMIGLIA)!=='0';
+let statoDomande=null;
+async function leggiStatoDomande(){
+  try{statoDomande=await api('GET','/domande/stato');localStorage.setItem(FAMIGLIA,statoDomande.famiglia_plus===false?'0':'1')}
+  catch(e){if(e.codice!=='rete'&&e.stato!==401)statoDomande=null}
+  return statoDomande;
+}
+
+/* ============ NUMERI DI AIUTO: costante unica (G8) ============ */
+const NUMERI={emergenza:'112',telefonoAzzurro:'19696',emergenzaInfanzia:'114',antiviolenza:'1522',telefonoAmico:'02 2327 2327'};
+const TEL={emergenza:'comune.chiama112',telefonoAzzurro:'comune.chiama19696',emergenzaInfanzia:'comune.chiama114',antiviolenza:'genitori.app.domande.chiama1522',telefonoAmico:'reg.chiama.amico'};
+/* pulsanti-telefono grandi, uno per riga */
+function telefoni(box,quali){box.textContent='';
+  for(const k of quali){const a=el('a',null,t(TEL[k]));a.href='tel:'+NUMERI[k].replace(/\s/g,'');box.appendChild(a)}}
+LuTesti.pronto.then(()=>{
+  $('agDomUrgenzaTesto').innerHTML=h('genitori.app.domande.urgenza',NUMERI);
+  telefoni($('agDomTel'),['emergenza','telefonoAzzurro','emergenzaInfanzia','antiviolenza']);
+});
+
+/* ============ DOMANDE ALLO PSICOLOGO (LUC-159 §A, rotte di LUC-163 in docs/piazza-api.md) ============ */
+/* Il genitore vede limiti, avviso sui dati e numeri di aiuto prima di Invia. Il testo resta solo in memoria
+   finché non si invia: niente bozze su disco (LUC-162 §1.3). La domanda è dell'account del genitore, mai del bambino. */
+const DOMANDA_MAX=1000;                                // come il backend (POST /domande, 1-1000)
+const K_CONSENSO='genitore:domande:consenso';          // il consenso art. 9 si chiede al primo uso (Elena, LUC-160 §5.5)
+let capito=false;
+const dataDi=iso=>dataBreve(String(iso).slice(0,10));
+const statoDomanda=d=>d.stato==='risposta'?'risposta':d.stato==='rifiutata'?'rifiutata':d.stato==='urgente'?'team':'attesa';
+/* motivi del rifiuto (codici del backend) → frase dell'app. Solo dove i testi di Giorgio hanno il motivo giusto */
+const RIFIUTO={serve_specialista:['valutazione','npia']};
+
+async function schedaDomande(s){
+  const box=$('agOggiDomande');box.hidden=true;
+  if(!s)return;
+  const st=await leggiStatoDomande();
+  if(!st?.disponibile||!famigliaPlus())return;
+  box.hidden=false;
+  try{const d=await api('GET','/domande');$('agOggiDomandeNuova').hidden=!(d.domande||[]).some(x=>x.risposta&&!x.letta_il)}catch(e){}
+}
+
+function mostraParte(id){for(const x of ['agDomElenco','agDomForm','agDomUna'])$(x).hidden=x!==id}
+async function apriDomande(resto){
+  const st=$('agDomStato');
+  const s=await chiSono();
+  $('agDomEntra').hidden=!!s;
+  if(!s){for(const x of ['agDomFamiglia','agDomPausa','agDomElenco','agDomForm','agDomUna'])$(x).hidden=true;return}
+  const stD=await leggiStatoDomande();
+  const famiglia=famigliaPlus(),attive=!!stD?.disponibile&&famiglia;
+  $('agDomFamiglia').hidden=famiglia;
+  $('agDomPausa').hidden=!famiglia||attive||!stD;
+  if(resto[0]==='nuova'){
+    if(!attive){location.hash='#domande';return}
+    return apriNuova();
+  }
+  if(resto[0])return apriUna(decodeURIComponent(resto[0]));
+  mostraParte('agDomElenco');
+  /* il contatore arriva dal server: mai un numero scritto a mano */
+  $('agDomNuovaBox').hidden=!attive;
+  if(attive){const n=stD.rimaste;
+    $('agDomRestano').textContent=n>1?t('genitori.app.domande.restano',{n}):n===1?t('genitori.app.domande.restano.una'):t('piazza.errore.limite_domande');
+    $('agDomNuovaVai').hidden=n<1}
+  await elencoDomande();
+}
+async function elencoDomande(){
+  const ul=$('agDomMie');ul.textContent='';
+  let d;try{d=await api('GET','/domande')}catch(e){stato($('agDomStato'),messaggioErrore(e),true);return}
+  const mie=d.domande||[];
+  $('agDomTutte').hidden=!mie.length&&!(await L.leggi(K_CONSENSO));
+  $('agDomCancellaTutte').hidden=!mie.length;
+  if(!mie.length){ul.appendChild(el('li','note',t('genitori.app.domande.mie.nessuna')));return}
+  /* prima le risposte nuove, poi dalla più recente */
+  mie.sort((a,b)=>(!!(b.risposta&&!b.letta_il)-!!(a.risposta&&!a.letta_il))||String(b.creata_il).localeCompare(String(a.creata_il)));
+  for(const x of mie){
+    const li=el('li'),a=el('a');a.href='#domande/'+encodeURIComponent(x.id);
+    const k=statoDomanda(x),nuova=x.risposta&&!x.letta_il;
+    const p=el('p','ag-stato');p.dataset.stato=k;
+    /* simbolo + parola: lo stato non dipende dal colore */
+    p.append(el('span',null,(k==='risposta'?(nuova?'● ':'✓ '):'○ ')),t('genitori.app.domande.mie.voce',{data:dataDi(x.creata_il),stato:t('genitori.app.domande.stato.'+k)}));
+    p.firstChild.setAttribute('aria-hidden','true');
+    a.append(p,el('p',null,x.testo.length>80?x.testo.slice(0,78)+'…':x.testo));
+    li.appendChild(a);ul.appendChild(li);
+  }
+}
+
+/* ---------- nuova domanda ---------- */
+const domTesto=$('agDomTesto');
+const contaDomanda=()=>{$('agDomConta').textContent=t('genitori.app.domande.campo.conta',{n:domTesto.value.length,max:DOMANDA_MAX})};
+domTesto.addEventListener('input',()=>{contaDomanda();stato($('agDomDato'),'')});
+async function apriNuova(){
+  mostraParte('agDomForm');
+  const consenso=await L.leggi(K_CONSENSO);
+  $('agDomConsenso').hidden=!!consenso;$('agDomConsensoSi').checked=false;
+  capito=false;$('agDomCapito').setAttribute('aria-pressed','false');
+  $('agDomAiuto').textContent=t('genitori.app.domande.campo.aiuto',{max:DOMANDA_MAX});
+  contaDomanda();stato($('agDomInvioStato'),'');stato($('agDomDato'),'');
+}
+$('agDomCapito').addEventListener('click',()=>{capito=true;$('agDomCapito').setAttribute('aria-pressed','true');stato($('agDomInvioStato'),'');domTesto.focus()});
+/* uscendo dalla vista la bozza si butta: resta solo in memoria (LUC-162 §1.3) */
+addEventListener('hashchange',()=>{if(location.hash!=='#domande/nuova'){domTesto.value='';$('agDomFaq').checked=false}});
+$('agDomForm').addEventListener('submit',async e=>{e.preventDefault();
+  const st=$('agDomInvioStato'),b=e.submitter;
+  if(!$('agDomConsenso').hidden&&!$('agDomConsensoSi').checked){stato(st,t('genitori.app.consenso.serve'),true);$('agDomConsensoSi').focus();return}
+  if(!capito){stato(st,t('genitori.app.domande.invia.prima'),true);$('agDomCapito').focus();return}
+  const testo=domTesto.value.trim();
+  if(!testo){stato(st,t('genitori.app.domande.campo.vuoto'),true);domTesto.setAttribute('aria-invalid','true');domTesto.focus();return}
+  if(testo.length>DOMANDA_MAX){stato(st,t('genitori.app.domande.campo.troppo'),true);domTesto.focus();return}
+  domTesto.removeAttribute('aria-invalid');
+  if(b)b.disabled=true;
+  try{
+    if(!$('agDomConsenso').hidden)await L.salva(K_CONSENSO,{il:oggiISO()});
+    const r=await api('POST','/domande',{testo,consenso_faq:$('agDomFaq').checked});
+    domTesto.value='';$('agDomFaq').checked=false;
+    /* Lista A: subito il riquadro con i numeri, con il focus; la domanda va al team (via P0), non allo psicologo */
+    if(r?.rischio){location.hash='#domande';await new Promise(ok=>setTimeout(ok,0));mostraRischio();}
+    else{location.hash='#domande';stato($('agDomStato'),t('genitori.app.domande.inviata',{tempo:t('genitori.app.domande.tempo')}));}
+  }catch(err){
+    if(err.codice==='domanda_con_dati'){
+      const box=$('agDomDato');stato(box,t('genitori.app.domande.dato'),true);box.appendChild(el('p',null,t('piazza.errore.domanda_con_dati')));
+      const tg=el('button','btn btn-ghost',t('genitori.app.domande.dato.togli'));tg.type='button';tg.addEventListener('click',()=>domTesto.focus());box.appendChild(tg);tg.focus();
+    }else if(err.codice==='limite_domande')stato(st,t('piazza.errore.limite_domande'),true);
+    else if(err.codice==='non_disponibile')stato(st,t('genitori.app.domande.pausa'),true);
+    else stato(st,messaggioErrore(err),true);
+  }
+  if(b)b.disabled=false;
+});
+function mostraRischio(){
+  const st=$('agDomStato');st.classList.add('alert');st.textContent='';
+  const box=el('div');box.setAttribute('role','alert');box.tabIndex=-1;
+  const p=el('div');p.innerHTML=h('genitori.app.domande.rischio',NUMERI);box.appendChild(p);
+  const tel=el('p','ag-tel');telefoni(tel,['emergenza','telefonoAzzurro','emergenzaInfanzia','antiviolenza','telefonoAmico']);box.appendChild(tel);
+  st.appendChild(box);box.focus();
+}
+
+/* ---------- una domanda e la sua risposta ---------- */
+async function apriUna(id){
+  mostraParte('agDomUna');const art=$('agDomUna');art.textContent='';
+  const ind=el('a','back',t('genitori.app.domande.mie.titolo'));ind.href='#domande';art.appendChild(el('p')).appendChild(ind);
+  let d;
+  /* aprirla la segna come letta (GET /domande/:id) */
+  try{d=(await api('GET','/domande/'+encodeURIComponent(id))).domanda}
+  catch(e){art.appendChild(el('p','empty',e.stato===404?t('piazza.errore.non_trovato'):messaggioErrore(e)));return}
+  const k=statoDomanda(d),titolo=el('h2',null,t('genitori.app.domande.campo'));titolo.tabIndex=-1;
+  art.append(titolo,el('p','ag-stato',t('genitori.app.domande.mie.voce',{data:dataDi(d.creata_il),stato:t('genitori.app.domande.stato.'+k)})));
+  art.lastChild.dataset.stato=k;
+  art.appendChild(el('p','panel ag-testo-domanda',d.testo));
+  if(k==='risposta'){
+    art.appendChild(el('h3',null,t('genitori.app.domande.risposta.titolo')));
+    if(d.risposta_da)art.appendChild(el('p','note',d.risposta_da+(d.risposta_il?' · '+dataDi(d.risposta_il):'')));
+    art.appendChild(el('div','ag-risposta',d.risposta));
+    art.appendChild(el('p','fixed-note',t('genitori.app.domande.risposta.chiusura')));
+  }else if(k==='rifiutata'){
+    const m=RIFIUTO[d.motivo_rifiuto];
+    art.appendChild(el('p','panel',m?t('genitori.app.domande.rifiuto',{motivo:t('genitori.app.domande.rifiuto.motivo.'+m[0]),chi:t('genitori.app.domande.rifiuto.chi.'+m[1])}):t('genitori.app.domande.stato.rifiutata')));
+  }else if(k==='attesa')art.appendChild(el('p',null,t('genitori.app.domande.tempo')));
+  /* consenso separato alle domande frequenti: si vede e si ritira qui */
+  const faq=art.appendChild(el('p','note',d.consenso_faq?t('genitori.app.domande.faq.si'):t('genitori.app.domande.faq.no')));
+  const st=el('div','status');st.setAttribute('role','status');
+  if(d.consenso_faq){const r=el('button','btn btn-ghost',t('genitori.app.domande.faq.revoca'));r.type='button';
+    r.addEventListener('click',async()=>{r.disabled=true;
+      try{await api('POST','/domande/'+encodeURIComponent(d.id)+'/consenso',{consenso_faq:false});r.remove();faq.textContent=t('genitori.app.domande.faq.no');stato(st,t('genitori.app.domande.faq.revocata'))}
+      catch(e){r.disabled=false;stato(st,messaggioErrore(e),true)}});
+    art.appendChild(el('p')).appendChild(r)}
+  const c=el('button','btn btn-ghost',t('genitori.app.domande.cancella'));c.type='button';
+  c.setAttribute('aria-label',t('genitori.app.domande.cancella.etichetta',{data:dataDi(d.creata_il)}));
+  c.addEventListener('click',async()=>{
+    if(!confirm(t('genitori.app.domande.cancella.conferma')+(k==='attesa'?'\n\n'+t('genitori.app.domande.cancella.prima'):'')))return;
+    c.disabled=true;
+    try{await api('DELETE','/domande/'+encodeURIComponent(d.id));location.hash='#domande';stato($('agDomStato'),t('genitori.app.domande.cancellata'))}
+    catch(e){c.disabled=false;stato(st,messaggioErrore(e),true)}});
+  art.append(st);art.appendChild(el('p')).appendChild(c);
+  titolo.focus();
+}
+/* cancellare tutto, e ritirare il consenso (che cancella anche le domande): diritti sempre disponibili */
+async function cancellaTutte(){const d=await api('GET','/domande');for(const x of d.domande||[])await api('DELETE','/domande/'+encodeURIComponent(x.id))}
+$('agDomCancellaTutte').addEventListener('click',async()=>{
+  if(!confirm(t('genitori.app.domande.cancella.tutte.conferma')))return;
+  try{await cancellaTutte();await elencoDomande();stato($('agDomStato'),t('genitori.app.domande.cancellate'));$('h-domande').focus()}
+  catch(e){stato($('agDomStato'),messaggioErrore(e),true)}});
+$('agDomRitira').addEventListener('click',async()=>{
+  if(!confirm(t('genitori.app.domande.consenso.ritira.conferma')))return;
+  try{await cancellaTutte();await L.cancellaChiavi([K_CONSENSO]);await elencoDomande();stato($('agDomStato'),t('genitori.app.domande.cancellate'));$('h-domande').focus()}
+  catch(e){stato($('agDomStato'),messaggioErrore(e),true)}});
+
+/* ============ REPORT PER LA SCUOLA E LO SPECIALISTA (LUC-159 §B, genitori/report.js) ============ */
+/* Tutto su questo telefono: i dati del report non passano mai dalla rete (nessuna chiamata a /api qui).
+   Note e nome vivono solo nei campi e in memoria: niente IndexedDB, niente localStorage; uscendo si cancellano (D1, D2).
+   Si condivide solo dall'anteprima, che mostra tutto il PDF (D4). */
+const R=window.LuReport;
+const PDFKIT='../js/vendor/pdfkit-0.21.0.standalone.js',FONT={normale:'../fonts/lexend-400-latin.woff',grassetto:'../fonts/lexend-700-latin.woff'};
+let rep=null;            // {modello, byte, pagine, file}: solo in memoria
+function caricaPdfKit(){
+  if(window.PDFDocument)return Promise.resolve(true);
+  return new Promise(ok=>{const s=document.createElement('script');s.src=PDFKIT;s.onload=()=>ok(!!window.PDFDocument);s.onerror=()=>ok(false);document.head.appendChild(s)});
+}
+/* file statici dell'app (in cache nel service worker): nessun dato esce dal telefono */
+const leggiFont=async u=>new Uint8Array(await (await fetch(u)).arrayBuffer());
+const grezzo=k=>{const d=el('div');d.innerHTML=h(k).replace(/<strong>/g,'**').replace(/<\/strong>/g,'**').replace(/<br>/g,'\n');return d.textContent};
+function dimenticaReport(){
+  rep=null;$('agRepNote').value='';$('agRepNome').value='';$('agRepFoglio').textContent='';stato($('agRepFatto'),'');
+}
+const scelta=nome=>$('agRepForm').querySelector(`[name=${nome}]:checked`).value;
+async function giorniReport(p){
+  const giorni=[];for(const d of R.giorniDel(p)){const g=await L.leggi(giornoKey(d));if(g)giorni.push(g)}
+  return R.riassumi(giorni,p,L.CODICI);
+}
+async function aggiornaPeriodo(){
+  const n=+scelta('periodo'),r=await giorniReport(R.periodo(oggiISO(),n));
+  const par=$('agRepParziale');
+  par.textContent=r.settimaneConGiorni&&r.settimaneConGiorni<n?(r.settimaneConGiorni===1?t('genitori.app.report.periodo.parziale.una',{tot:n}):t('genitori.app.report.periodo.parziale',{n:r.settimaneConGiorni,tot:n})):'';
+  const vuoto=!r.usate.length;$('agRepVuoto').hidden=!vuoto;$('agRepVedi').hidden=vuoto;
+  return r;
+}
+async function apriReport(resto){
+  const lg=await legame(),fam=famigliaPlus();
+  $('agRepFamiglia').hidden=fam;$('agRepCollega').hidden=!fam||!!lg;
+  const anteprima=resto[0]==='anteprima'&&rep&&fam&&lg;
+  $('agRepForm').hidden=!fam||!lg||anteprima;$('agRepAnteprima').hidden=!anteprima;
+  $('h-report').textContent=t(anteprima?'genitori.app.report.anteprima.titolo':'genitori.app.report.titolo');
+  document.title=$('h-report').textContent+' · '+t('genitori.meta.titolo');
+  /* senza anteprima pronta (per esempio dopo un aggiornamento della pagina) si torna alle scelte */
+  if(resto[0]==='anteprima'&&!anteprima){history.replaceState(null,'','#report');}
+  if(!fam||!lg)return;
+  if(anteprima)return mostraAnteprima();
+  const nome=await L.leggi(K.nome),usa=$('agRepNomeUsa');
+  usa.hidden=!nome;if(nome)usa.textContent=t('genitori.app.report.nome.usa',{nome});
+  contaNote();await aggiornaPeriodo();
+}
+$('agRepForm').addEventListener('change',e=>{if(e.target.name==='periodo')aggiornaPeriodo()});
+$('agRepNomeUsa').addEventListener('click',async()=>{$('agRepNome').value=(await L.leggi(K.nome))||'';$('agRepNome').focus()});
+/* contatore: si vede sempre, il lettore di schermo lo sente solo a 100, 50, 20 e 0 caratteri rimasti */
+const note=$('agRepNote');
+function contaNote(){const n=R.NOTE_MAX-note.value.length,x=n===1?t('genitori.app.report.note.contatore.uno'):t('genitori.app.report.note.contatore',{n});
+  $('agRepNoteConta').textContent=x;if([100,50,20,0].includes(n))$('agRepNoteAnnuncio').textContent=x}
+note.addEventListener('input',contaNote);
+$('agRepForm').addEventListener('submit',async e=>{e.preventDefault();
+  const st=$('agRepStato'),b=$('agRepVedi');if(b.disabled)return;
+  b.disabled=true;stato(st,t('genitori.app.report.creo'));
+  try{
+    const r=await aggiornaPeriodo();if(!r.usate.length)throw new Error('vuoto');
+    const modello=R.modello(r,{versione:scelta('versione'),nome:$('agRepNome').value,note:note.value,oggi:oggiISO()},{t,grezzo,tempo:quantoTempo});
+    if(!(await caricaPdfKit()))throw new Error('pdfkit');
+    const font={normale:await leggiFont(FONT.normale),grassetto:await leggiFont(FONT.grassetto)};
+    const {byte,pagine}=await R.pdf(modello,{PDFDocument:window.PDFDocument,font,t});
+    rep={modello,byte,pagine,file:modello.file,settimane:r.periodo.n};stato(st,'');
+    location.hash='#report/anteprima';
+  }catch(err){stato(st,t('genitori.app.report.errore'),true)}
+  b.disabled=false;
+});
+function mostraAnteprima(){
+  const m=rep.modello,versione=t('genitori.app.report.versione.'+m.versione),sett=rep.settimane;
+  $('agRepRiassunto').textContent=rep.pagine===1?t('genitori.app.report.anteprima.riassunto.una',{versione,n:sett}):t('genitori.app.report.anteprima.riassunto',{versione,n:sett,pagine:rep.pagine});
+  $('agRepOtto').hidden=sett!==8;
+  const box=$('agRepFoglio');box.textContent='';box.appendChild(R.html(m));
+  $('agRepCondividi').hidden=!puoCondividere();
+  stato($('agRepFatto'),'');
+  $('h-report').focus();
+}
+const filePdf=()=>new File([rep.byte],rep.file,{type:'application/pdf'});
+const puoCondividere=()=>{try{return !!(navigator.canShare&&navigator.canShare({files:[filePdf()]}))}catch(e){return false}};
+function salvaPdf(){
+  const url=URL.createObjectURL(new Blob([rep.byte],{type:'application/pdf'})),a=el('a');a.href=url;a.download=rep.file;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+/* Web Share con il file: il genitore sceglie l'app (posta, messaggi, stampa). Il file non passa da noi */
+async function condividi(){
+  try{await navigator.share({files:[filePdf()],title:rep.modello.titolo});stato($('agRepFatto'),t('genitori.app.report.fatto'))}
+  catch(e){if(e.name!=='AbortError')stato($('agRepFatto'),t('genitori.app.report.errore'),true)}
+}
+$('agRepCondividi').addEventListener('click',()=>{if(rep)condividi()});
+$('agRepSalva').addEventListener('click',()=>{if(!rep)return;salvaPdf();stato($('agRepFatto'),t('genitori.app.report.fatto'))});
+/* un mailto: non può allegare file: con Web Share si usa quello, altrimenti si salva il PDF e si apre la posta */
+$('agRepEmail').addEventListener('click',()=>{if(!rep)return;
+  if(puoCondividere())return condividi();
+  salvaPdf();stato($('agRepFatto'),t('genitori.app.report.email.salvato'));
+  location.href='mailto:?subject='+encodeURIComponent(t('genitori.app.report.email.oggetto'))+'&body='+encodeURIComponent(t('genitori.app.report.email.testo'));
+});
+$('agRepStampa').addEventListener('click',()=>{if(rep)print()});
+$('agRepCambia').addEventListener('click',()=>{location.hash='#report'});
 
 /* ============ PROFILO E PRIVACY ============ */
 const REGIONI=['abruzzo','basilicata','calabria','campania','emilia-romagna','friuli-venezia-giulia','lazio','liguria','lombardia','marche','molise','piemonte','puglia','sardegna','sicilia','toscana','trentino-alto-adige','umbria','valle-d-aosta','veneto'];

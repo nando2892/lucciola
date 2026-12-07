@@ -39,5 +39,5 @@ writeFileSync(p('genitori/index.html'),nuovo);
 /* copia per il sito pubblicato: web/genitori accanto a web/js, web/testi, web/fonts */
 function copia(da,a){mkdirSync(a,{recursive:true});for(const f of readdirSync(da)){const x=join(da,f),y=join(a,f);statSync(x).isDirectory()?copia(x,y):copyFileSync(x,y)}}
 copia(p('genitori'),p('web/genitori'));
-for(const f of ['js/testi.js','js/piazza.js','js/legame.js','js/vendor/jsqr-1.4.0.js','js/vendor/jsqr-1.4.0.LICENSE.txt','testi/genitori.it.json','testi/genitori-app.it.json']){mkdirSync(dirname(p('web/'+f)),{recursive:true});copyFileSync(p(f),p('web/'+f))}
+for(const f of ['js/testi.js','js/piazza.js','js/legame.js','js/vendor/jsqr-1.4.0.js','js/vendor/jsqr-1.4.0.LICENSE.txt','js/vendor/pdfkit-0.21.0.standalone.js','js/vendor/pdfkit-0.21.0.LICENSE.txt','fonts/lexend-400-latin.woff','fonts/lexend-700-latin.woff','fonts/OFL.txt','testi/genitori.it.json','testi/genitori-app.it.json']){mkdirSync(dirname(p('web/'+f)),{recursive:true});copyFileSync(p(f),p('web/'+f))}
 console.log('genitori/ e web/genitori/ allineate');

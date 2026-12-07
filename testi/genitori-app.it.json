@@ -101,6 +101,7 @@
   "genitori.app.domande.urgenza": "**Se è urgente, non scrivere qui: chiama.**\nPericolo adesso: **{emergenza}**.\nUn bambino in difficoltà: **Telefono Azzurro {telefonoAzzurro}** o **{emergenzaInfanzia} Emergenza Infanzia**.\nViolenza in famiglia: **{antiviolenza}**.\nSono gratis, giorno e notte.",
   "genitori.app.domande.privacy": "Non scrivere dati che fanno riconoscere tuo figlio: niente nome e cognome, scuola, città, nomi di insegnanti o terapisti, foto o documenti. Puoi scrivere l'età e la classe.",
   "genitori.app.domande.ok": "Ho capito",
+  "genitori.app.domande.chiama1522": "Chiama il 1522 antiviolenza",
   "genitori.app.domande.campo": "La tua domanda",
   "genitori.app.domande.campo.aiuto": "Scrivi in breve. Al massimo {max} caratteri.",
   "genitori.app.domande.campo.conta": "{n} caratteri su {max}",
