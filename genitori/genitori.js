@@ -573,7 +573,8 @@ async function apriDomande(resto){
   $('agDomFamiglia').hidden=famiglia;
   $('agDomPausa').hidden=!famiglia||attive||!stD;
   if(resto[0]==='nuova'){
-    if(!attive){location.hash='#domande';return}
+    /* a limite raggiunto il modulo non si apre: in #domande c'è già il messaggio (LUC-172) */
+    if(!attive||!(stD.rimaste>0)){location.hash='#domande';return}
     return apriNuova();
   }
   if(resto[0])return apriUna(decodeURIComponent(resto[0]));
