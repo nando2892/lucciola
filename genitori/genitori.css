@@ -110,7 +110,7 @@ html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .ag-foglio-meta,.ag-foglio-nota,.ag-foglio-firma{color:#545C74;font-size:.92rem}
 .ag-foglio-meta{margin-bottom:2px!important}
 .ag-foglio-apertura{border-left:6px solid #FFC83D;padding-left:12px;margin:12px 0!important}
-.ag-foglio-note{white-space:pre-wrap}
+.ag-foglio-note{white-space:pre-wrap;overflow-wrap:anywhere}
 .ag-foglio hr{border:0;border-top:1px solid #1C2340;margin:16px 0}
 .ag-foglio-tabella{overflow-x:auto;margin:8px 0 12px}
 .ag-foglio table{width:100%;border-collapse:collapse;font-size:.9rem}

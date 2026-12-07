@@ -264,6 +264,18 @@ await ok('le note non finiscono mai in IndexedDB né in localStorage, e si cance
   await page.goto(SITO+'/genitori/#report/anteprima',{waitUntil:'networkidle0'});await pausa(600);
   assert.equal(await page.evaluate(()=>location.hash),'#report');assert.ok(await visibile('#agRepForm'));
 });
+await ok('specialista, 8 settimane, note di 12 righe: 2 pagine e nell\'anteprima tutte le parole (LUC-180)',async()=>{
+  const righe=Array.from({length:12},(_,i)=>'- punto '+(i+1)+' degli appunti');
+  await tocca('label:has([name=periodo][value="8"])');await tocca('label:has([name=versione][value="terapista"])');await pausa(300);
+  await page.$eval('#agRepNote',e=>e.focus());await page.keyboard.type(righe.join('\n'));
+  await tocca('#agRepVedi');await page.waitForFunction(()=>location.hash==='#report/anteprima',{timeout:15000});await pausa(500);
+  assert.match(await testo('#agRepRiassunto'),/Per lo specialista · 8 settimane · 2 pagine/);
+  const f=await testo('#agRepFoglio');for(const r of righe)assert.ok(f.includes(r.slice(2)),'manca: '+r);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=360),true,'niente scorrimento orizzontale a 360px');
+  await foto('report-anteprima-note-12-righe');
+  await scaricaPdf('lucciola-report-specialista-8-settimane-note-12-righe.pdf');
+  await tocca('#agRepCambia');await pausa(400);await page.$eval('#agRepNote',e=>{e.value=''});
+});
 await ok('famigliaPlus spento: pannello senza prezzi al posto del report',async()=>{
   await page.evaluate(()=>localStorage.setItem('lu-genitori-famiglia','0'));await vai('#bambino');await vai('#report');
   assert.ok(await visibile('#agRepFamiglia'));assert.equal(await visibile('#agRepForm'),false);

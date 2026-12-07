@@ -157,4 +157,35 @@ for(const [nome,m] of [['scuola-8-settimane',scuola8],['specialista-4-settimane'
     assert.equal(/CreationDate \(D:\d{8}(?!120000)/.test(s),false,'nei metadati solo il giorno, nessun orario');
   });
 }
+
+/* note scritte andando a capo, caratteri larghi, parole lunghe mezza riga: sempre 2 pagine, parole tutte (LUC-180).
+   Oltre ai dati del §6, il caso più pieno: tutte le attività in tutte le 8 settimane */
+const PIENO=[];for(let d=new Date('2026-10-12T12:00:00Z');d<new Date('2026-12-07T12:00:00Z');d.setUTCDate(d.getUTCDate()+1))
+  PIENO.push({data:d.toISOString().slice(0,10),attivita:CODICI.map(c=>({c,min:5,fatte:1}))});
+const elenco=n=>Array.from({length:n},(_,i)=>'- punto '+(i+1)+' degli appunti').join('\n');
+const STRESS={'9 righe':elenco(9),'12 righe':elenco(12),'500 caratteri di a capo':'a\n'.repeat(250),'a capo con righe vuote':'ŒŒ\n\n'.repeat(125),
+  '500 W':'W'.repeat(500),'500 Œ':'Œ'.repeat(500),'Œ e a capo':'Œ\n'.repeat(250),'parole di mezza riga':('Œ'.repeat(24)+' ').repeat(20),
+  'parole di mezza riga e a capo':('Œ'.repeat(24)+'\n').repeat(20),'testo continuo':LUNGO.note};
+const parole=s=>s.replace(/\u00a0/g,' ').split(/[\s/]+/).filter(Boolean);
+await ok('note con molti a capo e caratteri larghi: tutte le versioni, 4 e 8 settimane, sempre 2 pagine e parole tutte (LUC-180)',async()=>{
+  for(const [dati,G_] of [['§6',G],['pieno',PIENO]])for(const v of ['scuola','terapista'])for(const n of [4,8]){
+    const r=R.riassumi(G_,R.periodo(OGGI,n),CODICI);
+    for(const [caso,testo] of Object.entries(STRESS)){
+      const note=R.pulisci(testo,R.NOTE_MAX),m=R.modello(r,{versione:v,nome:'ŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒŒ',note,oggi:OGGI},dip);
+      const {pagine,modello}=await R.pdf(m,{PDFDocument,font,t}),dove=[dati,v,n,caso].join(' · ');
+      assert.ok(pagine<=2,dove+': pagine '+pagine);
+      const b=modello.blocchi.find(x=>x.cl==='note');
+      assert.deepEqual(parole(b.x[0].x),parole(note),dove+': le parole del genitore restano tutte');
+      assert.ok(!b.stretto||b.stretto<=2,dove);   // mai sotto 10 pt
+      /* fuori dalle note il foglio non cambia */
+      assert.deepEqual(modello.blocchi.filter(x=>x!==b),m.blocchi.filter(x=>x.cl!=='note'),dove);
+    }
+  }
+  /* note brevi: come le ha scritte il genitore, a capo compresi, e il PDF non si rifà */
+  const m=R.modello(r8,{versione:'terapista',...LUNGO,note:elenco(4)},dip),o=await R.pdf(m,{PDFDocument,font,t});
+  assert.equal(o.modello,m);
+  /* 9 righe nello specialista a 8 settimane: l'elenco resta un elenco, con il carattere un po' più piccolo */
+  const m9=R.modello(R.riassumi(PIENO,R.periodo(OGGI,8),CODICI),{versione:'terapista',...LUNGO,note:elenco(9)},dip),o9=await R.pdf(m9,{PDFDocument,font,t});
+  const b9=o9.modello.blocchi.find(x=>x.cl==='note');assert.equal(b9.x[0].x,elenco(9));assert.equal(b9.stretto,1);
+});
 console.log(`\n${n} controlli superati. PDF in ${OUT}`);

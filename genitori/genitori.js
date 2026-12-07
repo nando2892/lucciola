@@ -776,8 +776,9 @@ $('agRepForm').addEventListener('submit',async e=>{e.preventDefault();
     const modello=R.modello(r,{versione:scelta('versione'),nome:$('agRepNome').value,note:note.value,oggi:oggiISO()},{t,grezzo,tempo:quantoTempo});
     if(!(await caricaPdfKit()))throw new Error('pdfkit');
     const font={normale:await leggiFont(FONT.normale),grassetto:await leggiFont(FONT.grassetto)};
-    const {byte,pagine}=await R.pdf(modello,{PDFDocument:window.PDFDocument,font,t});
-    rep={modello,byte,pagine,file:modello.file,settimane:r.periodo.n};stato(st,'');
+    /* il modello che torna è quello disegnato: note strette se servono per restare in 2 pagine (LUC-180) */
+    const {byte,pagine,modello:disegnato}=await R.pdf(modello,{PDFDocument:window.PDFDocument,font,t});
+    rep={modello:disegnato,byte,pagine,file:modello.file,settimane:r.periodo.n};stato(st,'');
     location.hash='#report/anteprima';
   }catch(err){stato(st,t('genitori.app.report.errore'),true)}
   b.disabled=false;

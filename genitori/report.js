@@ -219,8 +219,29 @@ const MM=72/25.4,NAVY='#1C2340',GRIGIO='#545C74',GIALLO='#FFC83D';
 const PAG={w:595.28,h:841.89,su:20*MM,giu:18*MM,lato:22*MM};
 const TESTO={size:12,lineGap:4,characterSpacing:.24};   // 12 pt, interlinea circa 1.5, +0.02em
 
-/* PDFDocument: il costruttore di PDFKit; font: {normale, grassetto} come Uint8Array (Lexend 400 e 700); t: i testi */
-function pdf(m,{PDFDocument,font,t}){
+/* note su molte righe: se il foglio supera 2 pagine, le note si stringono un passo alla volta, prima il carattere
+   e poi gli a capo (le righe unite con " / "). Le parole del genitore restano tutte, mai corrette (D1, LUC-180).
+   Il segno di elenco ("- ", "1. ") resta attaccato alla parola dopo e la "/" a quella prima: mai "appunti / -" a fine riga.
+   Ultimo passo, solo per testi insoliti (parole lunghe mezza riga, tante righe di una lettera): le righe si riempiono
+   fino in fondo e si uniscono con "/" senza spazi. Così le note non sono mai più larghe di 500 lettere larghe (Œ, W),
+   che stanno sempre nello spazio che resta */
+const unisci=(s,tra='\u00a0/ ')=>s.split('\n').map(r=>r.trim().replace(/^([-–—•*]|\d+[.)]) +/,'$1\u00a0')).filter(Boolean).join(tra);
+const unite=(b,stretto,tra)=>({...b,x:[{x:unisci(b.x[0].x,tra)}],stretto,unite:true});
+const FORME_NOTE=[null,b=>({...b,stretto:1}),b=>unite(b),b=>unite(b,1),b=>unite(b,2),b=>({...unite(b,2,'/'),pieno:true})];
+
+/* PDFDocument: il costruttore di PDFKit; font: {normale, grassetto} come Uint8Array (Lexend 400 e 700); t: i testi.
+   Restituisce anche il modello disegnato davvero: l'anteprima mostra le note come nel PDF */
+async function pdf(m,dip){
+  const i=m.blocchi.findIndex(b=>b.cl==='note');
+  let fatto;
+  for(const forma of i<0?[null]:FORME_NOTE){
+    const m2=!forma?m:{...m,blocchi:m.blocchi.map((b,j)=>j===i?forma(b):b)};
+    fatto={...await disegna(m2,dip),modello:m2};
+    if(fatto.pagine<=2)break;
+  }
+  return fatto;
+}
+function disegna(m,{PDFDocument,font,t}){
   return new Promise((ok,ko)=>{
     const doc=new PDFDocument({size:'A4',pdfVersion:'1.7',subset:'PDF/UA',tagged:true,lang:m.lingua,displayTitle:true,bufferPages:true,
       margins:{top:PAG.su,bottom:PAG.giu,left:PAG.lato,right:PAG.lato},
@@ -232,6 +253,18 @@ function pdf(m,{PDFDocument,font,t}){
     doc.registerFont('L',font.normale);doc.registerFont('LB',font.grassetto);
     const W=PAG.w-2*PAG.lato,X=PAG.lato,maxY=()=>PAG.h-PAG.giu;
     const resta=()=>maxY()-doc.y;
+    /* righe delle note unite: a capo solo agli spazi normali (lo spazio che non va a capo tiene unite le parole),
+       o dove serve se pieno. Ogni riga sta nella larghezza e si scrive senza che PDFKit vada a capo da solo:
+       lui andrebbe a capo anche dopo "-" e "/" (LUC-180) */
+    const aCapo=(s,w,o,pieno)=>{
+      doc.font('L').fontSize(o.size);const sta=r=>doc.widthOfString(r,{characterSpacing:o.characterSpacing})<=w-1;
+      const righe=[];let r='';
+      for(const p of pieno?[...s]:s.split(' ')){
+        const prova=pieno||!r?r+p:r+' '+p;
+        if(r&&!sta(prova)){righe.push(r);r=pieno?p.replace(/^[ \u00a0]$/,''):p}else r=prova;
+      }
+      return [...righe,r];
+    };
     const altezza=(pz,w,o)=>{doc.font(o.grassetto?'LB':'L').fontSize(o.size);return doc.heightOfString(pz.map(p=>p.a?'\n':p.x).join(''),{width:w,...o})};
     /* scrive pezzi con grassetto dentro lo stesso paragrafo */
     const scrivi=(pz,x,w,o)=>{
@@ -246,7 +279,10 @@ function pdf(m,{PDFDocument,font,t}){
       const dopo=m.blocchi[i+1];
       if(b.t==='h1'){
         doc.y=Math.max(doc.y,PAG.su+6);
-        radice.add(doc.struct('H1',()=>scrivi(b.x,X,W,{size:20,lineGap:4,characterSpacing:.2,grassetto:true})));
+        /* il titolo sta in 2 righe: con un nome di lettere molto larghe il carattere scende, mai sotto 14 pt (LUC-180) */
+        const due=s=>altezza([{x:'A\nA'}],W,{size:s,lineGap:4,grassetto:true});
+        const size=[20,18,16,14].find(s=>altezza(b.x,W,{size:s,lineGap:4,characterSpacing:.2,grassetto:true})<=due(s))||14;
+        radice.add(doc.struct('H1',()=>scrivi(b.x,X,W,{size,lineGap:4,characterSpacing:.2,grassetto:true})));
         doc.moveDown(.4);
       }else if(b.t==='h2'){
         /* un titolo non resta mai da solo in fondo alla pagina: almeno 3 righe dopo, o tutta la tabella che segue */
@@ -255,7 +291,15 @@ function pdf(m,{PDFDocument,font,t}){
         radice.add(doc.struct('H2',()=>scrivi(b.x,X,W,{size:14,lineGap:3,characterSpacing:.2,grassetto:true})));
         doc.y+=4;
       }else if(b.t==='p'){
-        const o=b.cl==='meta'?{...TESTO,size:11,colore:GRIGIO,lineGap:3}:b.cl==='nota'||b.cl==='firma'?{...TESTO,size:10.5,colore:GRIGIO,lineGap:4}:TESTO;
+        const o=b.cl==='meta'?{...TESTO,size:11,colore:GRIGIO,lineGap:3}:b.cl==='nota'||b.cl==='firma'?{...TESTO,size:10.5,colore:GRIGIO,lineGap:4}
+          :b.stretto===1?{...TESTO,size:10.5,lineGap:2.5,characterSpacing:.21}:b.stretto===2?{...TESTO,size:10,lineGap:1,characterSpacing:.2}:TESTO;
+        if(b.unite){
+          const righe=aCapo(b.x[0].x,W,o,b.pieno),hr=doc.currentLineHeight(true)+o.lineGap,h=righe.length*hr;
+          if(h<110&&resta()<h)doc.addPage();
+          radice.add(doc.struct('P',()=>{doc.font('L').fontSize(o.size).fillColor(NAVY);
+            for(const r of righe){if(resta()<hr)doc.addPage();doc.text(r,X,doc.y,{...o,width:W,lineBreak:false})}}));
+          doc.y+=5;return;
+        }
         /* i paragrafi brevi non si spezzano tra due pagine */
         const h=altezza(b.x,W,o);if(h<110&&resta()<h)doc.addPage();
         if(b.cl==='apertura'){

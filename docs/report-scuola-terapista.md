@@ -126,6 +126,16 @@ Per insegnanti e team del PDP. Linguaggio semplice, niente tabelle per settimana
 
 In tutte le versioni "Creato il …" sta sulla stessa riga del periodo. Prova: `tools/prova-report.mjs`, con i dati del §6, note di 500 caratteri e nome di 30 caratteri: tutte le versioni in 2 pagine.
 
+**Note scritte andando a capo (LUC-180).** Ogni a capo occupa una riga intera, e 9 righe brevi bastavano per la terza pagina. Campo e limite (500 caratteri) non cambiano. Se il foglio supera 2 pagine, solo le note si stringono, un passo alla volta, finché il foglio sta in 2 pagine:
+1. come le ha scritte il genitore, 12 pt;
+2. come le ha scritte, 10,5 pt (un elenco di 9-12 righe resta un elenco);
+3. righe unite con " / ", 12 pt; poi 10,5 pt; poi 10 pt;
+4. solo per testi insoliti (tante righe di una lettera, parole lunghe mezza riga): righe unite con "/" e piene fino in fondo, 10 pt.
+
+Le parole restano tutte e uguali (D1): cambiano solo carattere e a capo. Il segno di elenco ("- ", "1. ") resta attaccato alla parola dopo, la "/" a quella prima. L'anteprima mostra le note come nel PDF. Mai sotto 10 pt.
+Anche il titolo: se un nome di lettere molto larghe (30 "W") lo porta a 3 righe, il carattere scende da 20 a 18, 16 o 14 pt. Con i nomi veri resta a 20 pt.
+Prova: note con molti a capo, caratteri larghi (W, Œ), parole lunghe mezza riga; scuola e specialista, 4 e 8 settimane; dati del §6 e tutte le attività in tutte le settimane.
+
 Per logopedista, neuropsichiatra infantile, neuropsicomotricista, psicologo che segue il bambino. Più dettagli su tempi e attività, sempre senza giudizi.
 
 | # | Sezione | Contenuto | Dati usati |
