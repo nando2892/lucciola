@@ -1,6 +1,6 @@
 # Inventario dati e terze parti – Lucciola v1
 
-Stato: **verifica tecnica del codice al 2 dicembre 2026** (LUC-17). Aggiunto il §9 il 7 dicembre 2026 (LUC-108, decisione del Titolare: riepilogo per l'app genitori, non ancora implementato). Aggiornato il §4 il 7 dicembre 2026 (LUC-156: voce di Lu registrata con ElevenLabs, LUC-155). Non è un parere legale.
+Stato: **verifica tecnica del codice al 2 dicembre 2026** (LUC-17). Aggiunto il §9 il 7 dicembre 2026 (LUC-108, decisione del Titolare: riepilogo per l'app genitori, non ancora implementato). Aggiornato il §4 il 7 dicembre 2026 (LUC-156: voce di Lu registrata con ElevenLabs, LUC-155). Aggiunto il §10 il 7 dicembre 2026 (LUC-160: "Domande allo psicologo" e report per scuola e terapista, LUC-159; non ancora implementati). Non è un parere legale.
 File controllati: `index.html`, `app.html`, `web/index.html`, `web/app/index.html`, `web/app/sw.js`, `mobile/index.html`, `mobile/sw.js`, i due `manifest.webmanifest`, `capacitor.config.json`, `package.json`, `.github/workflows/`.
 
 ## Obiettivo v1
@@ -159,3 +159,50 @@ Riepiloghi delle ultime 8 settimane, la chiave di cifratura, il nome che il geni
    - sul traffico intercettato: nessuna ora, nessun `19696`, `112`, `chat`, nessuna frase digitata; minuti multipli di 5;
    - il server conserva solo dati cifrati e nessun orario di arrivo.
 4. Service worker: escludere dalla cache le chiamate di sincronizzazione (§2).
+
+## 10. Lucciola Famiglia: Domande allo psicologo e report (LUC-159, LUC-160)
+
+Regole complete in `docs/domande-psicologo.md`. Qui solo i dati. **Niente di questo è attivo oggi.** Le domande sono dietro l'interruttore lato server `domandePsicologo`, **spento in produzione** finché lo psicologo D3 (a) non è nominato; in locale si prova con un account psicologo di test e dati finti.
+
+### 10.1 Domande allo psicologo: cosa si salva
+
+| Dato | Esempio | Perché | Dove e per quanto |
+|---|---|---|---|
+| Testo della domanda, **con i dati coperti dal filtro** | "Mia figlia, 8 anni, terza, piange prima dei compiti di [nome tolto]…" | rispondere | server UE (Scaleway, Parigi), **12 mesi dalla risposta**; rifiutate 3 mesi |
+| Età in anni e classe senza sezione (facoltative) | `8`, `terza primaria` | rispondere in modo adatto | come sopra |
+| Risposta dello psicologo e firma (nome, Albo, numero) | — | consegnare la risposta | come sopra |
+| Stato e coda (`normale`, `delicata`, `p0`, `rifiutata`…), date di invio e risposta | — | coda, limite mensile, tempi | come sopra |
+| Collegamento all'account del genitore (identificativo interno) | — | consegnare la risposta, "I miei dati", raggiungere il genitore in un P0 | come sopra; lo psicologo **non** vede email né nickname |
+| Consenso alle domande frequenti (sì/no, data, revoca) | — | prova del consenso separato | finché esiste la domanda; la revoca resta registrata con la data |
+| Registro della coda e dei P0 (data, coda, azioni, chi) **senza testo** | — | sicurezza, report mensile | 12 mesi, come le segnalazioni |
+| Log tecnici (IP, data) | — | sicurezza | massimo 30 giorni |
+
+**Non si salvano mai:** nome e cognome del bambino (nessun campo); il testo originale prima della copertura dei dati; file, foto, referti, punteggi (nessun caricamento); dati d'uso dell'app del bambino o del riepilogo (§9): lo psicologo **non** li vede e il server non collega le domande all'abbinamento.
+
+**Nessuna terza parte nuova.** Il testo non va a servizi di IA né per email: l'avviso dice solo "C'è una risposta per te nell'app" (fornitore email UE già previsto, Brevo). Lo psicologo risponde dentro il backend; non esporta le domande.
+
+**Lista A:** la domanda entra nella coda P0 dei moderatori come i feedback (`docs/app-genitori-community.md` §2.1). La vedono solo moderatori di turno, reperibile, responsabile della moderazione e psicologo con sostituto. Nel registro nessun dato del bambino.
+
+### 10.2 Diritti del genitore
+
+- Vede in "I miei dati" tutte le domande e le risposte, le scarica (export `GET /account/dati`) e le **cancella** una per una o tutte: subito dal database, dai backup entro 30 giorni.
+- Una domanda P0 cancellata: il testo sparisce, l'allerta resta aperta finché una persona non ha scritto al genitore.
+- Revoca del consenso alle domande frequenti in qualsiasi momento: la domanda frequente nata da quella domanda si toglie entro 30 giorni. Lo stesso se la domanda viene cancellata.
+
+### 10.3 Base giuridica e categorie
+
+| Trattamento | Categoria | Base proposta | Da verificare **[legale, D3 (c)]** |
+|---|---|---|---|
+| Domanda e risposta | **dati relativi alla salute** di un minore (DSA, emozioni, diagnosi): categoria particolare, **art. 9 GDPR**; dati comuni del genitore (account) | **consenso esplicito** del genitore (art. 9.2.a), chiesto al primo uso, **separato** da Piazza e riepilogo; per l'account art. 6.1.b | se basta il consenso di un genitore; art. 2-quinquies e 2-septies Codice privacy; ruolo dello psicologo (autorizzato o responsabile art. 28) nell'accordo Y6; obblighi deontologici di conservazione e di referto |
+| Domande frequenti anonime | dati resi anonimi dallo psicologo (riscritti, non il testo del genitore) | **consenso separato**, spento di default, revocabile (art. 7.3) | se la riscrittura basta a renderli anonimi; finché non è confermato si trattano come dati personali |
+| Coda P0 e contatto del genitore in un rischio | dati sulla salute; possibili dati su reati (violenza) | il consenso esplicito della domanda; per la segnalazione alle autorità, la base la indica il legale | come per i P0 della Piazza (Reg. §5): base per contattare il genitore e per segnalare |
+
+Da aggiungere a: DPIA (estensione del §9.6), informativa dell'app genitori, `docs/piazza-backend.md` §3 (nuova tabella), §3 di questo inventario quando il modulo sarà attivo. Il vecchio modulo "Richiesta colloquio" (§3) resta separato: le domande scritte non lo sostituiscono.
+
+### 10.4 Report per scuola e terapista
+
+- Si crea **sul telefono del genitore** con i dati già presenti nell'app genitori (riepilogo di §9.5, 8 settimane) e le note del genitore. **Nessun nuovo dato** dal dispositivo del bambino, nessuna faccina o parere sui giochi (G5).
+- **Il server non lo vede**: nessuna rotta riceve i dati del report. Le note del genitore restano sul suo telefono.
+- Lo condivide il genitore (condividi, email, stampa): da quel momento il PDF è nelle mani di chi lo riceve. Nell'informativa: "Quando condividi il report, decidi tu chi lo riceve."
+- Il PDF contiene il nome che il genitore dà al profilo (può lasciarlo vuoto). Parole vietate e frase "non è una valutazione": `docs/domande-psicologo.md` §6.
+- Controllo: durante la creazione del PDF **nessuna richiesta di rete** (prova come §8).
