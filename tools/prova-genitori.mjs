@@ -250,11 +250,18 @@ await ok('CO7: la scheda Ritrovo compare solo con un ritrovo di oggi, aperto o i
   const apri=async()=>{await p.goto(SITO+'/genitori/#guide',{waitUntil:'networkidle0'});await p.evaluate(()=>{location.hash='#oggi'});await new Promise(r=>setTimeout(r,600))};
   await apri();assert.equal(await p.$eval('#agRitrovo',e=>e.hidden),true,'spento: niente scheda');
   const tra=m=>new Date(Date.now()+m*60000).toISOString();
-  risposta={acceso:true,ritrovi:[{id:'r1',discussione_id:'d1',titolo:'I compiti delle vacanze',inizio:tra(-10),fine:tra(20),in_corso:true}]};
+  /* aperto da 10 minuti, ma mai prima della mezzanotte di oggi (subito dopo mezzanotte inizia alle 00:00) */
+  const mezzanotte=new Date().setHours(0,0,0,0),inizio=new Date(Math.max(mezzanotte,Date.now()-600000)).toISOString();
+  risposta={acceso:true,ritrovi:[{id:'r1',discussione_id:'d1',titolo:'I compiti delle vacanze',inizio,fine:tra(20),in_corso:true}]};
   await apri();
   assert.equal(await p.$eval('#agRitrovo',e=>e.hidden),false);
   assert.match(await p.$eval('#agRitrovo',e=>e.innerText),/Il tema: I compiti delle vacanze[\s\S]*Il ritrovo è aperto/);
   assert.equal(await p.$eval('#agRitrovoApri',e=>e.getAttribute('href')),'#piazza/d/d1');
+  /* il confine della mezzanotte, a qualunque ora: alle 00:00 di oggi è di oggi, un minuto prima è di ieri */
+  risposta={acceso:true,ritrovi:[{id:'r3',discussione_id:'d3',titolo:'Da mezzanotte',inizio:new Date(mezzanotte).toISOString(),fine:tra(20),in_corso:true}]};
+  await apri();assert.equal(await p.$eval('#agRitrovo',e=>e.hidden),false,'inizia alle 00:00 di oggi: scheda');
+  risposta={acceso:true,ritrovi:[{id:'r4',discussione_id:'d4',titolo:'Da ieri',inizio:new Date(mezzanotte-60000).toISOString(),fine:tra(20),in_corso:true}]};
+  await apri();assert.equal(await p.$eval('#agRitrovo',e=>e.hidden),true,'iniziato ieri: niente scheda');
   /* in arrivo oggi (se mancano meno di 2 minuti a mezzanotte la prova salta questo controllo) */
   if(new Date(Date.now()+120000).getDate()===new Date().getDate()){
     risposta={acceso:true,ritrovi:[{id:'r2',discussione_id:'d2',titolo:'Il sonno',inizio:tra(1),fine:tra(2),in_corso:false}]};
