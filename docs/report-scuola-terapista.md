@@ -1,7 +1,7 @@
 # Report per la scuola e per lo specialista: contenuti, parole, mappa PDP (v0.1)
 
 Owner: Paolo (Esperto DSA) · Task: LUC-161 (parent LUC-159) · 7 dicembre 2026
-Stato: **bozza**. Le parole del §5 aspettano l'ok di Elena. Le decisioni del §7 sono di Chiara.
+Stato: **bozza**. Le parole del §5 aspettano l'ok di Elena (LUC-167). Le decisioni del §7 sono state prese da Chiara il 7 dicembre 2026.
 
 Riferimenti: piano di LUC-159 (§B), `docs/roadmap-v1.md` §0.1 (G5, TU1-TU10), `js/legame.js` (lista chiusa dei dati), `genitori/genitori.js` (riepilogo in IndexedDB), `docs/copy-app-genitori.md` §2 (frasi "a cosa serve", approvate in LUC-126).
 
@@ -15,7 +15,7 @@ Riferimenti: piano di LUC-159 (§B), `docs/roadmap-v1.md` §0.1 (G5, TU1-TU10), 
 6. **Le lucciole non entrano nel report.** Sono il premio del gioco: per la scuola o per lo specialista sembrerebbero un punteggio.
 7. **Il report non dice che tipo di DSA ha il bambino.** L'app non lo sa e non deve scriverlo. Niente "dislessia", "discalculia" riferiti al bambino.
 8. Le frasi seguono G2: brevi (di solito entro 15 parole), una cosa per frase, leggibili ad alta voce.
-9. **Il nome compare solo nell'apertura** (§5.1, testo di Elena: il nome del profilo oppure "il bambino") e, se il genitore vuole, nel titolo (D2). Le altre frasi non hanno soggetto ("Ha usato…"), così non serve scegliere tra "il bambino" e "la bambina".
+9. **Il nome compare solo nell'apertura** (§5.1, testo di Elena: il nome scritto dal genitore oppure "il bambino") e, se il genitore lo scrive, nel titolo (D2). Le altre frasi non hanno soggetto ("Ha usato…"), così non serve scegliere tra "il bambino" e "la bambina".
 
 ## 1. Quali dati ci sono davvero
 
@@ -34,8 +34,8 @@ Dati **derivati** (si calcolano, non sono nuovi):
 - **Settimane senza giochi né strumenti**: per dire "una settimana di pausa", con il tono di TU5.
 
 **Dati che mancano** (Chiara decide, §7):
-- **Note del genitore**: oggi non esistono nell'app genitori. Proposta in D1.
-- **Nome, classe, scuola, età del bambino**: non ci sono e non devono arrivare dal bambino (§0.1.2). Proposta in D2.
+- **Note del genitore**: oggi non esistono nell'app genitori. Chiara ha deciso (D1): un campo facoltativo solo nella schermata del report, che **non si salva mai**.
+- **Nome, classe, scuola, età del bambino**: non ci sono e non devono arrivare dal bambino (§0.1.2). Chiara ha deciso (D2): nome facoltativo e vuoto di default; classe, scuola, età e data di nascita mai.
 - **Orecchio fino, Parole a pezzetti, Salta la rana**: hanno già nome e frase nei testi, ma non sono nei codici di `legame.js` (arrivano dopo la v1). Oggi non possono comparire nel report. Quando ci saranno, entrano da soli con la loro riga del §2.
 - **Chat con Lu, Respira con Lu, numeri di aiuto**: **non ci sono e non devono esserci** (§0.1.3). Non è una mancanza.
 - **Uso a scuola**: il riepilogo racconta l'uso dell'app, di solito a casa. Il report non può dire se gli strumenti si usano in classe, e lo scrive (§4).
@@ -93,7 +93,7 @@ Testi nuovi da aggiungere (Giorgio, LUC-164): una chiave per strumento con la **
 - Strumenti: "Lo strumento usato più spesso: {nome}. In {n} settimane su {tot}."
 - Giochi: "Il gioco usato più spesso: {nome}. In {n} settimane su {tot}."
 - Con parità: "I giochi usati più spesso: {nome1} e {nome2}. In {n} settimane su {tot}."
-- Con il nome (se D2 sì) le frasi non cambiano: il nome sta solo nel titolo, così non serve scegliere il genere.
+- Con il nome (D2: solo se il genitore lo scrive) le frasi non cambiano: il nome sta solo nel titolo e nell'apertura, così non serve scegliere il genere.
 - Gli aggettivi seguono il nome dell'attività, non il bambino: "Usato" (Leggi per me, Righello, Specchio…), "Usata" (Tavola pitagorica, La mia lista). Giorgio mette il genere accanto a ogni codice.
 
 **Cosa non si scrive mai:** "il preferito" (non lo sappiamo: le faccine non ci sono, ed è giusto così), "il migliore", "è migliorato", "più della settimana prima", "solo", "poco", "troppo". Non ci sono classifiche: si nomina **una** attività per tipo (o le pari), non un elenco ordinato. Le tabelle del report seguono l'ordine fisso dei codici (`LuLegame.CODICI`), **mai** l'ordine per minuti (come TU3).
@@ -106,7 +106,7 @@ Per insegnanti e team del PDP. Linguaggio semplice, niente tabelle per settimana
 
 | # | Sezione | Contenuto | Dati usati |
 |---|---|---|---|
-| S1 | Titolo | "Lucciola: cosa ha usato a casa" + periodo ("dal {inizio} al {fine}") + nome solo se D2 | date del periodo; nome da D2 |
+| S1 | Titolo | "Lucciola: cosa ha usato a casa" + periodo ("dal {inizio} al {fine}") + nome solo se il genitore lo scrive (D2) | date del periodo; campo nome |
 | S2 | Apertura (fissa) | Frase "non è una valutazione" (§5.1) | — |
 | S3 | **Strumenti compensativi che usa davvero** | Per ogni strumento compensativo usato nel periodo (read, ruler, pita, font): nome, frase "a cosa serve", "In {n} settimane su {tot}". Sotto, la **voce per il PDP** (§2). Sotto la sezione, la frase fissa sulla norma (§5.3) | codici `tool:*` tranne `lista`; settimane con uso |
 | S4 | Altro che usa per organizzarsi | Solo se `tool:lista` compare: nome, frase, settimane | `tool:lista` |
@@ -123,7 +123,7 @@ Per logopedista, neuropsicomotricista, psicologo che segue il bambino. Più dett
 
 | # | Sezione | Contenuto | Dati usati |
 |---|---|---|---|
-| T1 | Titolo | "Lucciola: attività per settimana" + periodo + nome solo se D2 | date; nome |
+| T1 | Titolo | "Lucciola: attività per settimana" + periodo + nome solo se il genitore lo scrive (D2) | date; campo nome |
 | T2 | Apertura (fissa) | Frase "non è una valutazione" (§5.1) + "Cosa non c'è in questo report" (§5.2) | — |
 | T3 | In breve | "Ha usato giochi o strumenti in {n} settimane su {tot}." Le frasi del §3 | settimane |
 | T4 | **Tabella per settimana** | Righe: attività, nell'ordine fisso dei codici. Colonne: le settimane ("12-18 ott"…), poi "In tutto". Cella: minuti (circa). Cella vuota = "—" con testo alternativo "non usato". Settimana senza nulla: colonna con "pausa" | `min` per settimana |
@@ -144,7 +144,7 @@ Testo di Elena, chiave `genitori.app.report.apertura`:
 
 > Questo foglio racconta quali strumenti e giochi di Lucciola ha usato {nome} e per quanto tempo. Lo ha preparato la famiglia. **Non è una valutazione, non è una diagnosi e non misura le capacità del bambino.**
 
-- `{nome}` è il nome che il genitore dà al profilo. Se è vuoto: "il bambino" (Elena). Vedi D2.
+- `{nome}` è il campo nome della schermata del report: **vuoto di default**, il genitore lo riempie con un tocco dal nome del profilo (`genitore:nome`) o lo scrive. Se è vuoto: "il bambino" (Elena). Decisione D2.
 - G1: "valutazione" e "diagnosi" compaiono solo qui, in negativo (come `docs/copy-sito.md` §6b e TU9). Il controllo automatico (DP12) esclude questa sola chiave.
 
 ### 5.2 "Cosa non c'è in questo foglio" (versione specialista)
@@ -194,11 +194,11 @@ Valgono per testi fissi, frasi generate e titoli delle sezioni (chiavi `genitori
 - Elena propone "minuti, giorni, attività usate". Io uso **settimane**, non giorni: TU2 vuole solo la vista per settimana.
 - ➜ **Per Elena:** "stanca" compare nella frase già approvata di Leggi per me ("così può capirlo anche quando leggere da solo stanca", LUC-126). Non descrive come sta il bambino, ma spiega a cosa serve lo strumento. Propongo di lasciarla.
 
-**Note del genitore** (regola di Elena): sono parole del genitore e restano sue. Nessuna correzione automatica. Sopra il campo:
+**Note del genitore** (regola di Elena, decisione D1): campo facoltativo, massimo 500 caratteri, solo nella schermata del report. Non si salva mai, nemmeno sul telefono: finisce nel PDF e poi si svuota. Sono parole del genitore e restano sue: nessuna correzione automatica. Sopra il campo:
 
 > Racconta cosa vedi a casa. Evita voti e diagnosi: questo foglio non è una valutazione.
 
-**Parola "terapista" nel PDF.** G1 vieta "terapia" nei testi pubblici. Il nome interno resta `terapista`, ma nel PDF e nel pulsante propongo **"Per lo specialista"** (con sottotitolo "logopedista, psicologo, neuropsicomotricista…"). Decisione D3.
+**Parola "terapista" nel PDF.** G1 vieta "terapia" nei testi pubblici. Il nome interno resta `terapista`, ma nel pulsante, nel titolo e nel testo del PDF si scrive **"Per lo specialista"** (con sottotitolo "logopedista, psicologo, neuropsicomotricista…"). Decisione D3 di Chiara.
 
 ## 6. Esempi con i dati di prova
 
@@ -318,19 +318,21 @@ La settimana dal 9 al 15 novembre è vuota (pausa), per provare TU5. Specchio e 
 - Nessuna faccina, parere, lucciola, orario o giorno singolo: ✅
 - Riferimenti normativi: L. 170/2010 art. 5 e DM 5669/2011 art. 4-5 verificati sul testo ufficiale. Numeri di paragrafo delle Linee guida ⚠️ da verificare (§2), per questo negli esempi non compaiono.
 
-## 7. Decisioni per Chiara
+## 7. Decisioni di Chiara (7 dicembre 2026)
 
-| # | Domanda | Proposta di Paolo |
+Chiara ha accettato tutte le proposte, con due precisazioni (D1: le note non si salvano mai; D2: il nome è vuoto di default).
+
+| # | Domanda | Decisione |
 |---|---|---|
-| D1 | **Note del genitore**: oggi non ci sono. Le aggiungiamo? | Sì, **solo nella schermata del report**: un campo facoltativo, massimo 500 caratteri, che finisce nel PDF e **non si salva** (o si salva solo sul telefono, finché il genitore non lo cancella). Sopra il campo il testo di Elena (§5.5). Nessuna correzione automatica delle parole |
-| D2 | **Nome del bambino nel PDF** | Elena (§5.1) mette nell'apertura il nome del profilo (`genitore:nome`), o "il bambino" se è vuoto. Propongo che il genitore lo veda e lo possa togliere nell'anteprima prima di condividere. Niente classe, scuola, età, data di nascita. Il genitore li aggiunge a mano se vuole, sul foglio |
-| D3 | **"Terapista" nel PDF** | Nel PDF e nel pulsante "Per lo specialista". Il nome interno resta |
-| D4 | **Periodo di 8 settimane** | Il genitore nell'app vede 4 settimane, ma ne sono conservate 8: il report da 8 usa dati che il genitore non vede in "Il mio bambino". Va bene, ma l'anteprima del report deve mostrare tutto quello che finisce nel PDF prima di condividerlo |
-| D5 | **Numeri di paragrafo delle Linee guida** | Prima di metterli nel PDF qualcuno li verifica sul PDF ufficiale. Fino ad allora solo "Linee guida MIUR 2011" |
+| D1 | **Note del genitore** | **Sì.** Campo facoltativo, massimo 500 caratteri, solo nella schermata del report. **Non si salva mai**, nemmeno sul telefono: finisce nel PDF e poi si svuota (scartata l'opzione di salvarlo sul telefono: un dato in più da gestire e cancellare). Sopra il campo il testo di Elena (§5.5). Nessuna correzione automatica delle parole |
+| D2 | **Nome del bambino nel PDF** | **Sì.** Campo facoltativo, **vuoto di default**; si riempie con un tocco da `genitore:nome`. Se è vuoto l'apertura dice "il bambino". Nel PDF niente classe, scuola, età, data di nascita |
+| D3 | **"Terapista" nel PDF** | **Sì.** "Per lo specialista" nel pulsante, nel titolo e nel testo del PDF. Nel codice e nei task il nome resta `terapista` |
+| D4 | **Periodo di 8 settimane** | **Sì, ed è un criterio di accettazione.** Il pulsante per condividere si attiva solo dall'anteprima. L'anteprima mostra tutto quello che finisce nel PDF, comprese le settimane 5-8 che "Il mio bambino" non mostra. Lo controlla Davide (LUC-166) |
+| D5 | **Numeri di paragrafo delle Linee guida** | **Sì.** Finché qualcuno non li verifica sul PDF ufficiale, nel report solo "Linee guida MIUR 2011". Non blocca la consegna |
 
 ## 8. Per Giorgio, Sofia, Matteo, Davide
 
 - **Giorgio (LUC-164):** chiavi `genitori.report.*` con i testi del §3, §4 (titoli), §5.1-5.4, voci PDP del §2. Le frasi "a cosa serve" si riusano (`genitori.attivita.*.serve`).
 - **Sofia (LUC-162):** versione scuola senza tabella per settimana; versione specialista con una tabella vera. Il PDF parte sempre con la frase di apertura, prima di ogni numero. Niente colori per "poco" o "tanto" (TU4).
 - **Matteo (LUC-165):** calcolo del §3 con l'ordine fisso di `LuLegame.CODICI`; periodo che finisce l'ultima domenica passata; `quantoTempo` per i totali; lucciole escluse; i dati di prova del §6.
-- **Davide (LUC-166):** controllo delle parole del §5.5 sulle chiavi `genitori.report.*`; controllo che nel PDF non ci siano date di singoli giorni, lucciole, faccine.
+- **Davide (LUC-166):** controllo delle parole del §5.5 sulle chiavi `genitori.report.*`; controllo che nel PDF non ci siano date di singoli giorni, lucciole, faccine; criterio D4: si condivide solo dall'anteprima, e l'anteprima mostra tutto il PDF (anche le settimane 5-8); criterio D1: le note non finiscono in IndexedDB né in localStorage.
