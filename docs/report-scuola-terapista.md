@@ -1,7 +1,7 @@
-# Report per la scuola e per lo specialista: contenuti, parole, mappa PDP (v0.1)
+# Report per la scuola e per lo specialista: contenuti, parole, mappa PDP (v1.0)
 
 Owner: Paolo (Esperto DSA) · Task: LUC-161 (parent LUC-159) · 7 dicembre 2026
-Stato: **bozza**. Le parole del §5 aspettano l'ok di Elena (LUC-167). Le decisioni del §7 sono state prese da Chiara il 7 dicembre 2026.
+Stato: **pronto per lo sviluppo** (v1.0). Le parole del §5 sono approvate da Elena con correzioni (LUC-167), già applicate. Le decisioni del §7 sono di Chiara (7 dicembre 2026).
 
 Riferimenti: piano di LUC-159 (§B), `docs/roadmap-v1.md` §0.1 (G5, TU1-TU10), `js/legame.js` (lista chiusa dei dati), `genitori/genitori.js` (riepilogo in IndexedDB), `docs/copy-app-genitori.md` §2 (frasi "a cosa serve", approvate in LUC-126).
 
@@ -15,7 +15,7 @@ Riferimenti: piano di LUC-159 (§B), `docs/roadmap-v1.md` §0.1 (G5, TU1-TU10), 
 6. **Le lucciole non entrano nel report.** Sono il premio del gioco: per la scuola o per lo specialista sembrerebbero un punteggio.
 7. **Il report non dice che tipo di DSA ha il bambino.** L'app non lo sa e non deve scriverlo. Niente "dislessia", "discalculia" riferiti al bambino.
 8. Le frasi seguono G2: brevi (di solito entro 15 parole), una cosa per frase, leggibili ad alta voce.
-9. **Il nome compare solo nell'apertura** (§5.1, testo di Elena: il nome scritto dal genitore oppure "il bambino") e, se il genitore lo scrive, nel titolo (D2). Le altre frasi non hanno soggetto ("Ha usato…"), così non serve scegliere tra "il bambino" e "la bambina".
+9. **Il nome compare solo nel titolo**, e solo se il genitore lo scrive (D2). Tutte le altre frasi, apertura compresa, non hanno soggetto ("Ha usato…") o sono impersonali ("si usano"), così non serve scegliere tra "il bambino" e "la bambina" (Elena, LUC-167).
 
 ## 1. Quali dati ci sono davvero
 
@@ -93,7 +93,7 @@ Testi nuovi da aggiungere (Giorgio, LUC-164): una chiave per strumento con la **
 - Strumenti: "Lo strumento usato più spesso: {nome}. In {n} settimane su {tot}."
 - Giochi: "Il gioco usato più spesso: {nome}. In {n} settimane su {tot}."
 - Con parità: "I giochi usati più spesso: {nome1} e {nome2}. In {n} settimane su {tot}."
-- Con il nome (D2: solo se il genitore lo scrive) le frasi non cambiano: il nome sta solo nel titolo e nell'apertura, così non serve scegliere il genere.
+- Con il nome (D2: solo se il genitore lo scrive) le frasi non cambiano: il nome sta solo nel titolo, così non serve scegliere il genere.
 - Gli aggettivi seguono il nome dell'attività, non il bambino: "Usato" (Leggi per me, Righello, Specchio…), "Usata" (Tavola pitagorica, La mia lista). Giorgio mette il genere accanto a ogni codice.
 
 **Cosa non si scrive mai:** "il preferito" (non lo sappiamo: le faccine non ci sono, ed è giusto così), "il migliore", "è migliorato", "più della settimana prima", "solo", "poco", "troppo". Non ci sono classifiche: si nomina **una** attività per tipo (o le pari), non un elenco ordinato. Le tabelle del report seguono l'ordine fisso dei codici (`LuLegame.CODICI`), **mai** l'ordine per minuti (come TU3).
@@ -108,18 +108,18 @@ Per insegnanti e team del PDP. Linguaggio semplice, niente tabelle per settimana
 |---|---|---|---|
 | S1 | Titolo | "Lucciola: cosa ha usato a casa" + periodo ("dal {inizio} al {fine}") + nome solo se il genitore lo scrive (D2) | date del periodo; campo nome |
 | S2 | Apertura (fissa) | Frase "non è una valutazione" (§5.1) | — |
-| S3 | **Strumenti compensativi che usa davvero** | Per ogni strumento compensativo usato nel periodo (read, ruler, pita, font): nome, frase "a cosa serve", "In {n} settimane su {tot}". Sotto, la **voce per il PDP** (§2). Sotto la sezione, la frase fissa sulla norma (§5.3) | codici `tool:*` tranne `lista`; settimane con uso |
+| S3 | **Strumenti compensativi usati a casa** | Per ogni strumento compensativo usato nel periodo (read, ruler, pita, font): nome, frase "a cosa serve", "In {n} settimane su {tot}". Sotto, la **voce per il PDP** (§2). Sotto la sezione, la frase fissa sulla norma (§5.3) | codici `tool:*` tranne `lista`; settimane con uso |
 | S4 | Altro che usa per organizzarsi | Solo se `tool:lista` compare: nome, frase, settimane | `tool:lista` |
 | S5 | Cosa ha usato più spesso | Le frasi del §3 | settimane, minuti |
-| S6 | Giochi | Per ogni gioco usato: nome, frase "a cosa serve", "circa {tempo} in tutto". Nota fissa: "I giochi non sono strumenti compensativi: allenano, e il bambino li usa quando vuole." | codici `game:*`, minuti |
+| S6 | Giochi | Per ogni gioco usato: nome, frase "a cosa serve", "circa {tempo} in tutto". Nota fissa: "I giochi non sono strumenti compensativi: allenano, e si usano quando se ne ha voglia." | codici `game:*`, minuti |
 | S7 | Note del genitore | Solo se il genitore le scrive (D1) | note |
-| S8 | Chiusura (fissa) | Frase sul limite dei dati e chi decide il PDP (§5.4) | — |
+| S8 | Chiusura (fissa) | §5.4, con le due frasi in più della versione scuola | — |
 
 **Niente minuti per gli strumenti nella versione scuola**: per il PDP conta **se** e **quanto spesso** il bambino li usa, non per quanti minuti. Un numero di minuti in mano alla scuola si legge facilmente come "poco" o "tanto".
 
 ### 4.2 Versione specialista (1-2 pagine)
 
-Per logopedista, neuropsicomotricista, psicologo che segue il bambino. Più dettagli su tempi e attività, sempre senza giudizi.
+Per logopedista, neuropsichiatra infantile, neuropsicomotricista, psicologo che segue il bambino. Più dettagli su tempi e attività, sempre senza giudizi.
 
 | # | Sezione | Contenuto | Dati usati |
 |---|---|---|---|
@@ -127,7 +127,7 @@ Per logopedista, neuropsicomotricista, psicologo che segue il bambino. Più dett
 | T2 | Apertura (fissa) | Frase "non è una valutazione" (§5.1) + "Cosa non c'è in questo report" (§5.2) | — |
 | T3 | In breve | "Ha usato giochi o strumenti in {n} settimane su {tot}." Le frasi del §3 | settimane |
 | T4 | **Tabella per settimana** | Righe: attività, nell'ordine fisso dei codici. Colonne: le settimane ("12-18 ott"…), poi "In tutto". Cella: minuti (circa). Cella vuota = "—" con testo alternativo "non usato". Settimana senza nulla: colonna con "pausa" | `min` per settimana |
-| T5 | Partite finite (giochi) | Per ogni gioco: "{n} partite finite nel periodo". Nota: "Una partita finita vuol dire che il gioco è arrivato alla fine. Non dice quante risposte erano giuste: questo dato non esiste." | `fatte` |
+| T5 | Partite finite (giochi) | Per ogni gioco: "{n} partite finite nel periodo". Nota: "Una partita finita vuol dire che il gioco è arrivato alla fine. Non dice quante risposte erano giuste: questo dato non esiste. Si può smettere di giocare quando si vuole: una partita non finita non dice niente." Se la nota non può stare accanto ai numeri, T5 si toglie (Elena) | `fatte` |
 | T6 | A cosa serve ogni attività | Elenco breve: nome + frase; per gli strumenti anche la voce PDP | testi |
 | T7 | Note del genitore | Solo se ci sono (D1) | note |
 | T8 | Chiusura (fissa) | §5.4 | — |
@@ -136,22 +136,23 @@ Per logopedista, neuropsicomotricista, psicologo che segue il bambino. Più dett
 
 ## 5. Parole (con Elena)
 
-Base: proposta di Elena in `docs/domande-psicologo.md` §6 (LUC-160, commit `7518f4f`). Qui la unisco alla mappa PDP. Le scelte su giudizi clinici ed emozioni restano di Elena: i punti in cui cambio o aggiungo qualcosa sono segnati con ➜ e tornano a lei (LUC-167).
+Base: proposta di Elena in `docs/domande-psicologo.md` §6 (LUC-160, commit `7518f4f`). Qui la unisco alla mappa PDP. Elena ha approvato con correzioni in LUC-167; le correzioni sono applicate qui sotto. Ogni cambio futuro che riguarda giudizi clinici o emozioni torna a lei.
 
 ### 5.1 Frase di apertura (tutte e due le versioni, prima riga sotto il titolo, prima di ogni dato)
 
-Testo di Elena, chiave `genitori.app.report.apertura`:
+Testo di Elena (LUC-167), chiave `genitori.app.report.apertura`:
 
-> Questo foglio racconta quali strumenti e giochi di Lucciola ha usato {nome} e per quanto tempo. Lo ha preparato la famiglia. **Non è una valutazione, non è una diagnosi e non misura le capacità del bambino.**
+> **Questo report non è una valutazione.** Racconta quali giochi e strumenti di Lucciola ha usato, e per quanto tempo, più o meno. Non dice com'è andata. Non misura le capacità e non è una diagnosi.
 
-- `{nome}` è il campo nome della schermata del report: **vuoto di default**, il genitore lo riempie con un tocco dal nome del profilo (`genitore:nome`) o lo scrive. Se è vuoto: "il bambino" (Elena). Decisione D2.
-- G1: "valutazione" e "diagnosi" compaiono solo qui, in negativo (come `docs/copy-sito.md` §6b e TU9). Il controllo automatico (DP12) esclude questa sola chiave.
+- Nessun `{nome}` nell'apertura: la frase non ha soggetto. Il nome, se il genitore lo scrive, sta solo nel titolo (D2).
+- "Questo report" e non "Questo": il soggetto è chiaro anche se la frase si legge da sola ad alta voce. "Com'è andata" è impersonale: "andato" si leggerebbe come riferito al bambino.
+- G1: "valutazione", "diagnosi" e "capacità" compaiono solo qui, in negativo (come `docs/copy-sito.md` §6b e TU9). Il controllo automatico (DP12) esclude questa sola chiave.
 
-### 5.2 "Cosa non c'è in questo foglio" (versione specialista)
+### 5.2 "Cosa non c'è in questo report" (versione specialista)
 
-> I dati vengono dall'app Lucciola. Non ci sono risposte giuste o sbagliate, tempi di risposta, orari, né quello che il bambino dice a Lu. È una scelta: l'app è uno spazio sicuro per il bambino.
+> **Cosa non c'è in questo report.** I dati vengono dall'app Lucciola. Il report non contiene quante risposte erano giuste o sbagliate, i tempi di risposta, gli orari, i premi dei giochi, né quello che si scrive o si dice a Lu. È una scelta: nell'app si gioca e si prova, non si fa un test.
 
-*(Tolto "non un test": "test" è nella lista di Elena, e la ricerca di DP12 lo troverebbe.)*
+*(Testo di Elena. "Test", "giuste" e "sbagliate" qui sono ammessi perché in negativo: è l'unica eccezione per queste parole. Quello che si dice a Lu resta privato: scriverlo in chiaro spiega allo specialista perché non lo trova.)*
 
 ### 5.3 Frase fissa sotto gli strumenti (versione scuola)
 
@@ -161,15 +162,22 @@ Testo di Elena, chiave `genitori.app.report.apertura`:
 
 ### 5.4 Chiusura (tutte e due)
 
-Due frasi: la prima è mia (limite dei dati e PDP), la seconda è la chiusura di Elena (`genitori.app.report.chiusura`) con una parola cambiata.
+Testo di Elena (LUC-167), chiave `genitori.app.report.chiusura`:
 
-> Questi dati raccontano l'uso dell'app, di solito a casa. Non dicono cosa succede in classe. Il PDP lo decidono insieme la scuola e la famiglia, con lo specialista.
->
-> Per capire come sta andando a scuola e nel percorso con lo specialista, contano le osservazioni degli insegnanti e degli specialisti che seguono il bambino.
+> Questi dati raccontano l'uso dell'app, di solito a casa. Non dicono cosa succede in classe. Il PDP lo decidono insieme la scuola e la famiglia, con lo specialista se c'è. La famiglia ha scelto di condividere questo report.
 
-➜ **Per Elena:** nella sua chiusura c'era "nelle terapie". G1 vieta "terapia" nei testi pubblici e il foglio va alla scuola, quindi propongo "nel percorso con lo specialista". Tolto anche "Il genitore ha scelto di condividere questo report": lo dice già la sua apertura ("Lo ha preparato la famiglia").
+- "con lo specialista **se c'è**": non tutti i bambini ne hanno uno, e la frase non deve far pensare che serva.
+- "La famiglia" e non "il genitore": come "Note della famiglia", e non presuppone un solo genitore.
+- Non c'è più la frase con "terapie" (G1).
 
-Versione specialista, una riga in più: "Per domande, chiedete alla famiglia."
+**Versione scuola, subito dopo** (correzione A di Elena, vincolante, chiave `genitori.app.report.chiusura.scuola`):
+
+> Il numero di settimane non dice se uno strumento serve a scuola. Questo lo decide il PDP.
+> Anche il parere di chi usa gli strumenti conta.
+
+La prima frase è la più importante del report: evita che "usato in 2 settimane su 8" diventi un motivo per togliere uno strumento dal PDP. La seconda (facoltativa per Elena, la tengo io) ricorda che chi usa gli strumenti ha voce sul suo PDP.
+
+**Versione specialista, una riga in più:** "Per domande, chiedete alla famiglia."
 
 ### 5.5 Parole vietate nel foglio
 
@@ -186,19 +194,32 @@ Valgono per testi fissi, frasi generate e titoli delle sezioni (chiavi `genitori
 | Confronti | come i compagni, per la sua età, rispetto alla classe, rispetto agli altri | Confronto e giudizio |
 | Prescrizioni e quantità | dovrebbe, bisogna, si consiglia alla scuola di…; ➕ deve, consigliamo, obiettivo, solo, appena, poco, troppo, tanto, abbastanza, ancora non (riferiti all'uso) | Il foglio non prescrive; TU4: niente obiettivi di minuti |
 | Valore legale | certificato, attestato, Lucciola certifica | Non ha valore di certificazione |
+| ➕ Elena: valutazione | esito, valutare, test (tranne §5.2), errore/i, sbagliato/i, giusto/corretto (tranne §5.2), abilità, competenza/e, capacità (tranne §5.1) | Sinonimi di valutazione |
+| ➕ Elena: confronto con gli altri | coetanei, compagni, per la sua età, rispetto agli altri, come gli altri bambini, atteso/attese | Confronto con una norma: è il più dannoso per un bambino con DSA |
+| ➕ Elena: velocità e attenzione | lento/a, veloce, velocità, rapido, attento, attenzione, distratto, concentrato, concentrazione, autonomo, autonomia | A scuola diventano subito un giudizio sulle capacità. L'app non le misura |
+| ➕ Elena: merito | bene/male (riferiti all'uso), brillante, complimenti, motivato, motivazione, interesse, volentieri, gli piace, preferisce, si diverte, divertente | Pareri e preferenze (G5) |
+| ➕ Elena: emozioni | emozione/i, umore, ansia, ansioso, paura, triste, arrabbiato, frustrato/frustrazione, nervoso, felice, contento, sereno, tranquillo, stanco/stanchezza | L'app non conosce le emozioni del bambino e la chat con Lu è privata. Valgono anche le parole positive. Eccezione: "quando leggere da solo stanca" nella frase approvata di Leggi per me |
+| ➕ Elena: clinica | DSA riferito al bambino, BES, disgrafia/disgrafico, disortografia/disortografico, certificazione/certificato, segnali, rischio, screening, sospetto, fragilità, lacuna/e, carenza, disabilità, funzionamento, efficace/efficacia, funziona, provato, evidenze | Niente informazioni cliniche sul bambino, niente promesse sull'efficacia dell'app |
+| ➕ Elena: quantità con giudizio | molto, pochissimo, almeno, raramente, sempre, ogni giorno/tutti i giorni, di più/di meno, si consiglia, suggeriamo, raccomandiamo, sarebbe utile, è opportuno | Prescrizioni e quantità con giudizio. "Spesso" solo nelle frasi fisse del §3 |
+| ➕ Elena: difficoltà | problema/i (tranne "pensare al problema" nella frase della Tavola pitagorica), ostacolo, blocco, fragile | Come G5 |
 
-**Per Davide (DP12):** la ricerca è **a parola intera** ("test" non deve trovare "testo", "testi"). "Solo" e le quantità contano solo se riferite all'uso: "leggere da solo" nella frase approvata di Leggi per me non è un errore. Eccezioni ammesse: l'apertura (§5.1) e la frase del §5.2 ("risposte giuste o sbagliate", in negativo).
+**Per Davide (DP12):** la ricerca è **a parola intera** ("test" non deve trovare "testo"; "punti" non "appunti"; "media" non "multimedia"; "cura" non "sicura"). Serve un **elenco di frasi approvate** che fanno eccezione: l'apertura (§5.1: valutazione, diagnosi, capacità); il §5.2 (giuste, sbagliate, test); la nota di T5 ("giuste", in negativo); Leggi per me ("da solo", "stanca"); Tavola pitagorica ("risultati", "problema"); le frasi del §3 ("spesso"). Le note della famiglia non si controllano.
 
 **Differenze rispetto alla tabella di Elena** (non toccano giudizi clinici né emozioni, tranne dove segnato):
 - Nella colonna "Al posto" Elena propone "È tornato spesso a…". Io uso **"usato più spesso"** (§3): "è tornato" è al maschile e il foglio non sa se è un bambino o una bambina.
 - Elena propone "minuti, giorni, attività usate". Io uso **settimane**, non giorni: TU2 vuole solo la vista per settimana.
-- ➜ **Per Elena:** "stanca" compare nella frase già approvata di Leggi per me ("così può capirlo anche quando leggere da solo stanca", LUC-126). Non descrive come sta il bambino, ma spiega a cosa serve lo strumento. Propongo di lasciarla.
+- "Stanca" nella frase già approvata di Leggi per me resta: Elena l'ha messa tra le eccezioni (LUC-167).
 
-**Note del genitore** (regola di Elena, decisione D1): campo facoltativo, massimo 500 caratteri, solo nella schermata del report. Non si salva mai, nemmeno sul telefono: finisce nel PDF e poi si svuota. Sono parole del genitore e restano sue: nessuna correzione automatica. Sopra il campo:
+**Note del genitore** (regola di Elena, decisione D1): campo facoltativo, massimo 500 caratteri, solo nella schermata del report. Non si salva mai, nemmeno sul telefono: finisce nel PDF e poi si svuota. Sono parole del genitore e restano sue: nessuna correzione automatica. Testo di Elena (LUC-167), con il tu come nell'app genitori:
 
-> Racconta cosa vedi a casa. Evita voti e diagnosi: questo foglio non è una valutazione.
+> **Note per chi legge (facoltative)**
+> Scrivi solo quello che vuoi far sapere. Non servono diagnosi, farmaci o altre informazioni sulla salute.
+> Scrivi come se tuo figlio o tua figlia potesse leggere.
 
-**Parola "terapista" nel PDF.** G1 vieta "terapia" nei testi pubblici. Il nome interno resta `terapista`, ma nel pulsante, nel titolo e nel testo del PDF si scrive **"Per lo specialista"** (con sottotitolo "logopedista, psicologo, neuropsicomotricista…"). Decisione D3 di Chiara.
+- Esempio dentro il campo: "A casa usa Leggi per me per studiare storia." (un fatto sull'uso, non un giudizio).
+- Sotto il campo: "Massimo 500 caratteri. Le note non vengono salvate." (D1).
+
+**Parola "terapista" nel PDF.** G1 vieta "terapia" nei testi pubblici. Il nome interno resta `terapista`, ma nel pulsante, nel titolo e nel testo del PDF si scrive **"Per lo specialista"** (con sottotitolo "logopedista, neuropsichiatra infantile, neuropsicomotricista, psicologo…": Elena ha aggiunto la neuropsichiatria infantile; tengo la versione senza "Per chi lo segue" per la regola 9). Decisione D3 di Chiara.
 
 ## 6. Esempi con i dati di prova
 
@@ -222,9 +243,9 @@ La settimana dal 9 al 15 novembre è vuota (pausa), per provare TU5. Specchio e 
 > # Lucciola: cosa ha usato a casa
 > Dal 12 ottobre al 6 dicembre 2026 (8 settimane)
 >
-> Questo foglio racconta quali strumenti e giochi di Lucciola ha usato il bambino e per quanto tempo. Lo ha preparato la famiglia. **Non è una valutazione, non è una diagnosi e non misura le capacità del bambino.**
+> **Questo report non è una valutazione.** Racconta quali giochi e strumenti di Lucciola ha usato, e per quanto tempo, più o meno. Non dice com'è andata. Non misura le capacità e non è una diagnosi.
 >
-> ## Strumenti compensativi che usa davvero
+> ## Strumenti compensativi usati a casa
 > - **Leggi per me.** Legge il testo ad alta voce, così può capirlo anche quando leggere da solo stanca. Usato in 6 settimane su 8.
 >   *Per il PDP: Sintesi vocale (lettura ad alta voce del testo).*
 > - **Righello di lettura.** Mostra una riga alla volta, per non perdere il segno mentre legge. Usato in 4 settimane su 8.
@@ -248,14 +269,16 @@ La settimana dal 9 al 15 novembre è vuota (pausa), per provare TU5. Specchio e 
 > - **Treno delle sillabe.** Allena ad ascoltare una parola e a mettere in fila le sue sillabe. Circa 2 ore in tutto.
 > - **Cornice del 10.** Allena a vedere le quantità a colpo d'occhio, a gruppi di cinque e di dieci. Circa 35 minuti in tutto.
 >
-> I giochi non sono strumenti compensativi: allenano, e il bambino li usa quando vuole.
+> I giochi non sono strumenti compensativi: allenano, e si usano quando se ne ha voglia.
 >
 > ## Note della famiglia
 > Da novembre fa i compiti di matematica con la tavola pitagorica sul tablet.
 >
 > ---
-> Questi dati raccontano l'uso dell'app, di solito a casa. Non dicono cosa succede in classe. Il PDP lo decidono insieme la scuola e la famiglia, con lo specialista.
-> Per capire come sta andando a scuola e nel percorso con lo specialista, contano le osservazioni degli insegnanti e degli specialisti che seguono il bambino.
+> Questi dati raccontano l'uso dell'app, di solito a casa. Non dicono cosa succede in classe. Il PDP lo decidono insieme la scuola e la famiglia, con lo specialista se c'è. La famiglia ha scelto di condividere questo report.
+>
+> Il numero di settimane non dice se uno strumento serve a scuola. Questo lo decide il PDP.
+> Anche il parere di chi usa gli strumenti conta.
 
 *(Calcolo di "usato più spesso", strumenti: Leggi per me e La mia lista hanno 6 settimane, ma La mia lista non è nell'elenco degli strumenti compensativi. Nel calcolo del §3 la lista conta: a parità di 6 settimane vince Leggi per me con 275 minuti contro 70.)*
 
@@ -264,9 +287,9 @@ La settimana dal 9 al 15 novembre è vuota (pausa), per provare TU5. Specchio e 
 > # Lucciola: attività per settimana
 > Dal 9 novembre al 6 dicembre 2026 (4 settimane)
 >
-> Questo foglio racconta quali strumenti e giochi di Lucciola ha usato il bambino e per quanto tempo. Lo ha preparato la famiglia. **Non è una valutazione, non è una diagnosi e non misura le capacità del bambino.**
+> **Questo report non è una valutazione.** Racconta quali giochi e strumenti di Lucciola ha usato, e per quanto tempo, più o meno. Non dice com'è andata. Non misura le capacità e non è una diagnosi.
 >
-> **Cosa non c'è in questo foglio.** I dati vengono dall'app Lucciola. Non ci sono risposte giuste o sbagliate, tempi di risposta, orari, né quello che il bambino dice a Lu. È una scelta: l'app è uno spazio sicuro per il bambino.
+> **Cosa non c'è in questo report.** I dati vengono dall'app Lucciola. Il report non contiene quante risposte erano giuste o sbagliate, i tempi di risposta, gli orari, i premi dei giochi, né quello che si scrive o si dice a Lu. È una scelta: nell'app si gioca e si prova, non si fa un test.
 >
 > ## In breve
 > Ha usato giochi o strumenti in 3 settimane su 4.
@@ -290,7 +313,7 @@ La settimana dal 9 al 15 novembre è vuota (pausa), per provare TU5. Specchio e 
 >
 > ## Partite finite
 > Specchio: 4 partite finite. Treno delle sillabe: 9. Cornice del 10: 2.
-> Una partita finita vuol dire che il gioco è arrivato alla fine. Non dice quante risposte erano giuste: questo dato non esiste.
+> Una partita finita vuol dire che il gioco è arrivato alla fine. Non dice quante risposte erano giuste: questo dato non esiste. Si può smettere di giocare quando si vuole: una partita non finita non dice niente.
 >
 > ## A cosa serve ogni attività
 > - **Specchio:** allena a riconoscere le lettere che si somigliano: b, d, p e q.
@@ -306,15 +329,17 @@ La settimana dal 9 al 15 novembre è vuota (pausa), per provare TU5. Specchio e 
 > Da novembre fa i compiti di matematica con la tavola pitagorica sul tablet.
 >
 > ---
-> Questi dati raccontano l'uso dell'app, di solito a casa. Non dicono cosa succede in classe. Il PDP lo decidono insieme la scuola e la famiglia, con lo specialista.
-> Per capire come sta andando a scuola e nel percorso con lo specialista, contano le osservazioni degli insegnanti e degli specialisti che seguono il bambino.
+> Questi dati raccontano l'uso dell'app, di solito a casa. Non dicono cosa succede in classe. Il PDP lo decidono insieme la scuola e la famiglia, con lo specialista se c'è. La famiglia ha scelto di condividere questo report.
+>
 > Per domande, chiedete alla famiglia.
 
 *(Controlli sui conti: 4 settimane; Leggi per me 40+55+60 = 155 min → "circa 2,5 ore"; Tavola pitagorica 75 → "circa 1,5 ore"; Treno delle sillabe 60 → "circa 60 minuti"; partite finite nelle ultime 4 settimane: Specchio 0+2+2+0 = 4, Treno 0+3+2+4 = 9, Cornice 0+1+0+1 = 2. Leggi per me, Tavola pitagorica e La mia lista hanno 3 settimane: vince Leggi per me per minuti.)*
 
 ### 6.3 Controllo dell'accettazione sugli esempi
 
-- Nessun voto, punteggio, livello, percentuale, confronto o giudizio clinico: ✅ (controllo a mano con la lista del §5.5; "diagnosi" e "valutazione" solo nella frase di apertura di Elena, in negativo; nessuna parola della tabella del §5.5 fuori dall'apertura e dal §5.2; "risultati" solo nella frase approvata della Tavola pitagorica, riferito alle tabelline e non al bambino).
+- Nessun voto, punteggio, livello, percentuale, confronto o giudizio clinico: ✅ (controllo a mano con la lista del §5.5, comprese le aggiunte di Elena; le sole parole della lista sono nelle frasi approvate che fanno eccezione: apertura, §5.2, nota di T5, "da solo" e "stanca" in Leggi per me, "risultati" e "problema" nella Tavola pitagorica, "spesso" nelle frasi del §3).
+- Nessuna frase al maschile o al femminile riferita al bambino (regola 9): ✅
+- Versione scuola con la frase "Il numero di settimane non dice se uno strumento serve a scuola"; versione specialista con "una partita non finita non dice niente": ✅
 - Nessuna faccina, parere, lucciola, orario o giorno singolo: ✅
 - Riferimenti normativi: L. 170/2010 art. 5 e DM 5669/2011 art. 4-5 verificati sul testo ufficiale. Numeri di paragrafo delle Linee guida ⚠️ da verificare (§2), per questo negli esempi non compaiono.
 
@@ -325,7 +350,7 @@ Chiara ha accettato tutte le proposte, con due precisazioni (D1: le note non si 
 | # | Domanda | Decisione |
 |---|---|---|
 | D1 | **Note del genitore** | **Sì.** Campo facoltativo, massimo 500 caratteri, solo nella schermata del report. **Non si salva mai**, nemmeno sul telefono: finisce nel PDF e poi si svuota (scartata l'opzione di salvarlo sul telefono: un dato in più da gestire e cancellare). Sopra il campo il testo di Elena (§5.5). Nessuna correzione automatica delle parole |
-| D2 | **Nome del bambino nel PDF** | **Sì.** Campo facoltativo, **vuoto di default**; si riempie con un tocco da `genitore:nome`. Se è vuoto l'apertura dice "il bambino". Nel PDF niente classe, scuola, età, data di nascita |
+| D2 | **Nome del bambino nel PDF** | **Sì.** Campo facoltativo, **vuoto di default**; si riempie con un tocco da `genitore:nome`. Se è vuoto, nel titolo non c'è nessun nome (l'apertura di Elena non ha soggetto). Nel PDF niente classe, scuola, età, data di nascita |
 | D3 | **"Terapista" nel PDF** | **Sì.** "Per lo specialista" nel pulsante, nel titolo e nel testo del PDF. Nel codice e nei task il nome resta `terapista` |
 | D4 | **Periodo di 8 settimane** | **Sì, ed è un criterio di accettazione.** Il pulsante per condividere si attiva solo dall'anteprima. L'anteprima mostra tutto quello che finisce nel PDF, comprese le settimane 5-8 che "Il mio bambino" non mostra. Lo controlla Davide (LUC-166) |
 | D5 | **Numeri di paragrafo delle Linee guida** | **Sì.** Finché qualcuno non li verifica sul PDF ufficiale, nel report solo "Linee guida MIUR 2011". Non blocca la consegna |
@@ -333,6 +358,6 @@ Chiara ha accettato tutte le proposte, con due precisazioni (D1: le note non si 
 ## 8. Per Giorgio, Sofia, Matteo, Davide
 
 - **Giorgio (LUC-164):** chiavi `genitori.report.*` con i testi del §3, §4 (titoli), §5.1-5.4, voci PDP del §2. Le frasi "a cosa serve" si riusano (`genitori.attivita.*.serve`).
-- **Sofia (LUC-162):** versione scuola senza tabella per settimana; versione specialista con una tabella vera. Il PDF parte sempre con la frase di apertura, prima di ogni numero. Niente colori per "poco" o "tanto" (TU4).
+- **Sofia (LUC-162):** titolo S3 "Strumenti compensativi usati a casa"; versione scuola senza tabella per settimana; versione specialista con una tabella vera. Il PDF parte sempre con la frase di apertura, prima di ogni numero. Niente colori per "poco" o "tanto" (TU4).
 - **Matteo (LUC-165):** calcolo del §3 con l'ordine fisso di `LuLegame.CODICI`; periodo che finisce l'ultima domenica passata; `quantoTempo` per i totali; lucciole escluse; i dati di prova del §6.
-- **Davide (LUC-166):** controllo delle parole del §5.5 sulle chiavi `genitori.report.*`; controllo che nel PDF non ci siano date di singoli giorni, lucciole, faccine; criterio D4: si condivide solo dall'anteprima, e l'anteprima mostra tutto il PDF (anche le settimane 5-8); criterio D1: le note non finiscono in IndexedDB né in localStorage.
+- **Davide (LUC-166):** controllo delle parole del §5.5 sulle chiavi `genitori.report.*`, a parola intera e con l'elenco delle frasi approvate; la nota di T5 accanto ai numeri delle partite (se manca, T5 si toglie); controllo che nel PDF non ci siano date di singoli giorni, lucciole, faccine; criterio D4: si condivide solo dall'anteprima, e l'anteprima mostra tutto il PDF (anche le settimane 5-8); criterio D1: le note non finiscono in IndexedDB né in localStorage.
