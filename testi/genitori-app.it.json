@@ -121,7 +121,7 @@
   "genitori.app.domande.dato.invia": "Invia così",
   "genitori.app.domande.rischio": "Abbiamo letto parole che ci preoccupano. Se c'è un pericolo adesso, chiama il **{emergenza}**. Per un bambino in difficoltà: **Telefono Azzurro {telefonoAzzurro}** o **{emergenzaInfanzia} Emergenza Infanzia**. Se c'è violenza in famiglia: **{antiviolenza}**. Se stai male tu: **Telefono Amico {telefonoAmico}** (ogni giorno 9-24).\n\nIl tuo messaggio è importante. Lo legge una persona del team e ti scrive.",
   "genitori.app.domande.ritardo": "Ci scusiamo: la risposta sta tardando. La domanda non conta nel tuo limite del mese.",
-  "genitori.app.domande.pausa": "In questo periodo non possiamo ricevere domande. Ci scusiamo. Se è urgente, chiama i numeri qui sotto.",
+  "genitori.app.domande.pausa": "In questo periodo non possiamo ricevere domande. Ci scusiamo. Se è urgente, chiama i numeri qui sopra.",
   "genitori.app.domande.pausa.attesa": "In questo periodo lo psicologo non può rispondere, quindi la risposta tarderà. La domanda non conta nel tuo limite del mese.",
   "genitori.app.domande.faq.consenso": "Potete usare la mia domanda e la risposta come domanda frequente, per aiutare altri genitori. Le riscrivete senza nessun dato.",
   "genitori.app.domande.faq.spiegazione": "Se non la spunti, la tua domanda resta solo tua. Puoi cambiare idea quando vuoi in «I miei dati».",
