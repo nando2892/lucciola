@@ -90,7 +90,7 @@ await ok('nuova domanda: limiti, avviso sui dati e urgenze vengono prima di Invi
   assert.match(await testo('#agDomLimiti'),/Non è una terapia e non è una diagnosi/);
   assert.match(await testo('#agDomPrivacy'),/niente nome e cognome/);
   /* tocchi ≥ 48px, niente .btn-small nelle viste nuove */
-  const mis=await page.$$eval('[data-view="domande"] button:not([hidden]), [data-view="domande"] .ag-tel a',b=>b.filter(x=>x.offsetParent).map(x=>Math.round(x.getBoundingClientRect().height)));
+  const mis=await page.$$eval('[data-view="domande"] button:not([hidden]), [data-view="domande"] .ag-tel a, #agDomForm a.back, #agDomConsenso .note a',b=>b.filter(x=>x.offsetParent).map(x=>Math.round(x.getBoundingClientRect().height)));
   assert.ok(mis.every(h=>h>=44),'altezze: '+mis);
   assert.equal(await page.$$eval('[data-view="domande"] .btn-small, [data-view="report"] .btn-small',x=>x.length),0);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=360),true,'niente scorrimento orizzontale a 360px');
@@ -189,7 +189,7 @@ await ok('scelte: periodo, versione, note e nome vuoto; nessuna "terapista" sull
   for(const s of ['[data-view="report"]','#agReportVoce','#agOggiReport'])
     assert.equal(/terapist/i.test(await page.$eval(s,e=>e.textContent)),false,'"terapista" in '+s);
   for(const s of ['#agRepCondividi','#agRepEmail','#agRepStampa','#agRepSalva'])assert.equal(await visibile(s),false,s+' visibile fuori dall\'anteprima (D4)');
-  const mis=await page.$$eval('#agRepForm .ag-riga, #agRepForm button:not([hidden])',b=>b.filter(x=>x.offsetParent).map(x=>Math.round(x.getBoundingClientRect().height)));
+  const mis=await page.$$eval('#agRepForm .ag-riga, #agRepForm button:not([hidden]), #agRepIndietro',b=>b.filter(x=>x.offsetParent).map(x=>Math.round(x.getBoundingClientRect().height)));
   assert.ok(mis.every(h=>h>=44),'altezze: '+mis);
 });
 const cdp=await page.createCDPSession();
@@ -230,6 +230,9 @@ await ok('specialista, 8 settimane: l\'anteprima mostra anche le settimane 5-8 (
   for(const x of ['12-18 ott','19-25 ott','26 ott-1 nov','2-8 nov','9-15 nov','16-22 nov','23-29 nov','30 nov-6 dic','In tutto'])assert.ok(th.includes(x),'manca la colonna '+x);
   assert.equal(await page.$$eval('#agRepFoglio th[scope=row]',x=>x.length),16);
   assert.match(await testo('#agRepRiassunto'),/Per lo specialista · 8 settimane/);
+  /* il riquadro della tabella che scorre ha un nome e si raggiunge con Tab (LUC-173) */
+  const box=await page.$$eval('#agRepFoglio .ag-foglio-tabella',x=>x.map(e=>({ruolo:e.getAttribute('role'),tab:e.tabIndex,nome:e.getAttribute('aria-label')})));
+  assert.deepEqual(box,[{ruolo:'region',tab:0,nome:'Minuti per settimana, dal 12 ottobre all\'8 novembre'},{ruolo:'region',tab:0,nome:'Minuti per settimana, dal 9 novembre al 6 dicembre'}]);
   await foto('report-anteprima-specialista');
   await scaricaPdf('lucciola-report-specialista-8-settimane.pdf');
 });

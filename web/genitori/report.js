@@ -100,6 +100,8 @@ function modello(r,opz,dip){
   const fine=fmt(r.periodo.fine,{day:'numeric',month:'long',year:'numeric'});
   const quando=t('genitori.app.report.periodo',{inizio,fine,n:tot});
   const per=t('genitori.app.report.per.'+ver);
+  /* "dal 9 novembre", "dall'8 novembre", "all'11 ottobre": 8 e 11 si leggono con la vocale */
+  const conArticolo=(prep,data)=>t(`genitori.app.report.data.${prep}${/^(8|11) /.test(data)?'.vocale':''}`,{data});
   B.push(H('h1',titolo),P(quando,'meta'),P(per,'meta'),P(t('genitori.app.report.creato',{data:fmt(opz.oggi,{day:'numeric',month:'long',year:'numeric'})}),'meta'));
   /* prima di ogni numero, la frase "non è una valutazione" (§5.1) */
   B.push(P(dip.grezzo('genitori.app.report.apertura'),'apertura'));
@@ -129,7 +131,11 @@ function modello(r,opz,dip){
       /* tabelle di 4 settimane al massimo: a 8 settimane ne servono due, così il testo resta grande (mai sotto 10 pt) */
       for(let da=0;da<tot;da+=4){
         const ss=r.sett.slice(da,da+4),ultima=da+4>=tot;
-        B.push({t:'tabella',ultima,
+        /* nome della tabella per il lettore di schermo: nell'anteprima il riquadro può scorrere (LUC-173) */
+        const da1=ss[0].inizio,a1=piu(ss[ss.length-1].inizio,6);
+        const giorno=anno(da1)===anno(a1)?{day:'numeric',month:'long'}:{day:'numeric',month:'long',year:'numeric'};
+        const nomeTab=t('genitori.app.report.tabella.regione',{da:conArticolo('dal',fmt(da1,giorno)),a:conArticolo('al',fmt(a1,giorno))});
+        B.push({t:'tabella',ultima,nome:nomeTab,
           testa:[t('genitori.app.report.tabella.attivita'),...ss.map(s=>etichettaSettimana(s.inizio)),...(ultima?[t('genitori.app.report.tabella.tutto')]:[])],
           righe:r.usate.map(c=>({th:t('genitori.app.report.tabella.'+(c==='tool:lista'?'lista':c.startsWith('game:')?'gioco':'strumento'),{nome:nomeA(c)}),
             celle:[...ss.map(s=>s.pausa?{x:t('genitori.app.report.tabella.pausa')}
@@ -186,6 +192,8 @@ function html(m,doc){
     else if(b.t==='linea'){const hr=el('hr');art.appendChild(hr)}
     else if(b.t==='tabella'){
       const box=el('div','ag-foglio-tabella'),tb=el('table'),th=el('thead'),tr=el('tr');tb.id='agTab'+(++id);
+      /* il riquadro scorre se la tabella è larga: si raggiunge con Tab e ha un nome (LUC-173) */
+      box.setAttribute('role','region');box.tabIndex=0;box.setAttribute('aria-label',b.nome);
       b.testa.forEach(x=>{const c=el('th');c.scope='col';c.textContent=x;tr.appendChild(c)});th.appendChild(tr);tb.appendChild(th);
       const tbody=el('tbody');
       for(const r of b.righe){const riga=el('tr'),h=el('th');h.scope='row';h.textContent=r.th;riga.appendChild(h);
