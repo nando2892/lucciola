@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Voce di Lu: le prove</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../lucciola-tokens.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--lc-cream);color:var(--lc-navy);font:var(--lc-fs-base)/1.6 var(--lc-f-read);letter-spacing:var(--lc-ls-read)}
+  main{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+  h1,h2{font-family:var(--lc-f-display);line-height:1.1;margin:0 0 12px}
+  h1{font-size:2.4rem}
+  h2{font-size:1.6rem}
+  p{max-width:var(--lc-measure)}
+  .prova{background:var(--lc-white);border:2px solid var(--lc-navy);border-radius:20px;padding:20px;margin:24px 0}
+  .prova .chi{color:var(--lc-muted-app);margin:0 0 16px}
+  button{font:inherit;color:var(--lc-navy);cursor:pointer;border:2px solid var(--lc-navy);border-radius:16px;min-height:56px;padding:10px 18px;background:var(--lc-glow-soft);text-align:left}
+  button:focus-visible{outline:4px solid var(--lc-sky);outline-offset:3px}
+  button[aria-pressed="true"]{background:var(--lc-glow)}
+  .tutte{display:block;width:100%;font-weight:700;font-size:1.25rem;min-height:72px;background:var(--lc-glow);margin-bottom:12px}
+  ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  ol button{width:100%;background:var(--lc-white)}
+  ol button b{display:block}
+  .barra{position:sticky;top:0;background:var(--lc-cream);padding:12px 0;display:flex;gap:12px;flex-wrap:wrap;align-items:center;z-index:1}
+  .barra button{background:var(--lc-white)}
+  #stato{margin:0;font-weight:700}
+  .nota{background:var(--lc-glow-soft);border-radius:12px;padding:12px 16px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Voce di Lu: le prove</h1>
+  <p>Quattro voci dicono le stesse cinque frasi di Lu. Ascoltale una dopo l'altra e scegli quella più dolce e più chiara.</p>
+  <p class="nota">Prova D è la voce del telefono o del computer, come la sentono i bambini oggi. Cambia da dispositivo a dispositivo.</p>
+
+  <div class="barra">
+    <button type="button" id="ferma">■ Ferma</button>
+    <p id="stato" role="status" aria-live="polite"></p>
+  </div>
+
+  <div id="prove"></div>
+</main>
+
+<script>
+const FRASI = [
+  {id:"1-saluto",  nome:"Saluto",            testo:"Ciao! Sono Lu. Oggi accendiamo tre lucciole insieme?"},
+  {id:"2-quasi",   nome:"Dopo un errore",    testo:"Quasi! Ascolta piano, un pezzo alla volta. Riproviamo insieme?"},
+  {id:"3-trovato", nome:"L'hai trovato tu",  testo:"Ci sei! L'hai trovato tu. Che forza!"},
+  {id:"4-pausa",   nome:"Pausa",             testo:"Hai lavorato tanto. Il cervello ha bisogno di pause: facciamo un minuto di respiro con la mia luce."},
+  {id:"5-spiega",  nome:"Spiegazione lunga", testo:"Trucco di Lu: scrivi piano, poi rileggi ad alta voce con me. Se una parola è difficile, dividila in sillabe: scuo-la. Scuola si scrive con la C!"}
+];
+const PROVE = [
+  {id:"A", nome:"Prova A", chi:"Kokoro, voce if_sara, resa più alta e più piccola"},
+  {id:"B", nome:"Prova B", chi:"Piper, voce paola, resa più alta e più piccola"},
+  {id:"C", nome:"Prova C", chi:"Qwen3-TTS, voce disegnata da una descrizione: bambina di 9 anni"},
+  {id:"D", nome:"Prova D", chi:"Voce del dispositivo, come nell'app oggi (tono 1,15)", sistema:true}
+];
+
+const $ = s => document.querySelector(s);
+const stato = $("#stato");
+const audio = new Audio();
+let coda = [], gen = 0;
+
+function ferma(){
+  gen++; coda = [];
+  audio.pause();
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  document.querySelectorAll('[aria-pressed="true"]').forEach(b => b.setAttribute("aria-pressed","false"));
+  stato.textContent = "";
+}
+
+// Come speak() in web/app/index.html: it-IT, rate .9, pitch 1.15, voce locale italiana.
+function parlaSistema(testo){
+  return new Promise(ok => {
+    if (!("speechSynthesis" in window)) { stato.textContent = "Questo browser non ha una voce di sistema."; return ok(); }
+    const u = new SpeechSynthesisUtterance(testo);
+    u.lang = "it-IT"; u.rate = .9; u.pitch = 1.15;
+    const v = speechSynthesis.getVoices().filter(v => v.lang && v.lang.startsWith("it")).find(v => v.localService);
+    if (v) u.voice = v;
+    u.onend = u.onerror = () => ok();
+    speechSynthesis.speak(u);
+  });
+}
+
+function suonaFile(src){
+  return new Promise(ok => {
+    audio.src = src;
+    audio.onended = () => ok();
+    audio.onerror = () => { stato.textContent = "File non trovato: " + src; ok(); };
+    audio.play().catch(() => ok());
+  });
+}
+
+async function suona(lista){
+  ferma();
+  const mio = gen;
+  for (const {prova, frase, bottone} of lista){
+    if (mio !== gen) return;
+    bottone.setAttribute("aria-pressed","true");
+    stato.textContent = prova.nome + " · " + frase.nome;
+    if (prova.sistema) await parlaSistema(frase.testo);
+    else await suonaFile("audio/" + prova.id + "-" + frase.id + ".mp3");
+    bottone.setAttribute("aria-pressed","false");
+    if (mio !== gen) return;
+    await new Promise(r => setTimeout(r, 500));
+  }
+  if (mio === gen) stato.textContent = "Fine.";
+}
+
+const box = $("#prove");
+for (const p of PROVE){
+  const s = document.createElement("section");
+  s.className = "prova"; s.setAttribute("aria-labelledby", "t" + p.id);
+  s.innerHTML = `<h2 id="t${p.id}">${p.nome}</h2><p class="chi">${p.chi}</p>`;
+  const tutte = document.createElement("button");
+  tutte.type = "button"; tutte.className = "tutte"; tutte.setAttribute("aria-pressed","false");
+  tutte.textContent = "▶ Ascolta le 5 frasi della " + p.nome;
+  s.appendChild(tutte);
+  const ol = document.createElement("ol");
+  const voci = [];
+  FRASI.forEach((f, i) => {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-pressed","false");
+    b.innerHTML = `<b>▶ ${i + 1}. ${f.nome}</b>${f.testo}`;
+    b.onclick = () => suona([{prova:p, frase:f, bottone:b}]);
+    voci.push({prova:p, frase:f, bottone:b});
+    li.appendChild(b); ol.appendChild(li);
+  });
+  tutte.onclick = () => suona(voci);
+  s.appendChild(ol);
+  box.appendChild(s);
+}
+$("#ferma").onclick = ferma;
+if ("speechSynthesis" in window) speechSynthesis.getVoices();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+[
+  {"id": "1-saluto", "nome": "Saluto", "testo": "Ciao! Sono Lu. Oggi accendiamo tre lucciole insieme?"},
+  {"id": "2-quasi", "nome": "Dopo un errore", "testo": "Quasi! Ascolta piano, un pezzo alla volta. Riproviamo insieme?"},
+  {"id": "3-trovato", "nome": "L'hai trovato tu", "testo": "Ci sei! L'hai trovato tu. Che forza!"},
+  {"id": "4-pausa", "nome": "Pausa", "testo": "Hai lavorato tanto. Il cervello ha bisogno di pause: facciamo un minuto di respiro con la mia luce."},
+  {"id": "5-spiega", "nome": "Spiegazione lunga", "testo": "Trucco di Lu: scrivi piano, poi rileggi ad alta voce con me. Se una parola è difficile, dividila in sillabe: scuo-la. Scuola si scrive con la C!"}
+]
