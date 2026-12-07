@@ -5,6 +5,7 @@
    CHROME = percorso di Chrome (default: quello di macOS). */
 import puppeteer from 'puppeteer-core';
 import {readFileSync,readdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 const URL_APP=process.argv[2]||'http://localhost:8099/app.html';
 const ok=[],ko=[];const check=(c,m)=>(c?ok:ko).push(m);
 const b=await puppeteer.launch({executablePath:process.env.CHROME||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:'new',args:['--no-sandbox']});
@@ -14,17 +15,20 @@ pg.on('pageerror',e=>errs.push(e.message));pg.on('console',m=>{if(m.type()==='er
 pg.on('response',r=>{if(r.status()>=400)errs.push('HTTP '+r.status()+' '+r.url())});
 pg.on('request',r=>{const u=new URL(r.url());if(u.host!==new URL(URL_APP).host&&!u.protocol.startsWith('data'))esterne.push(r.url())});
 /* voce finta: registra cosa direbbe Lu. "|" = Lu si ferma (cancel); "mp3:file" = pezzo con la voce di Carlotta; il resto = voce del telefono.
-   Ogni pezzo mp3 finto dura 400 ms, così si può provare il secondo tocco che ferma Lu */
+   Ogni pezzo mp3 finto dura 400 ms, così si può provare il secondo tocco che ferma Lu.
+   __rotti: prefissi di mp3 che non si caricano (offline e non in cache): errore come nel browser vero */
 await pg.evaluateOnNewDocument(()=>{window.__voce=[];window.__mp3=[];
   class U{constructor(t){this.text=t}}window.SpeechSynthesisUtterance=U;
   Object.defineProperty(window,'speechSynthesis',{value:{speaking:false,cancel(){this.speaking=false;window.__voce.push('|')},getVoices(){return[{lang:'it-IT',localService:true,name:'Alice'}]},speak(u){window.__voce.push(u.text);this.speaking=true;setTimeout(()=>{u.onstart&&u.onstart();u.onboundary&&u.onboundary({charIndex:0});setTimeout(()=>{this.speaking=false;u.onend&&u.onend()},300)},10)}}});
-  window.Audio=class{constructor(src){this.src=src;this.paused=true;window.__voce.push('mp3:'+src.split('/').pop());window.__mp3.push(this)}
-    play(){this.paused=false;this.suonato=true;this.rate=this.playbackRate;this.t=setTimeout(()=>{this.paused=true;this.onended&&this.onended()},400);return Promise.resolve()}
+  window.__rotti=[];
+  window.Audio=class{constructor(src){this.src=src;this.paused=true;const f=src.split('/').pop();window.__voce.push('mp3:'+f);window.__mp3.push(this);
+      this.rotto=window.__rotti.some(r=>f.startsWith(r));if(this.rotto)setTimeout(()=>this.onerror&&this.onerror(),5)}
+    play(){if(this.rotto)return Promise.reject(new Error('MEDIA_ERR_SRC_NOT_SUPPORTED'));this.paused=false;this.suonato=true;this.rate=this.playbackRate;this.t=setTimeout(()=>{this.paused=true;this.onended&&this.onended()},400);return Promise.resolve()}
     pause(){this.paused=true;clearTimeout(this.t)}}});
 const FRASI=Object.fromEntries(JSON.parse(readFileSync(new URL('../design/voce-lu-carlotta/frasi.json',import.meta.url))).map(f=>[f.id+'.mp3',f.testo]));
 /* l'ultima cosa detta da Lu: i pezzi mp3 dopo l'ultimo "|" si rimettono insieme */
 const ultima=()=>pg.evaluate(()=>{const v=__voce,i=v.lastIndexOf('|');return v.slice(i+1)});
-const voce=async()=>{const u=await ultima();return u.map(x=>x.startsWith('mp3:')?FRASI[x.slice(4)]:x).join(' ')};
+const voce=async()=>{const u=await ultima();return u.map(x=>x.startsWith('mp3:')?FRASI[x.slice(4).split('?')[0]]:x).join(' ')};
 const daMp3=async()=>{const u=await ultima();return u.length>0&&u.every(x=>x.startsWith('mp3:'))};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const click=async s=>{await pg.$eval(s,e=>e.click())};
@@ -46,6 +50,10 @@ await pg.evaluate(()=>location.hash='giochi');await sleep(200);await click('[dat
 check(await daMp3()&&(await ultima()).length===2,'voce di Lu: la consegna è ricomposta con due pezzi mp3 (consegna + suono)');
 await click('[data-sub="bdpq"] .riascolta');await sleep(50);
 check(await pg.evaluate(()=>{const a=__mp3.slice(-2);return a.every(x=>Math.abs(x.playbackRate-.8/.9)<.01)&&a[0].suonato}),'voce di Lu: Riascolta più piano anche con gli mp3');
+check(await pg.$eval('[data-sub="bdpq"] .riascolta',e=>e.textContent==='⏹ Ferma Lu'&&e.getAttribute('aria-label')==='Ferma Lu'),'voce di Lu: mentre Lu parla, Riascolta diventa "⏹ Ferma Lu" (LUC-158)');
+await click('[data-sub="bdpq"] .riascolta');await sleep(50);
+check(await pg.evaluate(()=>__mp3.every(a=>a.paused)&&__voce.at(-1)==='|')&&await pg.$eval('[data-sub="bdpq"] .riascolta',e=>/Riascolta/.test(e.textContent)),'voce di Lu: un secondo tocco su Riascolta ferma Lu e il pulsante torna com\'era');
+await click('[data-sub="bdpq"] .riascolta');await sleep(900);
 for(let i=0;i<6;i++){
   const v=await voce(),l=(v.match(/\b([bdpq]), come/)||v.match(/comincia\? (\w)/)||[])[1];
   if(!l){ko.push('specchio: lettera non trovata nella voce: '+v);break}
@@ -83,12 +91,31 @@ await pg.evaluate(()=>location.hash='casa');await sleep(200);const s0=await pg.$
 await click('[data-s="casa"] [data-breathe]');await sleep(200);check(await pg.$eval('#breath',e=>e.classList.contains('on')),'respiro aperto');
 await click('#bClose');await sleep(100);check(await pg.$eval('#starN',e=>+e.textContent)===s0,'respiro: nessuna lucciola per "Mi sento meglio"');
 
+/* offline, mp3 non in cache: Lu non resta muta, la frase passa alla voce del telefono (LUC-158) */
+await pg.evaluate(()=>{__rotti=['gioco.ten.'];location.hash='giochi'});await sleep(200);await click('[data-game="ten"]');await sleep(300);
+check(!(await daMp3())&&(await voce()).length>10&&(await ultima()).some(x=>x.startsWith('mp3:gioco.ten.')),'voce di Lu: se l\'mp3 della consegna non si carica, Lu la dice con la voce del telefono');
+await pg.evaluate(()=>{__rotti=['gioco.bdpq.suono.','parola.'];location.hash='giochi'});await sleep(200);await click('[data-game="bdpq"]');await sleep(700);
+check(await pg.evaluate(()=>{const v=__voce.slice(__voce.lastIndexOf('|')+1);return v.length===3&&/^mp3:gioco\.bdpq\.consegna/.test(v[0])&&/^mp3:(gioco\.bdpq\.suono|parola)\./.test(v[1])&&!v[2].startsWith('mp3:')&&v[2].length>0}),'voce di Lu: se si rompe un pezzo a metà frase, il resto lo dice la voce del telefono');
+await pg.evaluate(()=>{__rotti=[];location.hash='casa'});await sleep(200);
+
+/* dialoghi: chiuderli ferma Lu (WCAG 1.4.2); "Cambia età" parla da sola dopo 300 ms */
+await click('#fAge');await sleep(400);check(await daMp3(),'cambia età: Lu legge l\'avviso');
+await pg.keyboard.press('Escape');await sleep(50);
+check(await pg.evaluate(()=>__mp3.every(a=>a.paused)&&__voce.at(-1)==='|'),'voce di Lu: Esc chiude il dialogo e ferma Lu (LUC-158)');
+/* app in background: Lu si ferma */
+await click('[data-say="#greet"]');await sleep(50);
+check(await pg.$eval('[data-say="#greet"]',e=>e.getAttribute('aria-label')==='Ferma Lu'&&e.querySelector('use').getAttribute('href')==='#stopv'),'voce di Lu: mentre Lu parla, il 🔊 del saluto si chiama "Ferma Lu" con l\'icona ⏹');
+await pg.evaluate(()=>{Object.defineProperty(document,'hidden',{value:true,configurable:true});document.dispatchEvent(new Event('visibilitychange'));delete document.hidden});await sleep(50);
+check(await pg.evaluate(()=>__mp3.every(a=>a.paused)&&__voce.at(-1)==='|')&&await pg.$eval('[data-say="#greet"]',e=>e.getAttribute('aria-label')!=='Ferma Lu'),'voce di Lu: se l\'app va in background Lu si ferma');
+
 /* chat: il 🔊 legge la risposta di Lu con la voce di Carlotta, un secondo tocco la ferma */
 await pg.evaluate(()=>location.hash='lu');await sleep(1500);
+const ascoltaAria=await pg.$eval('#msgs .spk',e=>e.getAttribute('aria-label'));
 await click('#msgs .spk');await sleep(50);
 check(await daMp3()&&/Ciao! Sono qui/.test(await voce()),'chat: 🔊 legge la risposta di Lu con la voce di Carlotta');
+check(await pg.$eval('#msgs .spk',e=>e.getAttribute('aria-label')==='Ferma Lu'),'chat: mentre Lu parla il 🔊 si chiama "Ferma Lu"');
 await click('#msgs .spk');await sleep(50);
-check(await pg.evaluate(()=>__mp3.every(a=>a.paused)&&__voce.at(-1)==='|'),'chat: un secondo tocco su 🔊 ferma Lu');
+check(await pg.evaluate(()=>__mp3.every(a=>a.paused)&&__voce.at(-1)==='|')&&await pg.$eval('#msgs .spk',(e,a)=>e.getAttribute('aria-label')===a,ascoltaAria),'chat: un secondo tocco su 🔊 ferma Lu e il pulsante torna "Ascolta"');
 
 /* Strumenti */
 await pg.evaluate(()=>location.hash='strumenti');await sleep(200);
@@ -140,6 +167,21 @@ check(await pg.$$eval('[data-sub="bdpq"] .prog i',x=>x.length)===5,'fascia A: pa
 check(await pg.$eval('#bigL',e=>getComputedStyle(e).textTransform)==='none','fascia A: lettere di Specchio minuscole');
 check(await pg.$$eval('#bKeys .key',x=>x.length)===2,'fascia A livello 1: solo b e d');
 
+/* service worker (solo nella PWA, anche su localhost): voce in cache, Range dalla cache e dalla rete (LUC-158) */
+if(await pg.evaluate(()=>!!document.querySelector('link[rel="manifest"]'))){
+  const nV=new Set(Object.values(JSON.parse(readFileSync(new URL('../web/app/voce/indice.json',import.meta.url))))).size;
+  const sw=await pg.evaluate(async n=>{await navigator.serviceWorker.ready;for(let i=0;i<120;i++){const c=await caches.open('lucciola-voce-1');if((await c.keys()).length>=n+1)break;await new Promise(r=>setTimeout(r,250))}
+    const c=await caches.open('lucciola-voce-1'),k=(await c.keys()).map(r=>r.url),idx=await (await fetch('voce/indice.json')).json(),f=new URL('voce/'+idx['1'],location).href,intero=(await (await c.match(f)).arrayBuffer()).byteLength;
+    const g=async r=>{const x=await fetch(f,{headers:{Range:r}});return [x.status,x.headers.get('content-range'),(await x.arrayBuffer()).byteLength]};
+    const coda=await g('bytes=-100'),fuori=await g('bytes='+intero+'-');
+    await c.delete(f);const rete=await g('bytes=0-1'),diNuovo=!!(await c.match(f));
+    return {n:k.length,tutti:k.every(u=>/\?v=[0-9a-f]{8}$|indice\.json$/.test(u)),intero,coda,fuori,rete,diNuovo}},nV);
+  check(sw.n===nV+1&&sw.tutti,'service worker: '+sw.n+' file nella cache della voce, mp3 con l\'impronta ?v=');
+  check(sw.coda[0]===206&&sw.coda[1]===`bytes ${sw.intero-100}-${sw.intero-1}/${sw.intero}`&&sw.coda[2]===100,'service worker: "bytes=-100" dà gli ultimi 100 byte '+sw.coda);
+  check(sw.fuori[0]===416,'service worker: un pezzo fuori dal file dà 416 '+sw.fuori);
+  check(sw.rete[0]===206&&sw.rete[2]===2&&sw.diNuovo,'service worker: un mp3 chiesto a pezzi e non in cache si scarica e resta in cache per l\'offline');
+  await pg.setBypassServiceWorker(true)}
+
 /* G8: cambio una frase nel file dei testi e la vedo nell'app senza toccare HTML o JS */
 await pg.setRequestInterception(true);
 pg.on('request',r=>{if(r.url().endsWith('/testi/app.it.json')){fetch(r.url()).then(x=>x.json()).then(j=>{j['home.missione.titolo']='PROVA G8: frase cambiata';j['home.saluto.fatto']='PROVA G8 anche nel JS';r.respond({status:200,contentType:'application/json',body:JSON.stringify(j)})})}else r.continue()});
@@ -154,9 +196,13 @@ check(!(await pg.$eval('#offline',e=>e.hidden)),'senza rete: compare l\'avviso')
 check(!esterne.length,'nessuna richiesta fuori dal sito (G5) '+esterne.join(' '));
 /* voce di Lu: ogni frase dell'indice ha il suo mp3, mobile/ è allineata e nell'app non c'è traccia di ElevenLabs */
 const IDX=JSON.parse(readFileSync(new URL('../web/app/voce/indice.json',import.meta.url))),mp3=new Set(readdirSync(new URL('../web/app/voce/',import.meta.url)));
-check(Object.values(IDX).every(f=>mp3.has(f))&&Object.keys(IDX).length===Object.keys(FRASI).length,'voce di Lu: '+Object.keys(IDX).length+' frasi, tutte con il loro mp3');
+check(Object.values(IDX).every(f=>mp3.has(f.split('?')[0]))&&Object.keys(IDX).length===Object.keys(FRASI).length,'voce di Lu: '+Object.keys(IDX).length+' frasi, tutte con il loro mp3');
+/* se un mp3 si rigenera cambia l'impronta, e chi ha l'app non sente più la frase vecchia dalla cache (LUC-158) */
+const sha=f=>createHash('sha1').update(readFileSync(new URL('../web/app/voce/'+f,import.meta.url))).digest('hex').slice(0,8);
+check(Object.values(IDX).every(f=>{const [n,v]=f.split('?v=');return v===sha(n)}),'voce di Lu: nell\'indice ogni mp3 ha l\'impronta del suo contenuto');
 check(readdirSync(new URL('../mobile/voce/',import.meta.url)).length===mp3.size,'voce di Lu: mp3 copiati anche in mobile/voce/');
 check(['app.html','web/app/index.html','web/app/sw.js','mobile/index.html','mobile/sw.js'].every(f=>!/api\.elevenlabs|elevenlabs\.io|xi-api-key|sk_[0-9a-f]{20}/i.test(readFileSync(new URL('../'+f,import.meta.url),'utf8'))),'voce di Lu: l\'app non contatta ElevenLabs e non contiene chiavi');
-const solo404favicon=errs.filter(x=>/^HTTP/.test(x)).every(x=>/favicon/.test(x));const errori=errs.filter(e=>!(/favicon/.test(e)||(solo404favicon&&/status of 404/.test(e))));check(!errori.length,'nessun errore in console '+JSON.stringify(errori));
+/* la 416 è quella chiesta apposta al service worker (pezzo fuori dal file) */
+const solo404favicon=errs.filter(x=>/^HTTP/.test(x)&&!/^HTTP 416 .*\/voce\//.test(x)).every(x=>/favicon/.test(x));const errori=errs.filter(e=>!(/favicon/.test(e)||(solo404favicon&&/status of 404/.test(e))||/^HTTP 416 .*\/voce\//.test(e)||/status of 416/.test(e)));check(!errori.length,'nessun errore in console '+JSON.stringify(errori));
 console.log(ok.map(x=>'✓ '+x).join('\n'));if(ko.length)console.log(ko.map(x=>'✗ '+x).join('\n'));console.log(`\n${ok.length} ok, ${ko.length} ko`);
 await b.close();process.exit(ko.length?1:0);

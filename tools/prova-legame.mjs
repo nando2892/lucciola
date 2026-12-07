@@ -38,7 +38,7 @@ async function pagina(acceso,pareriAccesi){const ctx=await b.createBrowserContex
   await pg.evaluateOnNewDocument(FRASI=>{window.__voce=[];window.__chiaro=[];window.__camera=0;
     class U{constructor(t){this.text=t}}window.SpeechSynthesisUtterance=U;
     Object.defineProperty(window,'speechSynthesis',{value:{cancel(){window.__voce.push('|')},getVoices(){return[{lang:'it-IT',localService:true}]},speak(u){window.__voce.push(u.text);setTimeout(()=>u.onend&&u.onend(),50)}}});
-    window.Audio=class{constructor(src){window.__voce.push(FRASI[src.split('/').pop()])}play(){setTimeout(()=>this.onended&&this.onended(),50);return Promise.resolve()}pause(){}};
+    window.Audio=class{constructor(src){window.__voce.push(FRASI[src.split('/').pop().split('?')[0]])}play(){setTimeout(()=>this.onended&&this.onended(),50);return Promise.resolve()}pause(){}};
     /* AB3: nessuna richiesta della fotocamera */
     if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=()=>{window.__camera++;return Promise.reject(new Error('no'))};
     /* il testo in chiaro esatto che entra nella cifratura */

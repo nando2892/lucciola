@@ -21,7 +21,8 @@ const PWA=`<title>Lucciola</title>
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 `;
-const SW='<script>if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}</script>\n</body>';
+/* il service worker si registra anche su localhost, così cache offline e Range si provano in locale (LUC-158) */
+const SW='<script>if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\\.0\\.0\\.1)$/.test(location.hostname))){navigator.serviceWorker.register("sw.js").catch(()=>{})}</script>\n</body>';
 const sost=(s,a,b)=>{if(!s.includes(a))throw new Error('manca in app.html: '+a);return s.replace(a,b)};
 /* voce di Lu (LUC-155): gli mp3 stanno in web/app/voce/ (tools/voce-lu.py); nelle build sono accanto a index.html */
 let mob=sost(sost(sost(readFileSync(p('app.html'),'utf8'),'<title>App di Lu</title>\n',PWA),'</body>',SW),'data-voce="web/app/voce/"','data-voce="voce/"');

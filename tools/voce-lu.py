@@ -17,8 +17,11 @@ Tetto: 30.000 caratteri in tutto (frasi.json). Se le frasi superano il tetto lo 
 Le frasi composte dall'app (consegna + parola, "Contiamo insieme: 5, 6, 7") non si generano intere: l'app le
 ricompone con i pezzi. Per questo l'indice usa il testo "normalizzato": minuscole, senza punteggiatura né emoji.
 La stessa regola sta in app.html (voceChiave): se cambia qui, cambia anche lì.
+
+Nell'indice ogni mp3 porta l'impronta del contenuto (chat.aiuto.mp3?v=3f9a12bc): se un mp3 viene rigenerato
+cambia l'indirizzo, e chi ha già l'app scarica quello nuovo invece di sentire la frase vecchia dalla cache (LUC-158).
 """
-import json, os, re, sys, unicodedata, urllib.request, urllib.error
+import hashlib, json, os, re, sys, unicodedata, urllib.request, urllib.error
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -149,7 +152,10 @@ def tts(chiave, voce, testo, con_lingua=True):
 
 
 def indice(elenco):
-    idx = {chiave_norm(f['testo']): f['id'] + '.mp3' for f in elenco if (OUT / (f['id'] + '.mp3')).exists()}
+    def url(f):
+        mp3 = OUT / (f['id'] + '.mp3')
+        return mp3.name + '?v=' + hashlib.sha1(mp3.read_bytes()).hexdigest()[:8]
+    idx = {chiave_norm(f['testo']): url(f) for f in elenco if (OUT / (f['id'] + '.mp3')).exists()}
     (OUT / 'indice.json').write_text(json.dumps(idx, ensure_ascii=False, separators=(',', ':'), sort_keys=True) + '\n')
     print('indice: %d frasi su %d' % (len(idx), len(elenco)))
 
