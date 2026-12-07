@@ -280,16 +280,16 @@ Il sito ha **due porte d'ingresso** con la stessa grafica e la stessa Lu: **Fami
 | Perché collaborare | `pro` | Cos'è Lucciola, a chi serve, perché conviene: farsi conoscere in modo corretto, aiutare le famiglie, scrivere guide |
 | Per i professionisti | `pro-professionisti` | Le professioni ammesse (D2). Cosa ottieni: scheda verificata, guide firmate, elenco per regione. Le regole di §6.3 |
 | Come funziona | `pro-iscrizione` | Candidatura, verifica dell'Albo, accordo scritto, prima guida. Modulo di candidatura |
-| Scuole ed enti pubblici | `pro-scuole` | Strumenti compensativi gratuiti coerenti con la L. 170/2010, cosa offre Lucciola a scuole ed enti (D2), contatto. Nessun account scuola e nessun dato di alunni |
+| Scuole ed enti pubblici | `pro-scuole` | Strumenti compensativi gratuiti coerenti con la L. 170/2010, cosa offre Lucciola a scuole ed enti (gratis e senza convenzione, D2 d), contatto dal modulo. Nessun account scuola e nessun dato di alunni |
 | Scrivere per Lucciola | `pro-guide` | Le regole per gli autori (`docs/app-genitori-community.md` §3.3): linguaggio semplice, niente promesse cliniche, niente pubblicità nel testo, revisione |
 
 ### 6.3 Regole di presenza corretta dei professionisti (sito e app)
-1. Compare solo chi è **verificato**: iscrizione all'Albo o all'Ordine controllata sul sito ufficiale, identità, accordo firmato. Quali professioni sono ammesse lo decide il Titolare (D2).
+1. Compare solo chi è **verificato**: iscrizione all'Albo o all'Ordine controllata sul sito ufficiale, identità, accordo firmato. Professioni ammesse (D2 c, decisa): psicologi e psicoterapeuti, logopedisti, TNPEE, neuropsichiatri infantili.
 2. **Scheda uguale per tutti:** nome, professione, Albo e numero, regione e città, studio o online, contatto. Nessun "in evidenza": ordine alfabetico dentro la regione.
 3. **Niente recensioni, stelle o "più votati".**
 4. Le guide informano, non vendono: niente sconti, prezzi, "prenota" o link ai propri corsi nel testo. Firma e link alla scheda solo in fondo. Nessuno paga per scrivere o per essere pubblicato.
 5. I professionisti **non vedono** dati di famiglie o bambini né i riepiloghi. Nella Piazza non fanno consulenze né diagnosi e non ci sono messaggi privati.
-6. Se c'è un prezzo per i professionisti (D2), si paga per esserci, mai per stare più in alto.
+6. Nella fase di avvio l'iscrizione è gratuita (D2 a). Se un giorno ci sarà un prezzo, si pagherà per esserci, mai per stare più in alto.
 
 ### 6.4 Criteri di accettazione
 
@@ -307,7 +307,7 @@ Area Professionisti ed enti:
 - [ ] PR3. La verifica è manuale, con una checklist scritta (Albo, identità, accordo). Nessuno compare nel sito prima della verifica.
 - [ ] PR4. Testi di LUC-107 approvati da Elena: niente promesse cliniche (G1), niente promesse di "nuovi pazienti" o di numeri di contatti, niente tono pubblicitario verso le famiglie. Nessun segnaposto (`{prezzo_professionisti}`, `{email_enti}` ecc.) resta nei testi pubblicati.
 - [ ] PR5. Le regole di §6.3 sono pubblicate nella pagina "Per i professionisti" e accettate nella candidatura.
-- [ ] PR6. "Scuole ed enti" promette solo quello che esiste al lancio (D2).
+- [ ] PR6. "Scuole ed enti" promette solo quello che esiste al lancio: app, strumenti e materiali per le famiglie. Niente incontri né progetti con Comuni e ASL (D2 d). Nessuna email e nessun tempo di risposta promesso finché manca D3 (d): il contatto passa dal modulo.
 - [ ] PR7. G4, G6, G7, G8 come il resto del sito.
 
 ---
@@ -376,7 +376,7 @@ Si lavora di seguito e in parallelo dove si può. Una riga parte quando sono chi
 
 | Passo | Cosa | Chi | Dipende da |
 |---|---|---|---|
-| **0** | Lista unica delle decisioni (§9) al Titolare, tramite Alessandro | Chiara, Alessandro | — |
+| **0** | ~~Lista unica delle decisioni (§9) al Titolare~~ **fatto**: D1, D2 e D3 (f) decise il 7 dicembre; restano D3 (a)-(e) e (g) | Chiara, Alessandro | — |
 | 0 | Validazione tecnica di abbinamento QR e cifratura (LUC-110) | Luca | — |
 | 0 | Community dell'app genitori: revisione (LUC-112) e validazioni (LUC-113, LUC-114) | Chiara, Elena, Paolo | — |
 | 0 | Lu nuova: scheda, SVG, espressioni, luce e animazioni (LUC-105), ok di Elena | Sofia, Elena | — |
@@ -384,31 +384,49 @@ Si lavora di seguito e in parallelo dove si può. Una riga parte quando sono chi
 | 0 | Frasi "a cosa serve" per ogni gioco e strumento (TU1) e testi a faccine dei bambini (G2) | Paolo | — |
 | 0 | Piano QA esteso: app genitori, abbinamento, community, area Professionisti | Davide | — |
 | **1** | **App del bambino:** area "Per i grandi", QR, riepilogo cifrato dietro interruttore, feedback a faccine (§7.4) | Matteo | LUC-110 |
-| 1 | **Backend in locale:** passaggio cifrato del riepilogo, presenza e discussioni dal vivo, Ritrovo, feedback, guide e notizie, candidature, notifiche (email e push) | Luca | LUC-110, LUC-112 |
+| 1 | **Backend in locale:** passaggio cifrato del riepilogo e abbinamento (stima di Luca: circa 17 giornate); poi presenza e discussioni dal vivo, Ritrovo, feedback, guide e notizie, candidature, notifiche email e push (stima della community in LUC-116: circa 48 giornate, 58 con margine, dopo lo scheletro dell'app genitori) | Luca (+ aiuto di LUC-116 sul carico, lo segue Alessandro) | LUC-110, LUC-112 |
 | 1 | **App genitori PWA:** schermate di §7.2, a partire da "Il mio bambino" | Matteo | LUC-110; per le parti community LUC-112 |
 | 1 | **Sito in due aree** (§6): struttura e viste nuove | Luca | — (i testi arrivano dopo) |
 | 2 | Testi definitivi nei file `testi/` (G8), guide e notizie in `dati/` | Luca, Matteo, Giorgio | passo 0 dei testi |
 | 2 | Lu nuova nel sito e nell'app (LUC-106) | Luca, Matteo | LUC-105 |
 | 2 | Pre-QA di ogni pezzo appena è pronto | Davide | ogni riga del passo 1 |
-| **3** | Deploy di prova in UE, email vera e push | Luca | D1 (fornitore); per le push il parere del legale (D3 c) |
+| **3** | Deploy di prova in UE, email vera e push | Luca | D1 decisa (Scaleway e Brevo), ma **gli account li crea il Titolare**: si parte solo quando passa gli accessi; per le push il parere del legale (D3 c) |
 | 3 | Le 3 guide del Team (obiettivo 6 contenuti) e le notizie di partenza scritte e riviste (BL6, NL5) | Giorgio, Elena, Paolo, psicologo reale | D3 (a) |
 | **4** | Prova chiusa di 2 settimane (P11): Piazza, app genitori con abbinamento vero, Ritrovo, esercitazione P0 | Sara, moderatori | passo 3; D3 (persone reali e legale); canali e testo degli inviti approvati dal Titolare |
 | **5** | QA finale (LUC-16) e verifiche di Elena e Paolo sui testi nuovi | Davide, Elena, Paolo | passo 4 |
 | 5 | Go/no-go: Alessandro propone, il Titolare decide; funzioni con interruttore spento scritte con il motivo | Alessandro, Titolare | QA finale |
 | **6** | **Lancio unico**, dopo l'ok del Titolare | tutti | go/no-go |
 
-**Cosa ferma il lancio se manca** (non sono date, sono condizioni): fornitore UE (D1), persone reali e revisione legale (D3), prova chiusa conclusa (P11), QA finale positivo.
+**Cosa ferma il lancio se manca** (non sono date, sono condizioni): accessi a Scaleway e Brevo dal Titolare (D1), persone reali e revisione legale (D3 a-c, e, g), prova chiusa conclusa (P11), QA finale positivo.
 
 ---
 
 ## 9. Decisioni per il Titolare — una sola lista
 
-Tre punti. Basta rispondere, per esempio, "D1 sì, D2 come consigliato, D3 ecco i nomi". Per ogni punto c'è la nostra raccomandazione. Le scelte che toccano dati, soldi, persone o pubblicazione **non** hanno un default: senza risposta, quella parte resta ferma.
+> **Stato: risposte del Titolare del 7 dicembre 2026, sera (commento su LUC-104): «come consigliato».** D1 e D2 sono chiuse, come anche D3 (f). Restano aperti solo i punti di D3 sulle persone: (a)-(e) e (g).
 
 **Già decise il 7 dicembre e quindi fuori dalla lista:** abbinamento con QR e G5 (§0.1), pacchetto completo al lancio, nessuna data, notizie locali al lancio. **Decise dal team** dentro le regole fisse: "online ora" solo come numero, feedback dei bambini che resta sul dispositivo (§0.1.3). **Al legale, non al Titolare:** art. 9 e DPIA per il riepilogo, notifiche push che passano da servizi fuori UE.
 
-| # | Decisione | Raccomandazione | Se non rispondi |
+### 9.1 Decise
+
+| # | Decisione del Titolare | Cosa cambia |
+|---|---|---|
+| D1 | **Sì.** Scaleway (Parigi) per il server, Brevo (Francia) per le email. | Gli account li crea **il Titolare**. Nessun agente crea account, inserisce dati di pagamento o fa deploy finché il Titolare non passa gli accessi. Fino ad allora il backend si sviluppa e si prova solo in locale (§8, passo 3). |
+| D2 (a) | **Gratis nella fase di avvio.** Il prezzo si decide quando ci sono almeno 50 professionisti iscritti. | I testi dicono "iscrizione gratuita in questa fase", senza cifre. Il segnaposto `{prezzo_professionisti}` sparisce. Quando si arriva a 50 iscritti, la PM riporta la domanda al Titolare. |
+| D2 (b) | **Sì.** Nessuno paga per stare più in alto. Gli articoli non si pagano mai e non hanno link promozionali. | Resta come regola fissa in §6.3 e in BL. La frase "Nessuno paga per stare più in alto" resta nei testi. |
+| D2 (c) | **Solo professioni con Albo verificabile:** psicologi e psicoterapeuti, logopedisti, TNPEE, neuropsichiatri infantili. | Il menu "Professione" del modulo ha solo queste voci. Tutor DSA e pedagogisti sono esclusi in v1. |
+| D2 (d) | **Scuole ed enti gratis e senza convenzione.** Incontri e progetti con Comuni e ASL **tolti per ora** dai testi. | `{condizioni_enti}` diventa "gratis, senza convenzione". PR6: la pagina promette solo app, strumenti e materiali per le famiglie. |
+| D3 (f) | **Ok subito** al commit locale e al push **solo sul ramo `build/luc-13-app`**. | Niente push su `main` e niente pubblicazione del sito. Vale per LUC-13 e LUC-97. |
+
+### 9.2 Ancora aperte (D3, persone e documenti: nessun nome per ora)
+
+Valgono i default sotto. **Senza (a), (b) o (c) non c'è prova chiusa né lancio.** Nei testi non compaiono email né tempi di risposta promessi: il contatto passa dal modulo.
+
+| # | Cosa serve | Perché | Default finché manca |
 |---|---|---|---|
-| D1 | **Fornitore del server in UE** per Piazza, app genitori, passaggio cifrato del riepilogo e email: Scaleway (Parigi) per il server, Brevo (Francia) per le email | Sì (è la stessa domanda di LUC-97) | Niente deploy di prova: la prova chiusa non parte |
-| D2 | **Professionisti ed enti.** (a) **Prezzo** per i professionisti: **A** gratis nella fase di avvio, prezzo da decidere quando ci sono almeno 50 professionisti iscritti; **B** quota annuale uguale per tutti da subito (indica la cifra). (b) **Regole:** nessuno paga per stare più in alto; gli articoli non si pagano mai e non hanno link promozionali. (c) **Chi è ammesso:** solo chi ha un Albo da verificare (psicologi e psicoterapeuti, logopedisti, TNPEE, neuropsichiatri infantili), oppure anche tutor DSA e pedagogisti. (d) **Scuole ed enti:** gratis e senza convenzione; incontri e progetti con Comuni e ASL si scrivono solo se qualcuno li farà davvero | (a) A; (b) sì; (c) solo con Albo; (d) sì, e per ora togliamo incontri e progetti dai testi | La pagina dice "iscrizione gratuita in questa fase", senza prezzi; solo professioni con Albo; niente incontri e progetti nei testi |
-| D3 | **Persone e documenti** (in parte già chiesti, ancora senza risposta): (a) **psicologo** iscritto all'Albo con esperienza DSA, più un sostituto, con email (LUC-11): è anche chi firma "Rivisto da" su ogni guida, senza di lui non esce nessuna guida (R-4, R-15); (b) **5 moderatori formati + 1 riserva**, con il responsabile: con 4 apre la Piazza ma il Ritrovo resta spento (R-8); (c) **titolare del trattamento e un legale** per informativa unica, DPIA estesa al riepilogo, parere sulle push, DPA con il fornitore, accordo tipo con i professionisti (R-9); (d) **email e tempi di risposta** per professionisti ed enti; (e) una persona per la prova con **VoiceOver/TalkBack** e le chiamate 19696/112 (LUC-22); (f) **ok al commit locale** e al push sul solo ramo `build/luc-13-app` (LUC-97, LUC-13); (g) ok a canali e testo degli inviti alla prova chiusa, quando Sara li prepara | Tutte prima della prova chiusa; (f) subito | Senza (a), (b) o (c) non c'è prova chiusa né lancio |
+| D3 (a) | **Psicologo** iscritto all'Albo con esperienza DSA, più un sostituto, con email (LUC-11) | Firma "Rivisto da" su ogni guida: senza di lui non esce nessuna guida (R-4, R-15) | Le guide restano in bozza; nessuna prova chiusa né lancio |
+| D3 (b) | **5 moderatori formati + 1 riserva**, con il responsabile | Con 4 apre la Piazza, ma il Ritrovo resta spento (R-8) | Nessuna prova chiusa né lancio |
+| D3 (c) | **Titolare del trattamento e un legale** | Informativa unica, DPIA estesa al riepilogo, parere sulle push, DPA con Scaleway e Brevo, accordo tipo con i professionisti (R-9) | Push spente; nessuna prova chiusa né lancio |
+| D3 (d) | **Email e tempi di risposta** per professionisti ed enti | Per i contatti nei testi di `professionisti.html` | Nei testi niente email e niente tempi: si usa solo il modulo |
+| D3 (e) | Una persona per la prova con **VoiceOver/TalkBack** e le chiamate 19696/112 (LUC-22) | Criterio del QA finale (G4) | Il QA finale non si chiude |
+| D3 (g) | Ok a canali e testo degli **inviti alla prova chiusa**, quando Sara li prepara | Primo contatto con persone esterne | Nessun invito, nessuna prova chiusa |
