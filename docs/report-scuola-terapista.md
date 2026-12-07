@@ -117,7 +117,9 @@ Per insegnanti e team del PDP. Linguaggio semplice, niente tabelle per settimana
 
 **Niente minuti per gli strumenti nella versione scuola**: per il PDP conta **se** e **quanto spesso** il bambino li usa, non per quanti minuti. Un numero di minuti in mano alla scuola si legge facilmente come "poco" o "tanto".
 
-### 4.2 Versione specialista (1-2 pagine)
+### 4.2 Versione specialista (1-2 pagine; 3 con 8 settimane)
+
+Con 8 settimane le tabelle dei minuti sono due (4 settimane ciascuna) e il foglio arriva a 3 pagine, mai di più. Si accetta così: per stare in 2 pagine bisognerebbe togliere contenuti o rimpicciolire il testo, e non si fa (LUC-170).
 
 Per logopedista, neuropsichiatra infantile, neuropsicomotricista, psicologo che segue il bambino. Più dettagli su tempi e attività, sempre senza giudizi.
 

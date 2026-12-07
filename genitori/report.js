@@ -274,9 +274,14 @@ function pdf(m,{PDFDocument,font,t}){
     /* tabella vera: TH di colonna nella prima riga, TH di riga nella colonna "Attività", righe mai spezzate */
     /* misure della tabella: prima colonna larga per il nome, "In tutto" solo nell'ultima */
     function misuraTabella(b){
-      const nc=b.testa.length,larga=b.ultima?96:0,prima=160,sett=nc-1-(b.ultima?1:0);
-      const w=[prima,...Array(sett).fill((W-prima-larga)/sett),...(b.ultima?[larga]:[])];
       const o={size:10.5,lineGap:1.5,characterSpacing:.1},pad=4;
+      const largo=(xs,bold)=>{doc.font(bold?'LB':'L').fontSize(o.size);return Math.ceil(Math.max(...xs.map(x=>doc.widthOfString(x,o))))+2*pad+1};
+      /* prima colonna larga quanto il nome più lungo, così ogni attività sta su una riga (massimo 200 pt);
+         "In tutto" larga quanto serve; le settimane si dividono il resto */
+      const nc=b.testa.length,sett=nc-1-(b.ultima?1:0);
+      const prima=Math.min(200,Math.max(140,largo(b.righe.map(r=>r.th),true)));
+      const larga=b.ultima?Math.max(largo(b.righe.map(r=>r.celle[r.celle.length-1].x)),largo([b.testa[nc-1]],true)):0;
+      const w=[prima,...Array(sett).fill((W-prima-larga)/sett),...(b.ultima?[larga]:[])];
       const alt=(cells,bold)=>Math.max(...cells.map((x,i)=>{doc.font(bold&&i===0||bold==='tutte'?'LB':'L').fontSize(o.size);return doc.heightOfString(x,{width:w[i]-2*pad,...o})}))+2*pad;
       const hTesta=alt(b.testa,'tutte'),hRighe=b.righe.map(r=>alt([r.th,...r.celle.map(c=>c.x)],true));
       return {w,o,pad,hTesta,hRighe,tutta:hTesta+hRighe.reduce((a,x)=>a+x,0)};

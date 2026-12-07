@@ -126,7 +126,7 @@ for(const [nome,m] of [['scuola-8-settimane',scuola8],['specialista-4-settimane'
       assert.ok(s.includes(k),'manca '+k);
     if(m.versione==='terapista')for(const k of ['/Table','/TR','/TH','/TD','/Scope /Column','/Scope /Row','/ActualText'])assert.ok(s.includes(k),'manca '+k);
     assert.ok(/\/Title \d+ 0 R/.test(s)&&/<dc:title>[\s\S]*Lucciola: /.test(s),'titolo nei metadati (Info e XMP)');
-    /* scuola e specialista a 4 settimane in 1-2 pagine; a 8 settimane lo specialista ha due tabelle e arriva a 3 (da decidere con Sofia e Paolo) */
+    /* scuola e specialista a 4 settimane in 1-2 pagine; a 8 settimane lo specialista ha due tabelle e arriva a 3, mai di più (LUC-170) */
     const max=m.versione==='terapista'&&nome.endsWith('8-settimane')?3:2;
     assert.ok(pagine>=1&&pagine<=max,'pagine: '+pagine);
     assert.equal(/CreationDate \(D:\d{8}(?!120000)/.test(s),false,'nei metadati solo il giorno, nessun orario');
