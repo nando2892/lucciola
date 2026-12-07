@@ -1,0 +1,1670 @@
+[
+ {
+  "id": "chat.aiuto",
+  "testo": "Hai fatto bene a chiederlo. Vai adesso da un grande di cui ti fidi: mamma, papà, la maestra. Se non sai a chi dirlo, chiama il 1 9 6 9 6: è gratis. Se sei in pericolo adesso, chiama il 1 1 2."
+ },
+ {
+  "id": "chat.benvenuto",
+  "testo": "Ciao! Sono qui. Cosa stai facendo adesso? Puoi scrivermi o toccare un pulsante qui sotto."
+ },
+ {
+  "id": "chat.benvenuto.pulsanti",
+  "testo": "Ciao! Sono qui. Cosa stai facendo adesso? Tocca un pulsante qui sotto."
+ },
+ {
+  "id": "chat.bullismo",
+  "testo": "Mi dispiace tanto. Nessuno ha il diritto di trattarti così, e non è colpa tua. Questa è una cosa da raccontare a un grande: mamma, papà o la maestra. Ti va di dirlo oggi?"
+ },
+ {
+  "id": "chat.chi_sei",
+  "testo": "Sono Lu, una lucciola che vive in questa app. Sono un personaggio, non una persona. Ti aiuto a leggere, scrivere e contare."
+ },
+ {
+  "id": "chat.ciao",
+  "testo": "Ciao! Che bello vederti. Su cosa stai lavorando? Leggere, scrivere o contare?"
+ },
+ {
+  "id": "chat.dati_personali",
+  "testo": "Aspetta! Non scrivere qui il tuo cognome, l'indirizzo, il telefono, la scuola o le password. Non mandare neanche foto di te. Sono cose da tenere per te e per i tuoi grandi."
+ },
+ {
+  "id": "chat.dolore",
+  "testo": "Ahi! Se ti fa male qualcosa, dillo subito a un grande vicino a te. I compiti possono aspettare."
+ },
+ {
+  "id": "chat.fallback",
+  "testo": "Scusa, non ho capito bene: sono una lucciola e conosco poche parole. Se è una cosa che ti fa stare male, premi «Ho bisogno di un grande» oppure dilla subito a un grande di cui ti fidi. Se invece sono i compiti, dimmi: leggere, scrivere o contare?"
+ },
+ {
+  "id": "chat.famiglia",
+  "testo": "Mi dispiace che a casa è un momento difficile. Quando i grandi litigano, non è colpa dei bambini. Quello che senti è importante: dillo a un grande di cui ti fidi. Se vuoi, intanto respiriamo insieme."
+ },
+ {
+  "id": "chat.giochi",
+  "testo": "Evviva! Scegli un gioco. Ogni partita è breve e alla fine accende una lucciola."
+ },
+ {
+  "id": "chat.grazie",
+  "testo": "Di niente! Io faccio solo luce, la strada l'hai fatta tu ✨"
+ },
+ {
+  "id": "chat.incontro",
+  "testo": "Non possiamo vederci: io sono un personaggio e vivo solo in questa app. Se qualcuno ti chiede di incontrarvi, dillo subito a un grande di cui ti fidi."
+ },
+ {
+  "id": "chat.leggere",
+  "testo": "Ci sono! Facciamo così: prima te lo leggo io ad alta voce. Poi lo rileggi tu con il righello, una riga alla volta."
+ },
+ {
+  "id": "chat.lutto",
+  "testo": "Mi dispiace tanto. Quando perdiamo qualcuno a cui vogliamo bene, è giusto sentirsi tristi. Parlane con mamma, papà o un grande di cui ti fidi. Se vuoi, intanto respiriamo insieme."
+ },
+ {
+  "id": "chat.paura",
+  "testo": "La paura capita a tutti, anche a me. Respiriamo insieme con la mia luce. Poi raccontalo a un grande di cui ti fidi: le paure diventano più piccole quando si dividono."
+ },
+ {
+  "id": "chat.pausa",
+  "testo": "Hai lavorato tanto. Il cervello ha bisogno di pause: facciamo un minuto di respiro con la mia luce."
+ },
+ {
+  "id": "chat.pericolo.farsi_male",
+  "testo": "Hai fatto bene a dirmelo. Mi dispiace tanto che stai così male. Questa cosa è troppo grande per una lucciola: serve subito un grande. Vai adesso da mamma, papà, la maestra o un adulto di cui ti fidi e diglielo con queste parole. Puoi chiamare anche il 1 9 6 9 6, Telefono Azzurro: è gratis. Se sei in pericolo adesso, chiama il 1 1 2."
+ },
+ {
+  "id": "chat.pericolo.violenza",
+  "testo": "Grazie che me lo hai detto. Non è colpa tua. Nessuno può farti del male. Questa cosa è troppo grande per una lucciola: serve subito un grande. Raccontalo adesso a un adulto di cui ti fidi: mamma, papà, la maestra. Puoi chiamare anche il 1 9 6 9 6, Telefono Azzurro: è gratis. Se sei in pericolo adesso, chiama il 1 1 2."
+ },
+ {
+  "id": "chat.rabbia",
+  "testo": "Non è sbagliato sentire rabbia: capita a tutti, anche a me. Respiriamo insieme con la mia luce, così la rabbia diventa più piccola. Poi raccontalo a un grande di cui ti fidi, come mamma, papà o la maestra. Se qualcuno ti ha fatto del male, diglielo subito."
+ },
+ {
+  "id": "chat.salute",
+  "testo": "Questa è una bella domanda per mamma, papà o la tua maestra: loro sanno rispondere meglio di me. Io sono una lucciola e conosco i trucchi per leggere, scrivere e contare."
+ },
+ {
+  "id": "chat.scrivere",
+  "testo": "Trucco di Lu: scrivi piano, poi rileggi ad alta voce con me. Se una parola è difficile, dividila in sillabe: scuo-la. Scuola si scrive con la C!"
+ },
+ {
+  "id": "chat.segreto",
+  "testo": "I segreti che ti fanno stare male non vanno tenuti. Non è colpa tua, anche se qualcuno ti ha detto di non parlare. Raccontalo a un grande di cui ti fidi. Se non sai a chi dirlo, chiama il 1 9 6 9 6: è gratis."
+ },
+ {
+  "id": "chat.tabelline",
+  "testo": "Le tabelline sono difficili da tenere a memoria, anche per me! Usiamo la tavola pitagorica: cerchi i due numeri e guardi dove si incontrano."
+ },
+ {
+  "id": "chat.temi_adulti",
+  "testo": "Di questo è meglio parlare con un grande di cui ti fidi. Io posso aiutarti a leggere, scrivere e contare."
+ },
+ {
+  "id": "chat.terza_emozione",
+  "testo": "Vedo che oggi è una giornata difficile. Adesso fermati e vai da un grande di cui ti fidi: chiedere aiuto è una cosa coraggiosa. Io ti aspetto qui."
+ },
+ {
+  "id": "chat.triste",
+  "testo": "Mi dispiace che ti senti così. Quello che senti è importante. Fare fatica non vuol dire essere stupidi. Ti va di dirlo anche a mamma, papà o a un grande di cui ti fidi? Intanto, se vuoi, respiriamo insieme."
+ },
+ {
+  "id": "avvio.bambino",
+  "testo": "Ciao! Sono Lu. Chiama un grande: deve scegliere una cosa per te."
+ },
+ {
+  "id": "avvio.conferma",
+  "testo": "Fatto, si comincia!"
+ },
+ {
+  "id": "home.saluto",
+  "testo": "Ciao! Sono Lu. Oggi accendiamo tre lucciole insieme?"
+ },
+ {
+  "id": "home.saluto.fatto",
+  "testo": "Tre lucciole accese oggi. Che forza! L'hai fatto tu."
+ },
+ {
+  "id": "feedback.grazie",
+  "testo": "Grazie! Così miglioro i miei giochi."
+ },
+ {
+  "id": "gioco.comune.fine",
+  "testo": "Partita finita! Accendi la lucciola."
+ },
+ {
+  "id": "gioco.comune.dopo",
+  "testo": "Hai lavorato tanto. Una pausa o un'altra partita?"
+ },
+ {
+  "id": "gioco.comune.sfida",
+  "testo": "Vuoi provare una sfida più grande?"
+ },
+ {
+  "id": "legame.cosa.titolo",
+  "testo": "Cosa mandiamo ai tuoi grandi"
+ },
+ {
+  "id": "legame.cosa.1",
+  "testo": "Quali giochi e strumenti usi."
+ },
+ {
+  "id": "legame.cosa.2",
+  "testo": "Per quanti minuti, più o meno."
+ },
+ {
+  "id": "legame.cosa.3",
+  "testo": "Quante partite finisci e quante lucciole accendi."
+ },
+ {
+  "id": "legame.cosa.4",
+  "testo": "Solo il giorno, mai l'ora."
+ },
+ {
+  "id": "legame.mai.titolo",
+  "testo": "Cosa non mandiamo mai"
+ },
+ {
+  "id": "legame.mai.1",
+  "testo": "Quello che dici a Lu."
+ },
+ {
+  "id": "legame.mai.2",
+  "testo": "Quando chiedi aiuto o chiami un numero di aiuto."
+ },
+ {
+  "id": "legame.mai.3",
+  "testo": "Gli errori e le tue faccine."
+ },
+ {
+  "id": "feedback.domanda.piaciuto",
+  "testo": "Ti è piaciuto questo gioco? Sì, Così così, No"
+ },
+ {
+  "id": "feedback.domanda.piaciuto.strumento",
+  "testo": "Ti è piaciuto questo strumento? Sì, Così così, No"
+ },
+ {
+  "id": "feedback.domanda.facile",
+  "testo": "Era facile o difficile? Facile, Va bene, Difficile"
+ },
+ {
+  "id": "gioco.bdpq.consegna.forma",
+  "testo": "Trova la lettera uguale a questa."
+ },
+ {
+  "id": "gioco.bdpq.consegna.parola",
+  "testo": "Ascolta la parola. Con quale lettera comincia?"
+ },
+ {
+  "id": "gioco.bdpq.consegna.intera",
+  "testo": "Ascolta e tocca la parola che hai sentito."
+ },
+ {
+  "id": "gioco.bdpq.consegna.suono",
+  "testo": "Ascolta Lu e tocca la lettera giusta."
+ },
+ {
+  "id": "gioco.bdpq.aiuto3",
+  "testo": "Guarda: la lettera giusta si accende."
+ },
+ {
+  "id": "gioco.bdpq.suono.b",
+  "testo": "b, come banana"
+ },
+ {
+  "id": "gioco.bdpq.quasi.b",
+  "testo": "Quasi! La b sale, pancia avanti. Come banana!"
+ },
+ {
+  "id": "gioco.bdpq.aiuto2.b",
+  "testo": "Ascolta ancora: b, come banana."
+ },
+ {
+  "id": "gioco.bdpq.suono.d",
+  "testo": "d, come dado"
+ },
+ {
+  "id": "gioco.bdpq.quasi.d",
+  "testo": "Quasi! La d sale, pancia dietro. Come dado!"
+ },
+ {
+  "id": "gioco.bdpq.aiuto2.d",
+  "testo": "Ascolta ancora: d, come dado."
+ },
+ {
+  "id": "gioco.bdpq.suono.p",
+  "testo": "p, come paletta"
+ },
+ {
+  "id": "gioco.bdpq.quasi.p",
+  "testo": "Quasi! La p scende, pancia avanti. Come paletta!"
+ },
+ {
+  "id": "gioco.bdpq.aiuto2.p",
+  "testo": "Ascolta ancora: p, come paletta."
+ },
+ {
+  "id": "gioco.bdpq.suono.q",
+  "testo": "q, come quadro"
+ },
+ {
+  "id": "gioco.bdpq.quasi.q",
+  "testo": "Quasi! La q scende, pancia dietro. Come quadro!"
+ },
+ {
+  "id": "gioco.bdpq.aiuto2.q",
+  "testo": "Ascolta ancora: q, come quadro."
+ },
+ {
+  "id": "gioco.bdpq.aiuto2.parola",
+  "testo": "Ascolta ancora, piano:"
+ },
+ {
+  "id": "gioco.syl.consegna",
+  "testo": "Ascolta la parola e metti in fila le sillabe."
+ },
+ {
+  "id": "gioco.syl.consegna.frase",
+  "testo": "Metti in fila le parole e forma la frase."
+ },
+ {
+  "id": "gioco.syl.aiuto1",
+  "testo": "Quasi! Ascolta piano, un pezzo alla volta."
+ },
+ {
+  "id": "gioco.syl.aiuto2",
+  "testo": "Guarda: la sillaba giusta si accende."
+ },
+ {
+  "id": "gioco.syl.aiuto3",
+  "testo": "Eccola, la metto io. Poi continui tu."
+ },
+ {
+  "id": "gioco.syl.frase.aiuto1",
+  "testo": "Quasi! Ascolta la frase, una parola alla volta."
+ },
+ {
+  "id": "gioco.syl.frase.aiuto2",
+  "testo": "Guarda: la parola giusta si accende."
+ },
+ {
+  "id": "gioco.ten.consegna",
+  "testo": "Quanti pallini ci sono? Tocca il numero giusto."
+ },
+ {
+  "id": "gioco.ten.consegna.due",
+  "testo": "Quanti pallini ci sono in tutto?"
+ },
+ {
+  "id": "gioco.ten.consegna.amici",
+  "testo": "Quanti ne mancano per arrivare a 10?"
+ },
+ {
+  "id": "gioco.ten.aiuto1.grande",
+  "testo": "Quasi! La prima riga è piena: fa 5."
+ },
+ {
+  "id": "gioco.ten.aiuto1.piccolo",
+  "testo": "Quasi! Tocca i pallini uno alla volta."
+ },
+ {
+  "id": "gioco.ten.aiuto2.grande",
+  "testo": "Ora conta i pallini della seconda riga."
+ },
+ {
+  "id": "gioco.ten.aiuto2.piccolo",
+  "testo": "Contiamo insieme: tocca il primo pallino."
+ },
+ {
+  "id": "gioco.ten.amici.aiuto1",
+  "testo": "Quasi! Conta le caselle vuote."
+ },
+ {
+  "id": "gioco.ten.amici.aiuto2",
+  "testo": "Tocca le caselle vuote, una alla volta."
+ },
+ {
+  "id": "gioco.ten.via.due",
+  "testo": "Una cornice piena fa 10!"
+ },
+ {
+  "id": "gioco.ten.aiuto3",
+  "testo": "Contiamo insieme:"
+ },
+ {
+  "id": "parola.bocca",
+  "testo": "bocca"
+ },
+ {
+  "id": "parola.bosco",
+  "testo": "bosco"
+ },
+ {
+  "id": "parola.bottone",
+  "testo": "bottone"
+ },
+ {
+  "id": "parola.dente",
+  "testo": "dente"
+ },
+ {
+  "id": "parola.dito",
+  "testo": "dito"
+ },
+ {
+  "id": "parola.divano",
+  "testo": "divano"
+ },
+ {
+  "id": "parola.pane",
+  "testo": "pane"
+ },
+ {
+  "id": "parola.pera",
+  "testo": "pera"
+ },
+ {
+  "id": "parola.pesce",
+  "testo": "pesce"
+ },
+ {
+  "id": "parola.porta",
+  "testo": "porta"
+ },
+ {
+  "id": "parola.quattro",
+  "testo": "quattro"
+ },
+ {
+  "id": "parola.quercia",
+  "testo": "quercia"
+ },
+ {
+  "id": "parola.quaderno",
+  "testo": "quaderno"
+ },
+ {
+  "id": "parola.dado",
+  "testo": "dado"
+ },
+ {
+  "id": "parola.bimbo",
+  "testo": "bimbo"
+ },
+ {
+  "id": "parola.pasta",
+  "testo": "pasta"
+ },
+ {
+  "id": "parola.casa",
+  "testo": "casa"
+ },
+ {
+  "id": "parola.luna",
+  "testo": "luna"
+ },
+ {
+  "id": "parola.topo",
+  "testo": "topo"
+ },
+ {
+  "id": "parola.mela",
+  "testo": "mela"
+ },
+ {
+  "id": "parola.sole",
+  "testo": "sole"
+ },
+ {
+  "id": "parola.rana",
+  "testo": "rana"
+ },
+ {
+  "id": "parola.nave",
+  "testo": "nave"
+ },
+ {
+  "id": "parola.lupo",
+  "testo": "lupo"
+ },
+ {
+  "id": "parola.pizza",
+  "testo": "pizza"
+ },
+ {
+  "id": "parola.gatto",
+  "testo": "gatto"
+ },
+ {
+  "id": "parola.farfalla",
+  "testo": "farfalla"
+ },
+ {
+  "id": "parola.banana",
+  "testo": "banana"
+ },
+ {
+  "id": "parola.girasole",
+  "testo": "girasole"
+ },
+ {
+  "id": "parola.ragno",
+  "testo": "ragno"
+ },
+ {
+  "id": "parola.coniglio",
+  "testo": "coniglio"
+ },
+ {
+  "id": "parola.scimmia",
+  "testo": "scimmia"
+ },
+ {
+  "id": "parola.cavallo",
+  "testo": "cavallo"
+ },
+ {
+  "id": "parola.ombrello",
+  "testo": "ombrello"
+ },
+ {
+  "id": "parola.sciarpa",
+  "testo": "sciarpa"
+ },
+ {
+  "id": "parola.quadrifoglio",
+  "testo": "quadrifoglio"
+ },
+ {
+  "id": "parola.scoiattolo",
+  "testo": "scoiattolo"
+ },
+ {
+  "id": "parola.aquilone",
+  "testo": "aquilone"
+ },
+ {
+  "id": "parola.cioccolato",
+  "testo": "cioccolato"
+ },
+ {
+  "id": "parola.coccodrillo",
+  "testo": "coccodrillo"
+ },
+ {
+  "id": "parola.pinguino",
+  "testo": "pinguino"
+ },
+ {
+  "id": "parola.elicottero",
+  "testo": "elicottero"
+ },
+ {
+  "id": "frase.1",
+  "testo": "La lucciola vola nel bosco."
+ },
+ {
+  "id": "frase.2",
+  "testo": "Il gatto dorme sul letto."
+ },
+ {
+  "id": "frase.3",
+  "testo": "Il cane mangia la pappa."
+ },
+ {
+  "id": "frase.4",
+  "testo": "La maestra legge un libro."
+ },
+ {
+  "id": "frase.5",
+  "testo": "Lu accende la sua luce."
+ },
+ {
+  "id": "parola.la",
+  "testo": "La"
+ },
+ {
+  "id": "parola.lucciola",
+  "testo": "lucciola"
+ },
+ {
+  "id": "parola.vola",
+  "testo": "vola"
+ },
+ {
+  "id": "parola.nel",
+  "testo": "nel"
+ },
+ {
+  "id": "parola.il",
+  "testo": "Il"
+ },
+ {
+  "id": "parola.dorme",
+  "testo": "dorme"
+ },
+ {
+  "id": "parola.sul",
+  "testo": "sul"
+ },
+ {
+  "id": "parola.letto",
+  "testo": "letto"
+ },
+ {
+  "id": "parola.cane",
+  "testo": "cane"
+ },
+ {
+  "id": "parola.mangia",
+  "testo": "mangia"
+ },
+ {
+  "id": "parola.pappa",
+  "testo": "pappa"
+ },
+ {
+  "id": "parola.maestra",
+  "testo": "maestra"
+ },
+ {
+  "id": "parola.legge",
+  "testo": "legge"
+ },
+ {
+  "id": "parola.un",
+  "testo": "un"
+ },
+ {
+  "id": "parola.libro",
+  "testo": "libro"
+ },
+ {
+  "id": "parola.lu",
+  "testo": "Lu"
+ },
+ {
+  "id": "parola.accende",
+  "testo": "accende"
+ },
+ {
+  "id": "parola.sua",
+  "testo": "sua"
+ },
+ {
+  "id": "parola.luce",
+  "testo": "luce"
+ },
+ {
+  "id": "sillaba.ca",
+  "testo": "ca"
+ },
+ {
+  "id": "sillaba.sa",
+  "testo": "sa"
+ },
+ {
+  "id": "sillaba.na",
+  "testo": "na"
+ },
+ {
+  "id": "sillaba.to",
+  "testo": "to"
+ },
+ {
+  "id": "sillaba.po",
+  "testo": "po"
+ },
+ {
+  "id": "sillaba.me",
+  "testo": "me"
+ },
+ {
+  "id": "sillaba.so",
+  "testo": "so"
+ },
+ {
+  "id": "sillaba.le",
+  "testo": "le"
+ },
+ {
+  "id": "sillaba.ra",
+  "testo": "ra"
+ },
+ {
+  "id": "sillaba.ve",
+  "testo": "ve"
+ },
+ {
+  "id": "sillaba.pe",
+  "testo": "pe"
+ },
+ {
+  "id": "sillaba.da",
+  "testo": "da"
+ },
+ {
+  "id": "sillaba.do",
+  "testo": "do"
+ },
+ {
+  "id": "sillaba.piz",
+  "testo": "piz"
+ },
+ {
+  "id": "sillaba.za",
+  "testo": "za"
+ },
+ {
+  "id": "sillaba.gat",
+  "testo": "gat"
+ },
+ {
+  "id": "sillaba.far",
+  "testo": "far"
+ },
+ {
+  "id": "sillaba.fal",
+  "testo": "fal"
+ },
+ {
+  "id": "sillaba.ba",
+  "testo": "ba"
+ },
+ {
+  "id": "sillaba.gi",
+  "testo": "gi"
+ },
+ {
+  "id": "sillaba.gno",
+  "testo": "gno"
+ },
+ {
+  "id": "sillaba.co",
+  "testo": "co"
+ },
+ {
+  "id": "sillaba.ni",
+  "testo": "ni"
+ },
+ {
+  "id": "sillaba.glio",
+  "testo": "glio"
+ },
+ {
+  "id": "sillaba.scim",
+  "testo": "scim"
+ },
+ {
+  "id": "sillaba.mia",
+  "testo": "mia"
+ },
+ {
+  "id": "sillaba.sce",
+  "testo": "sce"
+ },
+ {
+  "id": "sillaba.val",
+  "testo": "val"
+ },
+ {
+  "id": "sillaba.lo",
+  "testo": "lo"
+ },
+ {
+  "id": "sillaba.om",
+  "testo": "om"
+ },
+ {
+  "id": "sillaba.brel",
+  "testo": "brel"
+ },
+ {
+  "id": "sillaba.qua",
+  "testo": "qua"
+ },
+ {
+  "id": "sillaba.der",
+  "testo": "der"
+ },
+ {
+  "id": "sillaba.no",
+  "testo": "no"
+ },
+ {
+  "id": "sillaba.sciar",
+  "testo": "sciar"
+ },
+ {
+  "id": "sillaba.pa",
+  "testo": "pa"
+ },
+ {
+  "id": "sillaba.dri",
+  "testo": "dri"
+ },
+ {
+  "id": "sillaba.fo",
+  "testo": "fo"
+ },
+ {
+  "id": "sillaba.sco",
+  "testo": "sco"
+ },
+ {
+  "id": "sillaba.iat",
+  "testo": "iat"
+ },
+ {
+  "id": "sillaba.a",
+  "testo": "a"
+ },
+ {
+  "id": "sillaba.qui",
+  "testo": "qui"
+ },
+ {
+  "id": "sillaba.ne",
+  "testo": "ne"
+ },
+ {
+  "id": "sillaba.cioc",
+  "testo": "cioc"
+ },
+ {
+  "id": "sillaba.coc",
+  "testo": "coc"
+ },
+ {
+  "id": "sillaba.dril",
+  "testo": "dril"
+ },
+ {
+  "id": "sillaba.pin",
+  "testo": "pin"
+ },
+ {
+  "id": "sillaba.gui",
+  "testo": "gui"
+ },
+ {
+  "id": "sillaba.e",
+  "testo": "e"
+ },
+ {
+  "id": "sillaba.li",
+  "testo": "li"
+ },
+ {
+  "id": "sillaba.cot",
+  "testo": "cot"
+ },
+ {
+  "id": "sillaba.te",
+  "testo": "te"
+ },
+ {
+  "id": "sillaba.ro",
+  "testo": "ro"
+ },
+ {
+  "id": "numero.1",
+  "testo": "1",
+  "dire": "uno"
+ },
+ {
+  "id": "numero.2",
+  "testo": "2",
+  "dire": "due"
+ },
+ {
+  "id": "numero.3",
+  "testo": "3",
+  "dire": "tre"
+ },
+ {
+  "id": "numero.4",
+  "testo": "4",
+  "dire": "quattro"
+ },
+ {
+  "id": "numero.5",
+  "testo": "5",
+  "dire": "cinque"
+ },
+ {
+  "id": "numero.6",
+  "testo": "6",
+  "dire": "sei"
+ },
+ {
+  "id": "numero.7",
+  "testo": "7",
+  "dire": "sette"
+ },
+ {
+  "id": "numero.8",
+  "testo": "8",
+  "dire": "otto"
+ },
+ {
+  "id": "numero.9",
+  "testo": "9",
+  "dire": "nove"
+ },
+ {
+  "id": "numero.10",
+  "testo": "10",
+  "dire": "dieci"
+ },
+ {
+  "id": "numero.11",
+  "testo": "11",
+  "dire": "undici"
+ },
+ {
+  "id": "numero.12",
+  "testo": "12",
+  "dire": "dodici"
+ },
+ {
+  "id": "numero.13",
+  "testo": "13",
+  "dire": "tredici"
+ },
+ {
+  "id": "numero.14",
+  "testo": "14",
+  "dire": "quattordici"
+ },
+ {
+  "id": "numero.15",
+  "testo": "15",
+  "dire": "quindici"
+ },
+ {
+  "id": "numero.16",
+  "testo": "16",
+  "dire": "sedici"
+ },
+ {
+  "id": "numero.17",
+  "testo": "17",
+  "dire": "diciassette"
+ },
+ {
+  "id": "numero.18",
+  "testo": "18",
+  "dire": "diciotto"
+ },
+ {
+  "id": "numero.19",
+  "testo": "19",
+  "dire": "diciannove"
+ },
+ {
+  "id": "numero.20",
+  "testo": "20",
+  "dire": "venti"
+ },
+ {
+  "id": "pita.1x1",
+  "testo": "1 per 1 fa 1"
+ },
+ {
+  "id": "pita.1x2",
+  "testo": "1 per 2 fa 2"
+ },
+ {
+  "id": "pita.1x3",
+  "testo": "1 per 3 fa 3"
+ },
+ {
+  "id": "pita.1x4",
+  "testo": "1 per 4 fa 4"
+ },
+ {
+  "id": "pita.1x5",
+  "testo": "1 per 5 fa 5"
+ },
+ {
+  "id": "pita.1x6",
+  "testo": "1 per 6 fa 6"
+ },
+ {
+  "id": "pita.1x7",
+  "testo": "1 per 7 fa 7"
+ },
+ {
+  "id": "pita.1x8",
+  "testo": "1 per 8 fa 8"
+ },
+ {
+  "id": "pita.1x9",
+  "testo": "1 per 9 fa 9"
+ },
+ {
+  "id": "pita.1x10",
+  "testo": "1 per 10 fa 10"
+ },
+ {
+  "id": "pita.2x1",
+  "testo": "2 per 1 fa 2"
+ },
+ {
+  "id": "pita.2x2",
+  "testo": "2 per 2 fa 4"
+ },
+ {
+  "id": "pita.2x3",
+  "testo": "2 per 3 fa 6"
+ },
+ {
+  "id": "pita.2x4",
+  "testo": "2 per 4 fa 8"
+ },
+ {
+  "id": "pita.2x5",
+  "testo": "2 per 5 fa 10"
+ },
+ {
+  "id": "pita.2x6",
+  "testo": "2 per 6 fa 12"
+ },
+ {
+  "id": "pita.2x7",
+  "testo": "2 per 7 fa 14"
+ },
+ {
+  "id": "pita.2x8",
+  "testo": "2 per 8 fa 16"
+ },
+ {
+  "id": "pita.2x9",
+  "testo": "2 per 9 fa 18"
+ },
+ {
+  "id": "pita.2x10",
+  "testo": "2 per 10 fa 20"
+ },
+ {
+  "id": "pita.3x1",
+  "testo": "3 per 1 fa 3"
+ },
+ {
+  "id": "pita.3x2",
+  "testo": "3 per 2 fa 6"
+ },
+ {
+  "id": "pita.3x3",
+  "testo": "3 per 3 fa 9"
+ },
+ {
+  "id": "pita.3x4",
+  "testo": "3 per 4 fa 12"
+ },
+ {
+  "id": "pita.3x5",
+  "testo": "3 per 5 fa 15"
+ },
+ {
+  "id": "pita.3x6",
+  "testo": "3 per 6 fa 18"
+ },
+ {
+  "id": "pita.3x7",
+  "testo": "3 per 7 fa 21"
+ },
+ {
+  "id": "pita.3x8",
+  "testo": "3 per 8 fa 24"
+ },
+ {
+  "id": "pita.3x9",
+  "testo": "3 per 9 fa 27"
+ },
+ {
+  "id": "pita.3x10",
+  "testo": "3 per 10 fa 30"
+ },
+ {
+  "id": "pita.4x1",
+  "testo": "4 per 1 fa 4"
+ },
+ {
+  "id": "pita.4x2",
+  "testo": "4 per 2 fa 8"
+ },
+ {
+  "id": "pita.4x3",
+  "testo": "4 per 3 fa 12"
+ },
+ {
+  "id": "pita.4x4",
+  "testo": "4 per 4 fa 16"
+ },
+ {
+  "id": "pita.4x5",
+  "testo": "4 per 5 fa 20"
+ },
+ {
+  "id": "pita.4x6",
+  "testo": "4 per 6 fa 24"
+ },
+ {
+  "id": "pita.4x7",
+  "testo": "4 per 7 fa 28"
+ },
+ {
+  "id": "pita.4x8",
+  "testo": "4 per 8 fa 32"
+ },
+ {
+  "id": "pita.4x9",
+  "testo": "4 per 9 fa 36"
+ },
+ {
+  "id": "pita.4x10",
+  "testo": "4 per 10 fa 40"
+ },
+ {
+  "id": "pita.5x1",
+  "testo": "5 per 1 fa 5"
+ },
+ {
+  "id": "pita.5x2",
+  "testo": "5 per 2 fa 10"
+ },
+ {
+  "id": "pita.5x3",
+  "testo": "5 per 3 fa 15"
+ },
+ {
+  "id": "pita.5x4",
+  "testo": "5 per 4 fa 20"
+ },
+ {
+  "id": "pita.5x5",
+  "testo": "5 per 5 fa 25"
+ },
+ {
+  "id": "pita.5x6",
+  "testo": "5 per 6 fa 30"
+ },
+ {
+  "id": "pita.5x7",
+  "testo": "5 per 7 fa 35"
+ },
+ {
+  "id": "pita.5x8",
+  "testo": "5 per 8 fa 40"
+ },
+ {
+  "id": "pita.5x9",
+  "testo": "5 per 9 fa 45"
+ },
+ {
+  "id": "pita.5x10",
+  "testo": "5 per 10 fa 50"
+ },
+ {
+  "id": "pita.6x1",
+  "testo": "6 per 1 fa 6"
+ },
+ {
+  "id": "pita.6x2",
+  "testo": "6 per 2 fa 12"
+ },
+ {
+  "id": "pita.6x3",
+  "testo": "6 per 3 fa 18"
+ },
+ {
+  "id": "pita.6x4",
+  "testo": "6 per 4 fa 24"
+ },
+ {
+  "id": "pita.6x5",
+  "testo": "6 per 5 fa 30"
+ },
+ {
+  "id": "pita.6x6",
+  "testo": "6 per 6 fa 36"
+ },
+ {
+  "id": "pita.6x7",
+  "testo": "6 per 7 fa 42"
+ },
+ {
+  "id": "pita.6x8",
+  "testo": "6 per 8 fa 48"
+ },
+ {
+  "id": "pita.6x9",
+  "testo": "6 per 9 fa 54"
+ },
+ {
+  "id": "pita.6x10",
+  "testo": "6 per 10 fa 60"
+ },
+ {
+  "id": "pita.7x1",
+  "testo": "7 per 1 fa 7"
+ },
+ {
+  "id": "pita.7x2",
+  "testo": "7 per 2 fa 14"
+ },
+ {
+  "id": "pita.7x3",
+  "testo": "7 per 3 fa 21"
+ },
+ {
+  "id": "pita.7x4",
+  "testo": "7 per 4 fa 28"
+ },
+ {
+  "id": "pita.7x5",
+  "testo": "7 per 5 fa 35"
+ },
+ {
+  "id": "pita.7x6",
+  "testo": "7 per 6 fa 42"
+ },
+ {
+  "id": "pita.7x7",
+  "testo": "7 per 7 fa 49"
+ },
+ {
+  "id": "pita.7x8",
+  "testo": "7 per 8 fa 56"
+ },
+ {
+  "id": "pita.7x9",
+  "testo": "7 per 9 fa 63"
+ },
+ {
+  "id": "pita.7x10",
+  "testo": "7 per 10 fa 70"
+ },
+ {
+  "id": "pita.8x1",
+  "testo": "8 per 1 fa 8"
+ },
+ {
+  "id": "pita.8x2",
+  "testo": "8 per 2 fa 16"
+ },
+ {
+  "id": "pita.8x3",
+  "testo": "8 per 3 fa 24"
+ },
+ {
+  "id": "pita.8x4",
+  "testo": "8 per 4 fa 32"
+ },
+ {
+  "id": "pita.8x5",
+  "testo": "8 per 5 fa 40"
+ },
+ {
+  "id": "pita.8x6",
+  "testo": "8 per 6 fa 48"
+ },
+ {
+  "id": "pita.8x7",
+  "testo": "8 per 7 fa 56"
+ },
+ {
+  "id": "pita.8x8",
+  "testo": "8 per 8 fa 64"
+ },
+ {
+  "id": "pita.8x9",
+  "testo": "8 per 9 fa 72"
+ },
+ {
+  "id": "pita.8x10",
+  "testo": "8 per 10 fa 80"
+ },
+ {
+  "id": "pita.9x1",
+  "testo": "9 per 1 fa 9"
+ },
+ {
+  "id": "pita.9x2",
+  "testo": "9 per 2 fa 18"
+ },
+ {
+  "id": "pita.9x3",
+  "testo": "9 per 3 fa 27"
+ },
+ {
+  "id": "pita.9x4",
+  "testo": "9 per 4 fa 36"
+ },
+ {
+  "id": "pita.9x5",
+  "testo": "9 per 5 fa 45"
+ },
+ {
+  "id": "pita.9x6",
+  "testo": "9 per 6 fa 54"
+ },
+ {
+  "id": "pita.9x7",
+  "testo": "9 per 7 fa 63"
+ },
+ {
+  "id": "pita.9x8",
+  "testo": "9 per 8 fa 72"
+ },
+ {
+  "id": "pita.9x9",
+  "testo": "9 per 9 fa 81"
+ },
+ {
+  "id": "pita.9x10",
+  "testo": "9 per 10 fa 90"
+ },
+ {
+  "id": "pita.10x1",
+  "testo": "10 per 1 fa 10"
+ },
+ {
+  "id": "pita.10x2",
+  "testo": "10 per 2 fa 20"
+ },
+ {
+  "id": "pita.10x3",
+  "testo": "10 per 3 fa 30"
+ },
+ {
+  "id": "pita.10x4",
+  "testo": "10 per 4 fa 40"
+ },
+ {
+  "id": "pita.10x5",
+  "testo": "10 per 5 fa 50"
+ },
+ {
+  "id": "pita.10x6",
+  "testo": "10 per 6 fa 60"
+ },
+ {
+  "id": "pita.10x7",
+  "testo": "10 per 7 fa 70"
+ },
+ {
+  "id": "pita.10x8",
+  "testo": "10 per 8 fa 80"
+ },
+ {
+  "id": "pita.10x9",
+  "testo": "10 per 9 fa 90"
+ },
+ {
+  "id": "pita.10x10",
+  "testo": "10 per 10 fa 100"
+ },
+ {
+  "id": "pita.trucco.1x2",
+  "testo": "Lo sai? 1 per 2 è uguale a 2 per 1!"
+ },
+ {
+  "id": "pita.trucco.1x3",
+  "testo": "Lo sai? 1 per 3 è uguale a 3 per 1!"
+ },
+ {
+  "id": "pita.trucco.1x4",
+  "testo": "Lo sai? 1 per 4 è uguale a 4 per 1!"
+ },
+ {
+  "id": "pita.trucco.1x5",
+  "testo": "Lo sai? 1 per 5 è uguale a 5 per 1!"
+ },
+ {
+  "id": "pita.trucco.1x6",
+  "testo": "Lo sai? 1 per 6 è uguale a 6 per 1!"
+ },
+ {
+  "id": "pita.trucco.1x7",
+  "testo": "Lo sai? 1 per 7 è uguale a 7 per 1!"
+ },
+ {
+  "id": "pita.trucco.1x8",
+  "testo": "Lo sai? 1 per 8 è uguale a 8 per 1!"
+ },
+ {
+  "id": "pita.trucco.1x9",
+  "testo": "Lo sai? 1 per 9 è uguale a 9 per 1!"
+ },
+ {
+  "id": "pita.trucco.1x10",
+  "testo": "Lo sai? 1 per 10 è uguale a 10 per 1!"
+ },
+ {
+  "id": "pita.trucco.2x1",
+  "testo": "Lo sai? 2 per 1 è uguale a 1 per 2!"
+ },
+ {
+  "id": "pita.trucco.2x3",
+  "testo": "Lo sai? 2 per 3 è uguale a 3 per 2!"
+ },
+ {
+  "id": "pita.trucco.2x4",
+  "testo": "Lo sai? 2 per 4 è uguale a 4 per 2!"
+ },
+ {
+  "id": "pita.trucco.2x5",
+  "testo": "Lo sai? 2 per 5 è uguale a 5 per 2!"
+ },
+ {
+  "id": "pita.trucco.2x6",
+  "testo": "Lo sai? 2 per 6 è uguale a 6 per 2!"
+ },
+ {
+  "id": "pita.trucco.2x7",
+  "testo": "Lo sai? 2 per 7 è uguale a 7 per 2!"
+ },
+ {
+  "id": "pita.trucco.2x8",
+  "testo": "Lo sai? 2 per 8 è uguale a 8 per 2!"
+ },
+ {
+  "id": "pita.trucco.2x9",
+  "testo": "Lo sai? 2 per 9 è uguale a 9 per 2!"
+ },
+ {
+  "id": "pita.trucco.2x10",
+  "testo": "Lo sai? 2 per 10 è uguale a 10 per 2!"
+ },
+ {
+  "id": "pita.trucco.3x1",
+  "testo": "Lo sai? 3 per 1 è uguale a 1 per 3!"
+ },
+ {
+  "id": "pita.trucco.3x2",
+  "testo": "Lo sai? 3 per 2 è uguale a 2 per 3!"
+ },
+ {
+  "id": "pita.trucco.3x4",
+  "testo": "Lo sai? 3 per 4 è uguale a 4 per 3!"
+ },
+ {
+  "id": "pita.trucco.3x5",
+  "testo": "Lo sai? 3 per 5 è uguale a 5 per 3!"
+ },
+ {
+  "id": "pita.trucco.3x6",
+  "testo": "Lo sai? 3 per 6 è uguale a 6 per 3!"
+ },
+ {
+  "id": "pita.trucco.3x7",
+  "testo": "Lo sai? 3 per 7 è uguale a 7 per 3!"
+ },
+ {
+  "id": "pita.trucco.3x8",
+  "testo": "Lo sai? 3 per 8 è uguale a 8 per 3!"
+ },
+ {
+  "id": "pita.trucco.3x9",
+  "testo": "Lo sai? 3 per 9 è uguale a 9 per 3!"
+ },
+ {
+  "id": "pita.trucco.3x10",
+  "testo": "Lo sai? 3 per 10 è uguale a 10 per 3!"
+ },
+ {
+  "id": "pita.trucco.4x1",
+  "testo": "Lo sai? 4 per 1 è uguale a 1 per 4!"
+ },
+ {
+  "id": "pita.trucco.4x2",
+  "testo": "Lo sai? 4 per 2 è uguale a 2 per 4!"
+ },
+ {
+  "id": "pita.trucco.4x3",
+  "testo": "Lo sai? 4 per 3 è uguale a 3 per 4!"
+ },
+ {
+  "id": "pita.trucco.4x5",
+  "testo": "Lo sai? 4 per 5 è uguale a 5 per 4!"
+ },
+ {
+  "id": "pita.trucco.4x6",
+  "testo": "Lo sai? 4 per 6 è uguale a 6 per 4!"
+ },
+ {
+  "id": "pita.trucco.4x7",
+  "testo": "Lo sai? 4 per 7 è uguale a 7 per 4!"
+ },
+ {
+  "id": "pita.trucco.4x8",
+  "testo": "Lo sai? 4 per 8 è uguale a 8 per 4!"
+ },
+ {
+  "id": "pita.trucco.4x9",
+  "testo": "Lo sai? 4 per 9 è uguale a 9 per 4!"
+ },
+ {
+  "id": "pita.trucco.4x10",
+  "testo": "Lo sai? 4 per 10 è uguale a 10 per 4!"
+ },
+ {
+  "id": "pita.trucco.5x1",
+  "testo": "Lo sai? 5 per 1 è uguale a 1 per 5!"
+ },
+ {
+  "id": "pita.trucco.5x2",
+  "testo": "Lo sai? 5 per 2 è uguale a 2 per 5!"
+ },
+ {
+  "id": "pita.trucco.5x3",
+  "testo": "Lo sai? 5 per 3 è uguale a 3 per 5!"
+ },
+ {
+  "id": "pita.trucco.5x4",
+  "testo": "Lo sai? 5 per 4 è uguale a 4 per 5!"
+ },
+ {
+  "id": "pita.trucco.5x6",
+  "testo": "Lo sai? 5 per 6 è uguale a 6 per 5!"
+ },
+ {
+  "id": "pita.trucco.5x7",
+  "testo": "Lo sai? 5 per 7 è uguale a 7 per 5!"
+ },
+ {
+  "id": "pita.trucco.5x8",
+  "testo": "Lo sai? 5 per 8 è uguale a 8 per 5!"
+ },
+ {
+  "id": "pita.trucco.5x9",
+  "testo": "Lo sai? 5 per 9 è uguale a 9 per 5!"
+ },
+ {
+  "id": "pita.trucco.5x10",
+  "testo": "Lo sai? 5 per 10 è uguale a 10 per 5!"
+ },
+ {
+  "id": "pita.trucco.6x1",
+  "testo": "Lo sai? 6 per 1 è uguale a 1 per 6!"
+ },
+ {
+  "id": "pita.trucco.6x2",
+  "testo": "Lo sai? 6 per 2 è uguale a 2 per 6!"
+ },
+ {
+  "id": "pita.trucco.6x3",
+  "testo": "Lo sai? 6 per 3 è uguale a 3 per 6!"
+ },
+ {
+  "id": "pita.trucco.6x4",
+  "testo": "Lo sai? 6 per 4 è uguale a 4 per 6!"
+ },
+ {
+  "id": "pita.trucco.6x5",
+  "testo": "Lo sai? 6 per 5 è uguale a 5 per 6!"
+ },
+ {
+  "id": "pita.trucco.6x7",
+  "testo": "Lo sai? 6 per 7 è uguale a 7 per 6!"
+ },
+ {
+  "id": "pita.trucco.6x8",
+  "testo": "Lo sai? 6 per 8 è uguale a 8 per 6!"
+ },
+ {
+  "id": "pita.trucco.6x9",
+  "testo": "Lo sai? 6 per 9 è uguale a 9 per 6!"
+ },
+ {
+  "id": "pita.trucco.6x10",
+  "testo": "Lo sai? 6 per 10 è uguale a 10 per 6!"
+ },
+ {
+  "id": "pita.trucco.7x1",
+  "testo": "Lo sai? 7 per 1 è uguale a 1 per 7!"
+ },
+ {
+  "id": "pita.trucco.7x2",
+  "testo": "Lo sai? 7 per 2 è uguale a 2 per 7!"
+ },
+ {
+  "id": "pita.trucco.7x3",
+  "testo": "Lo sai? 7 per 3 è uguale a 3 per 7!"
+ },
+ {
+  "id": "pita.trucco.7x4",
+  "testo": "Lo sai? 7 per 4 è uguale a 4 per 7!"
+ },
+ {
+  "id": "pita.trucco.7x5",
+  "testo": "Lo sai? 7 per 5 è uguale a 5 per 7!"
+ },
+ {
+  "id": "pita.trucco.7x6",
+  "testo": "Lo sai? 7 per 6 è uguale a 6 per 7!"
+ },
+ {
+  "id": "pita.trucco.7x8",
+  "testo": "Lo sai? 7 per 8 è uguale a 8 per 7!"
+ },
+ {
+  "id": "pita.trucco.7x9",
+  "testo": "Lo sai? 7 per 9 è uguale a 9 per 7!"
+ },
+ {
+  "id": "pita.trucco.7x10",
+  "testo": "Lo sai? 7 per 10 è uguale a 10 per 7!"
+ },
+ {
+  "id": "pita.trucco.8x1",
+  "testo": "Lo sai? 8 per 1 è uguale a 1 per 8!"
+ },
+ {
+  "id": "pita.trucco.8x2",
+  "testo": "Lo sai? 8 per 2 è uguale a 2 per 8!"
+ },
+ {
+  "id": "pita.trucco.8x3",
+  "testo": "Lo sai? 8 per 3 è uguale a 3 per 8!"
+ },
+ {
+  "id": "pita.trucco.8x4",
+  "testo": "Lo sai? 8 per 4 è uguale a 4 per 8!"
+ },
+ {
+  "id": "pita.trucco.8x5",
+  "testo": "Lo sai? 8 per 5 è uguale a 5 per 8!"
+ },
+ {
+  "id": "pita.trucco.8x6",
+  "testo": "Lo sai? 8 per 6 è uguale a 6 per 8!"
+ },
+ {
+  "id": "pita.trucco.8x7",
+  "testo": "Lo sai? 8 per 7 è uguale a 7 per 8!"
+ },
+ {
+  "id": "pita.trucco.8x9",
+  "testo": "Lo sai? 8 per 9 è uguale a 9 per 8!"
+ },
+ {
+  "id": "pita.trucco.8x10",
+  "testo": "Lo sai? 8 per 10 è uguale a 10 per 8!"
+ },
+ {
+  "id": "pita.trucco.9x1",
+  "testo": "Lo sai? 9 per 1 è uguale a 1 per 9!"
+ },
+ {
+  "id": "pita.trucco.9x2",
+  "testo": "Lo sai? 9 per 2 è uguale a 2 per 9!"
+ },
+ {
+  "id": "pita.trucco.9x3",
+  "testo": "Lo sai? 9 per 3 è uguale a 3 per 9!"
+ },
+ {
+  "id": "pita.trucco.9x4",
+  "testo": "Lo sai? 9 per 4 è uguale a 4 per 9!"
+ },
+ {
+  "id": "pita.trucco.9x5",
+  "testo": "Lo sai? 9 per 5 è uguale a 5 per 9!"
+ },
+ {
+  "id": "pita.trucco.9x6",
+  "testo": "Lo sai? 9 per 6 è uguale a 6 per 9!"
+ },
+ {
+  "id": "pita.trucco.9x7",
+  "testo": "Lo sai? 9 per 7 è uguale a 7 per 9!"
+ },
+ {
+  "id": "pita.trucco.9x8",
+  "testo": "Lo sai? 9 per 8 è uguale a 8 per 9!"
+ },
+ {
+  "id": "pita.trucco.9x10",
+  "testo": "Lo sai? 9 per 10 è uguale a 10 per 9!"
+ },
+ {
+  "id": "pita.trucco.10x1",
+  "testo": "Lo sai? 10 per 1 è uguale a 1 per 10!"
+ },
+ {
+  "id": "pita.trucco.10x2",
+  "testo": "Lo sai? 10 per 2 è uguale a 2 per 10!"
+ },
+ {
+  "id": "pita.trucco.10x3",
+  "testo": "Lo sai? 10 per 3 è uguale a 3 per 10!"
+ },
+ {
+  "id": "pita.trucco.10x4",
+  "testo": "Lo sai? 10 per 4 è uguale a 4 per 10!"
+ },
+ {
+  "id": "pita.trucco.10x5",
+  "testo": "Lo sai? 10 per 5 è uguale a 5 per 10!"
+ },
+ {
+  "id": "pita.trucco.10x6",
+  "testo": "Lo sai? 10 per 6 è uguale a 6 per 10!"
+ },
+ {
+  "id": "pita.trucco.10x7",
+  "testo": "Lo sai? 10 per 7 è uguale a 7 per 10!"
+ },
+ {
+  "id": "pita.trucco.10x8",
+  "testo": "Lo sai? 10 per 8 è uguale a 8 per 10!"
+ },
+ {
+  "id": "pita.trucco.10x9",
+  "testo": "Lo sai? 10 per 9 è uguale a 9 per 10!"
+ }
+]

@@ -12,7 +12,7 @@ const RADICE=process.env.RADICE||join(dirname(fileURLToPath(import.meta.url)),'.
 const PORTA=Number(process.env.PORTA||8080);
 const API=new URL(process.env.API||'http://127.0.0.1:8787');
 const TIPI={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8',
-  '.json':'application/json; charset=utf-8','.woff2':'font/woff2','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json'};
+  '.json':'application/json; charset=utf-8','.woff2':'font/woff2','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json','.mp3':'audio/mpeg'};
 
 createServer(async(req,res)=>{
   const url=new URL(req.url,'http://locale');

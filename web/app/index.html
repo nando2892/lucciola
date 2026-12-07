@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it" data-testi="../testi/app.">
+<html lang="it" data-testi="../testi/app." data-voce="voce/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -786,15 +786,38 @@ $('#erroreBtn').onclick=()=>location.reload();
 function rete(){$('#offline').hidden=navigator.onLine}
 addEventListener('online',rete);addEventListener('offline',rete);rete();
 
-/* speech */
+/* speech. Voce di Lu (LUC-155): le frasi fisse sono mp3 con la voce di Carlotta (ElevenLabs), registrati una volta
+   in fase di sviluppo (tools/voce-lu.py) e messi in cache dal service worker: l'app non contatta mai ElevenLabs.
+   speak() ricompone la frase con i pezzi dell'indice (es. consegna + parola); se ne manca uno usa la voce del telefono.
+   "Leggi per me" (il testo del bambino) passa {telefono:true} e resta sempre sulla voce del telefono */
+const VOCE_DIR=root.dataset.voce||'voce/';let VOCE={};
+fetch(VOCE_DIR+'indice.json').then(r=>r.json()).then(j=>{VOCE=j}).catch(()=>{});
+/* stessa regola di chiave_norm() in tools/voce-lu.py: minuscole, senza punteggiatura né emoji */
+const voceChiave=s=>String(s).normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function vocePezzi(text){const w=voceChiave(text).split(' ');if(!w[0])return null;const out=[];
+  for(let i=0;i<w.length;){let j=w.length;while(j>i&&!VOCE[w.slice(i,j).join(' ')])j--;if(j===i)return null;out.push(VOCE[w.slice(i,j).join(' ')]);i=j}
+  return out}
+let clip=null,voceOra='';
+function zitto(){if(clip){const c=clip;clip=null;c.forEach(a=>{a.onended=null;a.pause()})}voceOra='';if('speechSynthesis' in window)speechSynthesis.cancel()}
+const parla=()=>!!clip||('speechSynthesis' in window&&speechSynthesis.speaking);
+/* pulsanti 🔊: un secondo tocco mentre Lu parla la ferma (stop per le frasi lunghe della chat) */
+function ascolta(text){if(parla()&&voceOra===text){zitto();return}speak(text)}
 function speak(text,opt={}){
+  /* a11y: niente audio che parte da solo, Lu parla solo dopo un tocco del bambino o del grande */
+  if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return false;
+  zitto();voceOra=text;
+  const pezzi=!opt.telefono&&vocePezzi(text);
+  if(pezzi){/* la velocità resta quella di prima: 0,9 era la velocità normale della voce del telefono */
+    const v=Math.min(1.2,Math.max(.6,(opt.rate||.9)/.9)),la=clip=pezzi.map(f=>{const a=new Audio(VOCE_DIR+f);a.preload='auto';a.defaultPlaybackRate=a.playbackRate=v;return a});
+    la.forEach((a,i)=>a.onended=()=>{if(clip!==la)return;if(la[i+1])la[i+1].play().catch(()=>{});else{clip=null;opt.onend&&opt.onend()}});
+    la[0].play().then(()=>{if(clip===la&&opt.onstart)opt.onstart()}).catch(()=>{if(clip===la)clip=null});return true}
   if(!('speechSynthesis' in window))return false;
-  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='it-IT';u.rate=opt.rate||.9;u.pitch=1.15;
+  const u=new SpeechSynthesisUtterance(text);u.lang='it-IT';u.rate=opt.rate||.9;u.pitch=1.15;
   /* privacy (LUC-17): solo voci sul dispositivo; le voci online (es. "Google italiano" su Chrome) mandano il testo a un server */
   const it=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.startsWith('it')),v=it.find(v=>v.localService);if(v)u.voice=v;
   if(opt.onb)u.onboundary=opt.onb;if(opt.onend)u.onend=opt.onend;if(opt.onstart)u.onstart=opt.onstart;speechSynthesis.speak(u);return true;
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){const t=b.dataset.say.startsWith('#')?$(b.dataset.say).textContent:b.dataset.say;speak(t)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){const t=b.dataset.say.startsWith('#')?$(b.dataset.say).textContent:b.dataset.say;ascolta(t)}});
 
 /* fascia d'età (spec-didattica §3): A 6-7, B 8-9, C 10-11. Si salva solo sul dispositivo */
 let fascia=store.get('fascia',null);
@@ -819,7 +842,7 @@ paintStars();
 
 /* routing */
 const scr=['casa','giochi','strumenti','lu'];
-function route(){const n=scr.includes(location.hash.slice(1))?location.hash.slice(1):'casa';
+function route(){const n=scr.includes(location.hash.slice(1))?location.hash.slice(1):'casa';zitto();
   $$('.scr').forEach(s=>s.classList.toggle('on',s.dataset.s===n));
   $$('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+n));
   /* il tempo conta solo dentro giochi e strumenti; uscire a metà è un'attività interrotta (niente parere) */
@@ -854,7 +877,7 @@ let livelli=store.get('livelli',{}),serie=store.get('serie',{});
 const livKey=g=>g+'-'+fascia;
 const livello=g=>{const l=LIV[g][fascia];return l[Math.min(livelli[livKey(g)]||0,l.length-1)]};
 let P=null; /* partita in corso: {g, n, tot, giuste, err} */
-function sub(n){$$('[data-sub]').forEach(d=>d.hidden=d.dataset.sub!==n);if(games[n]){attVia('game:'+n);itemPronti.then(()=>partita(n))}else{attStop();P=null;if('speechSynthesis' in window)speechSynthesis.cancel()}}
+function sub(n){$$('[data-sub]').forEach(d=>d.hidden=d.dataset.sub!==n);if(games[n]){attVia('game:'+n);itemPronti.then(()=>partita(n))}else{attStop();P=null;zitto()}}
 $$('[data-game]').forEach(b=>b.onclick=()=>sub(b.dataset.game));
 $$('[data-backlist]').forEach(b=>b.onclick=()=>sub('list'));
 /* esito nella regione live: svuota e riscrive, così lo screen reader legge anche un "Quasi!" uguale al precedente (LUC-24) */
@@ -979,14 +1002,14 @@ function tool(n){$$('[data-tool]').forEach(d=>d.hidden=d.dataset.tool!==n);const
     if(s&&Date.now()-s.t0>=15000&&parereChiedibile('tool:'+s.n))mostraParere(box,'tool:'+s.n,false,()=>$('#strumentiTit'))}
   else{strumentoAperto={n,t0:Date.now()};attVia('tool:'+n)}if(n==='font')$('#fontPanelHost').appendChild($('#fontPanel'));if(n==='ruler')ruleText();if(n==='lista')paintLista();}
 $$('[data-open-tool]').forEach(b=>b.onclick=()=>tool(b.dataset.openTool));
-$$('[data-backtool]').forEach(b=>b.onclick=()=>{if('speechSynthesis' in window)speechSynthesis.cancel();tool('list');$('#sheet').appendChild($('#fontPanel'));if($('#parereStrumento').hidden)$('#strumentiTit').focus()});
+$$('[data-backtool]').forEach(b=>b.onclick=()=>{zitto();tool('list');$('#sheet').appendChild($('#fontPanel'));if($('#parereStrumento').hidden)$('#strumentiTit').focus()});
 /* Leggi per me (ST1): 3 velocità con un nome, parola colorata se la voce lo permette, altrimenti lo dice */
 const RATE_OK=['0.7','0.85','1.05'];
 let rate=store.get('velocita','0.85');if(!RATE_OK.includes(rate))rate='0.85';
 function paintRate(){$$('#rRate button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===rate))}
 $('#rRate').onclick=e=>{const b=e.target.closest('button');if(b){rate=b.dataset.v;store.set('velocita',rate);paintRate()}};paintRate();
 $('#rText').value=t('strumento.read.esempio');
-function stopRead(){if('speechSynthesis' in window)speechSynthesis.cancel();$('#rGo').hidden=false;$('#rStop').hidden=true;$$('#rOut span').forEach(s=>s.classList.remove('now'))}
+function stopRead(){zitto();$('#rGo').hidden=false;$('#rStop').hidden=true;$$('#rOut span').forEach(s=>s.classList.remove('now'))}
 $('#rStop').onclick=()=>{stopRead();$('#rGo').focus()};
 $('#rGo').onclick=()=>{const txt=$('#rText').value.trim(),out=$('#rOut'),msg=$('#rMsg');msg.textContent='';
   if(!txt){msg.textContent=t('strumento.read.vuoto');return}
@@ -994,7 +1017,7 @@ $('#rGo').onclick=()=>{const txt=$('#rText').value.trim(),out=$('#rOut'),msg=$('
   if(!('speechSynthesis' in window)||(voci.length&&!voci.some(v=>v.lang&&v.lang.startsWith('it')))){msg.textContent=t('strumento.read.novoce');return}
   const words=[];let html='',re=/\S+/g,m;while((m=re.exec(txt))){words.push(m.index);html+='<span>'+m[0].replace(/[<&]/g,c=>c==='<'?'&lt;':'&amp;')+'</span> '}
   out.innerHTML=html;const sp=[...out.children];let colora=false,timer;
-  speak(txt,{rate:+rate,
+  speak(txt,{rate:+rate,telefono:true,
     onstart:()=>{timer=setTimeout(()=>{if(!colora)msg.textContent=t('strumento.read.nocolore')},1500)},
     onb:e=>{colora=true;let i=words.findIndex((w,j)=>e.charIndex>=w&&(j===words.length-1||e.charIndex<words[j+1]));sp.forEach((s,j)=>s.classList.toggle('now',j===i))},
     onend:()=>{clearTimeout(timer);stopRead()}});
@@ -1152,7 +1175,7 @@ const acts={read:()=>{location.hash='strumenti';tool('read')},ruler:()=>{locatio
 function luVoce(s){for(const n of Object.values(LU_NUMERI))s=s.replace(new RegExp('\\b'+n+'\\b','g'),n.split('').join(' '));return s.replace(/\p{Extended_Pictographic}/gu,'')}
 function luSay(text,a=[],posa='ascolta'){const box=$('#msgs');const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<span class="vh"></span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>';ty.firstChild.textContent=t('chat.scrive.aria');box.appendChild(ty);scrollChat();
   setTimeout(()=>{ty.remove();const m=document.createElement('div');m.className='msg lu';const p=document.createElement('p');p.textContent=text;m.appendChild(p);
-    const row=document.createElement('div');row.className='row';const s=document.createElement('button');s.className='spk';s.type='button';s.setAttribute('aria-label',t('chat.ascolta.aria'));s.innerHTML='<svg aria-hidden="true"><use href="#spk"/></svg>';s.onclick=()=>speak(luVoce(text));row.appendChild(s);
+    const row=document.createElement('div');row.className='row';const s=document.createElement('button');s.className='spk';s.type='button';s.setAttribute('aria-label',t('chat.ascolta.aria'));s.innerHTML='<svg aria-hidden="true"><use href="#spk"/></svg>';s.onclick=()=>ascolta(luVoce(text));row.appendChild(s);
     a.forEach(k=>{const b=document.createElement('button');b.className='act';b.type='button';b.textContent=t('chat.azione.'+k);b.onclick=acts[k];row.appendChild(b)});m.appendChild(row);
     const w=document.createElement('div');w.className='luMsg';const av=document.createElement('span');av.className='luPosto';av.setAttribute('aria-hidden','true');luPosa(av,posa);w.append(av,m);box.appendChild(w);scrollChat()},800)}
 const chatSess={feel:0};
@@ -1239,7 +1262,7 @@ function frasiViste(){if(!$('#scollegato').hidden&&$('.scr.on')?.dataset.s==='ca
 $('#scollegatoOk').onclick=()=>{$('#scollegato').hidden=true;$('#greet').setAttribute('tabindex','-1');$('#greet').focus()};
 const apriInfo=()=>openDlg($('#legatoInfo'),$('#liOk'));
 $('#legatoBtn').onclick=apriInfo;$('#legatoFrase').onclick=apriInfo;$('#liOk').onclick=()=>closeDlg();
-$('#liAscolta').onclick=()=>speak([$('#liTit'),...$$('#liCosa li'),$('#liMai').previousElementSibling,...$$('#liMai li')].map(e=>e.textContent).join(' '));
+$('#liAscolta').onclick=()=>ascolta([$('#liTit'),...$$('#liCosa li'),$('#liMai').previousElementSibling,...$$('#liMai li')].map(e=>e.textContent).join(' '));
 if(legame)LG.leggi('chiave').then(k=>{if(!k)chiudiLegame(false)}).catch(()=>{});
 paintLegame();
 
@@ -1332,7 +1355,7 @@ function mostraParere(box,c,gioco,rientro){let ch=store.get('pareri-chiesti',{})
   function domanda(k,dom,opz,facce,dopo,chiudiDopo,sposta){box.innerHTML='';
     const q=document.createElement('p');q.className='q';const s=document.createElement('span');s.id=box.id+'Q';s.tabIndex=-1;s.textContent=t(k);
     const voce=t(k)+' '+opz.map(v=>t('feedback.'+v)).join(', ');
-    const spk=document.createElement('button');spk.type='button';spk.className='spk';spk.setAttribute('aria-label',t('app.ascolta.aria'));spk.innerHTML='<svg aria-hidden="true"><use href="#spk"/></svg>';spk.onclick=()=>speak(voce);
+    const spk=document.createElement('button');spk.type='button';spk.className='spk';spk.setAttribute('aria-label',t('app.ascolta.aria'));spk.innerHTML='<svg aria-hidden="true"><use href="#spk"/></svg>';spk.onclick=()=>ascolta(voce);
     q.append(s,spk);const row=document.createElement('div');row.className='facce';row.setAttribute('role','group');row.setAttribute('aria-labelledby',s.id);
     opz.forEach(v=>{const b=document.createElement('button');b.type='button';if(facce)b.innerHTML=`<svg aria-hidden="true"><use href="#faccia-${v}"/></svg>`;
       const w=document.createElement('span');w.textContent=t('feedback.'+v);b.appendChild(w);b.onclick=()=>{salvaParere(c,dom,v);dopo()};row.appendChild(b)});

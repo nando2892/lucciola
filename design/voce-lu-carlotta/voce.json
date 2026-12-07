@@ -1,0 +1,11 @@
+{
+ "decisione": "Titolare, 7 dicembre 2026: la voce di Lu è Carlotta (ElevenLabs, libreria pubblica)",
+ "provider": "ElevenLabs",
+ "voice_id": "Z9LM7NBnQ8aOZKIXkd5S",
+ "nome": "Carlotta - Fairy Princess",
+ "model_id": "eleven_multilingual_v2",
+ "language_code": "it",
+ "output_format": "mp3_44100_128",
+ "voice_settings": {"stability": 0.55, "similarity_boost": 0.75, "style": 0.25, "use_speaker_boost": true, "speed": 0.9},
+ "chiave": "~/.config/lucciola/elevenlabs.env (ELEVENLABS_API_KEY) - fuori dal repo, mai nel codice"
+}

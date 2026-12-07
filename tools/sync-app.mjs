@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /* Copia l'app (app.html) nelle due build: mobile/ (Android con Capacitor) e web/app/ (PWA su GitHub Pages).
    Uniche differenze: intestazione PWA e registrazione del service worker; in web/app/ font, script e testi stanno una cartella sopra.
+   Copia anche gli mp3 della voce di Lu da web/app/voce/ a mobile/voce/.
    I service worker (mobile/sw.js, web/app/sw.js) si aggiornano a mano: cambiate la versione quando cambiano i file in cache.
    Uso: node tools/sync-app.mjs */
-import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,copyFileSync,readdirSync} from 'node:fs';
 import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
@@ -22,9 +23,11 @@ const PWA=`<title>Lucciola</title>
 `;
 const SW='<script>if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}</script>\n</body>';
 const sost=(s,a,b)=>{if(!s.includes(a))throw new Error('manca in app.html: '+a);return s.replace(a,b)};
-let mob=sost(sost(readFileSync(p('app.html'),'utf8'),'<title>App di Lu</title>\n',PWA),'</body>',SW);
+/* voce di Lu (LUC-155): gli mp3 stanno in web/app/voce/ (tools/voce-lu.py); nelle build sono accanto a index.html */
+let mob=sost(sost(sost(readFileSync(p('app.html'),'utf8'),'<title>App di Lu</title>\n',PWA),'</body>',SW),'data-voce="web/app/voce/"','data-voce="voce/"');
 const web=mob.replace(/(href|src)="(fonts|js)\//g,'$1="../$2/').replace('data-testi="testi/app.','data-testi="../testi/app.');
 writeFileSync(p('mobile/index.html'),mob);writeFileSync(p('web/app/index.html'),web);
 for(const d of ['mobile/js','mobile/testi','web/js','web/testi'])mkdirSync(p(d),{recursive:true});
 for(const d of ['mobile','web']){for(const f of ['testi.js','qr.js','legame.js'])copyFileSync(p('js/'+f),p(d+'/js/'+f));for(const f of ['app.it.json','giochi.it.json'])copyFileSync(p('testi/'+f),p(d+'/testi/'+f))}
+mkdirSync(p('mobile/voce'),{recursive:true});for(const f of readdirSync(p('web/app/voce')))copyFileSync(p('web/app/voce/'+f),p('mobile/voce/'+f));
 console.log('mobile/ e web/app/ allineate');

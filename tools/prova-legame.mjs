@@ -5,6 +5,7 @@
    Parte 2: RIEPILOGO_GENITORI acceso solo dentro la prova (si riscrive la costante nella risposta), server finto.
    Uso: PORTA=8099 node tools/server-locale.mjs  poi  node tools/prova-legame.mjs [url dell'app] */
 import puppeteer from 'puppeteer-core';
+import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 createRequire(import.meta.url)(fileURLToPath(new URL('../js/legame.js',import.meta.url)));
@@ -33,13 +34,15 @@ function server(r){const u=new URL(r.url()),m=r.method(),p=u.pathname,corpo=r.po
 async function pagina(acceso,pareriAccesi){const ctx=await b.createBrowserContext();const pg=await ctx.newPage();await pg.setViewport({width:390,height:844,isMobile:true,hasTouch:true});
   const errs=[];pg.on('pageerror',e=>errs.push(e.message));pg.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
   pg.on('response',r=>{if(r.status()===404&&!/favicon/.test(r.url()))errs.push('HTTP 404 '+r.url())});
-  await pg.evaluateOnNewDocument(()=>{window.__voce=[];window.__chiaro=[];window.__camera=0;
+  /* voce finta: "|" = Lu si ferma; gli mp3 di Carlotta (LUC-155) si registrano con il loro testo (frasi.json) */
+  await pg.evaluateOnNewDocument(FRASI=>{window.__voce=[];window.__chiaro=[];window.__camera=0;
     class U{constructor(t){this.text=t}}window.SpeechSynthesisUtterance=U;
-    Object.defineProperty(window,'speechSynthesis',{value:{cancel(){},getVoices(){return[{lang:'it-IT',localService:true}]},speak(u){window.__voce.push(u.text);setTimeout(()=>u.onend&&u.onend(),50)}}});
+    Object.defineProperty(window,'speechSynthesis',{value:{cancel(){window.__voce.push('|')},getVoices(){return[{lang:'it-IT',localService:true}]},speak(u){window.__voce.push(u.text);setTimeout(()=>u.onend&&u.onend(),50)}}});
+    window.Audio=class{constructor(src){window.__voce.push(FRASI[src.split('/').pop()])}play(){setTimeout(()=>this.onended&&this.onended(),50);return Promise.resolve()}pause(){}};
     /* AB3: nessuna richiesta della fotocamera */
     if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=()=>{window.__camera++;return Promise.reject(new Error('no'))};
     /* il testo in chiaro esatto che entra nella cifratura */
-    const enc=crypto.subtle.encrypt.bind(crypto.subtle);crypto.subtle.encrypt=(a,k,d)=>{window.__chiaro.push(new TextDecoder().decode(d));return enc(a,k,d)}});
+    const enc=crypto.subtle.encrypt.bind(crypto.subtle);crypto.subtle.encrypt=(a,k,d)=>{window.__chiaro.push(new TextDecoder().decode(d));return enc(a,k,d)}},FRASI);
   await pg.setRequestInterception(true);
   pg.on('request',async r=>{const u=new URL(r.url());
     if(u.pathname.startsWith('/api/'))return server(r);
@@ -47,10 +50,13 @@ async function pagina(acceso,pareriAccesi){const ctx=await b.createBrowserContex
       return r.respond({status:200,contentType:'text/html; charset=utf-8',body:s.replace('const RIEPILOGO_GENITORI=false','const RIEPILOGO_GENITORI='+!!acceso).replace('const PARERI_LUCCIOLA=false','const PARERI_LUCCIOLA='+!!pareriAccesi)})}
     r.continue()});
   await pg.goto(URL_APP,{waitUntil:'networkidle0'});await sleep(300);
+  await pg.keyboard.press('Shift'); /* un gesto vero: Lu parla solo dopo un tocco o un tasto (LUC-155) */
   await pg.$eval('#avFasce [data-fascia="b"]',e=>e.click());await sleep(1400);
   return {pg,ctx,errs}}
 const click=(pg,s)=>pg.$eval(s,e=>e.click());
-const voce=pg=>pg.evaluate(()=>__voce.at(-1)||'');
+const FRASI=Object.fromEntries(JSON.parse(readFileSync(new URL('../design/voce-lu-carlotta/frasi.json',import.meta.url))).map(f=>[f.id+'.mp3',f.testo]));
+/* l'ultima cosa detta da Lu: i pezzi dopo l'ultimo "|" */
+const voce=pg=>pg.evaluate(()=>__voce.slice(__voce.lastIndexOf('|')+1).join(' '));
 async function entraGrandi(pg){await pg.evaluate(()=>location.hash='casa');await sleep(150);await click(pg,'#grandiBtn');await sleep(150);
   const d=await pg.$eval('#gDom',e=>e.textContent),[a,c]=d.match(/\d+/g).map(Number);
   await pg.$eval('#gRis',(e,v)=>e.value=v,String(a*c));await click(pg,'#gEntra button[type="submit"]');await sleep(150)}
