@@ -6,6 +6,20 @@
  "model_id": "eleven_multilingual_v2",
  "language_code": "it",
  "output_format": "mp3_44100_128",
- "voice_settings": {"stability": 0.55, "similarity_boost": 0.75, "style": 0.25, "use_speaker_boost": true, "speed": 0.9},
- "chiave": "~/.config/lucciola/elevenlabs.env (ELEVENLABS_API_KEY) - fuori dal repo, mai nel codice"
+ "voice_settings": {
+  "stability": 0.55,
+  "similarity_boost": 0.75,
+  "style": 0.25,
+  "use_speaker_boost": true,
+  "speed": 0.9
+ },
+ "chiave": "~/.config/lucciola/elevenlabs.env (ELEVENLABS_API_KEY) - fuori dal repo, mai nel codice",
+ "nel_account": "Carlotta aggiunta a 'Le mie voci' del Titolare il 2026-12-07 come 'Lu - Carlotta' (preavviso di ritiro: 730 giorni)",
+ "riserva": {
+  "nome": "Lu 1 (riserva Lucciola)",
+  "voice_id": "dWBu8yU16FNPmNtOiP6n",
+  "tipo": "voce creata con Voice Design, solo nell'account del Titolare",
+  "prova": "riserva-lu1-prova.mp3",
+  "uso": "solo se Carlotta venisse ritirata"
+ }
 }
