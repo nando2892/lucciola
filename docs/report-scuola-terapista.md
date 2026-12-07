@@ -15,7 +15,7 @@ Riferimenti: piano di LUC-159 (§B), `docs/roadmap-v1.md` §0.1 (G5, TU1-TU10), 
 6. **Le lucciole non entrano nel report.** Sono il premio del gioco: per la scuola o per lo specialista sembrerebbero un punteggio.
 7. **Il report non dice che tipo di DSA ha il bambino.** L'app non lo sa e non deve scriverlo. Niente "dislessia", "discalculia" riferiti al bambino.
 8. Le frasi seguono G2: brevi (di solito entro 15 parole), una cosa per frase, leggibili ad alta voce.
-9. **Il nome del bambino non c'è per default** (decisione D2 del §7). Senza nome le frasi non hanno soggetto: "Ha usato…". Così non serve scegliere tra "il bambino" e "la bambina".
+9. **Il nome compare solo nell'apertura** (§5.1, testo di Elena: il nome del profilo oppure "il bambino") e, se il genitore vuole, nel titolo (D2). Le altre frasi non hanno soggetto ("Ha usato…"), così non serve scegliere tra "il bambino" e "la bambina".
 
 ## 1. Quali dati ci sono davvero
 
@@ -136,40 +136,67 @@ Per logopedista, neuropsicomotricista, psicologo che segue il bambino. Più dett
 
 ## 5. Parole (con Elena)
 
-### 5.1 Frase di apertura (tutte e due le versioni, in cima, prima di ogni dato)
+Base: proposta di Elena in `docs/domande-psicologo.md` §6 (LUC-160, commit `7518f4f`). Qui la unisco alla mappa PDP. Le scelte su giudizi clinici ed emozioni restano di Elena: i punti in cui cambio o aggiungo qualcosa sono segnati con ➜ e tornano a lei (LUC-167).
 
-> **Questo non è una valutazione.** Racconta quali giochi e strumenti di Lucciola ha usato, e per quanto tempo, più o meno. Non dice come è andato. Non misura le capacità e non è una diagnosi.
+### 5.1 Frase di apertura (tutte e due le versioni, prima riga sotto il titolo, prima di ogni dato)
 
-*(G1: "diagnosi" solo in frase negativa che informa, come `docs/copy-sito.md` §6b e TU9.)*
+Testo di Elena, chiave `genitori.app.report.apertura`:
 
-### 5.2 "Cosa non c'è in questo report" (versione specialista)
+> Questo foglio racconta quali strumenti e giochi di Lucciola ha usato {nome} e per quanto tempo. Lo ha preparato la famiglia. **Non è una valutazione, non è una diagnosi e non misura le capacità del bambino.**
 
-> I dati vengono dall'app Lucciola. Non ci sono risposte giuste o sbagliate, tempi di risposta, orari, né quello che il bambino dice a Lu. È una scelta: l'app è uno spazio sicuro, non un test.
+- `{nome}` è il nome che il genitore dà al profilo. Se è vuoto: "il bambino" (Elena). Vedi D2.
+- G1: "valutazione" e "diagnosi" compaiono solo qui, in negativo (come `docs/copy-sito.md` §6b e TU9). Il controllo automatico (DP12) esclude questa sola chiave.
+
+### 5.2 "Cosa non c'è in questo foglio" (versione specialista)
+
+> I dati vengono dall'app Lucciola. Non ci sono risposte giuste o sbagliate, tempi di risposta, orari, né quello che il bambino dice a Lu. È una scelta: l'app è uno spazio sicuro per il bambino.
+
+*(Tolto "non un test": "test" è nella lista di Elena, e la ricerca di DP12 lo troverebbe.)*
 
 ### 5.3 Frase fissa sotto gli strumenti (versione scuola)
 
 > Usare gli strumenti compensativi è un diritto (Legge 170/2010, art. 5). Il Piano didattico personalizzato li indica (DM 5669/2011, art. 5).
 
-*(Riprende TU6. "Usarli spesso è una buona notizia" resta solo nell'app: in un documento per la scuola sembra un giudizio.)*
+*(Riprende TU6. "Usarli spesso è una buona notizia" resta solo nell'app: in un foglio per la scuola sembra un giudizio.)*
 
 ### 5.4 Chiusura (tutte e due)
 
-> Questi dati raccontano l'uso dell'app, di solito a casa. Non dicono cosa succede in classe. Il PDP lo decidono insieme la scuola e la famiglia, con lo specialista. Il genitore ha scelto di condividere questo report.
+Due frasi: la prima è mia (limite dei dati e PDP), la seconda è la chiusura di Elena (`genitori.app.report.chiusura`) con una parola cambiata.
+
+> Questi dati raccontano l'uso dell'app, di solito a casa. Non dicono cosa succede in classe. Il PDP lo decidono insieme la scuola e la famiglia, con lo specialista.
+>
+> Per capire come sta andando a scuola e nel percorso con lo specialista, contano le osservazioni degli insegnanti e degli specialisti che seguono il bambino.
+
+➜ **Per Elena:** nella sua chiusura c'era "nelle terapie". G1 vieta "terapia" nei testi pubblici e il foglio va alla scuola, quindi propongo "nel percorso con lo specialista". Tolto anche "Il genitore ha scelto di condividere questo report": lo dice già la sua apertura ("Lo ha preparato la famiglia").
 
 Versione specialista, una riga in più: "Per domande, chiedete alla famiglia."
 
-### 5.5 Parole vietate nel report
+### 5.5 Parole vietate nel foglio
 
-Valgono per testi fissi, note proposte dall'app e nomi delle sezioni. Davide le aggiunge al controllo automatico dei testi del report (chiavi `genitori.report.*`). Le **note scritte dal genitore** non si filtrano: sono sue (ma vedi D1, avviso).
+Valgono per testi fissi, frasi generate e titoli delle sezioni (chiavi `genitori.app.report.*`). Davide le cerca in automatico (DP12). La tabella di Elena (§6.1 del suo documento) vale **tutta, parola per parola**. Qui sotto la riporto per gruppi e aggiungo le parole che servono per la parte didattica e per il calcolo del §3 (➕).
 
 | Gruppo | Parole e forme vietate | Perché |
 |---|---|---|
-| Valutazione | voto, punteggio, punti, livello, risultato/i (riferito al bambino), prestazione, rendimento, performance, media, percentuale, %, percentile, classifica, giudizio, valutazione (tranne nella frase di apertura, in negativo) | G1, TU3: non è una valutazione |
-| Andamento | progresso/i, migliorato, miglioramento, peggiorato, cresciuto, calato, sceso, più/meno della settimana prima, trend, andamento | TU3: niente confronti nel tempo |
-| Merito | bravo/a, bravissimo, ottimo, buono, sufficiente, insufficiente, scarso, debole, forte, preferito, migliore, peggiore, impegno, si impegna, costante, regolare, pigro, svogliato | Giudizio sul bambino |
-| Clinica | diagnosi (tranne apertura in negativo), terapia, cura/curare, guarire, trattamento, riabilitazione, potenziamento/potenzia, recupero/recuperare, sintomo, patologia, deficit, deficitario, disturbo (tranne nel nome della legge), dislessico, discalculico, dislessia/discalculia riferite al bambino, normale/anormale, nella norma, sotto/sopra la media, ritardo (riferito al bambino) | G1, regola 7 |
-| Quantità con giudizio | solo, appena, poco, troppo, tanto, abbastanza, ancora non, mai (riferiti all'uso), obiettivo, dovrebbe, deve, bisogna, consigliamo | TU4: niente obiettivi di minuti; niente prescrizioni |
-| Difficoltà | difficile, fatica, faticoso, difficoltà (riferite al bambino) | G5: "difficile" diventa una valutazione delle capacità |
+| Valutazione | voto, punteggio, punti, stelle, livello, fascia, percentuale, %, percentile, percentuali di riuscita, sopra/sotto la media, media, classifica, giudizio, esito, profilo, test, screening; ➕ prestazione, rendimento, performance, risultato/i riferito al bambino | G1, G5, TU3 |
+| Andamento | migliorato, peggiorato, progressi, regressione, recupero; ➕ miglioramento, cresciuto, calato, sceso, trend, andamento, più/meno della settimana prima | Giudizio sull'andamento; TU3 |
+| Clinica | diagnosi e valutazione (solo nell'apertura, in negativo), osservazione clinica, terapia, trattamento, riabilitazione, esercizi riabilitativi, potenziamento, deficit, disturbo grave/lieve, compromesso, carente, insufficiente, ritardo, sintomi, segnali, campanello d'allarme, a rischio; ➕ cura/curare, guarire, patologia, deficitario, normale/anormale, nella norma, disturbo (salvo nel titolo della legge) | G1 |
+| Etichette e carattere | il dislessico, bambino DSA, pigro, svogliato, distratto, non si impegna; ➕ discalculico, dislessia/discalculia riferite al bambino (regola 7), bravo/a, bravissimo, ottimo, buono, scarso, debole, forte, migliore, peggiore, preferito, impegno, costante, regolare | Etichetta o giudizio. "Bambino con dislessia" solo se lo scrive il genitore nelle note (Elena) |
+| Dati che non esistono | errori, sbagliato, risposte corrette, tempo di reazione, velocità di lettura; ➕ lucciole (regola 6) | G5: non passano, e diventerebbero una prova. Eccezione: la frase fissa del §5.2, che dice in negativo che non ci sono |
+| Emozioni | fatica, frustrato, triste, ansioso, felice, si diverte; ➕ faticoso, difficile, difficoltà riferite al bambino | Non le misuriamo (faccine escluse, G5) |
+| Confronti | come i compagni, per la sua età, rispetto alla classe, rispetto agli altri | Confronto e giudizio |
+| Prescrizioni e quantità | dovrebbe, bisogna, si consiglia alla scuola di…; ➕ deve, consigliamo, obiettivo, solo, appena, poco, troppo, tanto, abbastanza, ancora non (riferiti all'uso) | Il foglio non prescrive; TU4: niente obiettivi di minuti |
+| Valore legale | certificato, attestato, Lucciola certifica | Non ha valore di certificazione |
+
+**Per Davide (DP12):** la ricerca è **a parola intera** ("test" non deve trovare "testo", "testi"). "Solo" e le quantità contano solo se riferite all'uso: "leggere da solo" nella frase approvata di Leggi per me non è un errore. Eccezioni ammesse: l'apertura (§5.1) e la frase del §5.2 ("risposte giuste o sbagliate", in negativo).
+
+**Differenze rispetto alla tabella di Elena** (non toccano giudizi clinici né emozioni, tranne dove segnato):
+- Nella colonna "Al posto" Elena propone "È tornato spesso a…". Io uso **"usato più spesso"** (§3): "è tornato" è al maschile e il foglio non sa se è un bambino o una bambina.
+- Elena propone "minuti, giorni, attività usate". Io uso **settimane**, non giorni: TU2 vuole solo la vista per settimana.
+- ➜ **Per Elena:** "stanca" compare nella frase già approvata di Leggi per me ("così può capirlo anche quando leggere da solo stanca", LUC-126). Non descrive come sta il bambino, ma spiega a cosa serve lo strumento. Propongo di lasciarla.
+
+**Note del genitore** (regola di Elena): sono parole del genitore e restano sue. Nessuna correzione automatica. Sopra il campo:
+
+> Racconta cosa vedi a casa. Evita voti e diagnosi: questo foglio non è una valutazione.
 
 **Parola "terapista" nel PDF.** G1 vieta "terapia" nei testi pubblici. Il nome interno resta `terapista`, ma nel PDF e nel pulsante propongo **"Per lo specialista"** (con sottotitolo "logopedista, psicologo, neuropsicomotricista…"). Decisione D3.
 
@@ -195,7 +222,7 @@ La settimana dal 9 al 15 novembre è vuota (pausa), per provare TU5. Specchio e 
 > # Lucciola: cosa ha usato a casa
 > Dal 12 ottobre al 6 dicembre 2026 (8 settimane)
 >
-> **Questo non è una valutazione.** Racconta quali giochi e strumenti di Lucciola ha usato, e per quanto tempo, più o meno. Non dice come è andato. Non misura le capacità e non è una diagnosi.
+> Questo foglio racconta quali strumenti e giochi di Lucciola ha usato il bambino e per quanto tempo. Lo ha preparato la famiglia. **Non è una valutazione, non è una diagnosi e non misura le capacità del bambino.**
 >
 > ## Strumenti compensativi che usa davvero
 > - **Leggi per me.** Legge il testo ad alta voce, così può capirlo anche quando leggere da solo stanca. Usato in 6 settimane su 8.
@@ -227,7 +254,8 @@ La settimana dal 9 al 15 novembre è vuota (pausa), per provare TU5. Specchio e 
 > Da novembre fa i compiti di matematica con la tavola pitagorica sul tablet.
 >
 > ---
-> Questi dati raccontano l'uso dell'app, di solito a casa. Non dicono cosa succede in classe. Il PDP lo decidono insieme la scuola e la famiglia, con lo specialista. Il genitore ha scelto di condividere questo report.
+> Questi dati raccontano l'uso dell'app, di solito a casa. Non dicono cosa succede in classe. Il PDP lo decidono insieme la scuola e la famiglia, con lo specialista.
+> Per capire come sta andando a scuola e nel percorso con lo specialista, contano le osservazioni degli insegnanti e degli specialisti che seguono il bambino.
 
 *(Calcolo di "usato più spesso", strumenti: Leggi per me e La mia lista hanno 6 settimane, ma La mia lista non è nell'elenco degli strumenti compensativi. Nel calcolo del §3 la lista conta: a parità di 6 settimane vince Leggi per me con 275 minuti contro 70.)*
 
@@ -236,9 +264,9 @@ La settimana dal 9 al 15 novembre è vuota (pausa), per provare TU5. Specchio e 
 > # Lucciola: attività per settimana
 > Dal 9 novembre al 6 dicembre 2026 (4 settimane)
 >
-> **Questo non è una valutazione.** Racconta quali giochi e strumenti di Lucciola ha usato, e per quanto tempo, più o meno. Non dice come è andato. Non misura le capacità e non è una diagnosi.
+> Questo foglio racconta quali strumenti e giochi di Lucciola ha usato il bambino e per quanto tempo. Lo ha preparato la famiglia. **Non è una valutazione, non è una diagnosi e non misura le capacità del bambino.**
 >
-> **Cosa non c'è in questo report.** I dati vengono dall'app Lucciola. Non ci sono risposte giuste o sbagliate, tempi di risposta, orari, né quello che il bambino dice a Lu. È una scelta: l'app è uno spazio sicuro, non un test.
+> **Cosa non c'è in questo foglio.** I dati vengono dall'app Lucciola. Non ci sono risposte giuste o sbagliate, tempi di risposta, orari, né quello che il bambino dice a Lu. È una scelta: l'app è uno spazio sicuro per il bambino.
 >
 > ## In breve
 > Ha usato giochi o strumenti in 3 settimane su 4.
@@ -278,13 +306,15 @@ La settimana dal 9 al 15 novembre è vuota (pausa), per provare TU5. Specchio e 
 > Da novembre fa i compiti di matematica con la tavola pitagorica sul tablet.
 >
 > ---
-> Questi dati raccontano l'uso dell'app, di solito a casa. Non dicono cosa succede in classe. Il PDP lo decidono insieme la scuola e la famiglia, con lo specialista. Il genitore ha scelto di condividere questo report. Per domande, chiedete alla famiglia.
+> Questi dati raccontano l'uso dell'app, di solito a casa. Non dicono cosa succede in classe. Il PDP lo decidono insieme la scuola e la famiglia, con lo specialista.
+> Per capire come sta andando a scuola e nel percorso con lo specialista, contano le osservazioni degli insegnanti e degli specialisti che seguono il bambino.
+> Per domande, chiedete alla famiglia.
 
 *(Controlli sui conti: 4 settimane; Leggi per me 40+55+60 = 155 min → "circa 2,5 ore"; Tavola pitagorica 75 → "circa 1,5 ore"; Treno delle sillabe 60 → "circa 60 minuti"; partite finite nelle ultime 4 settimane: Specchio 0+2+2+0 = 4, Treno 0+3+2+4 = 9, Cornice 0+1+0+1 = 2. Leggi per me, Tavola pitagorica e La mia lista hanno 3 settimane: vince Leggi per me per minuti.)*
 
 ### 6.3 Controllo dell'accettazione sugli esempi
 
-- Nessun voto, punteggio, livello, percentuale, confronto o giudizio clinico: ✅ (controllo a mano con la lista del §5.5; "diagnosi" e "valutazione" solo nella frase di apertura, in negativo; "risultati" solo nella frase approvata della Tavola pitagorica, riferito alle tabelline e non al bambino).
+- Nessun voto, punteggio, livello, percentuale, confronto o giudizio clinico: ✅ (controllo a mano con la lista del §5.5; "diagnosi" e "valutazione" solo nella frase di apertura di Elena, in negativo; nessuna parola della tabella del §5.5 fuori dall'apertura e dal §5.2; "risultati" solo nella frase approvata della Tavola pitagorica, riferito alle tabelline e non al bambino).
 - Nessuna faccina, parere, lucciola, orario o giorno singolo: ✅
 - Riferimenti normativi: L. 170/2010 art. 5 e DM 5669/2011 art. 4-5 verificati sul testo ufficiale. Numeri di paragrafo delle Linee guida ⚠️ da verificare (§2), per questo negli esempi non compaiono.
 
@@ -292,8 +322,8 @@ La settimana dal 9 al 15 novembre è vuota (pausa), per provare TU5. Specchio e 
 
 | # | Domanda | Proposta di Paolo |
 |---|---|---|
-| D1 | **Note del genitore**: oggi non ci sono. Le aggiungiamo? | Sì, **solo nella schermata del report**: un campo facoltativo, massimo 500 caratteri, che finisce nel PDF e **non si salva** (o si salva solo sul telefono, finché il genitore non lo cancella). Sopra il campo: "Scrivi solo quello che vuoi far sapere. Non servono dati sulla salute." Elena decide il testo |
-| D2 | **Nome del bambino nel PDF** | Campo facoltativo, **vuoto di default**, che si può riempire con il nome del profilo (`genitore:nome`). Niente classe, scuola, età, data di nascita. Il genitore li aggiunge a mano se vuole, sul foglio |
+| D1 | **Note del genitore**: oggi non ci sono. Le aggiungiamo? | Sì, **solo nella schermata del report**: un campo facoltativo, massimo 500 caratteri, che finisce nel PDF e **non si salva** (o si salva solo sul telefono, finché il genitore non lo cancella). Sopra il campo il testo di Elena (§5.5). Nessuna correzione automatica delle parole |
+| D2 | **Nome del bambino nel PDF** | Elena (§5.1) mette nell'apertura il nome del profilo (`genitore:nome`), o "il bambino" se è vuoto. Propongo che il genitore lo veda e lo possa togliere nell'anteprima prima di condividere. Niente classe, scuola, età, data di nascita. Il genitore li aggiunge a mano se vuole, sul foglio |
 | D3 | **"Terapista" nel PDF** | Nel PDF e nel pulsante "Per lo specialista". Il nome interno resta |
 | D4 | **Periodo di 8 settimane** | Il genitore nell'app vede 4 settimane, ma ne sono conservate 8: il report da 8 usa dati che il genitore non vede in "Il mio bambino". Va bene, ma l'anteprima del report deve mostrare tutto quello che finisce nel PDF prima di condividerlo |
 | D5 | **Numeri di paragrafo delle Linee guida** | Prima di metterli nel PDF qualcuno li verifica sul PDF ufficiale. Fino ad allora solo "Linee guida MIUR 2011" |
