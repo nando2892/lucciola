@@ -1,0 +1,306 @@
+# Report per la scuola e per lo specialista: contenuti, parole, mappa PDP (v0.1)
+
+Owner: Paolo (Esperto DSA) · Task: LUC-161 (parent LUC-159) · 7 dicembre 2026
+Stato: **bozza**. Le parole del §5 aspettano l'ok di Elena. Le decisioni del §7 sono di Chiara.
+
+Riferimenti: piano di LUC-159 (§B), `docs/roadmap-v1.md` §0.1 (G5, TU1-TU10), `js/legame.js` (lista chiusa dei dati), `genitori/genitori.js` (riepilogo in IndexedDB), `docs/copy-app-genitori.md` §2 (frasi "a cosa serve", approvate in LUC-126).
+
+## 0. Regole che valgono per tutto il report
+
+1. **Solo i dati già sul telefono del genitore** (§1) e le note del genitore. Niente di nuovo dal dispositivo del bambino. Niente server.
+2. **Mai** faccine, pareri sui giochi, feedback (G5, §0.1.3). Non sono nel riepilogo e non devono entrarci.
+3. **Niente voti, punteggi, livelli, percentuali, confronti, giudizi clinici** (G1, TU3). Il report racconta **cosa ha usato**, non **come è andato**.
+4. **Solo settimane, mai giorni o ore** (TU2). Il periodo finisce sempre con l'ultima domenica già passata: la settimana in corso non entra.
+5. **Prima il perché, poi il quanto** (TU1). Il tempo è sempre "circa", con la stessa funzione dell'app (`quantoTempo`).
+6. **Le lucciole non entrano nel report.** Sono il premio del gioco: per la scuola o per lo specialista sembrerebbero un punteggio.
+7. **Il report non dice che tipo di DSA ha il bambino.** L'app non lo sa e non deve scriverlo. Niente "dislessia", "discalculia" riferiti al bambino.
+8. Le frasi seguono G2: brevi (di solito entro 15 parole), una cosa per frase, leggibili ad alta voce.
+9. **Il nome del bambino non c'è per default** (decisione D2 del §7). Senza nome le frasi non hanno soggetto: "Ha usato…". Così non serve scegliere tra "il bambino" e "la bambina".
+
+## 1. Quali dati ci sono davvero
+
+Fonte: un oggetto per giorno in IndexedDB (`genitore:giorno:<data>`), tenuto 56 giorni (`GIORNI_TENUTI`). Lista chiusa di `serializza()` in `js/legame.js`:
+
+| Dato | Cosa è | Nel report |
+|---|---|---|
+| `data` | giorno (senza ora) | Solo per sommare per settimana. Il giorno non si mostra mai |
+| `c` | codice attività, uno di 8: `game:bdpq`, `game:syl`, `game:ten`, `tool:read`, `tool:ruler`, `tool:pita`, `tool:font`, `tool:lista` | Sì, con nome e frase "a cosa serve" dai testi |
+| `min` | minuti nel giorno, arrotondati a 5 (5-240) | Sì, sommati per settimana e per periodo |
+| `fatte` | per i giochi: partite arrivate alla fine | Solo versione specialista, come "partite finite" |
+| `lucciole` | lucciole accese (solo giochi) | **No** (regola 6) |
+
+Dati **derivati** (si calcolano, non sono nuovi):
+- **Settimane con uso**: in quante settimane del periodo compare l'attività (minuti > 0).
+- **Settimane senza giochi né strumenti**: per dire "una settimana di pausa", con il tono di TU5.
+
+**Dati che mancano** (Chiara decide, §7):
+- **Note del genitore**: oggi non esistono nell'app genitori. Proposta in D1.
+- **Nome, classe, scuola, età del bambino**: non ci sono e non devono arrivare dal bambino (§0.1.2). Proposta in D2.
+- **Orecchio fino, Parole a pezzetti, Salta la rana**: hanno già nome e frase nei testi, ma non sono nei codici di `legame.js` (arrivano dopo la v1). Oggi non possono comparire nel report. Quando ci saranno, entrano da soli con la loro riga del §2.
+- **Chat con Lu, Respira con Lu, numeri di aiuto**: **non ci sono e non devono esserci** (§0.1.3). Non è una mancanza.
+- **Uso a scuola**: il riepilogo racconta l'uso dell'app, di solito a casa. Il report non può dire se gli strumenti si usano in classe, e lo scrive (§4).
+
+## 2. A cosa serve ogni attività, e dove va nel PDP
+
+Le frasi "a cosa serve" sono quelle già approvate (`genitori.attivita.<codice>.serve`). Nel report si usano le stesse, per non avere due versioni.
+
+**Norme (verificate sul testo ufficiale):**
+- **L. 170/2010, art. 5, c. 1**: diritto a "provvedimenti dispensativi e compensativi di flessibilità didattica".
+- **L. 170/2010, art. 5, c. 2, lett. b)**: la scuola garantisce "l'introduzione di strumenti compensativi, compresi i mezzi di apprendimento alternativi e le tecnologie informatiche".
+- **DM 12 luglio 2011 n. 5669, art. 4, c. 4**: la scuola assicura "l'impiego degli opportuni strumenti compensativi", curando che l'alunno acquisisca "le competenze per un efficiente utilizzo degli stessi". *(È il punto in cui il report è più utile: mostra quali strumenti il bambino sa già usare da solo.)*
+- **DM 5669/2011, art. 5, c. 1**: la scuola esplicita gli interventi "anche attraverso la redazione di un Piano didattico personalizzato, con l'indicazione degli strumenti compensativi e delle misure dispensative adottate".
+- **Linee guida allegate al DM 5669/2011**: capitolo sulla didattica individualizzata e personalizzata, paragrafo sugli **strumenti compensativi** (esempi citati: sintesi vocale, registratore, videoscrittura con correttore, calcolatrice, tabelle, formulari, mappe concettuali); paragrafo **"Documentazione dei percorsi didattici"** (contenuti del PDP, tra cui "strumenti compensativi utilizzati"). ⚠️ **Numeri di paragrafo da verificare sul PDF ufficiale** prima di stamparli nel report: il sito del Ministero oggi risponde 404 su tutti gli indirizzi noti. Nel PDF, finché non sono verificati, si scrive solo "Linee guida MIUR 2011", senza numero di paragrafo.
+
+| Codice | Nome | A cosa serve (testo dell'app) | Tipo | Nel PDP |
+|---|---|---|---|---|
+| `tool:read` | Leggi per me | Legge il testo ad alta voce, così può capirlo anche quando leggere da solo stanca. | **Strumento compensativo** | **Sintesi vocale**, citata per nome tra gli esempi delle Linee guida. L. 170 art. 5 c. 2 b) ("tecnologie informatiche"). Va tra gli strumenti compensativi del PDP |
+| `tool:ruler` | Righello di lettura | Mostra una riga alla volta, per non perdere il segno mentre legge. | **Strumento compensativo** | Non citato per nome nelle Linee guida (la loro lista è di esempi). Nei modelli di PDP si scrive di solito come "righello o segnariga per la lettura". Va tra gli strumenti compensativi |
+| `tool:pita` | Tavola pitagorica | Dà i risultati delle tabelline, così può pensare al problema senza fermarsi sul calcolo. | **Strumento compensativo** | **Tabelle** (esempio delle Linee guida). Nel PDP: "tavola pitagorica". Va tra gli strumenti compensativi |
+| `tool:font` | Lettere comode | Permette di scegliere il carattere, la grandezza e lo spazio tra le lettere più comodi per leggere. | **Strumento compensativo** (testi accessibili) | Non citato per nome. Nei PDP si scrive "testi con carattere ad alta leggibilità, più grande e più spaziato", anche nelle verifiche. Va tra gli strumenti compensativi |
+| `tool:lista` | La mia lista | Aiuta a mettere in ordine i compiti e a vedere quelli già fatti. | **Aiuto per organizzarsi**, non strumento compensativo in senso stretto | Non sostituisce un'abilità toccata dal DSA. Nel PDP va tra le **strategie per organizzare lo studio** (diario, elenco dei compiti), **non** nella lista degli strumenti compensativi. Vedi nota sotto |
+| `game:bdpq` | Specchio | Allena a riconoscere le lettere che si somigliano: b, d, p e q. | **Gioco** | Non è uno strumento compensativo e non è un trattamento. Nel PDP non va tra gli strumenti. Si può citare tra le "attività svolte a casa", se il team lo vuole |
+| `game:syl` | Treno delle sillabe | Allena ad ascoltare una parola e a mettere in fila le sue sillabe. | **Gioco** | Come sopra |
+| `game:ten` | Cornice del 10 | Allena a vedere le quantità a colpo d'occhio, a gruppi di cinque e di dieci. | **Gioco** | Come sopra |
+| `game:orecchio` | Orecchio fino | Allena ad ascoltare i suoni che si somigliano, come in pala e palla. | **Gioco** (dopo la v1) | Come sopra |
+| `game:pezzetti` | Parole a pezzetti | Allena a unire i pezzi di una parola per leggerla tutta intera. | **Gioco** (dopo la v1) | Come sopra |
+| `game:rana` | Salta la rana | Allena a capire dove sta un numero sulla linea dei numeri. | **Gioco** (dopo la v1) | Come sopra |
+
+**Perché i giochi non vanno tra gli strumenti compensativi.** Uno strumento compensativo sostituisce o facilita la prestazione toccata dal disturbo **mentre** il bambino studia (legge per lui, gli dà la tabellina). I giochi invece allenano. Dire alla scuola che un gioco "compensa" sarebbe sbagliato. Dire allo specialista che un gioco "tratta" sarebbe una promessa clinica (G1): il trattamento lo decide lo specialista, secondo la linea guida ISS 2022.
+
+**Nota per Giorgio e Matteo (non blocca).** Nell'app genitori l'intestazione del gruppo degli strumenti è "Strumento compensativo" anche per **La mia lista**. Per il PDP è impreciso. Proposta: lasciare la schermata com'è (lì conta il messaggio di TU6), ma nel report la lista va nella riga "Altro che usa per organizzarsi", fuori dall'elenco per il PDP.
+
+Testi nuovi da aggiungere (Giorgio, LUC-164): una chiave per strumento con la **voce da copiare nel PDP**, es. `genitori.report.pdp.tool:read` = "Sintesi vocale (lettura ad alta voce del testo)". Proposte:
+
+| Codice | Voce per il PDP |
+|---|---|
+| `tool:read` | Sintesi vocale (lettura ad alta voce del testo) |
+| `tool:ruler` | Righello di lettura (una riga alla volta) |
+| `tool:pita` | Tavola pitagorica |
+| `tool:font` | Testi con carattere ad alta leggibilità, più grande e più spaziato |
+
+## 3. "Cosa ha usato più spesso" (al posto di "che cosa è andato meglio")
+
+"Andato meglio" è già un giudizio. Il titolo della sezione è **"Cosa ha usato più spesso"**. Niente "è tornato": è al maschile e il report non sa se è un bambino o una bambina (regola 9). Si scrive come un fatto, mai come un merito.
+
+**Calcolo** (separato per strumenti e per giochi; La mia lista conta tra gli strumenti):
+1. Per ogni attività del periodo si contano le **settimane con uso** (minuti > 0).
+2. Vince chi ha **più settimane**. È la misura più giusta: dice che ci torna, non che ci passa tanto tempo.
+3. A parità di settimane, vince chi ha **più minuti in tutto**.
+4. Se c'è ancora parità, si nominano **tutte** le attività pari, in ordine alfabetico, unite da "e".
+5. Se nel periodo non c'è nessuno strumento (o nessun gioco), la frase non compare. Niente "non ha usato strumenti".
+
+**Frasi (testi per Giorgio):**
+- Strumenti: "Lo strumento usato più spesso: {nome}. In {n} settimane su {tot}."
+- Giochi: "Il gioco usato più spesso: {nome}. In {n} settimane su {tot}."
+- Con parità: "I giochi usati più spesso: {nome1} e {nome2}. In {n} settimane su {tot}."
+- Con il nome (se D2 sì) le frasi non cambiano: il nome sta solo nel titolo, così non serve scegliere il genere.
+- Gli aggettivi seguono il nome dell'attività, non il bambino: "Usato" (Leggi per me, Righello, Specchio…), "Usata" (Tavola pitagorica, La mia lista). Giorgio mette il genere accanto a ogni codice.
+
+**Cosa non si scrive mai:** "il preferito" (non lo sappiamo: le faccine non ci sono, ed è giusto così), "il migliore", "è migliorato", "più della settimana prima", "solo", "poco", "troppo". Non ci sono classifiche: si nomina **una** attività per tipo (o le pari), non un elenco ordinato. Le tabelle del report seguono l'ordine fisso dei codici (`LuLegame.CODICI`), **mai** l'ordine per minuti (come TU3).
+
+## 4. Le due versioni
+
+### 4.1 Versione scuola (1 pagina)
+
+Per insegnanti e team del PDP. Linguaggio semplice, niente tabelle per settimana.
+
+| # | Sezione | Contenuto | Dati usati |
+|---|---|---|---|
+| S1 | Titolo | "Lucciola: cosa ha usato a casa" + periodo ("dal {inizio} al {fine}") + nome solo se D2 | date del periodo; nome da D2 |
+| S2 | Apertura (fissa) | Frase "non è una valutazione" (§5.1) | — |
+| S3 | **Strumenti compensativi che usa davvero** | Per ogni strumento compensativo usato nel periodo (read, ruler, pita, font): nome, frase "a cosa serve", "In {n} settimane su {tot}". Sotto, la **voce per il PDP** (§2). Sotto la sezione, la frase fissa sulla norma (§5.3) | codici `tool:*` tranne `lista`; settimane con uso |
+| S4 | Altro che usa per organizzarsi | Solo se `tool:lista` compare: nome, frase, settimane | `tool:lista` |
+| S5 | Cosa ha usato più spesso | Le frasi del §3 | settimane, minuti |
+| S6 | Giochi | Per ogni gioco usato: nome, frase "a cosa serve", "circa {tempo} in tutto". Nota fissa: "I giochi non sono strumenti compensativi: allenano, e il bambino li usa quando vuole." | codici `game:*`, minuti |
+| S7 | Note del genitore | Solo se il genitore le scrive (D1) | note |
+| S8 | Chiusura (fissa) | Frase sul limite dei dati e chi decide il PDP (§5.4) | — |
+
+**Niente minuti per gli strumenti nella versione scuola**: per il PDP conta **se** e **quanto spesso** il bambino li usa, non per quanti minuti. Un numero di minuti in mano alla scuola si legge facilmente come "poco" o "tanto".
+
+### 4.2 Versione specialista (1-2 pagine)
+
+Per logopedista, neuropsicomotricista, psicologo che segue il bambino. Più dettagli su tempi e attività, sempre senza giudizi.
+
+| # | Sezione | Contenuto | Dati usati |
+|---|---|---|---|
+| T1 | Titolo | "Lucciola: attività per settimana" + periodo + nome solo se D2 | date; nome |
+| T2 | Apertura (fissa) | Frase "non è una valutazione" (§5.1) + "Cosa non c'è in questo report" (§5.2) | — |
+| T3 | In breve | "Ha usato giochi o strumenti in {n} settimane su {tot}." Le frasi del §3 | settimane |
+| T4 | **Tabella per settimana** | Righe: attività, nell'ordine fisso dei codici. Colonne: le settimane ("12-18 ott"…), poi "In tutto". Cella: minuti (circa). Cella vuota = "—" con testo alternativo "non usato". Settimana senza nulla: colonna con "pausa" | `min` per settimana |
+| T5 | Partite finite (giochi) | Per ogni gioco: "{n} partite finite nel periodo". Nota: "Una partita finita vuol dire che il gioco è arrivato alla fine. Non dice quante risposte erano giuste: questo dato non esiste." | `fatte` |
+| T6 | A cosa serve ogni attività | Elenco breve: nome + frase; per gli strumenti anche la voce PDP | testi |
+| T7 | Note del genitore | Solo se ci sono (D1) | note |
+| T8 | Chiusura (fissa) | §5.4 | — |
+
+**Niente frecce, niente colonne "differenza", niente grafici a linee.** La tabella mette le settimane una accanto all'altra perché è il dato, ma il report non le confronta (TU3). Per un PDF accessibile la tabella ha intestazioni di riga e di colonna vere (Sofia, Matteo).
+
+## 5. Parole (con Elena)
+
+### 5.1 Frase di apertura (tutte e due le versioni, in cima, prima di ogni dato)
+
+> **Questo non è una valutazione.** Racconta quali giochi e strumenti di Lucciola ha usato, e per quanto tempo, più o meno. Non dice come è andato. Non misura le capacità e non è una diagnosi.
+
+*(G1: "diagnosi" solo in frase negativa che informa, come `docs/copy-sito.md` §6b e TU9.)*
+
+### 5.2 "Cosa non c'è in questo report" (versione specialista)
+
+> I dati vengono dall'app Lucciola. Non ci sono risposte giuste o sbagliate, tempi di risposta, orari, né quello che il bambino dice a Lu. È una scelta: l'app è uno spazio sicuro, non un test.
+
+### 5.3 Frase fissa sotto gli strumenti (versione scuola)
+
+> Usare gli strumenti compensativi è un diritto (Legge 170/2010, art. 5). Il Piano didattico personalizzato li indica (DM 5669/2011, art. 5).
+
+*(Riprende TU6. "Usarli spesso è una buona notizia" resta solo nell'app: in un documento per la scuola sembra un giudizio.)*
+
+### 5.4 Chiusura (tutte e due)
+
+> Questi dati raccontano l'uso dell'app, di solito a casa. Non dicono cosa succede in classe. Il PDP lo decidono insieme la scuola e la famiglia, con lo specialista. Il genitore ha scelto di condividere questo report.
+
+Versione specialista, una riga in più: "Per domande, chiedete alla famiglia."
+
+### 5.5 Parole vietate nel report
+
+Valgono per testi fissi, note proposte dall'app e nomi delle sezioni. Davide le aggiunge al controllo automatico dei testi del report (chiavi `genitori.report.*`). Le **note scritte dal genitore** non si filtrano: sono sue (ma vedi D1, avviso).
+
+| Gruppo | Parole e forme vietate | Perché |
+|---|---|---|
+| Valutazione | voto, punteggio, punti, livello, risultato/i (riferito al bambino), prestazione, rendimento, performance, media, percentuale, %, percentile, classifica, giudizio, valutazione (tranne nella frase di apertura, in negativo) | G1, TU3: non è una valutazione |
+| Andamento | progresso/i, migliorato, miglioramento, peggiorato, cresciuto, calato, sceso, più/meno della settimana prima, trend, andamento | TU3: niente confronti nel tempo |
+| Merito | bravo/a, bravissimo, ottimo, buono, sufficiente, insufficiente, scarso, debole, forte, preferito, migliore, peggiore, impegno, si impegna, costante, regolare, pigro, svogliato | Giudizio sul bambino |
+| Clinica | diagnosi (tranne apertura in negativo), terapia, cura/curare, guarire, trattamento, riabilitazione, potenziamento/potenzia, recupero/recuperare, sintomo, patologia, deficit, deficitario, disturbo (tranne nel nome della legge), dislessico, discalculico, dislessia/discalculia riferite al bambino, normale/anormale, nella norma, sotto/sopra la media, ritardo (riferito al bambino) | G1, regola 7 |
+| Quantità con giudizio | solo, appena, poco, troppo, tanto, abbastanza, ancora non, mai (riferiti all'uso), obiettivo, dovrebbe, deve, bisogna, consigliamo | TU4: niente obiettivi di minuti; niente prescrizioni |
+| Difficoltà | difficile, fatica, faticoso, difficoltà (riferite al bambino) | G5: "difficile" diventa una valutazione delle capacità |
+
+**Parola "terapista" nel PDF.** G1 vieta "terapia" nei testi pubblici. Il nome interno resta `terapista`, ma nel PDF e nel pulsante propongo **"Per lo specialista"** (con sottotitolo "logopedista, psicologo, neuropsicomotricista…"). Decisione D3.
+
+## 6. Esempi con i dati di prova
+
+**Dati di prova** (Matteo li usa per i test del PDF). Oggi è lunedì 7 dicembre 2026. Periodo di 8 settimane: dal 12 ottobre al 6 dicembre 2026 (56 giorni, tutti ancora conservati). Periodo di 4 settimane: dal 9 novembre al 6 dicembre. Minuti per settimana, già somma di giorni con minuti multipli di 5:
+
+| Codice | 12-18 ott | 19-25 ott | 26 ott-1 nov | 2-8 nov | 9-15 nov | 16-22 nov | 23-29 nov | 30 nov-6 dic | fatte (8 sett.) |
+|---|---|---|---|---|---|---|---|---|---|
+| `game:bdpq` | 20 | 25 | 15 | 20 | — | 10 | 15 | — | 3, 4, 2, 3, 0, 2, 2, 0 = 16 |
+| `game:syl` | 10 | — | 15 | 20 | — | 20 | 15 | 25 | 1, 0, 2, 3, 0, 3, 2, 4 = 15 |
+| `game:ten` | — | 15 | 10 | — | — | 5 | — | 5 | 0, 2, 1, 0, 0, 1, 0, 1 = 5 |
+| `tool:read` | 40 | 35 | — | 45 | — | 40 | 55 | 60 | — |
+| `tool:ruler` | 15 | — | 10 | — | — | 15 | 10 | — | — |
+| `tool:pita` | — | — | 20 | 25 | — | 30 | 25 | 20 | — |
+| `tool:font` | 5 | — | — | — | — | — | 5 | — | — |
+| `tool:lista` | — | 10 | 15 | 10 | — | 15 | 10 | 10 | — |
+
+La settimana dal 9 al 15 novembre è vuota (pausa), per provare TU5. Specchio e Treno delle sillabe sono pari (6 settimane e 105 minuti ciascuno) per provare la regola 4 del §3. Lucciole: qualsiasi valore, tanto non entrano. Note del genitore di prova: "Da novembre fa i compiti di matematica con la tavola pitagorica sul tablet."
+
+### 6.1 Esempio: versione scuola, 8 settimane
+
+> # Lucciola: cosa ha usato a casa
+> Dal 12 ottobre al 6 dicembre 2026 (8 settimane)
+>
+> **Questo non è una valutazione.** Racconta quali giochi e strumenti di Lucciola ha usato, e per quanto tempo, più o meno. Non dice come è andato. Non misura le capacità e non è una diagnosi.
+>
+> ## Strumenti compensativi che usa davvero
+> - **Leggi per me.** Legge il testo ad alta voce, così può capirlo anche quando leggere da solo stanca. Usato in 6 settimane su 8.
+>   *Per il PDP: Sintesi vocale (lettura ad alta voce del testo).*
+> - **Righello di lettura.** Mostra una riga alla volta, per non perdere il segno mentre legge. Usato in 4 settimane su 8.
+>   *Per il PDP: Righello di lettura (una riga alla volta).*
+> - **Tavola pitagorica.** Dà i risultati delle tabelline, così può pensare al problema senza fermarsi sul calcolo. Usata in 5 settimane su 8.
+>   *Per il PDP: Tavola pitagorica.*
+> - **Lettere comode.** Permette di scegliere il carattere, la grandezza e lo spazio tra le lettere più comodi per leggere. Usato in 2 settimane su 8.
+>   *Per il PDP: Testi con carattere ad alta leggibilità, più grande e più spaziato.*
+>
+> Usare gli strumenti compensativi è un diritto (Legge 170/2010, art. 5). Il Piano didattico personalizzato li indica (DM 5669/2011, art. 5).
+>
+> ## Altro che usa per organizzarsi
+> - **La mia lista.** Aiuta a mettere in ordine i compiti e a vedere quelli già fatti. Usata in 6 settimane su 8.
+>
+> ## Cosa ha usato più spesso
+> Lo strumento usato più spesso: Leggi per me. In 6 settimane su 8.
+> I giochi usati più spesso: Specchio e Treno delle sillabe. In 6 settimane su 8.
+>
+> ## Giochi
+> - **Specchio.** Allena a riconoscere le lettere che si somigliano: b, d, p e q. Circa 2 ore in tutto.
+> - **Treno delle sillabe.** Allena ad ascoltare una parola e a mettere in fila le sue sillabe. Circa 2 ore in tutto.
+> - **Cornice del 10.** Allena a vedere le quantità a colpo d'occhio, a gruppi di cinque e di dieci. Circa 35 minuti in tutto.
+>
+> I giochi non sono strumenti compensativi: allenano, e il bambino li usa quando vuole.
+>
+> ## Note della famiglia
+> Da novembre fa i compiti di matematica con la tavola pitagorica sul tablet.
+>
+> ---
+> Questi dati raccontano l'uso dell'app, di solito a casa. Non dicono cosa succede in classe. Il PDP lo decidono insieme la scuola e la famiglia, con lo specialista. Il genitore ha scelto di condividere questo report.
+
+*(Calcolo di "usato più spesso", strumenti: Leggi per me e La mia lista hanno 6 settimane, ma La mia lista non è nell'elenco degli strumenti compensativi. Nel calcolo del §3 la lista conta: a parità di 6 settimane vince Leggi per me con 275 minuti contro 70.)*
+
+### 6.2 Esempio: versione specialista, 4 settimane
+
+> # Lucciola: attività per settimana
+> Dal 9 novembre al 6 dicembre 2026 (4 settimane)
+>
+> **Questo non è una valutazione.** Racconta quali giochi e strumenti di Lucciola ha usato, e per quanto tempo, più o meno. Non dice come è andato. Non misura le capacità e non è una diagnosi.
+>
+> **Cosa non c'è in questo report.** I dati vengono dall'app Lucciola. Non ci sono risposte giuste o sbagliate, tempi di risposta, orari, né quello che il bambino dice a Lu. È una scelta: l'app è uno spazio sicuro, non un test.
+>
+> ## In breve
+> Ha usato giochi o strumenti in 3 settimane su 4.
+> Lo strumento usato più spesso: Leggi per me. In 3 settimane su 4.
+> Il gioco usato più spesso: Treno delle sillabe. In 3 settimane su 4.
+>
+> ## Minuti per settimana (circa)
+>
+> | Attività | 9-15 nov | 16-22 nov | 23-29 nov | 30 nov-6 dic | In tutto |
+> |---|---|---|---|---|---|
+> | Specchio (gioco) | pausa | 10 | 15 | — | circa 25 minuti |
+> | Treno delle sillabe (gioco) | pausa | 20 | 15 | 25 | circa 60 minuti |
+> | Cornice del 10 (gioco) | pausa | 5 | — | 5 | circa 10 minuti |
+> | Leggi per me (strumento) | pausa | 40 | 55 | 60 | circa 2,5 ore |
+> | Righello di lettura (strumento) | pausa | 15 | 10 | — | circa 25 minuti |
+> | Tavola pitagorica (strumento) | pausa | 30 | 25 | 20 | circa 1,5 ore |
+> | Lettere comode (strumento) | pausa | — | 5 | — | circa 5 minuti |
+> | La mia lista (per organizzarsi) | pausa | 15 | 10 | 10 | circa 35 minuti |
+>
+> "—" vuol dire che in quella settimana non l'ha usato. "Pausa" vuol dire nessun gioco e nessuno strumento in tutta la settimana.
+>
+> ## Partite finite
+> Specchio: 4 partite finite. Treno delle sillabe: 9. Cornice del 10: 2.
+> Una partita finita vuol dire che il gioco è arrivato alla fine. Non dice quante risposte erano giuste: questo dato non esiste.
+>
+> ## A cosa serve ogni attività
+> - **Specchio:** allena a riconoscere le lettere che si somigliano: b, d, p e q.
+> - **Treno delle sillabe:** allena ad ascoltare una parola e a mettere in fila le sue sillabe.
+> - **Cornice del 10:** allena a vedere le quantità a colpo d'occhio, a gruppi di cinque e di dieci.
+> - **Leggi per me:** legge il testo ad alta voce. Nel PDP: sintesi vocale.
+> - **Righello di lettura:** mostra una riga alla volta. Nel PDP: righello di lettura.
+> - **Tavola pitagorica:** dà i risultati delle tabelline. Nel PDP: tavola pitagorica.
+> - **Lettere comode:** sceglie carattere, grandezza e spazio tra le lettere. Nel PDP: testi ad alta leggibilità.
+> - **La mia lista:** mette in ordine i compiti. È un aiuto per organizzarsi.
+>
+> ## Note della famiglia
+> Da novembre fa i compiti di matematica con la tavola pitagorica sul tablet.
+>
+> ---
+> Questi dati raccontano l'uso dell'app, di solito a casa. Non dicono cosa succede in classe. Il PDP lo decidono insieme la scuola e la famiglia, con lo specialista. Il genitore ha scelto di condividere questo report. Per domande, chiedete alla famiglia.
+
+*(Controlli sui conti: 4 settimane; Leggi per me 40+55+60 = 155 min → "circa 2,5 ore"; Tavola pitagorica 75 → "circa 1,5 ore"; Treno delle sillabe 60 → "circa 60 minuti"; partite finite nelle ultime 4 settimane: Specchio 0+2+2+0 = 4, Treno 0+3+2+4 = 9, Cornice 0+1+0+1 = 2. Leggi per me, Tavola pitagorica e La mia lista hanno 3 settimane: vince Leggi per me per minuti.)*
+
+### 6.3 Controllo dell'accettazione sugli esempi
+
+- Nessun voto, punteggio, livello, percentuale, confronto o giudizio clinico: ✅ (controllo a mano con la lista del §5.5; "diagnosi" e "valutazione" solo nella frase di apertura, in negativo; "risultati" solo nella frase approvata della Tavola pitagorica, riferito alle tabelline e non al bambino).
+- Nessuna faccina, parere, lucciola, orario o giorno singolo: ✅
+- Riferimenti normativi: L. 170/2010 art. 5 e DM 5669/2011 art. 4-5 verificati sul testo ufficiale. Numeri di paragrafo delle Linee guida ⚠️ da verificare (§2), per questo negli esempi non compaiono.
+
+## 7. Decisioni per Chiara
+
+| # | Domanda | Proposta di Paolo |
+|---|---|---|
+| D1 | **Note del genitore**: oggi non ci sono. Le aggiungiamo? | Sì, **solo nella schermata del report**: un campo facoltativo, massimo 500 caratteri, che finisce nel PDF e **non si salva** (o si salva solo sul telefono, finché il genitore non lo cancella). Sopra il campo: "Scrivi solo quello che vuoi far sapere. Non servono dati sulla salute." Elena decide il testo |
+| D2 | **Nome del bambino nel PDF** | Campo facoltativo, **vuoto di default**, che si può riempire con il nome del profilo (`genitore:nome`). Niente classe, scuola, età, data di nascita. Il genitore li aggiunge a mano se vuole, sul foglio |
+| D3 | **"Terapista" nel PDF** | Nel PDF e nel pulsante "Per lo specialista". Il nome interno resta |
+| D4 | **Periodo di 8 settimane** | Il genitore nell'app vede 4 settimane, ma ne sono conservate 8: il report da 8 usa dati che il genitore non vede in "Il mio bambino". Va bene, ma l'anteprima del report deve mostrare tutto quello che finisce nel PDF prima di condividerlo |
+| D5 | **Numeri di paragrafo delle Linee guida** | Prima di metterli nel PDF qualcuno li verifica sul PDF ufficiale. Fino ad allora solo "Linee guida MIUR 2011" |
+
+## 8. Per Giorgio, Sofia, Matteo, Davide
+
+- **Giorgio (LUC-164):** chiavi `genitori.report.*` con i testi del §3, §4 (titoli), §5.1-5.4, voci PDP del §2. Le frasi "a cosa serve" si riusano (`genitori.attivita.*.serve`).
+- **Sofia (LUC-162):** versione scuola senza tabella per settimana; versione specialista con una tabella vera. Il PDF parte sempre con la frase di apertura, prima di ogni numero. Niente colori per "poco" o "tanto" (TU4).
+- **Matteo (LUC-165):** calcolo del §3 con l'ordine fisso di `LuLegame.CODICI`; periodo che finisce l'ultima domenica passata; `quantoTempo` per i totali; lucciole escluse; i dati di prova del §6.
+- **Davide (LUC-166):** controllo delle parole del §5.5 sulle chiavi `genitori.report.*`; controllo che nel PDF non ci siano date di singoli giorni, lucciole, faccine.
