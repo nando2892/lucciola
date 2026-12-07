@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-t="reg.titolo.pagina">Regolamento della Piazza – Lucciola</title>
+<meta name="description" data-t-attr="content=reg.descrizione" content="Le 8 regole della Piazza dei genitori di Lucciola e come lavorano i moderatori.">
+<!-- Font in locale: nessuna richiesta a server esterni (privacy minori, LUC-17) -->
+<link rel="preload" href="fonts/lexend-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="preload" href="testi/it.json" as="fetch" crossorigin>
+<style>
+/* Testo lungo da leggere: una colonna stretta, interlinea ampia, niente giustificato. Stessi colori del sito. */
+:root{
+  --bg:#F2F6F0;--surface:#FFFFFF;--ink:#1C2340;--muted:#545C74;--line:#D7E0D4;
+  --glow:#FFC83D;--glow-soft:#FFEDB5;--coral:#F0604A;--coral-ink:#B83A27;--sky:#4D6CF0;
+  --f-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Lexend","Verdana",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1330;--surface:#181F45;--ink:#EEF1FF;--muted:#AAB2D3;--line:#29315E;
+  --glow:#FFD45C;--glow-soft:#3A3622;--coral:#FF8A75;--coral-ink:#FF8A75;--sky:#8EA4FF;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1330;--surface:#181F45;--ink:#EEF1FF;--muted:#AAB2D3;--line:#29315E;
+  --glow:#FFD45C;--glow-soft:#3A3622;--coral:#FF8A75;--coral-ink:#FF8A75;--sky:#8EA4FF;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:18px;line-height:1.7;letter-spacing:.012em}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--glow);color:#1C2340;padding:8px 14px;border-radius:999px;z-index:10}
+.skip:focus{left:12px}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.wordmark{font-family:var(--f-display);font-weight:800;font-size:1.6rem;letter-spacing:-.03em;text-decoration:none}
+.wordmark .i-dot{color:transparent;position:relative}
+.wordmark .i-dot::before{content:"ı";color:var(--ink);position:absolute;left:0}
+.wordmark .i-dot::after{content:"";position:absolute;left:50%;top:.22em;width:.26em;height:.26em;transform:translateX(-50%);border-radius:50%;background:var(--glow);box-shadow:0 0 12px 3px var(--glow)}
+main{padding-block:40px 64px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.1;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(min(2.2rem,11vw),5vw,3.2rem)}
+h2{font-size:1.45rem;margin-top:44px}
+h3{font-size:1.15rem}
+p,li{max-width:66ch}
+ol,ul{padding-left:1.2em}
+li+li{margin-top:14px}
+.lead{font-size:1.1rem;color:var(--muted);margin-top:12px}
+.rules li::marker{font-family:var(--f-display);font-weight:800}
+.rules h3{margin-bottom:4px}
+.rules p{margin:0}
+.sos{margin-top:12px;padding:16px 20px;border-radius:16px;border:2px dashed var(--coral);background:var(--surface)}
+.sos a{font-weight:700}
+.box{margin-top:32px;padding:20px 24px;border-radius:20px;background:var(--glow-soft)}
+.box h2{margin-top:0}
+footer{border-top:1px solid var(--line);padding-block:28px;font-size:1rem;color:var(--muted)}
+</style>
+<script>try{const t=localStorage.getItem('lu-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#testo" data-t="reg.salta">Vai al testo</a>
+<header>
+  <div class="wrap">
+    <a class="wordmark" href="index.html" data-t-attr="aria-label=reg.home" aria-label="Lucciola, torna alla pagina iniziale">lucc<span class="i-dot">i</span>ola</a>
+    <a href="index.html#genitori" data-t="reg.torna">← Torna alla Piazza</a>
+  </div>
+</header>
+
+<main id="testo" class="wrap">
+  <h1 data-t="reg.titolo">Regolamento della Piazza</h1>
+  <p class="lead" data-t="reg.versione">Versione 1.1 · 2 dicembre 2026</p>
+
+  <h2 data-t="reg.benvenuto.t">Benvenuto nella Piazza.</h2>
+  <p data-t="reg.benvenuto.d">Qui si incontrano genitori che vivono le stesse fatiche. Ci si aiuta raccontando la propria esperienza.</p>
+
+  <h2 data-t="reg.regole.t">Le 8 regole della Piazza</h2>
+  <ol class="rules">
+    <li><h3 data-t="reg.1.t">Proteggi tuo figlio. Non scrivere chi è.</h3><p data-t="reg.1.d">Niente nome, foto, scuola, sezione, città o insegnanti. Scrivi “mio figlio, 8 anni, terza elementare”. Basta così.</p></li>
+    <li><h3 data-t="reg.2.t">Racconta, non diagnosticare.</h3><p data-t="reg.2.d">Puoi dire cosa ha funzionato per voi. Non dire a un altro genitore “tuo figlio ha…” o “deve prendere…”.</p></li>
+    <li><h3 data-t="reg.3.t">Niente consigli medici o di terapia.</h3><p data-t="reg.3.d">Per farmaci, terapie, diagnosi e certificazioni parla con il tuo specialista. Per un primo orientamento c'è lo Spazio psicologia.</p></li>
+    <li><h3 data-t="reg.4.t">Rispetto per tutti.</h3><p data-t="reg.4.d">Per gli altri genitori, per gli insegnanti, per i medici, per i bambini. Si può criticare una situazione, non attaccare una persona.</p></li>
+    <li><h3 data-t="reg.5.t">Niente nomi di scuole, insegnanti o professionisti da criticare.</h3><p data-t="reg.5.d">Se hai un problema con la scuola, raccontalo senza dire chi è. Ti aiutiamo a capire come muoverti.</p></li>
+    <li><h3 data-t="reg.6.t">Niente pubblicità.</h3><p data-t="reg.6.d">Non vendere prodotti, corsi o servizi. Non condividere link a raccolte fondi o a “metodi miracolosi”.</p></li>
+    <li><h3 data-t="reg.7.t">Ogni bambino è diverso.</h3><p data-t="reg.7.d">Quello che va bene per tuo figlio può non andare bene per un altro. Scrivi “a noi ha aiutato…”, non “funziona sempre”.</p></li>
+    <li><h3 data-t="reg.8.t">Se sei preoccupato per la sicurezza di un bambino, non aspettare.</h3>
+      <div class="sos" role="note"><p data-t="reg.8.d">La Piazza non è un servizio di emergenza. In pericolo chiama il <strong>112</strong>. Per parlare con qualcuno di un bambino in difficoltà: <strong>Telefono Azzurro 19696</strong> o <strong>114 Emergenza Infanzia</strong> (gratis, giorno e notte). Se stai male tu: <strong>Telefono Amico 02 2327 2327</strong> (ogni giorno 9-24). Poi, se vuoi, scrivici: ti aiutiamo.</p>
+      <p><a href="tel:112" data-t="comune.chiama112">Chiama il 112</a> · <a href="tel:19696" data-t="comune.chiama19696">Chiama Telefono Azzurro 19696</a> · <a href="tel:114" data-t="comune.chiama114">Chiama il 114 Emergenza Infanzia</a> · <a href="tel:0223272327" data-t="reg.chiama.amico">Chiama Telefono Amico</a></p></div></li>
+  </ol>
+
+  <section class="box" aria-labelledby="h-noi">
+    <h2 id="h-noi" data-t="reg.noi.t">Cosa facciamo noi</h2>
+    <ul>
+      <li data-t="reg.noi.1">I moderatori leggono la Piazza ogni giorno, dalle 8 alle 22.</li>
+      <li data-t="reg.noi.2">Possiamo modificare o nascondere un messaggio che rompe le regole. Te lo diciamo sempre e ti spieghiamo perché.</li>
+      <li data-t="reg.noi.3">Se un messaggio ci preoccupa, lo facciamo leggere allo psicologo del team.</li>
+      <li data-t="reg.noi.4">Per segnalare un messaggio usa il pulsante <strong>“Segnala”</strong>. Nessuno saprà che sei stato tu.</li>
+    </ul>
+  </section>
+
+  <h2 data-t="reg.chi.t">Chi può entrare</h2>
+  <p data-t="reg.chi.d">La Piazza è solo per adulti (18+) che si occupano di un bambino con DSA o con un sospetto DSA: genitori, nonni, tutori, affidatari. I bambini usano l'app con Lu, non la Piazza.</p>
+</main>
+
+<footer>
+  <div class="wrap"><a href="index.html#genitori" data-t="reg.torna">← Torna alla Piazza</a> · <a href="privacy.html" data-t="footer.privacy">Privacy e cookie</a></div>
+</footer>
+<script src="js/testi.js"></script>
+</body>
+</html>

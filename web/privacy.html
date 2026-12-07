@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Privacy e cookie – Lucciola (bozza)</title>
+<meta name="description" content="Come Lucciola tratta i dati: niente cookie, niente tracciamento, i dati dei bambini restano sul dispositivo.">
+<!-- Bozza non ancora rivista dal Titolare: fuori dai motori di ricerca -->
+<meta name="robots" content="noindex">
+<!-- Font in locale: nessuna richiesta a server esterni (privacy minori, LUC-17) -->
+<link rel="preload" href="fonts/lexend-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Testo lungo da leggere: una colonna stretta, interlinea ampia, niente giustificato. Stessi colori del sito. */
+:root{
+  --bg:#F2F6F0;--surface:#FFFFFF;--ink:#1C2340;--muted:#545C74;--line:#D7E0D4;
+  --glow:#FFC83D;--glow-soft:#FFEDB5;--leaf:#24876F;--coral:#F0604A;
+  --f-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Lexend","Verdana",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1330;--surface:#181F45;--ink:#EEF1FF;--muted:#AAB2D3;--line:#29315E;
+  --glow:#FFD45C;--glow-soft:#3A3622;--leaf:#4FD1B0;--coral:#FF8A75;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1330;--surface:#181F45;--ink:#EEF1FF;--muted:#AAB2D3;--line:#29315E;
+  --glow:#FFD45C;--glow-soft:#3A3622;--leaf:#4FD1B0;--coral:#FF8A75;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:18px;line-height:1.7;letter-spacing:.012em}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--glow);color:#1C2340;padding:8px 14px;border-radius:999px;z-index:10}
+.skip:focus{left:12px}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.wordmark{font-family:var(--f-display);font-weight:800;font-size:1.6rem;letter-spacing:-.03em;text-decoration:none}
+.wordmark .i-dot{color:transparent;position:relative}
+.wordmark .i-dot::before{content:"ı";color:var(--ink);position:absolute;left:0}
+.wordmark .i-dot::after{content:"";position:absolute;left:50%;top:.22em;width:.26em;height:.26em;transform:translateX(-50%);border-radius:50%;background:var(--glow);box-shadow:0 0 12px 3px var(--glow)}
+main{padding-block:40px 64px}
+h1,h2{font-family:var(--f-display);line-height:1.1;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(min(2.2rem,11vw),5vw,3.2rem)}
+h2{font-size:1.45rem;margin-top:44px}
+p,li{max-width:66ch}
+ul{padding-left:1.2em}
+li+li{margin-top:6px}
+.lead{font-size:1.1rem;color:var(--muted)}
+.draft{margin:24px 0;padding:16px 20px;border-radius:16px;border:2px dashed var(--coral);background:var(--surface)}
+.draft strong{display:block;font-family:var(--f-display);font-size:1.1rem}
+.kids{margin-top:32px;padding:20px 24px;border-radius:20px;background:var(--glow-soft)}
+.kids h2{margin-top:0}
+mark.todo{background:transparent;color:inherit;border:2px solid var(--coral);border-radius:8px;padding:0 6px;font-weight:600}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:12px;background:var(--surface);border-radius:12px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font-weight:600}
+footer{border-top:1px solid var(--line);padding-block:28px;font-size:1rem;color:var(--muted)}
+</style>
+<script>try{const t=localStorage.getItem('lu-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#testo">Vai al testo</a>
+<header>
+  <div class="wrap">
+    <a class="wordmark" href="index.html" aria-label="Lucciola, torna alla pagina iniziale">lucc<span class="i-dot">i</span>ola</a>
+    <a href="index.html">← Torna al sito</a>
+  </div>
+</header>
+
+<main id="testo" class="wrap">
+  <h1>Privacy e cookie</h1>
+  <p class="lead">Come Lucciola tratta i dati di bambini e famiglie.</p>
+
+  <div class="draft" role="note">
+    <strong>Bozza in revisione</strong>
+    Questo testo non è ancora definitivo. Le parti con il bordo rosso devono essere completate dal Titolare del trattamento e riviste da un consulente privacy.
+  </div>
+
+  <p>Ultimo aggiornamento: <mark class="todo">[DA COMPILARE DAL TITOLARE]</mark></p>
+
+  <section class="kids" aria-labelledby="h-kids">
+    <h2 id="h-kids">Per i bambini: Lucciola in parole semplici</h2>
+    <ul>
+      <li>Lucciola non ti chiede come ti chiami, dove abiti o quanti anni hai.</li>
+      <li>Quello che scrivi a Lu resta sul tuo telefono o tablet. Non lo leggiamo noi.</li>
+      <li>Le stelline e le tue scelte (lettere grandi, carattere) restano solo sul tuo dispositivo.</li>
+      <li>Non scrivere mai a Lu il tuo indirizzo, il telefono, la scuola o le password.</li>
+      <li>Se qualcosa ti fa stare male, parlane con un grande di cui ti fidi.</li>
+    </ul>
+  </section>
+
+  <h2>1. Chi è il Titolare del trattamento</h2>
+  <ul>
+    <li>Titolare: <mark class="todo">[DA COMPILARE DAL TITOLARE – nome o ragione sociale, sede, codice fiscale/P. IVA]</mark></li>
+    <li>Contatto privacy: <mark class="todo">[DA COMPILARE DAL TITOLARE – email]</mark></li>
+    <li>Responsabile della protezione dei dati (DPO), se nominato: <mark class="todo">[DA COMPILARE DAL TITOLARE]</mark></li>
+  </ul>
+
+  <h2>2. In breve</h2>
+  <ul>
+    <li>Il sito e l'app <strong>non usano cookie</strong> e <strong>non usano strumenti di tracciamento</strong> o di statistica.</li>
+    <li>L'app per i bambini <strong>non invia a nessun server</strong> i dati inseriti dai bambini.</li>
+    <li>Il sito invia dati a un server <strong>solo</strong> quando un genitore si iscrive alla Piazza o chiede un colloquio (vedi punto 8).</li>
+    <li>Alcune informazioni tecniche restano <strong>solo sul dispositivo</strong> (vedi punto 4).</li>
+    <li>Il sito è ospitato da un fornitore esterno, che registra dati tecnici di navigazione (vedi punto 3).</li>
+    <li>Lucciola è un prototipo. Non fa diagnosi e non sostituisce medici, psicologi o insegnanti.</li>
+  </ul>
+
+  <h2>3. Dati di navigazione</h2>
+  <p>Quando apri il sito o scarichi l'app, il server che ospita le pagine riceve dati tecnici: indirizzo IP, tipo di browser, pagina richiesta, data e ora.</p>
+  <p>Il servizio di hosting è GitHub Pages (GitHub Inc.). Questi dati servono a far funzionare e proteggere il servizio.</p>
+  <ul>
+    <li>Ruolo del fornitore di hosting: <mark class="todo">[DA COMPILARE DAL TITOLARE]</mark></li>
+    <li>Trasferimento fuori dall'Unione europea e relative garanzie: <mark class="todo">[DA COMPILARE DAL TITOLARE]</mark></li>
+    <li>Tempi di conservazione dei log del server: <mark class="todo">[DA COMPILARE DAL TITOLARE]</mark></li>
+  </ul>
+  <p>I caratteri tipografici (Lexend, Bricolage Grotesque, Atkinson Hyperlegible) sono caricati dal sito stesso, non da Google o da altri servizi.</p>
+
+  <h2>4. Informazioni salvate sul dispositivo</h2>
+  <p>Il sito e l'app usano la memoria locale del browser (localStorage). Non sono cookie e non vengono inviate a nessuno.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th scope="col">Cosa</th><th scope="col">Perché</th></tr></thead>
+      <tbody>
+        <tr><td>Tema chiaro o scuro del sito</td><td>ricordare la scelta</td></tr>
+        <tr><td>Stelline e missioni completate nell'app</td><td>mostrare i progressi al bambino</td></tr>
+        <tr><td>Carattere, grandezza e spaziatura delle lettere</td><td>ricordare le impostazioni di lettura</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>L'app installata salva anche una copia dei propri file (pagine, icone, caratteri) per funzionare senza internet.</p>
+  <p><strong>Come cancellarle:</strong> dalle impostazioni del browser, cancella i dati del sito. Oppure disinstalla l'app.</p>
+
+  <h2>5. Cookie</h2>
+  <p>Il sito e l'app non usano cookie, né tecnici né di profilazione, né di terze parti.</p>
+  <p>Usano solo le memorizzazioni locali descritte al punto 4, necessarie a ricordare le scelte di chi usa il servizio. Per questo non mostriamo un banner cookie.</p>
+  <p>Verifica del Titolare su questa impostazione: <mark class="todo">[DA COMPILARE DAL TITOLARE]</mark></p>
+
+  <h2>6. La chat con Lu</h2>
+  <p>Lu risponde con frasi già scritte nell'app. Non usa intelligenza artificiale online e non manda i messaggi a nessun server.</p>
+  <p>I messaggi non vengono salvati: spariscono quando si chiude o si ricarica l'app.</p>
+  <p>Se il bambino parla di emozioni forti o di un pericolo, Lu gli dice di parlarne subito con un adulto di fiducia e mostra i numeri di Telefono Azzurro (19696) e del 112. Toccando il numero si apre il telefono: l'app non invia dati.</p>
+
+  <h2>7. La voce di Lu</h2>
+  <p>La lettura ad alta voce usa la sintesi vocale del dispositivo. L'app sceglie una voce installata sul dispositivo.</p>
+  <p>Se sul dispositivo non c'è una voce italiana installata, il browser potrebbe usare una voce online del proprio fornitore: in quel caso il testo da leggere passa dal server di quel fornitore.</p>
+  <p>Decisione del Titolare su questo punto: <mark class="todo">[DA COMPILARE DAL TITOLARE]</mark></p>
+
+  <h2>8. Moduli del sito (Piazza genitori e Spazio psicologia)</h2>
+  <p>Questi due moduli <strong>inviano e salvano dati</strong> su un server di Lucciola. Il sito non li pubblica finché il Titolare non ha approvato questa parte dell'informativa.</p>
+  <h3 id="piazza">Piazza genitori</h3>
+  <p>Dati salvati: email, nome visibile (uno pseudonimo), zona facoltativa (nord, centro, sud), data e versione dei consensi, i messaggi scritti e le segnalazioni. Quello che un genitore scrive può riguardare la salute del figlio: per questo serve un consenso a parte (art. 9 GDPR), che si può ritirare in ogni momento.</p>
+  <p>Dall'account il genitore può scaricare i suoi dati e cancellare l'account.</p>
+  <p><mark class="todo">[DA COMPILARE DAL TITOLARE – fornitore e luogo del server, tempi di conservazione, cosa succede ai messaggi se si ritira il consenso art. 9]</mark></p>
+  <h3 id="colloquio">Richiesta di colloquio</h3>
+  <p>Dati salvati: nome ed email del genitore, fascia oraria preferita, data e versione dei consensi, date di inoltro e di risposta (per misurare i tempi). Non chiediamo nessun dato sul bambino. La richiesta arriva via email allo psicologo indicato nella scheda e si cancella 30 giorni dopo la chiusura, al massimo 90 giorni dopo l'invio.</p>
+  <p><mark class="todo">[DA COMPILARE DAL TITOLARE – professionista e suo ruolo nel trattamento, fornitore della posta]</mark></p>
+
+  <h2>9. Base giuridica</h2>
+  <p><mark class="todo">[DA COMPILARE DAL TITOLARE – base giuridica per ciascun trattamento: dati di navigazione, memorizzazioni sul dispositivo, eventuali moduli futuri]</mark></p>
+
+  <h2>10. Minori</h2>
+  <p>Lucciola è pensata per bambini dai 6 agli 11 anni.</p>
+  <p><mark class="todo">[DA COMPILARE DAL TITOLARE – modalità di coinvolgimento dei genitori o di chi esercita la responsabilità genitoriale]</mark></p>
+
+  <h2>11. I tuoi diritti</h2>
+  <p>Puoi chiedere di accedere ai dati, correggerli, cancellarli, limitarne l'uso, opporti e riceverli in un formato leggibile (articoli 15–22 del Regolamento UE 2016/679).</p>
+  <p>Per farlo scrivi a: <mark class="todo">[DA COMPILARE DAL TITOLARE – contatto]</mark></p>
+  <p>Puoi anche presentare reclamo al Garante per la protezione dei dati personali.</p>
+  <p>I dati salvati solo sul tuo dispositivo (punto 4) non sono in nostro possesso: puoi cancellarli tu in ogni momento.</p>
+
+  <h2>12. Modifiche</h2>
+  <p>Se il servizio cambia (per esempio arrivano account, moduli attivi o nuove funzioni), aggiorneremo questa pagina prima della modifica.</p>
+</main>
+
+<footer>
+  <div class="wrap">Lucciola · Prototipo · Informativa in bozza · <a href="index.html">Torna al sito</a></div>
+</footer>
+</body>
+</html>

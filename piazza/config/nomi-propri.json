@@ -1,0 +1,17 @@
+{
+  "_nota": "Nomi propri più comuni in Italia. Servono a riconoscere un nome visibile fatto di nome e cognome ('Anna Rossi'): il regolamento v1.2 chiede uno pseudonimo, mai nome e cognome. Un nome da solo ('Anna') resta ammesso.",
+  "nomi": [
+    "alessandro", "alessandra", "alessia", "alberto", "alice", "andrea", "angela", "angelo", "anna", "antonella",
+    "antonio", "arianna", "aurora", "barbara", "beatrice", "benedetta", "bruno", "camilla", "carla", "carlo",
+    "carmela", "carmen", "caterina", "cecilia", "chiara", "claudia", "claudio", "cristian", "cristina", "daniela",
+    "daniele", "davide", "debora", "diego", "domenico", "edoardo", "elena", "elisa", "elisabetta", "emanuela",
+    "emanuele", "emma", "enrico", "erika", "fabio", "fabrizio", "federica", "federico", "filippo", "francesca",
+    "francesco", "gabriele", "gabriella", "giacomo", "gianluca", "giada", "giorgia", "giorgio", "giovanna",
+    "giovanni", "giulia", "giulio", "giuseppe", "giuseppina", "greta", "ilaria", "irene", "laura", "leonardo",
+    "lorenzo", "luca", "lucia", "luigi", "manuela", "marco", "maria", "marta", "martina", "massimo", "matteo",
+    "mattia", "maurizio", "michela", "michele", "monica", "nicola", "nicole", "paola", "paolo", "patrizia",
+    "pietro", "raffaele", "riccardo", "roberta", "roberto", "rosa", "sabrina", "salvatore", "samuele", "sara",
+    "serena", "silvia", "simona", "simone", "sofia", "stefania", "stefano", "teresa", "tommaso", "valentina",
+    "valeria", "vincenzo", "viola", "vittoria"
+  ]
+}

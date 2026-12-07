@@ -1,0 +1,137 @@
+# Inventario dati e terze parti – Lucciola v1
+
+Stato: **verifica tecnica del codice al 2 dicembre 2026** (LUC-17). Aggiunto il §9 il 7 dicembre 2026 (LUC-108, decisione del Titolare: riepilogo per l'app genitori, non ancora implementato). Non è un parere legale.
+File controllati: `index.html`, `app.html`, `web/index.html`, `web/app/index.html`, `web/app/sw.js`, `mobile/index.html`, `mobile/sw.js`, i due `manifest.webmanifest`, `capacitor.config.json`, `package.json`, `.github/workflows/`.
+
+## Obiettivo v1
+
+| Obiettivo | Stato |
+|---|---|
+| Nessun cookie di profilazione | ✅ Nessun cookie (`document.cookie` non usato da nessuna parte) |
+| Nessun tracciamento / analytics | ✅ Nessuno script esterno, nessun pixel, nessun analytics |
+| Nessun dato del bambino inviato fuori dal dispositivo | ✅ con una riserva sulla voce (vedi § 4). Con la G5 decisa il 7 dicembre esce solo il riepilogo cifrato del §9, e solo se un genitore abbina i dispositivi con il QR |
+| Nessuna richiesta a server esterni | ✅ dopo LUC-17: i font sono serviti dal sito stesso |
+
+## 1. Cosa resta nel dispositivo (localStorage)
+
+Tutto con prefisso `lu-`. Nessun dato esce dal browser. Si cancella svuotando i dati del sito o disinstallando l'app.
+
+| Chiave | Dove | Contenuto | Dato personale? |
+|---|---|---|---|
+| `lu-theme` | sito | `"light"` o `"dark"` | No, preferenza tecnica |
+| `lu-stars` | app | numero di stelline (lucciole accese) | Dato d'uso del bambino, solo sul dispositivo |
+| `lu-done` | app | missioni del giorno completate, es. `{"syl":true}` | Dato d'uso del bambino, solo sul dispositivo |
+| `lu-font` | app | carattere, grandezza, spaziatura scelti, es. `{"f":"lexend","s":18,"l":0.02}` | Preferenza di accessibilità, solo sul dispositivo |
+
+Non vengono salvati: nome, età, messaggi della chat, testi scritti nel “Leggi per me”.
+
+## 2. Cache della PWA (service worker)
+
+`web/app/sw.js` e `mobile/sw.js` (cache `lucciola-v2`) salvano solo i file dell'app: pagina, manifest, icone, font. Nessun dato inserito dall'utente.
+Nota: il service worker mette in cache ogni risposta GET che passa da lui. Oggi passano solo file dell'app. Se in futuro si aggiungono chiamate a un server, va escluso dalla cache tutto ciò che contiene dati personali.
+
+## 3. Moduli e campi di testo
+
+| Campo | Dove | Cosa succede oggi | Attenzione per la versione reale |
+|---|---|---|---|
+| Chat con Lu (`#say`) | app | Risposte da regole fisse **nel codice**, nessun servizio esterno, nessuna IA online. Messaggi solo a schermo, spariscono ricaricando. | Se si collega un'IA o un server → decisione del Titolare (minori, art. 8 GDPR e art. 2-quinquies Codice privacy). |
+| “Leggi per me” (`#rText`) | app | Testo modificabile dal bambino, letto ad alta voce. Non salvato. | Vedi § 4 sulla voce. |
+| Piazza – Apri una discussione (`#newThread`) | sito | Titolo e argomento restano in memoria della pagina. Non salvati, non inviati. | Una Piazza vera richiede account, moderazione e informativa specifica. |
+| Spazio psicologia – Richiesta colloquio (`#bookForm`) | sito | Nome, fascia d'età del figlio, preoccupazioni (incluse “Ansia”, “Diagnosi”), testo libero. **Non inviati, non salvati**: compare solo un messaggio di conferma. | Nella versione reale sono **dati relativi alla salute di un minore** (categorie particolari, art. 9 GDPR). Serve decisione del Titolare prima di attivare l'invio. |
+
+## 4. Voce di Lu (sintesi vocale)
+
+L'app usa la Web Speech API del browser (`speechSynthesis`). Nella maggior parte dei casi la voce è generata sul dispositivo.
+**Riserva:** alcuni browser offrono voci online (es. le voci “Google” in Chrome desktop). Con quelle voci il testo da leggere viene mandato al server del fornitore.
+
+- Mitigazione fatta in LUC-17: l'app sceglie solo voci italiane con `localService === true`.
+- Rischio residuo: se sul dispositivo non c'è nessuna voce italiana locale, il browser usa la sua voce predefinita, che potrebbe essere online. Opzioni da decidere: (a) accettare il rischio e scriverlo nell'informativa; (b) disattivare la lettura se non c'è una voce locale (peggiora l'accessibilità).
+
+## 5. Link che aprono altre app
+
+| Link | Dove | Effetto |
+|---|---|---|
+| `tel:19696` (Telefono Azzurro) | app, chat con Lu | Apre il telefono. L'app non invia dati. |
+| `tel:112` | app, chat con Lu | Apre il telefono. L'app non invia dati. |
+| `mailto:` | — | Nessuno presente. |
+
+## 6. Terze parti
+
+| Terza parte | Ruolo | Dati che riceve | Note |
+|---|---|---|---|
+| ~~Google Fonts~~ | ~~font~~ | ~~indirizzo IP a ogni visita~~ | **Rimosso in LUC-17.** I font sono in `fonts/`, `web/fonts/`, `mobile/fonts/` (licenza SIL OFL 1.1, `OFL.txt`). |
+| GitHub Pages (GitHub Inc., USA) | hosting del sito e della PWA (cartella `web/`) | IP, user agent, pagina richiesta nei log del server | Tecnicamente inevitabile per ogni hosting. Da indicare nell'informativa. Trasferimento extra-UE: da valutare per il Titolare. |
+| GitHub Releases | distribuzione APK Android | IP di chi scarica | Come sopra. |
+| Google Play / App Store | eventuale distribuzione futura | secondo i loro termini | Per app per bambini servono le sezioni “Famiglie” / “Kids” e un URL di informativa privacy. |
+| Motore di sintesi vocale del sistema | voce di Lu | testo da leggere (solo se la voce è online) | Vedi § 4. |
+
+Nessun'altra libreria esterna: niente CDN, niente analytics, niente social, niente mappe, niente video incorporati. Capacitor (`@capacitor/core`, `@capacitor/android`) non ha plugin aggiuntivi e non invia dati.
+
+## 7. Testi del sito da allineare
+
+- `index.html`, sezione Tutor: “Ogni settimana [i genitori] ricevono un riepilogo”. Oggi non esiste. Il Titolare ha approvato il riepilogo (§9): la frase diventa vera solo quando l'app genitori esce. Fino ad allora va tolta o segnata come funzione futura. Il testo nuovo non deve suggerire controllo (es. "vedi quali giochi usa e a cosa servono", non "controlla quanto usa l'app").
+- Spazio psicologia: “Ti ricontatta uno psicologo entro due giorni lavorativi”. Il modulo oggi non invia nulla (lo dice già il messaggio di conferma).
+
+## 8. Come ricontrollare
+
+```sh
+grep -rnE "https?://" --include='*.html' --include='*.js' --include='*.css' --include='*.webmanifest' . | grep -v www.w3.org
+grep -rn "localStorage\|document.cookie\|fetch(\|XMLHttpRequest\|sendBeacon\|WebSocket" --include='*.html' --include='*.js' .
+```
+Il primo comando non deve trovare indirizzi esterni (a parte i commenti nei file di licenza).
+
+## 9. Riepilogo per l'app genitori (LUC-108, deciso dal Titolare il 7 dicembre 2026)
+
+Regole complete in `docs/roadmap-v1.md` §0.1. Qui solo l'elenco dei dati. Parte tecnica validata da Luca (LUC-110). **Niente di questo è attivo oggi:** si sviluppa spento e va riverificato quando viene implementato.
+
+Schema: telefono del bambino → pacchetto **cifrato** → server UE (solo passaggio) → telefono del genitore. La chiave sta nel QR dell'abbinamento e resta solo sui due dispositivi.
+
+### 9.1 Cosa passa (solo se i dispositivi sono abbinati)
+
+| Dato | Esempio | Perché | Dove resta e per quanto |
+|---|---|---|---|
+| Data (senza ora) | `2027-01-14` | raggruppare per settimana | telefono del genitore, 8 settimane |
+| Codice attività | `game:bdpq`, `tool:read` (lista fissa) | mostrare cosa usa e a cosa serve | telefono del genitore, 8 settimane |
+| Minuti per attività, arrotondati a 5 | `15` | tempo d'uso indicativo | telefono del genitore, 8 settimane |
+| Attività completate e lucciole accese | `2`, `3` | progresso solo positivo | telefono del genitore, 8 settimane |
+
+Il "perché" di ogni attività non passa: è un testo fisso nell'app genitori.
+
+### 9.2 Cosa non passa mai
+
+Chat con Lu (testi, pulsanti, durata, anche solo il fatto che sia stata usata) · uso di 19696, 112 e "Parla con un grande" · testo del "Leggi per me" · voce · lista dei compiti · errori, risposte e tempi di risposta nei giochi · ore del giorno · nome, età, classe, scuola, foto · preferenze dei caratteri (`lu-font`).
+
+**Tracce indirette da chiudere nel codice (LUC-110):**
+- un giorno con solo chat non genera nessun pacchetto né chiamata;
+- si inviano solo i giorni già finiti, mai il giorno in corso, così il momento dell'invio non rivela l'ora d'uso;
+- l'invio parte solo da un gioco o da uno strumento (o da "Invia ora" di un adulto), mai dall'apertura dell'app: aprire l'app solo per la chat non fa partire nessuna chiamata, nemmeno per i giorni prima;
+- il genitore riceve i pacchetti dal giorno dopo l'arrivo.
+
+### 9.3 Nuovi dati sul dispositivo del bambino
+
+| Chiave | Contenuto | Note |
+|---|---|---|
+| `lu-link` | identificativo casuale dell'abbinamento, token per il server e chiave di cifratura (in IndexedDB, chiave non esportabile) | si cancella scollegando o quando il server risponde "abbinamento chiuso" |
+| `lu-coda` | riepiloghi giornalieri non ancora inviati | massimo 14 giorni, poi cancellati |
+
+L'app del bambino **non** chiede il permesso della fotocamera se è lei a mostrare il QR (soluzione consigliata).
+
+Limite da scrivere nell'informativa: Safari può cancellare il `localStorage` di una PWA **non installata** dopo 7 giorni senza uso. In quel caso l'abbinamento si perde e va rifatto.
+
+### 9.4 Cosa vede il server
+
+Solo pacchetti cifrati che non può leggere (tutti della stessa dimensione, 1 KB), le chiavi pubbliche dei due dispositivi, l'hash dei due token, l'identificativo casuale dell'abbinamento, la **data** (non l'ora) di arrivo e dell'ultimo uso, e i log tecnici (IP, massimo 30 giorni, come la Piazza; per queste chiamate senza ora). Ogni pacchetto si cancella appena il genitore conferma di averlo salvato, o dopo 14 giorni se non viene confermato. Un abbinamento fermo da 90 giorni si cancella. Nessun nome, nessun account del bambino. Il server **non** collega l'abbinamento ai dati della Piazza.
+
+### 9.5 Sul telefono del genitore
+
+Riepiloghi delle ultime 8 settimane, la chiave di cifratura, il nome che il genitore dà al profilo del figlio. "Scollega e cancella tutto" li elimina e cancella i pacchetti in attesa sul server.
+
+### 9.6 Cosa serve prima di attivarlo
+
+1. Base giuridica e DPIA con il legale (R-9): consenso del genitore (art. 8 GDPR, art. 2-quinquies Codice privacy). Per prudenza si tratta come dato relativo alla salute (art. 9), con consenso esplicito separato.
+2. Informativa per i genitori e **spiegazione per il bambino** in linguaggio semplice, dentro l'app.
+3. Test di QA in CI (proposta di Luca, LUC-110):
+   - **test differenziale:** lo scenario A usa un gioco e uno strumento; lo scenario B fa lo stesso e in più chat con frasi forti, 19696, 112, "Parla con un grande", "Leggi per me" e risposte sbagliate. Il contenuto **prima della cifratura** deve essere identico byte per byte. Lo scenario C usa solo la chat: **zero** chiamate. Lo scenario D: un giorno con un gioco, poi un giorno con solo chat; il secondo giorno **zero** chiamate. Il contenuto in chiaro si intercetta nel test attorno a `crypto.subtle.encrypt`, senza codice speciale in produzione;
+   - sul traffico intercettato: nessuna ora, nessun `19696`, `112`, `chat`, nessuna frase digitata; minuti multipli di 5;
+   - il server conserva solo dati cifrati e nessun orario di arrivo.
+4. Service worker: escludere dalla cache le chiamate di sincronizzazione (§2).

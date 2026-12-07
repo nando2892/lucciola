@@ -1,0 +1,66 @@
+/* Lu — movimento e luce (LUC-105).
+   Vale per Lu disegnata inline (<svg class="lu lu--NOME">...) con le classi
+   prodotte da design/lu/genera_lu.py. Le immagini <img src="lu-*.svg"> sono ferme.
+   Regole: loop solo lenti (>= 2.6s), battito d'ali sotto i 3 Hz e solo a raffica,
+   niente movimento vicino al testo da leggere, tutto fermo con movimento ridotto. */
+
+.lu{
+  --lu-ciclo:4.8s;            /* respiro e volo: ~12 respiri al minuto */
+  --lu-bagliore:3.6s;
+  overflow:visible;
+}
+/* solo i gruppi animati (non hanno attributi transform propri) */
+.lu .lu-volo,.lu .lu-ombra,.lu .lu-respiro,.lu .lu-aura,.lu .lu-ala,.lu .lu-occhi,.lu .lu-extra{transform-box:fill-box}
+
+/* volo: Lu galleggia piano, l'ombra si stringe quando sale */
+.lu .lu-volo{animation:lu-volo var(--lu-ciclo) ease-in-out infinite}
+.lu .lu-ombra{transform-origin:center;animation:lu-ombra var(--lu-ciclo) ease-in-out infinite}
+@keyframes lu-volo{50%{transform:translateY(-6px)}}
+@keyframes lu-ombra{50%{transform:scale(.86);opacity:.7}}
+
+/* respiro: la pancia-lanterna si gonfia appena */
+.lu .lu-respiro{transform-origin:50% 100%;animation:lu-respiro var(--lu-ciclo) ease-in-out infinite}
+@keyframes lu-respiro{50%{transform:scale(1.03,1.04)}}
+
+/* bagliore: aura, cuore della lanterna e punte delle antenne */
+.lu .lu-aura{transform-origin:center;animation:lu-aura var(--lu-bagliore) ease-in-out infinite}
+.lu .lu-luce{animation:lu-luce var(--lu-bagliore) ease-in-out infinite}
+.lu .lu-punte{animation:lu-luce var(--lu-bagliore) ease-in-out infinite;animation-delay:calc(var(--lu-bagliore) / -2)}
+@keyframes lu-aura{0%,100%{transform:scale(.94)}50%{transform:scale(1.06)}}
+@keyframes lu-luce{50%{opacity:.6}}
+
+/* ali: a riposo si aprono piano; il battito veloce e' solo una raffica */
+.lu .lu-ala-s{transform-origin:100% 40%;animation:lu-ala-s 2.8s ease-in-out infinite}
+.lu .lu-ala-d{transform-origin:0% 40%;animation:lu-ala-d 2.8s ease-in-out infinite}
+@keyframes lu-ala-s{50%{transform:rotate(-5deg)}}
+@keyframes lu-ala-d{50%{transform:rotate(5deg)}}
+/* raffica: 0.25s per mezzo battito = 2 Hz, 10 mezzi battiti, poi torna a riposo.
+   Si accende aggiungendo .lu--vola (comparsa di Lu, premio) e si toglie dopo 2.5s. */
+.lu--vola .lu-ala-s{animation:lu-batti-s .25s ease-in-out 10 alternate}
+.lu--vola .lu-ala-d{animation:lu-batti-d .25s ease-in-out 10 alternate}
+@keyframes lu-batti-s{to{transform:rotate(-12deg)}}
+@keyframes lu-batti-d{to{transform:rotate(12deg)}}
+
+/* occhi: un battito di ciglia ogni 6s (solo occhi aperti) */
+.lu .lu-occhi{transform-origin:center;animation:lu-ciglia 6s infinite}
+@keyframes lu-ciglia{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.12)}}
+
+/* espressioni */
+.lu--calma{--lu-ciclo:8s;--lu-bagliore:8s}  /* in sincrono con la sfera del respiro (4s dentro, 4s fuori) */
+.lu--calma .lu-occhi,.lu--festeggia .lu-occhi{animation:none}
+.lu--ascolta{--lu-ciclo:6s}
+/* vicina (emozioni forti, pericolo G3): ferma, solo il respiro lento. Niente volo, bagliore, ali o raffiche. */
+.lu--vicina{--lu-ciclo:8s}
+.lu--vicina .lu-volo,.lu--vicina .lu-ombra,.lu--vicina .lu-aura,.lu--vicina .lu-luce,.lu--vicina .lu-punte,.lu--vicina .lu-ala{animation:none!important}
+.lu--festeggia .lu-volo{animation:lu-salto .6s cubic-bezier(.3,1.5,.5,1) 2,lu-volo var(--lu-ciclo) ease-in-out 1.2s infinite}
+@keyframes lu-salto{50%{transform:translateY(-14px)}}
+.lu--festeggia .lu-extra{transform-origin:center;animation:lu-comparsa .5s cubic-bezier(.3,1.5,.5,1) both}
+.lu--incoraggia .lu-extra{transform-origin:center;animation:lu-comparsa .5s cubic-bezier(.3,1.5,.5,1) .2s both}
+@keyframes lu-comparsa{from{transform:scale(.4);opacity:0}}
+
+/* versione ferma: posa base, aura piena, niente raffiche. */
+@media (prefers-reduced-motion:reduce){
+  .lu *{animation:none!important}
+}
+/* .calmo = "Ferma le animazioni" dell'app (GI6); [data-motion="off"] = stesso interruttore nel sito (js/sito.js) */
+.calmo .lu *,[data-motion="off"] .lu *{animation:none!important}

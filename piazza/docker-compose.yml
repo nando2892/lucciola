@@ -1,0 +1,30 @@
+# Ambiente locale con PostgreSQL vero. Nessun servizio esterno: tutto gira sul computer.
+# Avvio: docker compose up --build   ·   API su http://localhost:8787
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: piazza
+      POSTGRES_USER: piazza
+      POSTGRES_PASSWORD: solo-per-sviluppo-locale
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [dati-piazza:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U piazza"]
+      interval: 2s
+      retries: 20
+  api:
+    build: { context: .., dockerfile: piazza/Dockerfile }
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      DATABASE_URL: postgres://piazza:solo-per-sviluppo-locale@db:5432/piazza
+      COOKIE_SECURE: "false"
+      POSTA: file
+      CARTELLA_POSTA: /app/piazza/var/posta
+      FILE_CANCELLAZIONI: /app/piazza/var/cancellazioni.log
+      REPERIBILI_EMAIL: reperibile@localhost
+      ORIGINI_CONSENTITE: http://localhost:8000,http://127.0.0.1:8000
+    ports: ["127.0.0.1:8787:8787"]
+    volumes: ["./var:/app/piazza/var"]
+volumes:
+  dati-piazza:

@@ -1,0 +1,253 @@
+# Piazza genitori e richiesta di colloquio: contratto dell'API v1
+
+Owner: Luca (Frontend) · Task: LUC-11 (front-end), LUC-28 (backend v1.0), LUC-31 (backend v1.1), LUC-119 (app genitori, v1.2) · Aggiornato: 2026-12-07 (v1.2)
+Riferimenti: `docs/piazza-backend.md` (perimetro, dati, GDPR), `docs/legame-api.md` (passaggio cifrato del riepilogo), `docs/app-genitori-community.md` (CO, FB, BL, NL), `docs/piazza-regolamento.md` (LUC-8), `docs/roadmap-v1.md` (S3 P1-P12, S4 Y4).
+
+Questo documento è il **patto tra il sito e il backend**. Il front-end in `js/piazza.js` e `js/psicologia.js` usa solo queste chiamate. Se il backend cambia, cambia prima questo file.
+
+## Regole generali
+
+- **Base:** il sito legge l'indirizzo da `<meta name="lu-api" content="/api">`. Stessa origine del sito: così il cookie di sessione resta `SameSite=Strict` e non servono CORS.
+- **Formato:** JSON in UTF-8. Ogni richiesta che cambia dati manda `Content-Type: application/json` e l'intestazione `X-Lucciola: 1`. Il backend rifiuta con 403 le richieste che cambiano dati senza questa intestazione (difesa CSRF semplice).
+- **Sessione:** cookie `Secure`, `HttpOnly`, `SameSite=Strict`, creato solo dal link di accesso. Nessun altro cookie.
+- **Errori:** stato HTTP + `{"errore":"codice"}`. Il sito mostra il testo `piazza.errore.<codice>` di `testi/it.json`, se esiste, altrimenti un messaggio generico. Codici previsti: `non_autenticato` (401), `consenso_mancante` (403, manca il consenso art. 9 per scrivere), `vietato` (403), `non_trovato` (404), `troppi_messaggi` (429), `dati_non_validi` (422), `sospeso` (403). Dalla v1.1: `sola_lettura` (403, Piazza in sola lettura), `solo_team` (403, "Avvisi del Team"), `discussione_chiusa` (403), `invito_non_valido` (422, prova chiusa).
+- **Testo dei messaggi:** il backend lo salva e lo restituisce come testo semplice. Il sito lo mostra con `textContent`, mai come HTML.
+- **Cache:** tutte le risposte hanno `Cache-Control: no-store`. I service worker della PWA non intercettano `/api/` (LUC-17 §2, `piazza-backend.md` §4).
+- **Lettura solo da iscritti:** la Piazza non è pubblica e non è indicizzata (LUC-8 §2.2). Tutte le chiamate `/piazza/*` senza sessione rispondono 401.
+
+## Account
+
+| Metodo e percorso | Corpo | Risposta |
+|---|---|---|
+| `GET /sessione` | — | 200 `{"genitore":{"nome":"…","regione":"nord\|centro\|sud\|null","art9":true,"ruolo":"genitore\|moderatore\|admin\|psicologo","stato":"attivo\|sospeso","etichetta":null\|"team"\|"moderatore"\|"psicologo","firma_team":false}}`. `firma_team:true` solo per il team dopo il secondo fattore. Senza sessione: 401 (il sito lo tratta come "non iscritto") |
+| `GET /piazza/stato` | — | 200 `{"modalita":"normale\|protetta\|sola_lettura","solo_invito":false}`. Pubblica, senza dati: serve all'avviso della modalità protetta e al campo del codice di invito |
+| `POST /iscrizione` | `{"email","nome","regione","consensi":{"maggiorenne":true,"regolamento":"1.1","informativa":"<versione>","art9":true\|false},"invito"?}` | 202 sempre (anche se l'email esiste già: niente enumerazione). Parte l'email con il link. Con `solo_invito:true` serve `invito` (codice, maiuscole e trattini indifferenti): altrimenti 422 `invito_non_valido`. Il codice si consuma al clic sul link |
+| `POST /accesso` | `{"email"}` | 202 sempre. Parte l'email con il link, valido 20 minuti, usabile una volta |
+| `GET /accesso/verifica?token=…` | — | 303 verso `/#genitori/benvenuto` con il cookie di sessione; 303 verso `/#genitori/link-scaduto` se il token non vale |
+| `POST /esci` | — | 204 |
+| `GET /account/dati` | — | 200, file JSON con tutti i dati dell'account e i suoi messaggi (`Content-Disposition: attachment`) |
+| `POST /account/nome` | `{"nome"}` | 200 `{"genitore":{…}}`. Stesse regole dell'iscrizione (422 `nome_non_valido`) |
+| `POST /account/consensi` | `{"art9":false}` | 200 `{"genitore":{…}}`. Senza art. 9 il genitore legge ma non scrive. I messaggi già scritti restano finché non li cancella: **da confermare con il legale (R-9)** |
+| `DELETE /account` | — | 204. Cancella account, messaggi e citazioni (B3); chiude la sessione |
+
+Il nome visibile è uno **pseudonimo** (regolamento v1.2): 422 `nome_non_valido` per "mamma/papà di" + nome ("MammaDiLuca", LUC-8 §2.2), per nome e cognome ("Anna Rossi": nome proprio comune seguito da parole con la maiuscola, lista in `piazza/config/nomi-propri.json`), per numeri lunghi, email, link e per le parole del team ("Lucciola", "Team", "Moderatore", "Psicologo"). Un nome da solo ("Anna") va bene.
+
+## Discussioni e risposte
+
+Argomenti (lista fissa, regolamento §1.1): `primi-passi`, `compiti`, `scuola-pdp`, `emozioni`, `strumenti`, `avvisi`. In `avvisi` ("Avvisi del Team") aprono discussioni solo i membri del team (403 `solo_team`); i genitori rispondono.
+
+Oggetto **autore**: `{"nome":"…","regione":"nord|centro|sud|null","team":false,"etichetta":null|"team"|"moderatore"|"psicologo"}`. Con un'etichetta il sito la mostra accanto al nome ("Team Lucciola", "Moderatore", "Psicologo"). I messaggi firmati dal team hanno autore `{"nome":"Team Lucciola","etichetta":"team"}`: chi li ha scritti lo vede solo lo staff.
+
+Oggetto **messaggio** (discussione o risposta):
+```json
+{"id":"…","titolo":"… (solo discussioni)","testo":"…","argomento":"compiti (solo discussioni)",
+ "autore":{…},"creato":"2026-12-02T20:00:00Z","modificato":null,
+ "modificato_da_moderatore":false,"stato":"pubblicato|in_revisione","mio":true}
+```
+I messaggi `in_revisione` arrivano solo al loro autore. Le discussioni (non le risposte) hanno anche `"chiusa":false,"fissata":false`.
+
+| Metodo e percorso | Corpo | Risposta |
+|---|---|---|
+| `GET /piazza/discussioni?argomento=&dopo=` | — | 200 `{"fissate":[…],"discussioni":[{…messaggio senza testo…, "risposte":12, "ultima":"<data>"}],"dopo":"<cursore>\|null"}`, 20 per pagina, dalla più recente. Le discussioni fissate in alto arrivano solo in `fissate` e solo nella prima pagina (al massimo 5) |
+| `GET /piazza/discussioni/:id` | — | 200 `{"discussione":{…},"risposte":[{…}]}` |
+| `POST /piazza/discussioni` | `{"titolo","testo","argomento","firma"?}` | 201 **esito**. `"firma":"team"` = pubblica come "Team Lucciola" (solo team con secondo fattore, altrimenti 403) |
+| `POST /piazza/discussioni/:id/risposte` | `{"testo","cita"?,"firma"?}` | 201 **esito**. Discussione chiusa: 403 `discussione_chiusa` (il team può scrivere la nota finale) |
+| `PATCH /piazza/messaggi/:id` | `{"titolo"?,"testo"}` (solo i propri) | 200 **esito** (il filtro riparte) |
+| `DELETE /piazza/messaggi/:id` | — (solo i propri) | 204 |
+| `POST /piazza/messaggi/:id/segnalazioni` | `{"motivo":1-5,"nota":"…"}` | 201 `{}`. Motivi di LUC-8 §4.1 |
+
+**Esito** della pubblicazione: `{"id":"…","stato":"pubblicato|in_revisione","revisione":null|"rischio"|"dati"|"protetta"|"nuovo_account","rischio":false}`. Se ci sono più motivi vale il primo di questo elenco.
+
+- `revisione:"dati"`: il filtro di LUC-8 §2.3 ha trovato telefono, email, link o "scuola/maestra/istituto" + nome proprio. Il sito mostra l'avviso gentile. Il messaggio aspetta un moderatore.
+- `revisione:"nuovo_account"`: è tra i primi 3 messaggi dell'account (`piazza-backend.md` §2).
+- `rischio:true` (con `revisione:"rischio"`): il testo contiene parole della Lista A (LUC-8 §5.1). **Dalla v1.1 il messaggio resta in revisione** finché una persona non lo legge (regolamento §5.2, validato dallo Psicologo in LUC-30). Il sito mostra **subito** all'autore il riquadro di LUC-8 §5.2 punto 0, con 112, 19696, 114 e Telefono Amico, e sotto "Il tuo messaggio è importante. Prima di pubblicarlo lo legge una persona del team." Il backend avvisa il reperibile (B4).
+- `revisione:"protetta"`: la Piazza è in modalità protetta (regolamento §8): tutti i messaggi aspettano una persona.
+- In sola lettura `POST`/`PATCH` dei messaggi rispondono 403 `sola_lettura`; "Segnala" e la cancellazione dei propri messaggi restano attivi.
+- I messaggi del team (moderatori, Psicologo) non passano dal filtro: rispondono ai P0 con i modelli di LUC-8 §5.2, che contengono proprio parole della Lista A.
+- La Lista B non cambia nulla per chi scrive: va solo nella coda "caso delicato".
+
+Il filtro sta **nel backend**, unica fonte delle liste. Dalla v1.1 le Liste A e B stanno nel database e si cambiano dal pannello dei moderatori (Psicologo o amministratore), senza un nuovo rilascio; al primo avvio partono da `piazza/config/liste-filtro.json`. Il sito fa solo un controllo leggero prima dell'invio (telefono, email, link, "scuola/maestra/istituto" + parola con la maiuscola) per mostrare l'avviso prima di pubblicare. Non blocca mai: il genitore può togliere il dato o inviare lo stesso.
+
+## Richiesta di colloquio (Spazio psicologia, Y4)
+
+Deciso da Alessandro su LUC-1 (commento su LUC-28, 2 dicembre 2026): la richiesta passa da questo backend.
+
+| Metodo e percorso | Corpo | Risposta |
+|---|---|---|
+| `POST /colloqui` | `{"nome","email","fascia_oraria":"mattina\|pomeriggio\|sera\|indifferente","consensi":{"informativa":"<versione>","contatto":true}}` | 201 `{}`. Il backend inoltra la richiesta al professionista via email (in locale: finto invio in `piazza/var/posta`), manda una conferma al genitore e registra invio e risposta per misurare i tempi. Nessuna sessione richiesta. Limite: 3 richieste all'ora per IP (429 `troppe_richieste`) |
+| `GET /colloqui/risposta?token=…` | — | Link "Ho risposto" nell'email al professionista: registra la risposta e chiude la richiesta. 303 verso `/#psicologia/risposta-registrata` (o `/#psicologia/link-non-valido`). `HEAD` non lo consuma |
+
+Solo questi campi: **nessun campo libero** e nessun dato sul bambino o sulla diagnosi. Un campo in più → 422 `dati_non_validi`; consensi mancanti o versione dell'informativa diversa da `versione.informativa.colloquio` → 422 `consenso_mancante`; il nome non può contenere numeri, email o link. Senza professionista configurato (`COLLOQUI_EMAIL`) → 503 `colloqui_chiusi` e il sito chiude il modulo; se l'email al professionista non parte → 503 `invio_non_riuscito` e la richiesta non resta salvata. La richiesta si cancella in automatico 30 giorni dopo la chiusura, e comunque entro 90 giorni. Il report mensile dei moderatori riporta solo i numeri (ricevute, con risposta, minuti medi di risposta).
+
+Stato (2 dicembre 2026): **implementato** (LUC-31). Finché `dati/professionisti.json` è vuoto il sito tiene il modulo chiuso.
+
+## Professionisti (dato statico, non API)
+
+`dati/professionisti.json` è un elenco letto dal sito. Si compila **solo con professionisti reali e verificati** (Y5): niente segnaposto. Campi:
+
+```json
+[{"nome":"Dott.ssa …","titolo":"Psicologa","ordine":"Ordine degli Psicologi della Lombardia",
+  "albo":"12345","regione":"Lombardia","verifica":"https://… (pagina dell'Ordine)",
+  "dsa":"Formazione ed esperienza con bambini con DSA (testo breve approvato da Elena)"}]
+```
+
+I testi fissi della scheda (per esempio "Iscritta all'Albo n.") stanno in `testi/it.json`. Il nome, il numero e la regione sono dati.
+
+**Aggiornamento LUC-120.** Lo stesso file alimenta anche "Trova un professionista" (F5). `verifica` diventa obbligatorio; nuovi campi facoltativi `cognome`, `citta`, `modalita`, `contatto`; il blocco "Chi vi risponde" e il modulo di colloquio usano solo le schede con `colloquio: true`. Formato completo in `dati/README.md`.
+
+## Note del backend (LUC-28)
+
+Implementato in `piazza/` (vedi `piazza/README.md`). Rispetto alle tabelle sopra il backend aggiunge:
+
+- **`GET /sessione`**: `genitore.stato` = `attivo|sospeso` (sospeso legge ma non scrive).
+- **`GET /accesso/verifica`**: con un account dello staff porta a `/moderazione/` (serve poi il secondo fattore). Le richieste `HEAD` (anteprime dei link nei programmi di posta) non consumano il link. Se qualche programma di posta "apre" i link da solo con `GET` e li consuma, il genitore vede `link-scaduto`: da tenere d'occhio nella prova chiusa; la soluzione sarebbe una pagina di conferma con un pulsante.
+- **Risposte con citazione:** `POST /piazza/discussioni/:id/risposte` accetta anche `"cita":"<id>"` (facoltativo). Il messaggio ha allora `"cita":{"id","testo","autore"}`; se il messaggio citato è nascosto `testo` è `null`, se è stato cancellato il campo `cita` sparisce.
+- **Discussione cancellata con risposte di altri:** resta come segnaposto `{"stato":"cancellato","titolo":null,"testo":null,"autore":null}` finché ci sono risposte. Il sito dovrebbe mostrare "Messaggio cancellato dall'autore".
+- **Altri codici di errore:** `troppe_richieste` (429, troppe richieste di link dallo stesso IP), `gia_segnalato` (409), `revisione_non_ammessa` (409). Testi in `piazza.errore.*`.
+- **Account:** `GET /account/messaggi` → `{"messaggi":[{"id","modello","testo","creato_il","letto_il","registro","revisione"}]}` (unico canale privato, solo dal team al genitore: modelli M1-M4, messaggi dello Psicologo, rimozioni, sospensioni, cambio del nome, esiti di segnalazioni e revisioni). `registro` è l'id del provvedimento a cui il messaggio si riferisce (o `null`); `revisione` è `null` (non si può chiedere) · `"possibile"` · `"chiesta"` · `"confermato"` · `"annullato"`. Con `"possibile"` il sito mostra il pulsante che manda `POST /account/revisioni` `{"registro":"<id>"}` → 201 (409 `revisione_non_ammessa` se già chiesta o livello sotto 3). Si chiede per rimozioni (livello 3, dal moderatore con "nascondi" e livello 3), sospensioni ed esclusioni (LUC-8 §3.3); l'esclusione chiude l'accesso, quindi lì vale la risposta all'email.
+
+### Moderazione (solo staff, con secondo fattore)
+
+Tutte le chiamate richiedono la sessione di un membro del team e, dopo l'accesso, `POST /moderazione/secondo-fattore` `{"codice":"123456"}` (TOTP). Senza ruolo: 403 `vietato`; senza secondo fattore: 401 `secondo_fattore`. Accesso nella tabella: **staff** = moderatore o admin; **team** = staff + Psicologo; **admin** = solo amministratore. Lo Psicologo vede in coda solo i casi che un moderatore gli ha passato. I motivi sono **codici fissi** (`regola_1`…`regola_8`, `rischio_p0`, `caso_delicato`, `account_di_minore`, `recidiva`, `spam_organizzato`, `nessuna_violazione`, `verificato_ok`): mai testo libero nel registro.
+
+| Metodo e percorso | Corpo | Risposta |
+|---|---|---|
+| `GET /moderazione/coda` (team) | — | `{"coda":[{"messaggio_id","priorita":"P0\|D\|R\|P1\|P2\|P3","minuti_trascorsi","presa_da","passata_psicologo","allerte":[{"tipo","inviata_il","confermata_il"}],"messaggio":{…,"chiusa","fissata","scritto_da"},"segnalazioni":[…]}]}`, in ordine di priorità (P0, D, R, P1, P2, P3) e di attesa. "R · In revisione" = primi messaggi di un nuovo account e modalità protetta. Con `contenuto_forte:true` titolo e testo sono `null` |
+| `GET /moderazione/messaggi/:id` (team) | — | messaggio completo (il "clic" per aprire i contenuti forti). Lo Psicologo solo sui casi passati |
+| `POST /moderazione/messaggi/:id/prendi` (staff) | — | 204, "Prendo io": presa in carico, ferma i richiami dei P0 e conferma la lettura delle allerte del messaggio |
+| `POST /moderazione/messaggi/:id/passa` (staff) | — | 204, passa il caso allo Psicologo (email senza testo a `PSICOLOGI_EMAIL`) |
+| `POST /moderazione/messaggi/:id/azione` | `{"azione":"nascondi\|ripristina\|approva\|modifica","motivo","livello":0-5,"testo"?,"titolo"?,"pubblica"?}` | `{"registro_id"}` |
+| `POST /moderazione/messaggi/:id/chiudi` | `{"esito":"provvedimenti\|nessuna_violazione","motivo"?}` | 204; chi ha segnalato riceve l'esito generico |
+| `POST /moderazione/account/:id/messaggio` | `{"modello":"M1\|M2\|M3\|M4","dato":"nome\|scuola\|…","motivo"}` | `{"testo"}` |
+| `POST /moderazione/account/:id/sospendi` | `{"motivo","giorni":1-30}` | 204, email al genitore |
+| `POST /moderazione/account/:id/escludi` | `{"motivo"}` | 204 |
+| `POST /moderazione/account/:id/riattiva` | `{"motivo"?}` | 204 |
+| `GET /moderazione/revisioni` | — | `{"revisioni":[…]}` |
+| `POST /moderazione/revisioni/:id` | `{"esito":"confermato\|annullato"}` | 204; 403 `stessa_persona` se decide chi aveva deciso |
+| `GET /moderazione/registro?da=&a=` | — | `{"registro":[…]}` |
+| `GET /moderazione/report?mese=AAAA-MM` | — | solo numeri; dalla v1.1 anche `p0_non_presi_30_minuti`, `modalita_protetta_attivata` e `colloqui` (`ricevuti`, `con_risposta`, `minuti_medi_risposta`) |
+
+#### Moderazione v1.1 (LUC-29, LUC-31)
+
+| Metodo e percorso | Accesso | Corpo | Risposta |
+|---|---|---|---|
+| `POST /moderazione/discussioni/:id/chiusura` | staff | `{"chiusa":true\|false,"motivo"?}` | 204. Chiusa: si legge, non si risponde (§2 5b). Chiude anche la richiesta dello Psicologo |
+| `POST /moderazione/discussioni/:id/fissa` | staff | `{"fissata":true\|false}` | 204 (409 `non_pubblicato` se la discussione non è pubblicata) |
+| `POST /moderazione/discussioni/:id/richiedi-chiusura` | team | — | 201. Lo Psicologo chiede la chiusura: entra in coda come D (`origine:"richiesta_chiusura"`); 409 `gia_chiusa` |
+| `POST /moderazione/account/:id/nascondi-tutti` | staff | `{"motivo"?}` | `{"nascosti":n}` (§2 5c) |
+| `POST /moderazione/account/:id/nome` | staff | `{"motivo"?}` | `{"nome":"Genitore 1234"}`: nome non adatto sostituito, il genitore riceve un messaggio e può sceglierne un altro |
+| `POST /moderazione/account/:id/scrivi` | Psicologo o admin | `{"testo","motivo"?}` | 201. Lo Psicologo scrive al genitore nel canale team → genitore, solo se ha un caso passato a lui |
+| `GET /moderazione/piazza` | team | — | `{"modalita","solo_invito","staff":[{"id","nome","ruolo"}]}` |
+| `POST /moderazione/modalita` | staff | `{"modalita":"normale\|protetta\|sola_lettura","lettore"?}` | `{"modalita","solo_invito"}`. `lettore` = chi legge i messaggi in revisione (id di un membro del team, di default chi attiva): va nel registro (regolamento §8) |
+| `POST /moderazione/iscrizioni` | admin | `{"solo_invito":true\|false}` | `{"modalita","solo_invito"}`: prova chiusa e poi apertura a tutti, senza migrare dati (§2 5e) |
+| `POST /moderazione/inviti` | admin | `{"usi":1-200,"giorni":1-90}` | 201 `{"id","codice":"ABCDE-FGHJK"}`. Il codice si vede solo qui: nel database resta l'hash |
+| `GET /moderazione/inviti` | admin | — | `{"modalita","solo_invito","inviti":[{"id","usi","usi_max","scade_il","creato_il","creato_da"}]}` |
+| `GET /moderazione/allerte` | team | — | `{"prova":{"creata_il","inviata_il","confermata_il","tentativi"}\|null,"prova_scaduta","non_partite":[…],"destinatari":{"reperibili","secondi_di_turno","responsabili","psicologi"}}`: la pagina mostra un avviso se una notifica non parte (§2 5f) |
+| `POST /moderazione/allerte/prova` | staff | — | come sopra, dopo una prova subito |
+| `GET /moderazione/liste` | team | — | `{"versione","lista_a":[…],"lista_b":[…]}` |
+| `POST /moderazione/liste` | Psicologo o admin | `{"lista_a":[…],"lista_b":[…]}` | le liste nuove, attive subito. 422 `voce_non_valida`: solo lettere minuscole, spazi, apostrofo e `*` (almeno 3 lettere prima); la Lista A non può restare vuota |
+| `GET /allerte/conferma?token=…` | pubblico | — | Link "Ho letto" nell'email dell'allerta: 303 verso `<URL_CODA>#allerta-letta` (o `#allerta-non-valida`) |
+
+**Allerte** (§2 5, 5a, 5f). Lista A e motivo 5 → `REPERIBILI_EMAIL`. P0 senza "Prendo io" dopo 30 minuti → `SECONDI_TURNO_EMAIL` e `RESPONSABILI_EMAIL`, con una riga `p0_non_preso` nel registro; dopo 60 minuti di nuovo `RESPONSABILI_EMAIL`. Prova giornaliera → tutti e tre. Ogni email ha il link di conferma di lettura e mai il testo del messaggio. Il server controlla i P0 ogni minuto, ritenta le allerte non partite ogni 30 secondi e fa la prova una volta al giorno. Senza destinatari configurati un'allerta conta come **non partita** e la pagina dei moderatori lo dice.
+
+## App genitori (v1.2, LUC-119)
+
+**Solo in locale** finché il Titolare non approva il fornitore (D1). Stesso account e stessa sessione della Piazza. Il passaggio cifrato del riepilogo ha un contratto a parte: `docs/legame-api.md`.
+
+### Accesso dall'app installata
+
+Su iPhone la PWA installata non condivide i cookie con Safari: il link dell'email aprirebbe il sito, non l'app. Per questo:
+
+| Metodo e percorso | Corpo | Risposta |
+|---|---|---|
+| `POST /iscrizione`, `POST /accesso` | come sopra, più `"app":"genitori"` facoltativo | 202. Con `app:"genitori"` il link porta a `/genitori/#oggi/benvenuto`. Ogni email ha anche un **codice di 6 cifre** |
+| `POST /accesso/codice` | `{"email","codice":"123456"}` | 200 `{"genitore":{…}}` con il cookie di sessione. Vale quanto il link (20 minuti) e una volta sola; dopo **5** tentativi sbagliati i codici in attesa per quell'email non valgono più (il link sì: chi conosce un'email non può bloccare l'accesso). 422 `codice_accesso_errato` |
+
+### Piazza dal vivo (§1, CO1-CO7)
+
+| Metodo e percorso | Corpo | Risposta |
+|---|---|---|
+| `GET /piazza/presenza` | — | `{"numero":12\|null,"in_turno":true,"modalita":"normale\|protetta\|sola_lettura"}`. `numero` è `null` sotto i 5 genitori connessi e dalle 22 alle 8 (CO1); il team non conta. `in_turno:false` = mostrare solo "La Piazza è moderata dalle 8 alle 22. In pericolo chiama il 112." (CO4). Con `modalita` diversa da `normale` il sito mostra l'avviso di Reg. §8 |
+| `POST /piazza/presenza` | — | come sopra. Il segnale che la pagina manda ogni 60 secondi mentre è aperta e **visibile**. Vale 90 secondi |
+| `GET /piazza/eventi` | — | flusso **Server-Sent Events** (`text/event-stream`, `no-store`). Eventi: `stato` (come `GET /piazza/presenza`, ogni minuto e quando cambia la modalità), `discussione` e `risposta` con `{"id","discussione_id"}` quando un messaggio diventa **visibile a tutti**. Solo id: il testo il sito lo legge con `GET /piazza/discussioni/:id`. Un messaggio in revisione o trattenuto per la Lista A non genera eventi finché una persona non lo approva (CO3). Chi è connesso al flusso conta come presente. Al massimo 4 flussi per account |
+| `GET /piazza/ritrovi` | — | `{"acceso":true\|false,"ritrovi":[{"id","discussione_id","titolo","inizio","fine","in_corso"}]}` |
+
+**La presenza non si salva mai** (CO2): sta solo in memoria, non va nel database, nei log o nell'export. Il sito annuncia le risposte nuove con `aria-live="polite"` e un pulsante "Mostra 3 nuove risposte" (CO5, front-end).
+
+**Ritrovo** (§1.3, CO7). È una discussione normale negli "Avvisi del Team", aperta dal team. Si accende solo con `RITROVO=1` (5 moderatori + 1 riserva, D3); spento → 503 `ritrovo_spento`.
+
+| Metodo e percorso | Accesso | Corpo | Risposta |
+|---|---|---|---|
+| `POST /moderazione/ritrovi` | staff | `{"discussione","inizio","fine"}` (date ISO, al massimo 2 ore) | 201 `{"id"}`. La discussione resta chiusa fino all'inizio; il server la **apre e la chiude da solo** (controllo ogni minuto). 422 `non_del_team` se non è una discussione del team negli Avvisi |
+| `DELETE /moderazione/ritrovi/:id` | staff | — | 204 |
+
+Nella coda, durante il ritrovo, i messaggi "R" della sua discussione vengono **subito dopo i P0**, con `"ritrovo":"<id>"` e `"avviso_5_minuti":true` quando aspettano da 5 minuti o più. Stessa pubblicazione di sempre: primi 3 messaggi in revisione, Lista A trattenuta.
+
+### Feedback dei genitori (§2.1, FB1-FB3, FB9)
+
+| Metodo e percorso | Corpo | Risposta |
+|---|---|---|
+| `POST /feedback` | `{"categoria":"giochi\|strumenti\|lu\|app_genitori\|piazza\|altro","valutazione":"mi_piace\|migliorare\|non_funziona","testo"?(max 500),"ricontatto"?:false,"versione"?:"1.2.0","sistema"?:"android\|ios\|desktop\|altro"}` | 201 `{"id","rischio":false}`. Con `rischio:true` (Lista A) il sito mostra **subito** il riquadro di Reg. §5.2 punto 0 e sotto "Il tuo messaggio è importante. Lo legge una persona del team e ti scrive." |
+| `GET /feedback` | — | `{"feedback":[{"id","categoria","valutazione","testo","ricontatto","creato_il"}]}` ("I miei dati") |
+| `DELETE /feedback/:id` | — | 204 (solo i propri, altrimenti 404) |
+
+Stesso filtro della Piazza. **Lista A** → P0 nella coda dei moderatori, allerta al reperibile, stessi tempi e controllo dei 30 minuti; **Lista B** → coda D. In coda la voce ha `"messaggio_id":null`, `"feedback_id"` e `"feedback":{"categoria","valutazione","ricontatto","creato_il","autore":{"id","nome"},"contenuto_forte","testo"}` (testo `null` se contenuto forte: si apre con `GET /moderazione/messaggi/<feedback_id>`). "Prendo io", "Passa allo Psicologo" e "Chiudi" accettano anche l'id del feedback. La risposta va **sempre in privato**, anche con `ricontatto:false` (FB9). Il feedback si cancella dopo 12 mesi.
+
+| Metodo e percorso | Accesso | Risposta |
+|---|---|---|
+| `GET /moderazione/feedback?mese=AAAA-MM` | admin (Community Manager) | Vista del team prodotto: **senza** i feedback della Lista A o B; nomi, scuole, email, telefoni e link coperti con `[…]`; `email` solo se il genitore ha scelto "posso ricontattarti" |
+
+### Pareri dei bambini sui giochi (§2.2, FB5-FB6)
+
+Canale **separato** dal riepilogo e **anonimo**. L'app del bambino lo usa solo se un adulto lo ha attivato in "Per i grandi". Nessuna sessione, nessun token; CORS come il passaggio cifrato.
+
+| Metodo e percorso | Corpo | Risposta |
+|---|---|---|
+| `POST /pareri` | `{"settimana":"AAAA-MM-GG" (lunedì di una settimana già finita, al massimo 8 settimane fa),"fascia":"6-8\|9-11","conteggi":[{"attivita":"game:bdpq","domanda":"piaciuto\|facile","risposta":"si\|cosi\|no\|facile\|vabene\|difficile","numero":1-7}]}` | 201 `{}`. Il server **somma** i numeri e non conserva gli invii: nessun identificativo, nessun IP, nessuna ora. Niente testo libero |
+| `GET /moderazione/pareri?da=AAAA-MM-GG` | admin | `{"pareri":[{"settimana","attivita","fascia","domanda","risposta","numero"}]}` |
+
+### Guide e notizie (§3-§4, F4, BL, NL)
+
+Pubbliche (le guide si leggono anche senza account, come nel sito). Un file JSON per contenuto in `dati/guide/` e `dati/notizie/` (`CARTELLA_DATI`), con `"lingua":"it"`: gli **stessi file** per il sito e per l'app. Il server scarta i file incompleti (li scrive nel log) e non mostra mai contenuti segnaposto.
+
+| Metodo e percorso | Risposta |
+|---|---|
+| `GET /guide?tema=scuola-pdp\|compiti\|emozioni\|strumenti` | `{"guide":[{"id","titolo","in_breve","temi","autore","pubblicata","vecchia"}]}` dalla più recente |
+| `GET /guide/:id` | `{"guida":{…}}` completa, senza il registro editoriale. 404 se non c'è, se è futura o se è ritirata |
+| `GET /notizie?regione=&citta=` | `{"italia":[…],"regione":{"codice","accesa","notizie"}\|null,"citta":{…}\|null,"zone_accese":{"regioni":[…],"citta":[…]}}`. Regioni: i 20 codici (`lazio`, `emilia-romagna`, `valle-d-aosta`…); città: solo le **14 città metropolitane** (`roma`, `reggio-calabria`…). Una regione è accesa con almeno 2 notizie valide, una città con almeno 1: altrimenti `accesa:false` e il sito mostra il messaggio onesto con le notizie da tutta Italia (NL4) |
+
+**Guida** (`dati/guide/<id>.it.json`): `id` (minuscole e trattini), `lingua`, `titolo`, `in_breve` (3 frasi), `sezioni` (`[{"titolo","paragrafi":[…]}]`), `a_casa`, `quando_specialista`, `fonti` (`[{"titolo","url"?}]`), `temi`, `autore` (`{"team":true}` oppure `{"nome","titolo","albo","verifica":"https://…"}`), `rivisto_da` (**sempre** un professionista reale: `{"nome","titolo","albo","verifica"}`, BL1), `pubblicata`, `riletta`?, `prossima_revisione`, `conflitto`, `emotivo` (true = l'app mostra in fondo i numeri dalla costante unica), `registro` (`{"linguaggio","scientifica","controllo"}` con `{"chi","data"}`, BL3). Dopo 12 mesi dalla pubblicazione o dall'ultima rilettura `vecchia:true` (avviso "alcune informazioni potrebbero essere cambiate"); dopo 18 mesi la guida si toglie da sola.
+
+**Notizia** (`dati/notizie/<id>.it.json`): `id`, `lingua`, `zona` (`italia`, una regione o una città), `titolo`, `testo`, `fonte` (`{"nome","url":"https://…"}`), `data`, `scadenza` (dopo sparisce da sola, NL3), `controllata` (`{"chi","data"}`: la seconda persona, D7).
+
+### Candidature dei professionisti (PR2, PR3, PR5)
+
+| Metodo e percorso | Corpo | Risposta |
+|---|---|---|
+| `POST /candidature` | `{"nome","professione","albo","regione","email","messaggio"?,"consensi":{"informativa":"<versione.informativa.candidatura>","regole":"<versione.regole.professionisti>"}}` | 201 `{}`. Email al team (`CANDIDATURE_EMAIL`) e **conferma** a chi si candida. Al massimo i 6 campi: un campo in più → 422. `professione` tra quelle ammesse (`PROFESSIONI_AMMESSE`; senza decisione D2 solo quelle con Albo: `psicologo`, `psicoterapeuta`, `logopedista`, `tnpee`, `neuropsichiatra_infantile`), altrimenti 422 `professione_non_ammessa`. Messaggio con telefoni, email, link o nomi → 422 `messaggio_con_dati` (mai dati di pazienti). 3 l'ora per IP. Senza destinatario → 503 `candidature_chiuse` |
+| `GET /moderazione/candidature` (admin) | — | `{"candidature":[…]}` |
+| `POST /moderazione/candidature/:id` (admin) | `{"stato"?:"nuova\|in_verifica\|accettata\|respinta\|ritirata","verifica_albo"?,"verifica_identita"?,"accordo_firmato"?}` | la candidatura aggiornata. `accettata` solo con tutte e tre le verifiche, altrimenti 409 `verifica_incompleta`. Nessuno compare nel sito prima: la scheda in `dati/professionisti.json` la scrive una persona |
+
+### Notifiche (AG6, §3.6, §4.2-§4.4)
+
+Tutto **spento** di default. Limiti comuni a tutti i canali: al massimo **1 al giorno e 3 a settimana**, mai **tra le 21 e le 8**. Testi generici, mai sul figlio o sulla salute. **Nessuna notifica sull'attività del bambino** (il server non la conosce) e mai sul dispositivo del bambino.
+
+| Metodo e percorso | Corpo | Risposta |
+|---|---|---|
+| `GET /notifiche` | — | `{"preferenze":{"regione_notizie","citta_notizie","canale_app","canale_email","canale_push","temi":[…],"notizie"},"push":{"disponibili":false,"chiave":null,"iscrizioni":0}}` |
+| `POST /notifiche` | solo i campi da cambiare | come sopra. Regione e città facoltative e separate dalla regione della Piazza: **nessun altro genitore le vede** (NL2); la città deve stare nella sua regione. `canale_push:true` con le push spente → 403 `push_spente`. Spegnere le push cancella le iscrizioni |
+| `POST /notifiche/push` | `{"endpoint","keys":{"p256dh","auth"}}` (da `PushSubscription.toJSON()`) | 201. Solo servizi push dei browser (Google, Mozilla, Apple, Microsoft). Push spente → 503 `push_spente`. L'app chiede il permesso del telefono **solo** quando il genitore attiva le push |
+| `DELETE /notifiche/push` | — | 204 |
+| `GET /notifiche/disattiva?token=…` | — | link "non mandarmi più email" (in un tocco, vale l'ultimo ricevuto): 303 verso `/#genitori/email-disattivate` (o `/#genitori/link-scaduto`) |
+
+- **Nell'app:** il pallino su "Guide" lo calcola l'app confrontando `GET /guide` con l'ultima volta che il genitore le ha aperte (salvata sul telefono).
+- **Email settimanale:** una volta a settimana (`GIORNO_EMAIL_SETTIMANALE`, di default sabato), solo se ci sono guide dei temi scelti o notizie della zona scelta. Con il fornitore SMTP UE dopo D1 (Brevo); in locale finisce in `piazza/var/posta`.
+- **Push (R-16): spente** finché il legale non dà parere positivo (`PUSH_ATTIVE=1` e `VAPID_CHIAVE` da `npm run vapid`). Le push partono **senza contenuto**: il service worker mostra un testo generico dei file `testi/` ("C'è una novità su Lucciola") e carica il resto solo quando il genitore apre l'app. Ai servizi push dei browser non arriva né il titolo né l'indirizzo.
+
+### Export e cancellazione (AG9)
+
+`GET /account/dati` contiene anche `feedback`, `preferenze` e `iscrizioni_push`. `DELETE /account` cancella anche feedback, preferenze, iscrizioni push e limiti delle notifiche. I pacchetti in attesa del riepilogo li cancella l'app genitori con `DELETE /legame/:pid` prima di cancellare l'account (`docs/legame-api.md`). Il riepilogo del bambino **non** è nell'export: il server non lo ha mai avuto in chiaro.
+
+### Altri codici di errore (v1.2)
+
+`codice_accesso_errato` (422), `push_spente` (403/503), `professione_non_ammessa`, `messaggio_con_dati` (422), `candidature_chiuse` (503), `invio_non_riuscito` (503); per lo staff `ritrovo_spento` (503), `non_del_team` (422), `verifica_incompleta` (409). Codici del passaggio cifrato in `docs/legame-api.md`. Testi in `piazza.errore.*` e `mod.errore.*`.

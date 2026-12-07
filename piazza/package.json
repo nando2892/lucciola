@@ -1,0 +1,27 @@
+{
+  "name": "lucciola-piazza",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Backend minimo della Piazza genitori di Lucciola",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "DATABASE_URL=${DATABASE_URL:-pglite://./var/db} COOKIE_SECURE=false REPERIBILI_EMAIL=${REPERIBILI_EMAIL:-reperibile@localhost} SECONDI_TURNO_EMAIL=${SECONDI_TURNO_EMAIL:-secondo@localhost} RESPONSABILI_EMAIL=${RESPONSABILI_EMAIL:-responsabile@localhost} PSICOLOGI_EMAIL=${PSICOLOGI_EMAIL:-psicologo@localhost} COLLOQUI_EMAIL=${COLLOQUI_EMAIL:-professionista@localhost} CANDIDATURE_EMAIL=${CANDIDATURE_EMAIL:-candidature@localhost} node src/server.js",
+    "migra": "node scripts/migra.js",
+    "pulizia": "node scripts/pulizia.js",
+    "staff": "node scripts/staff.js",
+    "riapplica-cancellazioni": "node scripts/riapplica-cancellazioni.js",
+    "test": "node --test --test-concurrency=1 --test-timeout=60000 \"test/*.test.js\"",
+    "vapid": "node scripts/vapid.js"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.3",
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.0"
+  }
+}

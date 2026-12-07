@@ -1,0 +1,22 @@
+{
+  "_nota": "Item dei giochi per lingua (G8). Da rivedere dall'Esperto DSA (LUC-14) prima del rilascio: ogni parola nuova è segnata in LUC-13.",
+  "bdpq": {
+    "parola": [
+      {"l": "b", "w": "bocca"}, {"l": "b", "w": "bosco"}, {"l": "b", "w": "bottone"},
+      {"l": "d", "w": "dente"}, {"l": "d", "w": "dito"}, {"l": "d", "w": "divano"},
+      {"l": "p", "w": "pane"}, {"l": "p", "w": "pera"}, {"l": "p", "w": "pesce"}, {"l": "p", "w": "porta"},
+      {"l": "q", "w": "quattro"}, {"l": "q", "w": "quercia"}, {"l": "q", "w": "quaderno"}
+    ],
+    "intera": [
+      ["dado", "bado", "pado"], ["pane", "bane", "dane"], ["dito", "bito", "pito"],
+      ["bocca", "docca", "pocca"], ["dente", "bente", "pente"], ["pera", "bera", "dera"],
+      ["porta", "borta", "dorta"], ["bimbo", "dimbo", "pimbo"], ["pasta", "basta", "dasta"]
+    ]
+  },
+  "syl": {
+    "a": [["🏠","ca","sa"],["🌙","lu","na"],["🐭","to","po"],["🍎","me","la"],["☀️","so","le"],["🐸","ra","na"],["🚢","na","ve"],["🍐","pe","ra"],["🐺","lu","po"],["🎲","da","do"]],
+    "b": [["🍕","piz","za"],["🐱","gat","to"],["🦋","far","fal","la"],["🍌","ba","na","na"],["🌻","gi","ra","so","le"],["🕷️","ra","gno"],["🐰","co","ni","glio"],["🐒","scim","mia"],["🐟","pe","sce"],["🐴","ca","val","lo"],["☂️","om","brel","lo"]],
+    "c": [["📓","qua","der","no"],["🧣","sciar","pa"],["🍀","qua","dri","fo","glio"],["🐿️","sco","iat","to","lo"],["🪁","a","qui","lo","ne"],["🍫","cioc","co","la","to"],["🐊","coc","co","dril","lo"],["🐧","pin","gui","no"],["🚁","e","li","cot","te","ro"]],
+    "frasi": [["La","lucciola","vola","nel","bosco."],["Il","gatto","dorme","sul","letto."],["Il","cane","mangia","la","pappa."],["La","maestra","legge","un","libro."],["Lu","accende","la","sua","luce."]]
+  }
+}

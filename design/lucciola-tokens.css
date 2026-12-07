@@ -1,0 +1,117 @@
+/* Lucciola — token di design condivisi (sito + app).
+   Fonte: valori estratti da index.html e app.html (dicembre 2026).
+   Regole complete e contrasti verificati: design/design-system.md
+   Nota: index.html e app.html oggi hanno i token inline; questo file e' la
+   fonte di verita' da cui allinearli (vedi "Migrazione" nel documento). */
+
+:root{
+  /* ---------- colore: base (sito, tema chiaro) ---------- */
+  --lc-navy:#1C2340;          /* inchiostro: testo, bordi forti */
+  --lc-navy-night:#10163A;    /* cielo notturno dell'app, overlay respiro */
+  --lc-navy-body:#26305C;     /* corpo di Lu */
+  --lc-sage-paper:#F2F6F0;    /* sfondo sito: salvia chiarissimo, mai bianco puro */
+  --lc-sage-line:#D7E0D4;     /* separatori decorativi (non per bordi di campi) */
+  --lc-cream:#FFF4D6;         /* sfondo app: crema calda */
+  --lc-white:#FFFFFF;
+  --lc-muted:#545C74;         /* testo secondario sito (6.1:1 su salvia) */
+  --lc-muted-app:#5B6280;     /* testo secondario app (5.5:1 su crema) */
+
+  /* giallo lucciola */
+  --lc-glow:#FFC83D;          /* luce di Lu: CTA, stato attivo, evidenza. Mai come colore di testo su chiaro */
+  --lc-glow-soft:#FFEDB5;     /* fondo tenue: tag, bolla di Lu, hover */
+
+  /* accenti */
+  --lc-leaf:#24876F;          /* verde: solo testo >=24px/bold 19px o elementi UI (4.0:1) */
+  --lc-leaf-ink:#1D6F5B;      /* verde per testo piccolo (5.5:1) */
+  --lc-coral:#F0604A;         /* corallo decorativo: MAI testo su chiaro (3.0:1) */
+  --lc-coral-ink:#B83A27;     /* corallo per testo e avvisi (5.2:1) */
+  --lc-sky:#4D6CF0;           /* blu: anello di focus, bolla del bambino (testo bianco >=19px bold) */
+  --lc-sky-ink:#3D5BD9;       /* blu con testo bianco a qualsiasi taglia (5.7:1) */
+  --lc-field-line:#7A8396;    /* bordo campi modulo sul sito (3.5:1) */
+  --lc-field-line-app:#8A7F5C;/* bordo campi modulo nell'app (3.6:1) */
+
+  /* pastelli giochi (sempre con testo navy, tutti AAA) */
+  --lc-mint:#9FE3CF;
+  --lc-periwinkle:#C9D3FF;
+  --lc-peach:#FFB4A6;
+
+  /* ---------- tipografia ---------- */
+  --lc-f-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --lc-f-read:"Lexend","Verdana",system-ui,sans-serif;
+  --lc-f-letter:"Atkinson Hyperlegible","Verdana",sans-serif; /* lettere singole nei giochi */
+
+  --lc-fs-base:18px;          /* minimo per testo di lettura; l'app permette 16-24px */
+  --lc-ls-read:.02em;         /* app: regolabile 0-.14em */
+  --lc-ls-site:.012em;
+  --lc-lh-read:1.7;           /* sito; app 1.6; testi da leggere ad alta voce 1.8-1.9 */
+  --lc-lh-display:1.05;
+  --lc-measure:62ch;          /* lunghezza riga massima */
+
+  --lc-fs-xs:.78rem;          /* eyebrow, etichette maiuscole (solo con letter-spacing >=.12em) */
+  --lc-fs-sm:.9rem;
+  --lc-fs-md:1rem;
+  --lc-fs-lg:1.2rem;          /* lead */
+  --lc-fs-h3:1.45rem;
+  --lc-fs-h2:clamp(2rem,4.6vw,3.6rem);
+  --lc-fs-h1:clamp(2.8rem,7vw,6rem);
+  --lc-fs-hero:clamp(3rem,8.2vw,7.2rem);
+
+  /* ---------- spaziatura (scala 4px) ---------- */
+  --lc-space-1:4px;
+  --lc-space-2:8px;
+  --lc-space-3:12px;
+  --lc-space-4:16px;
+  --lc-space-5:20px;
+  --lc-space-6:24px;
+  --lc-space-8:32px;
+  --lc-space-10:40px;
+  --lc-space-14:56px;
+  --lc-space-18:72px;
+  --lc-section:clamp(64px,9vw,120px);
+  --lc-wrap:1180px;
+  --lc-gutter:16px;
+  --lc-nav-h:68px;
+
+  /* ---------- forme ---------- */
+  --lc-r-sm:12px;             /* chip piccoli, pulsanti interni */
+  --lc-r-md:16px;             /* campi, slot, box */
+  --lc-r-lg:22px;             /* card */
+  --lc-r-xl:28px;             /* pannelli, chat, form, stage */
+  --lc-r-pill:999px;          /* pulsanti sito, tag, filtri */
+  --lc-r-bubble:20px 20px 20px 6px; /* nuvoletta di Lu (coda in basso a sinistra) */
+
+  --lc-border:1px solid var(--lc-sage-line);
+  --lc-border-strong:2px solid var(--lc-navy);
+  --lc-shadow:0 18px 40px -24px rgba(28,35,64,.35);     /* sito: card in hover, pannelli */
+  --lc-press:0 5px 0 rgba(28,35,64,.22);                /* app: pulsanti "fisici" */
+  --lc-press-down:0 1px 0 rgba(28,35,64,.22);
+  --lc-halo:0 0 12px 3px var(--lc-glow);                /* bagliore lucciola */
+
+  --lc-tap:48px;              /* area minima di tocco nell'app (bambini 6-11) */
+  --lc-focus:3px solid var(--lc-sky);
+  --lc-focus-offset:3px;
+
+  /* ---------- motion ---------- */
+  --lc-ease-out:cubic-bezier(.2,.8,.2,1);   /* entrate, hover */
+  --lc-ease-inout:cubic-bezier(.7,0,.3,1);  /* transizioni di pagina, wipe */
+  --lc-ease-pop:cubic-bezier(.3,1.5,.5,1);  /* comparsa nuvolette: piccolo rimbalzo */
+  --lc-dur-press:120ms;       /* feedback tocco */
+  --lc-dur-fast:200ms;        /* hover, colore */
+  --lc-dur-base:350ms;        /* card, entrata elementi */
+  --lc-dur-slow:450ms;        /* entrata schermata app */
+  --lc-dur-page:700ms;        /* entrata vista sito */
+  --lc-dur-ambient:2600ms;    /* respiro della luce di Lu: lento, mai < 2s */
+}
+
+/* Tema scuro del sito (l'app ha un solo look "solare") */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --lc-sage-paper:#0E1330; --lc-white:#181F45; --lc-navy:#EEF1FF; --lc-muted:#AAB2D3; --lc-sage-line:#29315E;
+  --lc-glow:#FFD45C; --lc-glow-soft:#3A3622; --lc-leaf:#4FD1B0; --lc-leaf-ink:#4FD1B0;
+  --lc-coral:#FF8A75; --lc-coral-ink:#FF8A75; --lc-sky:#8EA4FF; --lc-field-line:#6B76AA;
+  --lc-shadow:0 18px 40px -20px rgba(0,0,0,.6); color-scheme:dark}}
+
+/* Movimento ridotto: niente loop, niente spostamenti; restano solo cambi di stato istantanei */
+@media (prefers-reduced-motion:reduce){
+  :root{--lc-dur-press:0ms;--lc-dur-fast:0ms;--lc-dur-base:0ms;--lc-dur-slow:0ms;--lc-dur-page:0ms}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}

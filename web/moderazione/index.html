@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- Tutti gli indirizzi relativi partono dalla radice del sito (testi/, fonts/, js/) -->
+<base href="../">
+<title data-t="mod.titolo.pagina">Coda dei moderatori – Piazza Lucciola</title>
+<link rel="preload" href="fonts/lexend-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="preload" href="testi/it.json" as="fetch" crossorigin>
+<style>
+/* Strumento di lavoro dello staff (P9, LUC-8 §4): stessi colori e font del sito, densità più alta. */
+:root{
+  --bg:#F2F6F0;--surface:#FFFFFF;--ink:#1C2340;--muted:#545C74;--line:#D7E0D4;
+  --glow:#FFC83D;--glow-soft:#FFEDB5;--coral:#F0604A;--coral-ink:#B83A27;--sky:#4D6CF0;--sage-ink:#2F6B45;
+  --f-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Lexend","Verdana",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1330;--surface:#181F45;--ink:#EEF1FF;--muted:#AAB2D3;--line:#29315E;
+  --glow:#FFD45C;--glow-soft:#3A3622;--coral:#FF8A75;--coral-ink:#FF8A75;--sky:#8EA4FF;--sage-ink:#8FD6A6;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1330;--surface:#181F45;--ink:#EEF1FF;--muted:#AAB2D3;--line:#29315E;
+  --glow:#FFD45C;--glow-soft:#3A3622;--coral:#FF8A75;--coral-ink:#FF8A75;--sky:#8EA4FF;--sage-ink:#8FD6A6;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;letter-spacing:.012em}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--glow);color:#1C2340;padding:8px 14px;border-radius:999px;z-index:10}
+.skip:focus{left:12px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;min-height:64px}
+.wordmark{font-family:var(--f-display);font-weight:800;font-size:1.4rem;letter-spacing:-.03em;text-decoration:none}
+main{padding-block:28px 64px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(1.8rem,4vw,2.4rem)}
+h2{font-size:1.3rem;margin-bottom:12px}
+h3{font-size:1.05rem}
+.lead{color:var(--muted);margin:8px 0 0;max-width:66ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-top:20px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select,textarea{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;max-width:100%}
+textarea{width:100%;min-height:120px}
+.btn{font:inherit;font-weight:600;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);padding:6px 16px;min-height:44px;cursor:pointer}
+.btn.primary{background:var(--glow);border-color:var(--glow);color:#1C2340}
+.btn.danger{border-color:var(--coral-ink);color:var(--coral-ink)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.status:empty{display:none}
+.status{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--glow-soft)}
+.status.alert{background:transparent;border:2px dashed var(--coral)}
+.status p{margin:0}
+nav.schede{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+nav.schede button[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.coda{list-style:none;padding:0;margin:0}
+.voce{background:var(--surface);border:1px solid var(--line);border-left:8px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.voce.P0{border-left-color:var(--coral)}
+.voce.D{border-left-color:var(--sky)}
+.voce.P1{border-left-color:var(--glow)}
+.voce.R{border-left-color:var(--sage-ink)}
+.allerte-box{margin-top:16px}
+.allerte-box .row{margin-top:6px}
+.prio{display:inline-block;font-weight:800;font-family:var(--f-display);padding:2px 10px;border-radius:999px;background:var(--glow-soft);margin-right:8px}
+.voce.P0 .prio{background:var(--coral);color:#1C2340}
+.meta{color:var(--muted);font-size:.92rem;display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--bg)}
+.forte{margin-top:10px;padding:12px 14px;border-radius:10px;border:2px dashed var(--coral)}
+.segn{margin:10px 0 0;padding-left:1.2em;font-size:.95rem}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:8px 14px 14px;margin:10px 0 0}
+legend{font-weight:600;padding:0 6px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.empty{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:24px;font-size:.9rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>try{const t=localStorage.getItem('lu-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#contenuto" data-t="mod.salta">Vai al contenuto</a>
+<header><div class="wrap">
+  <a class="wordmark" href="./" data-t="mod.marchio">Lucciola · Moderazione</a>
+  <button class="btn" type="button" id="mEsci" hidden data-t="mod.esci">Esci</button>
+</div></header>
+<main id="contenuto" tabindex="-1"><div class="wrap">
+  <h1 id="mTitolo" tabindex="-1" data-t="mod.titolo">Coda dei moderatori</h1>
+  <p class="lead" data-t="mod.intro">Strumento riservato allo staff della Piazza. Ogni azione resta nel registro con un motivo scelto dalla lista: non scrivete mai dati dei bambini.</p>
+  <div class="status" id="mStato" role="status" aria-live="polite"></div>
+  <noscript><p class="status alert" data-t="mod.noscript">Per usare la coda serve JavaScript.</p></noscript>
+
+  <!-- 1. Accesso con link via email -->
+  <form class="panel" id="mAccesso" hidden>
+    <h2 data-t="mod.accesso.titolo">Entra con il link via email</h2>
+    <label for="mEmail" data-t="mod.accesso.email">Email dello staff</label>
+    <input id="mEmail" type="email" required autocomplete="email" maxlength="254">
+    <div class="row"><button class="btn primary" type="submit" data-t="mod.accesso.invia">Mandami il link</button></div>
+    <div class="status" role="status"></div>
+  </form>
+
+  <!-- 2. Secondo fattore (TOTP) -->
+  <form class="panel" id="mCodice" hidden>
+    <h2 data-t="mod.codice.titolo">Codice dell'app di autenticazione</h2>
+    <label for="mOtp" data-t="mod.codice.etichetta">Codice di 6 cifre</label>
+    <input id="mOtp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+    <div class="row"><button class="btn primary" type="submit" data-t="mod.codice.invia">Conferma</button></div>
+    <div class="status" role="status"></div>
+  </form>
+
+  <!-- 3. Lavoro -->
+  <section id="mLavoro" hidden>
+    <!-- Allerte: ultima prova giornaliera e allerte non partite (§2 5f) -->
+    <div class="panel allerte-box" id="mAllerte" aria-live="polite">
+      <div class="status" id="mAllerteAvviso" role="alert"></div>
+      <p class="lead" id="mAllerteUltima" style="margin:0"></p>
+      <div class="row"><button class="btn" type="button" id="mProvaAllerte" data-t="mod.allerte.prova">Prova adesso le allerte</button></div>
+      <div class="status" id="mAllerteStato" role="status"></div>
+    </div>
+    <nav class="schede" data-t-attr="aria-label=mod.schede" aria-label="Sezioni della moderazione">
+      <button class="btn" type="button" data-scheda="coda" data-t="mod.scheda.coda">Coda</button>
+      <button class="btn" type="button" data-scheda="revisioni" data-t="mod.scheda.revisioni">Revisioni</button>
+      <button class="btn" type="button" data-scheda="registro" data-t="mod.scheda.registro">Registro</button>
+      <button class="btn" type="button" data-scheda="report" data-t="mod.scheda.report">Report del mese</button>
+      <button class="btn" type="button" data-scheda="piazza" data-t="mod.scheda.piazza">Piazza</button>
+      <button class="btn" type="button" data-scheda="liste" data-t="mod.scheda.liste">Liste del filtro</button>
+    </nav>
+
+    <section class="panel" id="sCoda" aria-labelledby="hCoda">
+      <div class="row" style="justify-content:space-between;margin-top:0">
+        <h2 id="hCoda" tabindex="-1" style="margin:0" data-t="mod.coda.titolo">Da guardare</h2>
+        <button class="btn" type="button" id="mAggiorna" data-t="mod.aggiorna">Aggiorna</button>
+      </div>
+      <p class="lead" data-t="mod.coda.ordine">Ordine: P0 rischio, D caso delicato, P1, P2, P3. A parità di priorità, prima chi aspetta da più tempo.</p>
+      <ul class="coda" id="mCoda" aria-live="off"></ul>
+    </section>
+
+    <section class="panel" id="sRevisioni" aria-labelledby="hRevisioni" hidden>
+      <h2 id="hRevisioni" tabindex="-1" data-t="mod.revisioni.titolo">Richieste di revisione</h2>
+      <p class="lead" data-t="mod.revisioni.intro">Decide una persona diversa da chi ha preso il provvedimento.</p>
+      <ul class="coda" id="mRevisioni"></ul>
+    </section>
+
+    <section class="panel" id="sRegistro" aria-labelledby="hRegistro" hidden>
+      <h2 id="hRegistro" tabindex="-1" data-t="mod.registro.titolo">Registro delle azioni</h2>
+      <div class="scroll"><table>
+        <caption class="lead" style="text-align:left" data-t="mod.registro.didascalia">Ultime 500 azioni, dalla più recente.</caption>
+        <thead><tr>
+          <th scope="col" data-t="mod.registro.quando">Quando</th>
+          <th scope="col" data-t="mod.registro.azione">Azione</th>
+          <th scope="col" data-t="mod.registro.motivo">Motivo</th>
+          <th scope="col" data-t="mod.registro.livello">Livello</th>
+          <th scope="col" data-t="mod.registro.chi">Chi ha deciso</th>
+          <th scope="col" data-t="mod.registro.revisione">Revisione</th>
+        </tr></thead>
+        <tbody id="mRegistro"></tbody>
+      </table></div>
+    </section>
+
+    <section class="panel" id="sReport" aria-labelledby="hReport" hidden>
+      <h2 id="hReport" tabindex="-1" data-t="mod.report.titolo">Report del mese</h2>
+      <form class="row" id="mReportForm">
+        <label for="mMese" style="margin:0" data-t="mod.report.mese">Mese</label>
+        <input id="mMese" type="month" required>
+        <button class="btn primary" type="submit" data-t="mod.report.mostra">Mostra</button>
+      </form>
+      <div id="mReport"></div>
+    </section>
+
+    <section class="panel" id="sPiazza" aria-labelledby="hPiazza" hidden>
+      <h2 id="hPiazza" tabindex="-1" data-t="mod.piazza.titolo">Stato della Piazza</h2>
+      <p class="lead" data-t="mod.piazza.intro">Se un turno resta scoperto e la riserva non può coprire, attivate la modalità protetta: tutti i nuovi messaggi vanno in revisione. Se non sono raggiungibili né il reperibile né lo Psicologo, passate alla sola lettura. In tutte e due «Segnala» resta attivo (regolamento §8). Ogni cambio finisce nel registro.</p>
+      <p id="mModalitaAttuale" style="font-weight:600"></p>
+      <form id="mModalitaForm">
+        <label for="mModalita" data-t="mod.modalita.etichetta">Modalità</label>
+        <select id="mModalita">
+          <option value="normale" data-t="mod.modalita.normale">Normale</option>
+          <option value="protetta" data-t="mod.modalita.protetta">Protetta: tutti i nuovi messaggi in revisione</option>
+          <option value="sola_lettura" data-t="mod.modalita.sola_lettura">Sola lettura: nessuno scrive, «Segnala» resta attivo</option>
+        </select>
+        <div id="mLettoreBox">
+          <label for="mLettore" data-t="mod.modalita.lettore">Chi legge i messaggi in revisione (almeno ogni 2 ore)</label>
+          <select id="mLettore"></select>
+        </div>
+        <div class="row"><button class="btn primary" type="submit" data-t="mod.modalita.salva">Cambia modalità</button></div>
+        <div class="status" role="status"></div>
+      </form>
+
+      <div id="mInviti" hidden>
+        <h3 style="margin-top:24px" data-t="mod.inviti.titolo">Prova chiusa: codici di invito</h3>
+        <form id="mSoloInvitoForm" class="row">
+          <label style="margin:0;font-weight:400"><input type="checkbox" id="mSoloInvito" style="min-height:0"> <span data-t="mod.inviti.solo">Iscrizione solo con codice di invito</span></label>
+          <button class="btn" type="submit" data-t="mod.inviti.solo.salva">Salva</button>
+        </form>
+        <form id="mInvitoForm">
+          <label for="mUsi" data-t="mod.inviti.usi">Quante persone possono usarlo (1-200)</label>
+          <input id="mUsi" type="number" min="1" max="200" value="1" required>
+          <label for="mGiorni" data-t="mod.inviti.giorni">Per quanti giorni vale (1-90)</label>
+          <input id="mGiorni" type="number" min="1" max="90" value="30" required>
+          <div class="row"><button class="btn primary" type="submit" data-t="mod.inviti.crea">Crea un codice</button></div>
+          <div class="txt" id="mCodiceInvito" hidden></div>
+        </form>
+        <div class="status" id="mInvitiStato" role="status"></div>
+        <div class="scroll"><table>
+          <caption class="lead" style="text-align:left" data-t="mod.inviti.elenco">Codici creati</caption>
+          <thead><tr>
+            <th scope="col" data-t="mod.inviti.creato">Creato</th>
+            <th scope="col" data-t="mod.inviti.uso">Usato</th>
+            <th scope="col" data-t="mod.inviti.scade">Scade</th>
+            <th scope="col" data-t="mod.inviti.chi">Da chi</th>
+          </tr></thead>
+          <tbody id="mInvitiLista"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section class="panel" id="sListe" aria-labelledby="hListe" hidden>
+      <h2 id="hListe" tabindex="-1" data-t="mod.liste.titolo">Liste del filtro</h2>
+      <p class="lead" data-t="mod.liste.intro">Lista A: parole di rischio. Il messaggio resta in revisione e parte l'allerta P0. Lista B: casi delicati, vanno nella coda D. Una voce per riga, solo lettere minuscole. Un * alla fine di una radice vale per tutti i finali (per esempio suicid*). Lo Psicologo rivede le liste ogni 3 mesi.</p>
+      <p class="lead" id="mListeVersione"></p>
+      <form id="mListeForm">
+        <label for="mListaA" data-t="mod.liste.a">Lista A · rischio</label>
+        <textarea id="mListaA" rows="14" spellcheck="false"></textarea>
+        <label for="mListaB" data-t="mod.liste.b">Lista B · caso delicato</label>
+        <textarea id="mListaB" rows="8" spellcheck="false"></textarea>
+        <div class="row"><button class="btn primary" type="submit" id="mListeSalva" data-t="mod.liste.salva">Salva le liste</button></div>
+        <div class="status" role="status"></div>
+      </form>
+    </section>
+  </section>
+</div></main>
+<footer><div class="wrap"><a href="regolamento.html" data-t="mod.regolamento">Regolamento della Piazza</a></div></footer>
+<script src="js/testi.js"></script>
+<script src="js/moderazione.js"></script>
+</body>
+</html>

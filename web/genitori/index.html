@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="it" data-testi="../testi/" data-testi-piu="../testi/genitori.,../testi/genitori-app.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-t="genitori.meta.titolo">Lucciola per i genitori</title>
+<meta name="description" data-t-attr="content=genitori.meta.descrizione" content="Cosa usa tuo figlio nell'app e perché. La Piazza, le guide e le notizie della tua zona.">
+<meta name="lu-api" content="/api">
+<meta name="lu-piazza-vista" content="piazza">
+<meta name="lu-piazza-app" content="genitori">
+<meta name="theme-color" content="#1C2340">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lucciola genitori">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preload" href="../fonts/lexend-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<!-- stile del sito (generato da index.html con tools/sync-genitori.mjs) + guscio dell'app -->
+<link rel="stylesheet" href="sito.css">
+<link rel="stylesheet" href="genitori.css">
+</head>
+<body>
+<a class="skip" href="#principale" data-t="genitori.app.salta">Vai al contenuto</a>
+
+<header class="ag-top">
+  <a class="ag-marchio" href="#oggi"><span class="ag-luce" aria-hidden="true"></span>Lucciola <span data-t="genitori.app.marchio">genitori</span></a>
+</header>
+
+<div class="status alert ag-offline" id="agOffline" role="status" hidden data-t="genitori.offline">Sei offline. Puoi vedere il riepilogo già scaricato e le guide che hai letto. Il resto torna con la rete.</div>
+
+<main id="principale" tabindex="-1">
+
+<!-- ============ OGGI ============ -->
+<section class="view ag-vista" data-view="oggi" aria-labelledby="h-oggi">
+  <div class="wrap">
+    <h1 id="h-oggi" tabindex="-1" data-t="genitori.oggi.titolo">Oggi</h1>
+    <div class="status" id="agOggiStato" role="status"></div>
+
+    <div class="panel ag-scheda" id="agBenvenuto" hidden>
+      <h2 data-t="genitori.benvenuto.titolo">Ti diamo il benvenuto</h2>
+      <p data-t="genitori.benvenuto.testo">Qui vedi quali giochi e strumenti usa tuo figlio, e a cosa servono. Puoi parlare con altri genitori e leggere guide chiare.</p>
+      <p data-t="genitori.benvenuto.nocontrollo">Non è un controllo e non ci sono voti.</p>
+      <p class="note" data-t="genitori.benvenuto.account">L'account è lo stesso della Piazza. Se ce l'hai già, entra con la tua email.</p>
+      <p><a class="btn btn-glow" href="#piazza" data-t="genitori.app.entra">Entra con la tua email</a> <a class="btn btn-ghost" href="#piazza/iscrizione" data-t="genitori.app.iscriviti">Iscriviti</a></p>
+    </div>
+
+    <div class="ag-schede">
+      <article class="panel ag-scheda">
+        <h2 data-t="genitori.oggi.bambino.titolo">Il mio bambino</h2>
+        <p id="agOggiBambino"></p>
+        <a class="more" href="#bambino" data-t="genitori.oggi.bambino.apri">Vedi la settimana</a>
+      </article>
+      <article class="panel ag-scheda">
+        <h2 data-t="genitori.oggi.piazza.titolo">Piazza</h2>
+        <p class="ag-vivo" data-vivo></p>
+        <h3 class="ag-piccolo" data-t="genitori.oggi.piazza.nuove">Discussioni nuove</h3>
+        <ul class="ag-elenco" id="agOggiPiazza"></ul>
+        <a class="more" href="#piazza" data-t="genitori.oggi.piazza.apri">Entra nella Piazza</a>
+      </article>
+      <!-- CO7: solo con un ritrovo di oggi (RITROVO=1 sul server) -->
+      <article class="panel ag-scheda" id="agRitrovo" hidden>
+        <h2 data-t="genitori.ritrovo.titolo">Ritrovo</h2>
+        <p data-t="genitori.ritrovo.cosa">Mezz'ora per parlare dal vivo di un tema, con il team.</p>
+        <p id="agRitrovoTema"></p>
+        <div id="agRitrovoStato"></div>
+        <a class="more" id="agRitrovoApri" href="#piazza" data-t="genitori.oggi.piazza.apri">Entra nella Piazza</a>
+      </article>
+      <article class="panel ag-scheda">
+        <h2 data-t="genitori.oggi.guide.titolo">Guide nuove</h2>
+        <ul class="ag-elenco" id="agOggiGuide"></ul>
+        <a class="more" href="#guide" data-t="genitori.oggi.guide.apri">Tutte le guide</a>
+      </article>
+      <article class="panel ag-scheda">
+        <h2 data-t="genitori.oggi.notizie.titolo">Notizie</h2>
+        <ul class="ag-elenco" id="agOggiNotizie"></ul>
+        <a class="more" href="#notizie" data-t="genitori.oggi.notizie.apri">Tutte le notizie</a>
+      </article>
+      <article class="panel ag-scheda ag-consiglio">
+        <h2 data-t="genitori.oggi.consiglio.titolo">Dacci un consiglio</h2>
+        <p data-t="genitori.oggi.consiglio.testo">Cosa possiamo fare meglio? Ci bastano due tocchi.</p>
+        <a class="btn btn-ghost btn-small" href="#feedback" data-t="genitori.feedback.titolo">Dacci un consiglio</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IL MIO BAMBINO (§0.1, TU1-TU10) ============ -->
+<section class="view ag-vista" data-view="bambino" aria-labelledby="h-bambino">
+  <div class="wrap">
+    <h1 id="h-bambino" tabindex="-1" data-t="genitori.bambino.titolo">Il mio bambino</h1>
+    <div class="status" id="agBStato" role="status"></div>
+
+    <!-- non collegato -->
+    <div id="agBNo" hidden>
+      <div class="panel">
+        <h2 data-t="genitori.collega.titolo">Collega l'app di tuo figlio</h2>
+        <p data-t="genitori.collega.intro">Ti servono il telefono o il tablet di tuo figlio e qualche minuto.</p>
+        <ol class="ag-passi">
+          <li data-t="genitori.collega.passo1">Sul suo dispositivo apri l'app di Lu e vai in "Per i grandi".</li>
+          <li data-t="genitori.collega.passo2">Tocca "Collega l'app dei grandi". Compare un codice QR.</li>
+          <li data-t="genitori.collega.passo3">Qui tocca "Inquadra il codice" e punta la fotocamera sul QR.</li>
+        </ol>
+        <fieldset class="ag-consenso">
+          <legend data-t="genitori.collega.consenso.titolo">Prima di collegare</legend>
+          <p data-t="genitori.collega.consenso.testo">Il riepilogo dice che tuo figlio usa un'app per i DSA. Per la legge è un dato delicato: serve il tuo consenso.</p>
+          <label class="check"><input type="checkbox" id="agConsenso"><span data-t="genitori.collega.consenso.casella">Do il consenso a ricevere qui il riepilogo dei giochi e degli strumenti usati.</span></label>
+          <p class="note"><span data-t="genitori.collega.consenso.revoca">Puoi ritirare il consenso quando vuoi: basta scollegare.</span> <a href="../privacy.html" target="_blank" data-t="genitori.collega.consenso.informativa">Leggi l'informativa</a></p>
+        </fieldset>
+        <p class="ag-azioni">
+          <button class="btn btn-glow" type="button" id="agInquadra" data-t="genitori.collega.inquadra">Inquadra il codice</button>
+          <button class="btn btn-ghost" type="button" id="agScrivi" data-t="genitori.collega.scrivi">Non puoi usare la fotocamera? Scrivi il codice</button>
+        </p>
+        <div id="agCamera" hidden>
+          <p class="note" data-t="genitori.collega.fotocamera">La fotocamera serve solo per leggere il codice. Non salviamo immagini.</p>
+          <video id="agVideo" class="ag-video" playsinline muted data-t-attr="aria-label=genitori.app.camera.etichetta" aria-label="Anteprima della fotocamera"></video>
+          <p><button class="btn btn-ghost btn-small" type="button" id="agFermaCamera" data-t="genitori.app.camera.ferma">Chiudi la fotocamera</button></p>
+        </div>
+        <form id="agCodice" hidden>
+          <div><label for="agCodiceCampo" data-t="genitori.collega.codice.etichetta">Codice di 10 caratteri</label>
+            <input id="agCodiceCampo" class="ag-codice" required maxlength="13" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" aria-describedby="agCodiceAiuto">
+            <p class="note" id="agCodiceAiuto" data-t="genitori.collega.codice.aiuto">Lo trovi sotto il QR, nell'app di tuo figlio. Vale 10 minuti.</p></div>
+          <div><button class="btn btn-glow" type="submit" data-t="genitori.collega.codice.invia">Collega</button></div>
+        </form>
+        <div class="status" id="agCollegaStato" role="status"></div>
+        <p class="note" data-t="genitori.collega.unsolo">Ogni app di Lu si collega a un solo telefono dei grandi.</p>
+        <p class="note" data-t="genitori.collega.cambiotelefono">Se cambi telefono, devi collegare di nuovo. Il riepilogo vecchio non si sposta.</p>
+      </div>
+    </div>
+
+    <!-- controllo delle 3 figure (solo con il codice breve) -->
+    <div class="panel" id="agFigure" hidden>
+      <h2 data-t="genitori.collega.figure.titolo">Controlla le figure</h2>
+      <p data-t="genitori.collega.figure.testo">Sui due schermi ci sono 3 figure. Sono uguali e nello stesso ordine?</p>
+      <ol class="ag-figure" id="agFigureElenco"></ol>
+      <p class="ag-azioni"><button class="btn btn-glow" type="button" id="agFigureSi" data-t="genitori.collega.figure.si">Sì, sono uguali</button>
+        <button class="btn btn-ghost" type="button" id="agFigureNo" data-t="genitori.collega.figure.no">No, sono diverse</button></p>
+    </div>
+
+    <!-- collegato -->
+    <div id="agBSi" hidden>
+      <p class="lead" data-t="genitori.bambino.intro">Ecco cosa ha usato questa settimana, e a cosa serve.</p>
+      <div class="ag-settimane">
+        <button class="btn btn-ghost btn-small" type="button" id="agSettPrima" data-t="genitori.bambino.settimana.prima">Settimana prima</button>
+        <h2 class="ag-sett" id="agSettTitolo" tabindex="-1"></h2>
+        <button class="btn btn-ghost btn-small" type="button" id="agSettDopo" data-t="genitori.bambino.settimana.dopo">Settimana dopo</button>
+      </div>
+      <div id="agRiepilogo"></div>
+      <div class="panel ag-parlane">
+        <h3 data-t="genitori.bambino.parlane.titolo">Un'idea per parlarne</h3>
+        <p data-t="genitori.bambino.parlane.testo">Chiedi a tuo figlio o a tua figlia quale gioco piace di più, e perché.</p>
+      </div>
+      <p class="fixed-note" data-t="genitori.bambino.avviso">Questo riepilogo racconta cosa ha usato tuo figlio. Non è una valutazione né una diagnosi. Se hai dubbi, parlane con un insegnante o uno specialista.</p>
+      <p class="note" data-t="genitori.bambino.ritardo">Il riepilogo arriva quando tuo figlio usa un gioco o uno strumento. Per questo può arrivare con qualche giorno di ritardo.</p>
+      <p class="note" data-t="genitori.bambino.ritardo.14giorni">Se fa una pausa di più di 14 giorni, l'ultimo giorno prima della pausa può non arrivare. Va bene così.</p>
+      <p class="note" data-t="genitori.bambino.conservazione">Il riepilogo resta solo su questo telefono per 8 settimane, poi si cancella da solo. Qui vedi le ultime 4.</p>
+      <form class="panel" id="agNome">
+        <div><label for="agNomeCampo" data-t="genitori.collega.nome.etichetta">Come vuoi chiamarlo qui? (facoltativo)</label>
+          <input id="agNomeCampo" maxlength="30" autocomplete="off" aria-describedby="agNomeAiuto">
+          <p class="note" id="agNomeAiuto" data-t="genitori.collega.nome.aiuto">Il nome resta solo su questo telefono. Non lo mandiamo a nessuno.</p></div>
+        <div><button class="btn btn-ghost btn-small" type="submit" data-t="genitori.collega.nome.salva">Salva</button></div>
+      </form>
+      <p class="ag-azioni"><button class="btn btn-ghost btn-small" type="button" id="agAggiorna" data-t="genitori.app.aggiorna">Controlla se ci sono giorni nuovi</button></p>
+      <div class="panel">
+        <h3 data-t="genitori.bambino.scollega">Scollega e cancella</h3>
+        <p data-t="genitori.scollega.cancella">Cancelliamo il riepilogo su questo telefono. Cancelliamo anche la chiave sui due telefoni e i dati in attesa.</p>
+        <p data-t="genitori.scollega.bambino">Nella sua app comparirà una sola frase: "Adesso i tuoi grandi non vedono più i tuoi giochi."</p>
+        <button class="btn btn-ghost btn-small" type="button" id="agScollega" data-t="genitori.scollega.conferma">Scollega e cancella</button>
+      </div>
+    </div>
+
+    <details class="panel ag-cosa">
+      <summary data-t="genitori.bambino.cosa.apri">Cosa vedi e cosa non vedi</summary>
+      <h3 data-t="genitori.cosa.vedi.titolo">Cosa vedi</h3>
+      <ul><li data-t="genitori.cosa.vedi.1">Quali giochi e strumenti usa, e a cosa servono.</li><li data-t="genitori.cosa.vedi.2">Circa quanti minuti, per ogni settimana.</li><li data-t="genitori.cosa.vedi.3">Le lucciole accese nei giochi: una per ogni partita finita.</li></ul>
+      <h3 data-t="genitori.cosa.nonvedi.titolo">Cosa non vedi, mai</h3>
+      <ul><li data-t="genitori.cosa.nonvedi.1">La chat con Lu. Non vedi cosa dice o tocca, e nemmeno se la usa.</li><li data-t="genitori.cosa.nonvedi.2">Se chiama un numero di aiuto o tocca "Parla con un grande".</li><li data-t="genitori.cosa.nonvedi.3">Gli errori, le risposte sbagliate e i tempi di risposta.</li><li data-t="genitori.cosa.nonvedi.4">A che ora usa l'app. Vedi solo la settimana.</li><li data-t="genitori.cosa.nonvedi.5">Le faccine che sceglie dopo un gioco.</li><li data-t="genitori.cosa.nonvedi.6">Cosa legge con "Leggi per me", la voce e la sua lista dei compiti.</li><li data-t="genitori.cosa.nonvedi.7">Se usa "Respira con Lu".</li></ul>
+      <h3 data-t="genitori.cosa.perche.titolo">Perché</h3>
+      <p data-t="genitori.cosa.perche.testo">La chat con Lu e i numeri di aiuto sono uno spazio sicuro. Un bambino parla più volentieri se sa che resta suo.</p>
+      <p data-t="genitori.cosa.bambinolosa">Tuo figlio lo sa. Nella sua app c'è un'icona con questa frase: "I tuoi grandi vedono quali giochi fai. Quello che dici a Lu resta tuo."</p>
+      <p data-t="genitori.cosa.solodue">Il riepilogo lo vedono solo i vostri due telefoni. Non lo vedono altri genitori, i professionisti, né il team di Lucciola.</p>
+      <p data-t="genitori.cosa.cifrato">Viaggia chiuso a chiave. La chiave sta solo sui due telefoni: nemmeno il nostro server può leggerlo.</p>
+      <p data-t="genitori.cosa.nienteadistanza">Da qui non puoi bloccare la sua app. Niente limiti di tempo, niente messaggi.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ PIAZZA (stesso markup e stesso js/piazza.js del sito) ============ -->
+<!-- piazza:inizio (generato da tools/sync-genitori.mjs: non modificare qui) -->
+<section class="view" data-view="piazza" aria-labelledby="h-genitori">
+  <div class="wrap page-head">
+    <p class="eyebrow" data-t="piazza.eyebrow">Piazza dei genitori</p>
+    <h1 id="h-genitori" tabindex="-1" data-t="piazza.titolo">Qualcuno ci è
+già passato.</h1>
+    <p class="lead" data-t="piazza.lead">Uno spazio per parlare tra genitori.
+Per chi ha appena saputo della diagnosi e per chi ha già fatto tanta strada.
+Con regole chiare e senza giudizi.</p>
+    <p class="mod" data-t="piazza.moderazione">Moderata dal team di Lucciola, con uno psicologo di riferimento. Ogni giorno dalle 8 alle 22.</p>
+  </div>
+  <section class="sec tight">
+    <div class="wrap forum">
+      <div>
+        <p class="fixed-note" data-t="piazza.nomedico">Qui non si danno consigli medici né sui farmaci. Per questo c'è lo Spazio psicologia, o il vostro pediatra.</p>
+        <div class="status alert" id="pzModalita" role="status" hidden></div>
+        <div class="status" id="pzStato" role="status"></div>
+
+        <!-- elenco discussioni -->
+        <div id="pzLista">
+          <h2 class="sr-only" data-t="piazza.lista.titolo">Discussioni</h2>
+          <div class="filters" id="pzFiltri" role="group" data-t-attr="aria-label=piazza.filtri.etichetta" aria-label="Filtra per argomento">
+            <button type="button" aria-pressed="true" data-cat="" data-t="piazza.argomento.tutte">Tutte</button>
+            <button type="button" aria-pressed="false" data-cat="primi-passi" data-t="piazza.argomento.primi-passi">Primi passi</button>
+            <button type="button" aria-pressed="false" data-cat="compiti" data-t="piazza.argomento.compiti">Compiti a casa</button>
+            <button type="button" aria-pressed="false" data-cat="scuola-pdp" data-t="piazza.argomento.scuola-pdp">Scuola e PDP</button>
+            <button type="button" aria-pressed="false" data-cat="emozioni" data-t="piazza.argomento.emozioni">Emozioni e autostima</button>
+            <button type="button" aria-pressed="false" data-cat="strumenti" data-t="piazza.argomento.strumenti">Strumenti</button>
+            <button type="button" aria-pressed="false" data-cat="avvisi" data-t="piazza.argomento.avvisi">Avvisi del Team</button>
+          </div>
+          <ul class="threads" id="pzDiscussioni" aria-busy="true"></ul>
+        </div>
+
+        <!-- una discussione -->
+        <article id="pzDiscussione" hidden>
+          <a class="back" href="#piazza" data-t="piazza.indietro">← Tutte le discussioni</a>
+          <div id="pzPost"></div>
+          <h3 class="sr-only" id="pzRisposteTitolo" data-t="piazza.risposte.titolo">Risposte</h3>
+          <div id="pzRisposte" aria-labelledby="pzRisposteTitolo"></div>
+          <p class="fixed-note" id="pzChiusa" hidden style="margin-top:24px" data-t="piazza.chiusa">Il team ha chiuso questa discussione: si può leggere, ma non si risponde più.</p>
+          <form class="panel" id="pzRispondi" hidden style="margin-top:24px">
+            <h3 data-t="piazza.risposta.titolo">Rispondi</h3>
+            <div><label for="pzRTesto" data-t="piazza.risposta.etichetta">La vostra risposta</label><textarea id="pzRTesto" required maxlength="4000" aria-describedby="pzRNota"></textarea></div>
+            <p class="remind" id="pzRNota" data-t="piazza.promemoria">Non scrivete il nome di vostro figlio o della scuola.</p>
+            <label class="check" hidden><input type="checkbox" id="pzRFirma"><span data-t="piazza.firma.team">Pubblica come Team Lucciola</span></label>
+            <div class="status" role="status"></div>
+            <div><button class="btn btn-glow" type="submit" data-t="piazza.risposta.invia">Pubblica la risposta</button></div>
+            <p class="note"><a href="../regolamento.html" data-t="piazza.regolamento.link">Leggi il regolamento completo →</a></p>
+          </form>
+        </article>
+
+        <!-- account -->
+        <section id="pzAccount" hidden aria-labelledby="h-account">
+          <a class="back" href="#piazza" data-t="piazza.indietro">← Tutte le discussioni</a>
+          <h2 class="h2s" id="h-account" tabindex="-1" data-t="piazza.account.titolo">Il vostro account</h2>
+          <div class="prose" style="margin-top:20px">
+            <p id="pzAccountChi"></p>
+            <form id="pzNomeForm" style="display:grid;gap:12px">
+              <div><label for="pzNuovoNome" data-t="piazza.account.nome.etichetta">Nuovo nome visibile</label><input id="pzNuovoNome" required minlength="3" maxlength="30" autocomplete="nickname" aria-describedby="pzNuovoNomeNota"><p class="note" id="pzNuovoNomeNota" data-t="piazza.account.nome.nota">Un nome di fantasia: mai il vostro nome e cognome o quello di vostro figlio.</p></div>
+              <div><button class="btn btn-ghost btn-small" type="submit" data-t="piazza.account.nome.salva">Cambia il nome</button></div>
+              <div class="status" role="status"></div>
+            </form>
+            <h3 data-t="piazza.account.team.t">Messaggi dal Team Lucciola</h3>
+            <ul id="pzTeam" class="team-msgs"></ul>
+            <h3 data-t="piazza.account.dati.t">I vostri dati</h3>
+            <p data-t="piazza.account.dati.d">Potete scaricare tutto quello che avete scritto e i dati del vostro account.</p>
+            <div><button class="btn btn-ghost btn-small" type="button" id="pzExport" data-t="piazza.account.export">Scarica i miei dati</button></div>
+            <h3 data-t="piazza.account.art9.t">Consenso sui dati di salute</h3>
+            <p data-t="piazza.account.art9.d">Avete dato il consenso a scrivere della salute di vostro figlio nella Piazza. Potete ritirarlo quando volete. Senza consenso potete leggere, ma non scrivere.</p>
+            <div><button class="btn btn-ghost btn-small" type="button" id="pzRevoca" data-t="piazza.account.art9.revoca">Ritiro il consenso</button></div>
+            <h3 data-t="piazza.account.cancella.t">Cancellare l'account</h3>
+            <p data-t="piazza.account.cancella.d">Cancellando l'account spariscono anche tutti i vostri messaggi, comprese le citazioni. Non si può tornare indietro.</p>
+            <div><button class="btn btn-ghost btn-small" type="button" id="pzCancella" data-t="piazza.account.cancella.b">Cancella il mio account</button></div>
+            <div class="status" role="status" id="pzAccountStato"></div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="side" data-t-attr="aria-label=piazza.lato.etichetta" aria-label="Partecipa alla Piazza">
+        <!-- non iscritti -->
+        <div class="panel" id="pzEntra" hidden>
+          <h3 data-t="piazza.entra.titolo">Partecipa alla Piazza</h3>
+          <p class="note" data-t="piazza.entra.testo">Per scrivere serve un account. Niente password: vi mandiamo un link via email.</p>
+          <form id="pzAccesso" style="display:grid;gap:12px">
+            <div><label for="pzEmailAccesso" data-t="piazza.campo.email">La vostra email</label><input id="pzEmailAccesso" type="email" required autocomplete="email"></div>
+            <div class="status" role="status"></div>
+            <div><button class="btn btn-glow btn-small" type="submit" data-t="piazza.entra.invia">Mandatemi il link</button></div>
+          </form>
+          <p class="note"><span data-t="piazza.entra.nuovo">Prima volta?</span> <a href="#piazza/iscrizione" data-t="piazza.entra.iscriviti">Iscrivetevi</a></p>
+        </div>
+
+        <!-- iscrizione -->
+        <form class="panel" id="pzIscrizione" hidden>
+          <h3 data-t="piazza.iscrizione.titolo">Iscrizione alla Piazza</h3>
+          <div><label for="pzEmail" data-t="piazza.campo.email">La vostra email</label><input id="pzEmail" type="email" required autocomplete="email"></div>
+          <div><label for="pzNome" data-t="piazza.campo.nome">Nome visibile</label><input id="pzNome" required maxlength="30" autocomplete="nickname" aria-describedby="pzNomeNota"><p class="note" id="pzNomeNota" data-t="piazza.campo.nome.nota">Meglio un nome di fantasia. Non usate il nome di vostro figlio.</p></div>
+          <div id="pzInvitoBox" hidden><label for="pzInvito" data-t="piazza.campo.invito">Codice di invito</label><input id="pzInvito" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="pzInvitoNota"><p class="note" id="pzInvitoNota" data-t="piazza.campo.invito.nota">La Piazza è in prova chiusa: per iscrivervi serve il codice che vi abbiamo mandato.</p></div>
+          <div><label for="pzRegione" data-t="piazza.campo.regione">Zona (facoltativa)</label>
+            <select id="pzRegione">
+              <option value="" data-t="piazza.regione.nessuna">Preferisco non dirlo</option>
+              <option value="nord" data-t="piazza.regione.nord">Nord</option>
+              <option value="centro" data-t="piazza.regione.centro">Centro</option>
+              <option value="sud" data-t="piazza.regione.sud">Sud e isole</option>
+            </select></div>
+          <fieldset>
+            <legend data-t="piazza.consensi.titolo">Prima di entrare</legend>
+            <label class="check"><input type="checkbox" id="pzMaggiorenne" required><span data-t="piazza.consenso.18">Ho almeno 18 anni.</span></label>
+            <label class="check"><input type="checkbox" id="pzRegole" required><span><span data-t="piazza.consenso.regole">Ho letto e accetto il regolamento della Piazza e l'informativa privacy.</span> <a href="../regolamento.html" target="_blank" data-t="piazza.consenso.regole.link">Regolamento</a> · <a href="../privacy.html#piazza" target="_blank" data-t="piazza.consenso.privacy.link">Informativa</a></span></label>
+            <label class="check"><input type="checkbox" id="pzArt9"><span data-t="piazza.consenso.art9">Acconsento a scrivere nella Piazza informazioni sulla salute di mio figlio (per esempio il tipo di DSA). Posso ritirare il consenso quando voglio.</span></label>
+            <p class="note" data-t="piazza.consenso.art9.nota">Senza questo consenso potete leggere la Piazza, ma non scrivere.</p>
+          </fieldset>
+          <div class="status" role="status"></div>
+          <div><button class="btn btn-glow" type="submit" data-t="piazza.iscrizione.invia">Iscrivimi</button></div>
+          <p class="note"><a href="#piazza" data-t="piazza.iscrizione.annulla">Annulla</a></p>
+        </form>
+
+        <!-- iscritti -->
+        <form class="panel" id="pzNuova" hidden>
+          <h3 data-t="piazza.nuova.titolo">Apri una discussione</h3>
+          <div><label for="pzTitolo" data-t="piazza.nuova.etichetta">Di cosa volete parlare?</label><input id="pzTitolo" required maxlength="120" data-t-attr="placeholder=piazza.nuova.esempio" placeholder="Domani c'è la verifica di grammatica. Consigli?"></div>
+          <div><label for="pzTesto" data-t="piazza.nuova.testo">Raccontate</label><textarea id="pzTesto" required maxlength="4000" aria-describedby="pzNNota"></textarea></div>
+          <div><label for="pzArgomento" data-t="piazza.nuova.argomento">Argomento</label><select id="pzArgomento">
+            <option value="primi-passi" data-t="piazza.argomento.primi-passi">Primi passi</option>
+            <option value="compiti" data-t="piazza.argomento.compiti" selected>Compiti a casa</option>
+            <option value="scuola-pdp" data-t="piazza.argomento.scuola-pdp">Scuola e PDP</option>
+            <option value="emozioni" data-t="piazza.argomento.emozioni">Emozioni e autostima</option>
+            <option value="strumenti" data-t="piazza.argomento.strumenti">Strumenti</option>
+            <option value="avvisi" hidden disabled data-t="piazza.argomento.avvisi">Avvisi del Team</option>
+          </select></div>
+          <p class="remind" id="pzNNota" data-t="piazza.promemoria">Non scrivete il nome di vostro figlio o della scuola.</p>
+          <label class="check" hidden><input type="checkbox" id="pzFirma"><span data-t="piazza.firma.team">Pubblica come Team Lucciola</span></label>
+          <div class="status" role="status"></div>
+          <div><button class="btn btn-glow" type="submit" data-t="piazza.nuova.invia">Pubblica nella Piazza</button></div>
+          <p class="note"><a href="../regolamento.html" data-t="piazza.regolamento.link">Leggi il regolamento completo →</a></p>
+        </form>
+        <div class="panel" id="pzChi" hidden>
+          <p id="pzChiTesto"></p>
+          <p class="note"><a href="#piazza/account" data-t="piazza.chi.account">Il vostro account</a> · <button class="linkbtn" type="button" id="pzEsci" data-t="piazza.chi.esci">Esci</button></p>
+        </div>
+
+        <div class="panel">
+          <h3 data-t="piazza.regole.titolo">Le regole della Piazza</h3>
+          <ul>
+            <li data-t="piazza.regole.1">Niente nomi, foto, scuole o città dei bambini.</li>
+            <li data-t="piazza.regole.2">Raccontiamo esperienze, non facciamo diagnosi.</li>
+            <li data-t="piazza.regole.3">Rispetto per famiglie, insegnanti e professionisti.</li>
+            <li data-t="piazza.regole.4">Niente pubblicità e niente cure miracolose.</li>
+            <li data-t="piazza.regole.5">Ti preoccupa la sicurezza di un bambino? Premi “Segnala”: una persona la legge al più presto. In pericolo chiama il 112.</li>
+            <li data-t="piazza.regole.6">Per un parere professionale c'è lo Spazio psicologia.</li>
+          </ul>
+          <a class="more" href="../regolamento.html" data-t="piazza.regolamento.link">Leggi il regolamento completo →</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <dialog id="pzSegnala" aria-labelledby="pzSegnalaTitolo">
+    <form method="dialog">
+      <h3 id="pzSegnalaTitolo" data-t="piazza.segnala.titolo">Segnala questo messaggio</h3>
+      <fieldset>
+        <legend data-t="piazza.segnala.perche">Perché lo segnalate?</legend>
+        <label class="check"><input type="radio" name="motivo" value="1" required><span data-t="piazza.segnala.1">Dati di un bambino</span></label>
+        <label class="check"><input type="radio" name="motivo" value="2"><span data-t="piazza.segnala.2">Offesa o mancanza di rispetto</span></label>
+        <label class="check"><input type="radio" name="motivo" value="3"><span data-t="piazza.segnala.3">Consiglio medico pericoloso</span></label>
+        <label class="check"><input type="radio" name="motivo" value="4"><span data-t="piazza.segnala.4">Pubblicità o spam</span></label>
+        <label class="check"><input type="radio" name="motivo" value="5"><span data-t="piazza.segnala.5">Sono preoccupato per qualcuno (bambino o genitore)</span></label>
+      </fieldset>
+      <div><label for="pzSegnalaNota" data-t="piazza.segnala.nota">Volete aggiungere qualcosa? (facoltativo)</label><textarea id="pzSegnalaNota" maxlength="1000"></textarea></div>
+      <p class="note" data-t="piazza.segnala.anonima">Gli altri genitori non sapranno che avete segnalato.</p>
+      <div class="status" role="status"></div>
+      <div class="row"><button class="btn btn-ghost btn-small" type="submit" value="annulla" formnovalidate data-t="comune.annulla">Annulla</button><button class="btn btn-glow btn-small" type="submit" value="invia" data-t="piazza.segnala.invia">Invia la segnalazione</button></div>
+    </form>
+  </dialog>
+</section>
+
+<!-- ===================== PSICOLOGIA ===================== -->
+<!-- piazza:fine -->
+
+<!-- ============ GUIDE ============ -->
+<section class="view ag-vista" data-view="guide" aria-labelledby="h-guide">
+  <div class="wrap">
+    <h1 id="h-guide" tabindex="-1" data-t="guide.titolo">Guide</h1>
+    <p class="lead" data-t="guide.lead">Guide pratiche scritte da professionisti verificati e dal Team Lucciola. Ogni guida è rivista da uno psicologo iscritto all'Albo.</p>
+    <div class="status" id="agGuideStato" role="status"></div>
+    <ul class="threads" id="agGuide"></ul>
+    <article id="agGuida" class="prose" hidden></article>
+  </div>
+</section>
+
+<!-- ============ NOTIZIE ============ -->
+<section class="view ag-vista" data-view="notizie" aria-labelledby="h-notizie">
+  <div class="wrap">
+    <h1 id="h-notizie" tabindex="-1" data-t="notizie.titolo">Notizie</h1>
+    <p class="lead" data-t="notizie.lead">Incontri gratuiti, servizi pubblici e novità sulla scuola. Ogni notizia ha la sua fonte.</p>
+    <p class="note"><span id="agZona"></span> · <a href="#profilo/zona" data-t="genitori.profilo.zona">Regione e città per le notizie</a></p>
+    <div class="status" id="agNotizieStato" role="status"></div>
+    <ul class="threads" id="agNotizie"></ul>
+  </div>
+</section>
+
+<!-- ============ FEEDBACK (FB1-FB3) ============ -->
+<section class="view ag-vista" data-view="feedback" aria-labelledby="h-feedback">
+  <div class="wrap">
+    <h1 id="h-feedback" tabindex="-1" data-t="genitori.feedback.titolo">Dacci un consiglio</h1>
+    <p class="lead" data-t="genitori.feedback.intro">Ci aiuti a migliorare Lucciola. Lo leggono il Community Manager e il team.</p>
+    <form class="panel" id="agFeedback">
+      <fieldset class="ag-scelte"><legend data-t="genitori.feedback.categoria">Di cosa parli?</legend>
+        <label class="check"><input type="radio" name="categoria" value="giochi" required><span data-t="genitori.feedback.categoria.giochi">Giochi</span></label>
+        <label class="check"><input type="radio" name="categoria" value="strumenti"><span data-t="genitori.feedback.categoria.strumenti">Strumenti</span></label>
+        <label class="check"><input type="radio" name="categoria" value="lu"><span data-t="genitori.feedback.categoria.lu">Lu</span></label>
+        <label class="check"><input type="radio" name="categoria" value="app_genitori"><span data-t="genitori.feedback.categoria.app">App genitori</span></label>
+        <label class="check"><input type="radio" name="categoria" value="piazza"><span data-t="genitori.feedback.categoria.piazza">Piazza</span></label>
+        <label class="check"><input type="radio" name="categoria" value="altro"><span data-t="genitori.feedback.categoria.altro">Altro</span></label>
+      </fieldset>
+      <fieldset class="ag-scelte"><legend data-t="genitori.feedback.valutazione">Com'è andata?</legend>
+        <label class="check"><input type="radio" name="valutazione" value="mi_piace" required><span data-t="genitori.feedback.valutazione.piace">Mi piace</span></label>
+        <label class="check"><input type="radio" name="valutazione" value="migliorare"><span data-t="genitori.feedback.valutazione.migliorare">Si può migliorare</span></label>
+        <label class="check"><input type="radio" name="valutazione" value="non_funziona"><span data-t="genitori.feedback.valutazione.nonfunziona">Non funziona</span></label>
+      </fieldset>
+      <p class="remind" id="agFbAvviso" data-t="genitori.feedback.avviso">Non scrivere il nome di tuo figlio, la scuola o dati sulla salute. Qui nessuno risponde subito: se hai bisogno di aiuto per te o per tuo figlio, usa lo Spazio psicologia qui sotto. In pericolo chiama il <strong>112</strong>.</p>
+      <p class="note"><a href="../#psicologia" data-t="genitori.app.psicologia">Vai allo Spazio psicologia</a></p>
+      <div><label for="agFbTesto" data-t="genitori.feedback.testo">Scrivi, se vuoi</label>
+        <textarea id="agFbTesto" maxlength="500" aria-describedby="agFbAvviso agFbConta"></textarea>
+        <p class="note" id="agFbConta" aria-live="polite"></p></div>
+      <fieldset class="ag-scelte"><legend data-t="genitori.feedback.ricontatto">Possiamo ricontattarti per email su questo?</legend>
+        <label class="check"><input type="radio" name="ricontatto" value="si"><span data-t="genitori.feedback.ricontatto.si">Sì</span></label>
+        <label class="check"><input type="radio" name="ricontatto" value="no" checked><span data-t="genitori.feedback.ricontatto.no">No</span></label>
+      </fieldset>
+      <p class="note" data-t="genitori.feedback.conservazione">Teniamo il tuo consiglio per 12 mesi. Lo trovi e lo cancelli in "I miei dati".</p>
+      <div class="status" role="status"></div>
+      <div><button class="btn btn-glow" type="submit" data-t="genitori.feedback.invia">Invia</button></div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ PROFILO E PRIVACY ============ -->
+<section class="view ag-vista" data-view="profilo" aria-labelledby="h-profilo">
+  <div class="wrap prose">
+    <h1 id="h-profilo" tabindex="-1" data-t="genitori.profilo.titolo">Profilo e privacy</h1>
+    <div class="status" id="agProfiloStato" role="status"></div>
+    <p id="agProfiloEntra" hidden><span data-t="genitori.app.profilo.entra">Entra con il tuo account per scegliere notifiche e zona.</span> <a href="#piazza" data-t="genitori.app.entra">Entra con la tua email</a></p>
+
+    <form id="agPreferenze" hidden>
+      <h2 id="zona" data-t="genitori.profilo.zona">Regione e città per le notizie</h2>
+      <p class="note" data-t="notizie.posizione">Non usiamo la tua posizione. Se vuoi, scegli tu la regione.</p>
+      <p class="note" data-t="notizie.privata">La tua scelta non la vede nessun altro genitore.</p>
+      <div><label for="agRegione" data-t="notizie.regione.etichetta">Regione (facoltativa)</label><select id="agRegione"><option value="" data-t="notizie.regione.nessuna">Nessuna regione</option></select></div>
+      <div><label for="agCitta" data-t="notizie.citta.etichetta">Città metropolitana (facoltativa)</label><select id="agCitta"><option value="" data-t="notizie.citta.nessuna">Nessuna città</option></select></div>
+
+      <h2 data-t="notifiche.titolo">Notifiche</h2>
+      <p data-t="notifiche.intro">All'inizio sono tutte spente. Scegli tu cosa ricevere.</p>
+      <p class="note" data-t="notifiche.limiti">Al massimo una al giorno e tre a settimana. Mai tra le 21 e le 8.</p>
+      <p class="note" data-t="notifiche.bambino">Non mandiamo mai notifiche su cosa fa tuo figlio nell'app. E mai notifiche sul suo telefono.</p>
+      <label class="check"><input type="checkbox" id="agNotApp"><span><b data-t="notifiche.canale.app">Nell'app</b> · <span data-t="notifiche.canale.app.d">Un pallino sulle sezioni con novità.</span></span></label>
+      <label class="check"><input type="checkbox" id="agNotEmail"><span><b data-t="notifiche.canale.email">Email una volta a settimana</b> · <span data-t="notifiche.canale.email.d">Un riassunto delle novità, ogni settimana.</span></span></label>
+      <p class="note" id="agPushNo" data-t="notifiche.canale.push.nondisponibile">Per ora le notifiche sul telefono non ci sono. Trovi le novità nell'app e nell'email.</p>
+      <fieldset class="ag-scelte"><legend data-t="notifiche.temi">Su quali temi?</legend>
+        <label class="check"><input type="checkbox" name="tema" value="scuola-pdp"><span data-t="guide.tema.scuola">Scuola e PDP</span></label>
+        <label class="check"><input type="checkbox" name="tema" value="compiti"><span data-t="guide.tema.compiti">Compiti</span></label>
+        <label class="check"><input type="checkbox" name="tema" value="emozioni"><span data-t="guide.tema.emozioni">Emozioni</span></label>
+        <label class="check"><input type="checkbox" name="tema" value="strumenti"><span data-t="guide.tema.strumenti">Strumenti</span></label>
+      </fieldset>
+      <div class="status" role="status"></div>
+      <div><button class="btn btn-glow btn-small" type="submit" data-t="genitori.app.salva">Salva le scelte</button></div>
+    </form>
+
+    <h2 data-t="genitori.profilo.dispositivo">App di tuo figlio collegata</h2>
+    <p><span id="agDispositivo"></span> <a href="#bambino" data-t="genitori.app.gestisci">Gestisci il collegamento</a></p>
+
+    <div id="agAccount" hidden>
+      <h2 data-t="genitori.profilo.consensi">I tuoi consensi</h2>
+      <p data-t="genitori.profilo.consensi.testo">Puoi ritirare ogni consenso quando vuoi. Ritirare il consenso al riepilogo scollega l'app di tuo figlio.</p>
+      <p><a href="#piazza/account" data-t="genitori.app.piazza.account">Nome, messaggi del team e consensi della Piazza</a></p>
+      <h2 data-t="genitori.profilo.dati">I miei dati</h2>
+      <p data-t="genitori.profilo.esporta.testo">Un file con tutto quello che il server ha su di te.</p>
+      <p><button class="btn btn-ghost btn-small" type="button" id="agEsporta" data-t="genitori.profilo.esporta">Scarica i miei dati</button></p>
+      <h3 id="consigli" tabindex="-1" data-t="genitori.app.consigli.titolo">I miei consigli</h3>
+      <p class="note" data-t="genitori.feedback.conservazione">Teniamo il tuo consiglio per 12 mesi. Lo trovi e lo cancelli in "I miei dati".</p>
+      <ul class="ag-consigli" id="agConsigli"></ul>
+      <div class="status" id="agConsigliStato" role="status"></div>
+      <h2 data-t="genitori.profilo.cancella.titolo">Cancellare l'account?</h2>
+      <p data-t="genitori.profilo.cancella.testo">Il riepilogo su questo telefono si cancella subito e l'app di tuo figlio si scollega. I tuoi dati sul server si cancellano entro 30 giorni, anche dai backup.</p>
+      <p data-t="genitori.profilo.cancella.piazza">L'account è lo stesso della Piazza: si cancella anche lì.</p>
+      <p><button class="btn btn-ghost btn-small" type="button" id="agCancella" data-t="genitori.profilo.cancella">Cancella l'account</button></p>
+      <p><button class="btn btn-ghost btn-small" type="button" id="agEsci" data-t="genitori.profilo.esci">Esci</button></p>
+    </div>
+    <p class="note"><a href="../privacy.html" data-t="genitori.profilo.privacy">Informativa privacy</a> · <a href="../regolamento.html" data-t="genitori.profilo.regolamento">Regolamento della Piazza</a></p>
+  </div>
+</section>
+
+</main>
+
+<nav class="ag-nav" data-t-attr="aria-label=genitori.nav.etichetta" aria-label="Sezioni dell'app">
+  <a href="#oggi" data-nav="oggi"><span class="ag-ico" aria-hidden="true">☀</span><span data-t="genitori.nav.oggi">Oggi</span></a>
+  <a href="#bambino" data-nav="bambino"><span class="ag-ico" aria-hidden="true">✦</span><span data-t="genitori.nav.bambino">Il mio bambino</span></a>
+  <a href="#piazza" data-nav="piazza"><span class="ag-ico" aria-hidden="true">❝</span><span data-t="genitori.nav.piazza">Piazza</span></a>
+  <a href="#guide" data-nav="guide"><span class="ag-ico" aria-hidden="true">▤</span><span data-t="genitori.nav.guide">Guide</span></a>
+  <a href="#notizie" data-nav="notizie"><span class="ag-ico" aria-hidden="true">◎</span><span data-t="genitori.nav.notizie">Notizie</span></a>
+  <a href="#profilo" data-nav="profilo"><span class="ag-ico" aria-hidden="true">●</span><span data-t="genitori.nav.profilo">Profilo</span></a>
+</nav>
+
+<script src="../js/testi.js"></script>
+<script src="../js/legame.js"></script>
+<script src="genitori.js" defer></script>
+<script src="../js/piazza.js" defer></script>
+<script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){navigator.serviceWorker.register("sw.js").catch(()=>{})}</script>
+</body>
+</html>

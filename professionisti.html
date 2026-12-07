@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="it" data-testi-piu="testi/pro.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-t="pro.meta.titolo">Lucciola · Per professionisti, scuole ed enti</title>
+<meta name="description" data-t-attr="content=pro.meta.descrizione" content="Collaborate con Lucciola: guide per i genitori, una scheda chiara con l'iscrizione all'Albo verificata, proposte per scuole ed enti.">
+<!-- Indirizzo dell'API: candidature dei professionisti (POST /api/candidature, roadmap PR2) -->
+<meta name="lu-api" content="/api">
+<!-- Font in locale: nessuna richiesta a server esterni (privacy minori, LUC-17) -->
+<link rel="preload" href="fonts/lexend-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<!-- Testi (G8): testi/it.json (parti comuni) + testi/pro.it.json (area professionisti, LUC-107) -->
+<link rel="preload" href="testi/it.json" as="fetch" crossorigin>
+<link rel="preload" href="testi/pro.it.json" as="fetch" crossorigin>
+<!-- Stesso design system dell'area famiglie (PR1): copia generata del blocco <style> di index.html -->
+<link rel="stylesheet" href="css/sito.css">
+</head>
+<body>
+<a class="skip" href="#main" data-t="comune.salta">Vai al contenuto</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- LU:mark --><radialGradient id="maura"><stop offset="0" stop-color="#FFC83D" stop-opacity=".55"/><stop offset=".45" stop-color="#FFC83D" stop-opacity=".22"/><stop offset="1" stop-color="#FFC83D" stop-opacity="0"/></radialGradient>
+<radialGradient id="mombra"><stop offset="0" stop-color="#10163A" stop-opacity=".28"/><stop offset="1" stop-color="#10163A" stop-opacity="0"/></radialGradient>
+<radialGradient id="mlanterna" cx=".44" cy=".4" r=".62"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".22" stop-color="#FFEDB5"/><stop offset=".7" stop-color="#FFC83D"/><stop offset="1" stop-color="#FFC83D"/></radialGradient>
+<radialGradient id="mcaldo" cx=".42" cy=".36" r=".72"><stop offset=".62" stop-color="#F0604A" stop-opacity="0"/><stop offset="1" stop-color="#F0604A" stop-opacity=".38"/></radialGradient>
+<radialGradient id="mlucido" cx=".34" cy=".26" r=".62"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".3"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+<radialGradient id="mscuro" cx=".42" cy=".36" r=".7"><stop offset=".64" stop-color="#10163A" stop-opacity="0"/><stop offset="1" stop-color="#10163A" stop-opacity=".55"/></radialGradient>
+<radialGradient id="mriflesso" cx=".5" cy="1.08" r=".55"><stop offset="0" stop-color="#FFC83D" stop-opacity=".42"/><stop offset="1" stop-color="#FFC83D" stop-opacity="0"/></radialGradient>
+<radialGradient id="miride" cx=".5" cy=".62" r=".6"><stop offset=".5" stop-color="#1C2340"/><stop offset="1" stop-color="#3D5BD9"/></radialGradient>
+<radialGradient id="mpunta"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#FFEDB5"/><stop offset="1" stop-color="#FFC83D"/></radialGradient>
+<linearGradient id="mala" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset="1" stop-color="#4D6CF0" stop-opacity=".32"/></linearGradient>
+    <symbol id="mark" viewBox="39 -6 162 162"><path d="M92 134Q120 147 148 134L150 142Q120 157 90 142Z" fill="#24876F"/><g class="lu-testa" transform="rotate(0 120 136)"><path d="M104 40Q96 16 80 10M136 40Q144 16 160 10" fill="none" stroke="#26305C" stroke-width="5.5" stroke-linecap="round"/><g class="lu-punte"><circle cx="80" cy="10" r="20" fill="url(#maura)"/><circle cx="160" cy="10" r="20" fill="url(#maura)"/><circle cx="80" cy="10" r="8" fill="url(#mpunta)"/><circle cx="160" cy="10" r="8" fill="url(#mpunta)"/></g><path d="M114 34C106 18 120 4 134 12C124 13 121 22 127 32Z" fill="#26305C"/><circle cx="120" cy="84" r="54" fill="#26305C"/><circle cx="120" cy="84" r="54" fill="url(#mlucido)"/><circle cx="120" cy="84" r="54" fill="url(#mscuro)"/><circle cx="120" cy="84" r="54" fill="url(#mriflesso)"/><circle cx="120" cy="84" r="53" fill="none" stroke="#C9D3FF" stroke-opacity=".35" stroke-width="2"/><ellipse cx="94" cy="52" rx="15" ry="8" transform="rotate(-28 94 52)" fill="#FFFFFF" fill-opacity=".28"/><ellipse cx="84" cy="111" rx="9.5" ry="5.5" fill="#F0604A" fill-opacity="0.7"/><ellipse cx="156" cy="111" rx="9.5" ry="5.5" fill="#F0604A" fill-opacity="0.7"/><g class="lu-occhi"><ellipse cx="99" cy="88" rx="14" ry="16" fill="#FFFFFF"/><circle cx="99" cy="90" r="10.5" fill="url(#miride)"/><circle cx="103.2" cy="85" r="4.2" fill="#FFFFFF"/><circle cx="95.2" cy="94.2" r="1.9" fill="#FFFFFF"/><ellipse cx="141" cy="88" rx="14" ry="16" fill="#FFFFFF"/><circle cx="141" cy="90" r="10.5" fill="url(#miride)"/><circle cx="145.2" cy="85" r="4.2" fill="#FFFFFF"/><circle cx="137.2" cy="94.2" r="1.9" fill="#FFFFFF"/></g><g class="lu-bocca"><path d="M107 110Q120 113 133 110Q131 127 120 128Q109 127 107 110Z" fill="#10163A" stroke="#FFEDB5" stroke-width="3" stroke-linejoin="round"/><ellipse cx="120" cy="123.5" rx="6" ry="3.2" fill="#F0604A"/></g></g></symbol><!-- /LU:mark -->
+  </defs>
+</svg>
+
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+
+<header class="nav">
+  <nav class="aree" data-t-attr="aria-label=area.etichetta" aria-label="Aree del sito">
+    <div class="wrap aree-in"><ul>
+      <li><a href="index.html" data-t="pro.nav.famiglie">Area famiglie</a></li>
+      <li><a href="#pro" data-go aria-current="true" data-t="pro.nav.voce">Professionisti ed enti</a></li>
+    </ul></div>
+  </nav>
+  <div class="wrap">
+    <a class="brand" href="#pro" data-go data-t-attr="aria-label=pro.nav.home" aria-label="Lucciola, Professionisti ed enti">
+      <svg aria-hidden="true"><use href="#mark"/></svg>
+      <span class="wordmark" aria-hidden="true">lucc<span class="i-dot">i</span>ola</span>
+    </a>
+    <nav class="mainnav" data-t-attr="aria-label=pro.nav.etichetta" aria-label="Area professionisti ed enti">
+      <ul class="links">
+        <li><a href="#pro" data-go data-t="pro.nav.pro">Perché collaborare</a></li>
+        <li><a href="#pro-professionisti" data-go data-t="pro.nav.professionisti">Per i professionisti</a></li>
+        <li><a href="#pro-iscrizione" data-go data-t="pro.nav.iscrizione">Come funziona</a></li>
+        <li><a href="#pro-scuole" data-go data-t="pro.nav.scuole">Scuole ed enti pubblici</a></li>
+        <li><a href="#pro-guide" data-go data-t="pro.nav.guide">Scrivere per Lucciola</a></li>
+      </ul>
+    </nav>
+    <button class="icon-t" id="motionT" type="button" aria-pressed="false" data-t-attr="aria-label=nav.animazioni" aria-label="Ferma animazioni">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+    </button>
+    <button class="icon-t" id="themeT" type="button" aria-pressed="false" data-t-attr="aria-label=nav.tema" aria-label="Tema scuro">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <a class="btn btn-glow" href="#pro-iscrizione" data-go data-t="pro.hero.cta.iscrizione">Come ci si iscrive</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- ===================== PERCHÉ COLLABORARE ===================== -->
+<section class="view on" data-view="pro" aria-labelledby="h-pro">
+  <div class="wrap page-head">
+    <p class="eyebrow" data-t="pro.hero.eyebrow">Professionisti ed enti</p>
+    <h1 id="h-pro" tabindex="-1" data-t="pro.hero.titolo">Le famiglie cercano professionisti vicini a casa. Qui possono trovarvi.</h1>
+    <p class="lead" data-t="pro.hero.sottotitolo">Lucciola aiuta i bambini con DSA a fare i compiti con più calma. Ai genitori servono anche professionisti iscritti all'Albo, vicini a casa.</p>
+    <div class="hero-cta">
+      <a class="btn btn-glow" href="#pro-iscrizione" data-go data-t="pro.hero.cta.iscrizione">Come ci si iscrive</a>
+      <a class="btn btn-ghost" href="#pro-scuole" data-go data-t="pro.hero.cta.scuole">Sono una scuola o un ente</a>
+    </div>
+    <div class="prose" style="margin-top:32px"><p data-t="pro.hero.per">Quest'area è per:</p><ul><li data-t="pro.hero.per.1">psicologi e psicoterapeuti</li><li data-t="pro.hero.per.2">logopedisti</li><li data-t="pro.hero.per.3">terapisti della neuro e psicomotricità dell'età evolutiva</li><li data-t="pro.hero.per.4">neuropsichiatri infantili</li><li data-t="pro.hero.per.5">scuole, comuni, ASL e altri enti pubblici</li></ul></div>
+  </div>
+  <section class="sec tight" aria-labelledby="h-perche">
+    <div class="wrap cols2">
+      <div class="prose">
+        <p class="eyebrow" data-t="pro.perche.eyebrow">Perché collaborare</p>
+        <h2 class="h2s" id="h-perche" data-t="pro.perche.titolo">Un posto tranquillo dove le famiglie possono trovarvi</h2>
+        <p data-t="pro.perche.testo.1">Molti genitori arrivano su Lucciola dopo una relazione clinica, o con un dubbio.</p>
+        <p data-t="pro.perche.testo.2">Spesso non sanno a chi chiedere. Qui possono trovare voi, con informazioni chiare e l'iscrizione all'Albo controllata.</p>
+        <h3 data-t="pro.perche.punti">Cosa ci tiene insieme</h3>
+        <ul><li data-t="pro.perche.punti.1"><strong>Prima il bambino.</strong> Niente pressione sulle famiglie, niente pubblicità che spaventa.</li><li data-t="pro.perche.punti.2"><strong>Parole semplici.</strong> Scriviamo per genitori stanchi e per bambini che leggono con fatica.</li><li data-t="pro.perche.punti.3"><strong>Nessuna promessa.</strong> Su Lucciola nessuno promette risultati clinici. Nemmeno noi.</li><li data-t="pro.perche.punti.4"><strong>Privacy dei bambini.</strong> I dati dei bambini non arrivano a noi. Se un genitore lo sceglie, un breve riepilogo dei giochi va solo sul suo telefono, cifrato.</li></ul>
+      </div>
+      <div class="prose">
+        <h3 data-t="pro.perche.cosa">Cosa potete fare con noi</h3>
+        <ul><li data-t="pro.perche.cosa.1"><strong>Farvi conoscere in modo corretto.</strong> Una scheda uguale per tutti, senza classifiche.</li><li data-t="pro.perche.cosa.2"><strong>Aiutare le famiglie.</strong> Chi cerca un professionista nella sua regione può trovarvi.</li><li data-t="pro.perche.cosa.3"><strong>Scrivere guide.</strong> Consigli pratici per i genitori, con il vostro nome.</li></ul>
+        <p data-t="pro.perche.chiusura">Lucciola non prende il vostro posto. Aiuta le famiglie a trovare chi può seguirle.</p>
+        <div class="hero-cta">
+          <a class="btn btn-glow" href="#pro-professionisti" data-go data-t="pro.perche.cta.professionisti">Sono un professionista</a>
+          <a class="btn btn-ghost" href="#pro-scuole" data-go data-t="pro.perche.cta.scuole">Sono una scuola o un ente</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ===================== PER I PROFESSIONISTI ===================== -->
+<section class="view" data-view="pro-professionisti" aria-labelledby="h-pro-professionisti">
+  <div class="wrap page-head">
+    <p class="eyebrow" data-t="pro.professionisti.eyebrow">Per i professionisti</p>
+    <h1 id="h-pro-professionisti" tabindex="-1" data-t="pro.professionisti.titolo">Cosa trovate su Lucciola</h1>
+  </div>
+  <section class="sec tight">
+    <div class="wrap cols2">
+      <div class="prose">
+        <h2 class="h2s" data-t="pro.professionisti.ammessi.titolo">Chi può iscriversi</h2>
+        <p data-t="pro.professionisti.ammessi.testo">Possono iscriversi le professioni con un Albo che possiamo controllare:</p>
+        <ul><li data-t="pro.professionisti.ammessi.1">psicologi e psicoterapeuti</li><li data-t="pro.professionisti.ammessi.2">logopedisti</li><li data-t="pro.professionisti.ammessi.3">terapisti della neuro e psicomotricità dell'età evolutiva (TNPEE)</li><li data-t="pro.professionisti.ammessi.4">neuropsichiatri infantili</li></ul>
+        <h3 data-t="pro.professionisti.scheda.titolo">Una scheda chiara, con l'iscrizione all'Albo verificata</h3>
+        <p data-t="pro.professionisti.scheda.testo">Nome, professione, Albo e numero di iscrizione, regione e città, studio o online, contatto.</p>
+        <p data-t="pro.professionisti.scheda.link">Accanto al numero c'è il link all'Albo. Così il genitore può controllare da solo.</p>
+        <p data-t="pro.professionisti.scheda.ordine">L'elenco è in ordine alfabetico, dentro ogni regione. È uguale per tutti.</p>
+        <p data-t="pro.professionisti.scheda.trasparenza">Alle famiglie diciamo come funziona l'elenco. Se c'è una quota per esserci, lo scriviamo. E scriviamo che la scheda non è un nostro consiglio.</p>
+      </div>
+      <div class="prose">
+        <h3 data-t="pro.professionisti.zona.titolo">Le famiglie della vostra zona possono trovarvi</h3>
+        <p data-t="pro.professionisti.zona.testo">Il genitore sceglie la regione e il tipo di professionista. Vede l'elenco ed è il genitore a decidere chi contattare.</p>
+        <p data-t="pro.professionisti.zona.nota">Non mandiamo messaggi alle famiglie al posto vostro.</p>
+        <h3 data-t="pro.professionisti.guide.titolo">Guide per i genitori, firmate da voi</h3>
+        <p data-t="pro.professionisti.guide.testo">Potete scrivere guide pratiche: i compiti a casa, il dialogo con la scuola, le emozioni dei bambini.</p>
+        <p data-t="pro.professionisti.guide.firma">Ogni guida porta il vostro nome, la professione e l'Albo.</p>
+        <p><a href="#pro-guide" data-go data-t="pro.professionisti.guide.cta">Come si scrive per Lucciola</a></p>
+      </div>
+    </div>
+  </section>
+  <!-- Regole di presenza corretta (roadmap §6.3, PR5): si accettano nella candidatura -->
+  <section class="sec flush" aria-labelledby="regole">
+    <div class="wrap cols2">
+      <div class="prose">
+        <h2 class="h2s" id="regole" tabindex="-1" data-t="pro.professionisti.regole.titolo">Le regole, uguali per tutti</h2>
+        <ol><li data-t="pro.professionisti.regole.1">Compare solo chi è verificato: iscrizione all'Albo, identità e accordo firmato.</li><li data-t="pro.professionisti.regole.2">Tutte le schede hanno la stessa forma. Nessuno è "in evidenza".</li><li data-t="pro.professionisti.regole.3">Niente recensioni, stelline o "più votati".</li><li data-t="pro.professionisti.regole.4">Le guide informano, non vendono. Nessuno paga per scrivere o per essere pubblicato.</li><li data-t="pro.professionisti.regole.5">Non vedete dati di famiglie o bambini. Nella Piazza non si fanno consulenze e non ci sono messaggi privati.</li><li data-t="pro.professionisti.regole.6">Se c'è una quota, si paga per esserci. Mai per stare più in alto.</li></ol>
+      </div>
+      <div class="prose">
+        <h3 data-t="pro.professionisti.non.titolo">Cosa non trovate su Lucciola</h3>
+        <ul><li data-t="pro.professionisti.non.1">Classifiche, stelline o recensioni.</li><li data-t="pro.professionisti.non.2">Posti in evidenza a pagamento.</li><li data-t="pro.professionisti.non.3">Elenchi di contatti delle famiglie da comprare.</li><li data-t="pro.professionisti.non.4">Promesse di nuovi pazienti o di un numero di contatti.</li></ul>
+        <div class="hero-cta"><a class="btn btn-glow" href="#pro-iscrizione" data-go data-t="pro.hero.cta.iscrizione">Come ci si iscrive</a></div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ===================== COME FUNZIONA (candidatura, PR2-PR3) ===================== -->
+<section class="view" data-view="pro-iscrizione" aria-labelledby="h-pro-iscrizione">
+  <div class="wrap page-head">
+    <p class="eyebrow" data-t="pro.iscrizione.eyebrow">Come funziona</p>
+    <h1 id="h-pro-iscrizione" tabindex="-1" data-t="pro.iscrizione.titolo">Dalla candidatura alla scheda</h1>
+  </div>
+  <section class="sec tight" aria-labelledby="h-passi">
+    <div class="wrap">
+      <h2 class="h2s" id="h-passi" style="margin-bottom:32px" data-t="pro.iscrizione.passi">I passi</h2>
+      <ol class="prose"><li data-t="pro.iscrizione.passi.1"><strong>Vi candidate.</strong> Compilate il modulo qui sotto. Bastano pochi dati.</li><li data-t="pro.iscrizione.passi.2"><strong>Controlliamo l'Albo e l'identità.</strong> Lo facciamo a mano, sul sito ufficiale del vostro Ordine.</li><li data-t="pro.iscrizione.passi.3"><strong>Firmiamo un accordo.</strong> Dice chi fa cosa, come trattiamo i dati e le regole da seguire.</li><li data-t="pro.iscrizione.passi.4"><strong>Prepariamo la scheda insieme.</strong> La leggete e l'approvate prima che vada online.</li><li data-t="pro.iscrizione.passi.5"><strong>Se volete, proponete la prima guida.</strong> Non è obbligatorio.</li></ol>
+      <div class="law"><p data-t="pro.iscrizione.prima">Nessuno compare sul sito prima della verifica.</p><p data-t="pro.iscrizione.anno">Ogni anno controlliamo di nuovo l'Albo. Se l'iscrizione non risulta più, la scheda si ferma.</p></div>
+    </div>
+  </section>
+  <section class="sec flush">
+    <div class="wrap cols2">
+      <div class="prose">
+        <h2 class="h2s" data-t="pro.iscrizione.albo.titolo">Quali Albi controlliamo</h2>
+        <ul><li data-t="pro.iscrizione.albo.1"><strong>Psicologi e psicoterapeuti:</strong> Albo dell'Ordine degli Psicologi della vostra regione, con l'annotazione di psicoterapeuta se la indicate. Per i medici psicoterapeuti, Albo dell'Ordine dei Medici.</li><li data-t="pro.iscrizione.albo.2"><strong>Logopedisti e TNPEE:</strong> Albo del vostro Ordine TSRM e PSTRP.</li><li data-t="pro.iscrizione.albo.3"><strong>Neuropsichiatri infantili:</strong> Albo dell'Ordine dei Medici della vostra provincia e il titolo di specializzazione in neuropsichiatria infantile.</li></ul>
+      </div>
+      <div class="prose">
+        <h2 class="h2s" data-t="pro.iscrizione.verifica.titolo">Cosa vuol dire "verificato"</h2>
+        <p data-t="pro.iscrizione.verifica.testo.1">Vuol dire che risultate iscritti all'Albo, con il nome e il numero che ci avete dato.</p>
+        <p data-t="pro.iscrizione.verifica.testo.2">Non è un giudizio sul vostro lavoro. Lo scriviamo così anche alle famiglie.</p>
+        <p data-t="pro.iscrizione.segnalazioni">Se una famiglia ci segnala un problema, non giudichiamo noi il vostro lavoro: la indirizziamo al vostro Ordine.</p>
+      </div>
+    </div>
+  </section>
+  <!-- Il costo (pro.iscrizione.costo.*) e il contatto email restano fuori finché il Titolare non risponde a D2 e D3 (d) -->
+  <section class="sec flush" aria-labelledby="h-candidatura">
+    <div class="wrap book" style="margin-top:0">
+      <div>
+        <h2 class="h2s" id="h-candidatura" data-t="pro.modulo.titolo">Candidatura</h2>
+        <p class="lead" style="margin-top:16px;font-size:1.05rem" data-t="pro.modulo.intro">Tutti i campi servono, tranne il messaggio.</p>
+      </div>
+      <form class="form" id="proForm" novalidate>
+        <div><label for="proNome" data-t="pro.modulo.nome">Nome e cognome</label><input id="proNome" required maxlength="80" autocomplete="name"></div>
+        <div><label for="proProfessione" data-t="pro.modulo.professione">Professione</label>
+          <select id="proProfessione" required>
+            <option value="" data-t="pro.modulo.professione.scegli">Scegliete la professione</option>
+            <option value="psicologo" data-t="pro.professionisti.ammessi.1">psicologi e psicoterapeuti</option>
+            <option value="logopedista" data-t="pro.professionisti.ammessi.2">logopedisti</option>
+            <option value="tnpee" data-t="pro.professionisti.ammessi.3">terapisti della neuro e psicomotricità dell'età evolutiva (TNPEE)</option>
+            <option value="npi" data-t="pro.professionisti.ammessi.4">neuropsichiatri infantili</option>
+          </select></div>
+        <div><label for="proAlbo" data-t="pro.modulo.albo">Ordine e numero di iscrizione all'Albo</label>
+          <input id="proAlbo" required maxlength="120" aria-describedby="proAlboAiuto">
+          <p class="note" id="proAlboAiuto" data-t="pro.modulo.albo.aiuto">Per esempio: Ordine degli Psicologi del Lazio, n. 12345</p></div>
+        <div><label for="proRegione" data-t="pro.modulo.regione">Regione in cui lavorate</label>
+          <select id="proRegione" required><option value="" data-t="pro.modulo.regione.scegli">Scegliete la regione</option></select></div>
+        <div><label for="proEmail" data-t="pro.modulo.email">Email</label><input id="proEmail" type="email" required maxlength="254" autocomplete="email"></div>
+        <div><label for="proMessaggio" data-t="pro.modulo.messaggio">Messaggio (facoltativo)</label>
+          <textarea id="proMessaggio" maxlength="1000" aria-describedby="proMessaggioAiuto"></textarea>
+          <p class="note" id="proMessaggioAiuto" data-t="pro.modulo.messaggio.aiuto">Non scrivete dati dei vostri pazienti.</p></div>
+        <fieldset>
+          <legend class="sr-only" data-t="psi.modulo.consensi">Consensi</legend>
+          <label class="check"><input type="checkbox" id="proPrivacy" required><span><span data-t="pro.modulo.privacy">Ho letto l'informativa privacy.</span> <a href="privacy.html" target="_blank" data-t="pro.modulo.privacy.link">Leggi l'informativa</a></span></label>
+          <label class="check"><input type="checkbox" id="proRegole" required><span><span data-t="pro.modulo.regole">Ho letto e accetto le regole per i professionisti.</span> <a href="professionisti.html#pro-professionisti" target="_blank" data-t="pro.modulo.regole.link">Leggi le regole</a></span></label>
+        </fieldset>
+        <div class="status" role="status" id="proStato"></div>
+        <div><button class="btn btn-glow" type="submit" data-t="pro.modulo.invia">Invia la candidatura</button></div>
+      </form>
+    </div>
+  </section>
+</section>
+
+<!-- ===================== SCUOLE ED ENTI PUBBLICI (PR6: solo quello che esiste al lancio) ===================== -->
+<section class="view" data-view="pro-scuole" aria-labelledby="h-pro-scuole">
+  <div class="wrap page-head">
+    <p class="eyebrow" data-t="pro.scuole.eyebrow">Scuole ed enti pubblici</p>
+    <h1 id="h-pro-scuole" tabindex="-1" data-t="pro.scuole.titolo">Una proposta per scuole, comuni e ASL</h1>
+    <p class="lead" data-t="pro.scuole.testo.1">Nelle classi ci sono bambini con DSA. Le famiglie chiedono strumenti semplici e un aiuto per orientarsi.</p>
+    <p class="lead" data-t="pro.scuole.testo.2">Lucciola può dare una mano, accanto al lavoro di insegnanti e servizi.</p>
+  </div>
+  <section class="sec tight">
+    <div class="wrap cols2">
+      <div class="prose">
+        <h2 class="h2s" data-t="pro.scuole.cosa.titolo">Cosa possiamo fare insieme</h2>
+        <ul><li data-t="pro.scuole.cosa.1"><strong>L'app a scuola e a casa.</strong> Gli strumenti dell'app sono gratis. Non servono account per i bambini.</li><li data-t="pro.scuole.cosa.2"><strong>Materiali per le famiglie.</strong> Pagine semplici da condividere con i genitori, anche stampate.</li></ul>
+        <h3 data-t="pro.scuole.strumenti.titolo">Strumenti gratuiti</h3>
+        <p data-t="pro.scuole.strumenti.testo">Nell'app ci sono cinque strumenti, gratis: Leggi per me (Lu legge ad alta voce), Righello di lettura, Lettere comode (carattere, grandezza e spazi), Tavola pitagorica e La mia lista (per i compiti). Servono per leggere, fare i calcoli e organizzarsi.</p>
+        <h3 data-t="pro.scuole.privacy.titolo">Nessun dato degli alunni</h3>
+        <p data-t="pro.scuole.privacy.testo">Non c'è un account per la scuola e non raccogliamo dati degli alunni. L'app non chiede nome né email del bambino. Non usa pubblicità né tracciamenti.</p>
+      </div>
+      <div class="prose">
+        <h2 class="h2s" data-t="pro.scuole.limiti.titolo">Cosa Lucciola non fa</h2>
+        <ul><li data-t="pro.scuole.limiti.1">Non sostituisce il PDP né il lavoro del referente DSA. Quali strumenti usare lo decidono la scuola e la famiglia.</li><li data-t="pro.scuole.limiti.2">Non fa valutazioni e non certifica nulla.</li><li data-t="pro.scuole.limiti.3">Non prende il posto dei servizi sanitari e sociali del territorio.</li><li data-t="pro.scuole.limiti.4">Non fa screening e non individua i DSA.</li><li data-t="pro.scuole.limiti.5">Non è uno sportello d'ascolto. Se un bambino dice a Lu che sta male, Lu gli dice di parlarne con un adulto di fiducia. L'app non avvisa nessuno.</li></ul>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ===================== SCRIVERE PER LUCCIOLA ===================== -->
+<section class="view" data-view="pro-guide" aria-labelledby="h-pro-guide">
+  <div class="wrap page-head">
+    <p class="eyebrow" data-t="pro.guide.eyebrow">Scrivere per Lucciola</p>
+    <h1 id="h-pro-guide" tabindex="-1" data-t="pro.guide.titolo">Guide che aiutano, senza vendere</h1>
+    <p class="lead" data-t="pro.guide.testo">Le guide sono per genitori stanchi, a volte con un DSA anche loro. Servono frasi brevi e consigli da usare subito.</p>
+    <p class="lead" data-t="pro.guide.temi">Per esempio: i compiti a casa, il dialogo con la scuola, il PDP spiegato semplice, le emozioni dei bambini.</p>
+  </div>
+  <section class="sec tight">
+    <div class="wrap cols2">
+      <div class="prose">
+        <h2 class="h2s" data-t="pro.guide.regole.titolo">Le regole per scrivere</h2>
+        <ol><li data-t="pro.guide.regole.1">Frasi brevi e parole di tutti i giorni. Le sigle si spiegano.</li><li data-t="pro.guide.regole.2">Consigli che un genitore può usare da subito. Attività leggere, non esercizi: casa non è un secondo turno di scuola.</li><li data-t="pro.guide.regole.3">Nessuna promessa di risultati e nessuna valutazione a distanza.</li><li data-t="pro.guide.regole.4">Nessun prezzo, nessuna offerta e nessun invito a prenotare.</li><li data-t="pro.guide.regole.5">Nessun nome o dettaglio che faccia riconoscere un bambino.</li><li data-t="pro.guide.regole.6">Solo consigli con basi scientifiche. Niente metodi non riconosciuti dalle linee guida sui DSA.</li><li data-t="pro.guide.regole.7">Nessuna lista di "segnali" per capire da soli se c'è un DSA. Scrivete sempre a chi rivolgersi.</li><li data-t="pro.guide.regole.8">Parole rispettose verso i bambini e i genitori: niente colpe, niente "malattia".</li><li data-t="pro.guide.regole.9">Se parlate di emozioni forti, dite sempre di cercare un adulto di fiducia o un professionista.</li><li data-t="pro.guide.regole.10">Nessun link al vostro studio dentro il testo. I vostri dati stanno nella firma, in fondo.</li><li data-t="pro.guide.regole.11">Scrivete le fonti e dite se avete un conflitto di interessi.</li></ol>
+      </div>
+      <div class="prose">
+        <h2 class="h2s" data-t="pro.guide.passi.titolo">Dalla proposta alla pubblicazione</h2>
+        <ol><li data-t="pro.guide.passi.1"><strong>Ci proponete un tema.</strong> Un titolo e tre righe: di cosa parla e a chi serve.</li><li data-t="pro.guide.passi.2"><strong>Scrivete la bozza.</strong> Vi diamo un modello da seguire.</li><li data-t="pro.guide.passi.3"><strong>La rileggiamo.</strong> Controlliamo che sia facile da leggere, corretta e che rispetti le regole.</li><li data-t="pro.guide.passi.4"><strong>Approvate voi.</strong> Il nome è il vostro: niente esce senza il vostro ok.</li><li data-t="pro.guide.passi.5"><strong>La pubblichiamo.</strong> Nel sito e nell'app per i genitori, con la data e il nome di chi l'ha rivista.</li></ol>
+        <p data-t="pro.guide.tempo">Di solito servono 2 o 3 settimane dalla proposta.</p>
+        <p data-t="pro.guide.revisione">Se un testo non rispetta le regole, non lo pubblichiamo. Ogni anno lo rileggiamo con voi.</p>
+        <p data-t="pro.guide.gratis">Pubblicare una guida non costa nulla. Nessun compenso dipende dai clic.</p>
+        <div class="hero-cta"><a class="btn btn-glow" href="#pro-iscrizione" data-go data-t="pro.guide.cta">Voglio proporre una guida</a></div>
+      </div>
+    </div>
+  </section>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span class="wordmark" aria-hidden="true">lucc<span class="i-dot">i</span>ola</span>
+      <p style="margin-top:12px" data-t="footer.descrizione">Giochi e strumenti per bambini con DSA, con Lu sempre accanto. E uno spazio per le loro famiglie.</p>
+    </div>
+    <nav data-t-attr="aria-label=pro.nav.etichetta" aria-label="Area professionisti ed enti">
+      <h2 data-t="pro.nav.voce">Professionisti ed enti</h2>
+      <ul><li><a href="#pro" data-go data-t="pro.nav.pro">Perché collaborare</a></li><li><a href="#pro-professionisti" data-go data-t="pro.nav.professionisti">Per i professionisti</a></li><li><a href="#pro-iscrizione" data-go data-t="pro.nav.iscrizione">Come funziona</a></li><li><a href="#pro-scuole" data-go data-t="pro.nav.scuole">Scuole ed enti pubblici</a></li><li><a href="#pro-guide" data-go data-t="pro.nav.guide">Scrivere per Lucciola</a></li><li><a href="index.html" data-t="pro.nav.famiglie">Area famiglie</a></li></ul>
+    </nav>
+    <div>
+      <h2 data-t="footer.leggibile.titolo">Scritto per essere letto</h2>
+      <p style="margin-top:12px" data-t="footer.leggibile.testo">Questo sito usa Lexend, un carattere pensato per leggere con meno fatica. Righe ben distanziate, sfondi tenui, nessun testo giustificato.</p>
+    </div>
+    <p class="fine"><a href="privacy.html" data-t="footer.privacy">Privacy e cookie</a> · <span data-t="footer.anno">2026</span></p>
+  </div>
+</footer>
+
+<script src="js/testi.js" defer></script>
+<script src="js/zone.js" defer></script>
+<script src="js/sito.js" defer></script>
+<script src="js/pro.js" defer></script>
+</body>
+</html>

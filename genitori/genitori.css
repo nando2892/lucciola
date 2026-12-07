@@ -1,0 +1,75 @@
+/* App genitori (LUC-118): guscio dell'app sopra lo stile del sito (sito.css, generato da index.html).
+   Colori e misure dal design system (design/lucciola-tokens.css). Mobile prima di tutto: 360px, tocco ≥ 48px. */
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+/* WCAG 2.4.11 (LUC-131): quando il browser porta in vista l'elemento con il focus, lo lascia sopra la barra in basso (.ag-nav) */
+html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--glow);color:var(--on-glow);padding:12px 16px;border-radius:12px}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+
+.ag-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;min-height:56px;padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top,0px));background:var(--bg);border-bottom:1px solid var(--line)}
+.ag-marchio{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none}
+.ag-marchio span[data-t]{font-weight:500;color:var(--muted)}
+.ag-luce{width:14px;height:14px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px 3px var(--glow)}
+.ag-offline{margin:0;border-radius:0}
+
+/* viste: una sola visibile, nessuna animazione di pagina (G4, prefers-reduced-motion) */
+.ag-vista,[data-view="piazza"]{display:none}
+.ag-vista.on,[data-view="piazza"].on{display:block}
+.ag-vista .wrap{max-width:760px;padding:24px 16px 40px}
+.ag-vista h1{font-family:var(--f-display);font-size:clamp(2rem,8vw,2.8rem);line-height:1.1;margin:0 0 16px}
+.ag-vista h2{font-family:var(--f-display);font-size:1.35rem;line-height:1.25;margin:0 0 8px}
+.ag-vista h1:focus,.ag-vista h2:focus{outline:none}
+.ag-vista h1:focus-visible,.ag-vista h2:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+
+.ag-schede{display:grid;gap:16px}
+@media (min-width:720px){.ag-schede{grid-template-columns:1fr 1fr}}
+.ag-scheda{margin-bottom:16px}
+.ag-schede .ag-scheda{margin:0}
+.ag-piccolo{font-size:1rem;margin:12px 0 4px}
+.ag-elenco{list-style:none;margin:0 0 12px;padding:0}
+.ag-elenco li{padding:8px 0;border-bottom:1px solid var(--line)}
+.ag-elenco li:last-child{border-bottom:0}
+.ag-elenco a{color:var(--ink)}
+.ag-vivo{font-weight:600}
+.ag-vivo small{display:block;font-weight:400;color:var(--muted)}
+.ag-azioni{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.ag-passi{padding-left:1.4em}
+.ag-passi li{margin-bottom:8px}
+.ag-consenso{border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:16px 0}
+.ag-codice{font-family:var(--f-body);font-size:1.4rem;letter-spacing:.2em;text-transform:uppercase;max-width:16ch}
+.ag-video{width:100%;max-width:420px;aspect-ratio:1;object-fit:cover;border-radius:22px;background:#10163A}
+.ag-figure{list-style:none;display:flex;gap:12px;padding:0;margin:16px 0;flex-wrap:wrap}
+.ag-figure li{flex:1 1 90px;text-align:center;font-size:1.1rem;padding:16px 8px;border:2px solid var(--ink);border-radius:16px;background:var(--surface)}
+.ag-figure .ag-fig-ico{display:block;font-size:2.2rem;line-height:1.2}
+
+/* riepilogo della settimana (TU1-TU10): prima il perché, poi il quanto in piccolo; niente grafici, niente rosso */
+.ag-settimane{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
+.ag-sett{font-size:1.1rem!important;margin:0!important;flex:1 1 100%;order:-1}
+@media (min-width:520px){.ag-sett{flex:1;order:0;text-align:center}}
+.ag-gruppo{margin:24px 0 8px;font-size:1.15rem!important}
+.ag-attivita{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.ag-attivita li{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px}
+.ag-attivita h3{margin:0 0 4px;font-size:1.1rem}
+.ag-attivita .ag-perche{margin:0 0 8px}
+.ag-attivita .ag-quanto{margin:0;font-size:.9rem;color:var(--muted)}
+.ag-parlane{margin:24px 0 16px;background:var(--glow-soft)}
+.ag-cosa{margin-top:24px}
+.ag-cosa summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center}
+
+.ag-scelte{border:0;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px 16px}
+.ag-scelte legend{font-weight:700;margin-bottom:8px;width:100%}
+.ag-guida-meta{color:var(--muted);font-size:.95rem}
+
+/* barra in basso: 6 voci, tocco ≥ 48px, a 360px le etichette vanno a capo */
+.ag-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(6,1fr);background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.ag-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:6px 2px;color:var(--muted);text-decoration:none;font-size:.72rem;line-height:1.2;text-align:center;letter-spacing:0}
+.ag-nav a[aria-current="page"]{color:var(--ink);font-weight:700;box-shadow:inset 0 3px 0 var(--glow)}
+.ag-ico{font-size:1.2rem;line-height:1}
+@media (min-width:600px){.ag-nav a{font-size:.85rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* I miei consigli (FB3) */
+.ag-consigli{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.ag-mio-consiglio{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ag-mio-consiglio p{margin:0 0 8px;overflow-wrap:anywhere}
+.ag-mio-consiglio-meta{color:var(--muted);font-size:.95rem}
