@@ -46,9 +46,14 @@ const AMMESSE = {
   candidatura: ['id', 'nome', 'professione', 'albo', 'regione', 'email', 'messaggio', 'informativa_versione', 'ricevuta_il', 'stato',
     'verifica_albo', 'verifica_identita', 'accordo_firmato', 'chiusa_il', 'regole_versione'],
   ritrovo: ['id', 'discussione_id', 'inizio', 'fine', 'creato_da', 'aperto_il', 'chiuso_il'],
+  // LUC-163 Domande allo psicologo: collegate all'account del genitore, mai al bambino; conteggio del limite mensile.
+  domanda_psicologo: ['id', 'account_id', 'testo', 'stato', 'contenuto_forte', 'caso_delicato', 'presa_da', 'presa_il', 'risposta',
+    'risposta_da', 'risposta_il', 'motivo_rifiuto', 'letta_il', 'consenso_faq', 'consenso_faq_il', 'creata_il'],
+  domanda_mese: ['account_id', 'mese', 'numero'],
 };
 AMMESSE.segnalazione.push('feedback_id');
-AMMESSE.allerta.push('feedback_id');
+AMMESSE.allerta.push('feedback_id', 'domanda_id');
+AMMESSE.segnalazione.push('domanda_id');
 AMMESSE.link_accesso.push('codice_hash', 'tentativi');
 
 test('B2: solo le tabelle e le colonne ammesse', async () => {

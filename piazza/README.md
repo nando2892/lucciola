@@ -83,6 +83,10 @@ Lo script stampa un indirizzo `otpauth://` da aggiungere a un'app di autenticazi
 | `PROFESSIONI_AMMESSE` | solo professioni con Albo | D2 (c) |
 | `EMAIL_SETTIMANALE`, `GIORNO_EMAIL_SETTIMANALE` | attiva, `6` (sabato) | email settimanale di guide e notizie, solo a chi la sceglie |
 | `PUSH_ATTIVE`, `VAPID_CHIAVE`, `VAPID_CONTATTO` | **spente** | web push: `1` solo dopo il parere positivo del legale (R-16); chiave da `npm run vapid` |
+| `DOMANDE_PSICOLOGO` | **spento** (`npm run dev`: acceso) | Domande allo psicologo (LUC-159): `1` solo quando lo psicologo D3(a) è nominato |
+| `FAMIGLIA_PLUS` | attivo | extra di Lucciola Famiglia; nella prova attivo per tutti, `0` lo spegne |
+| `DOMANDE_AL_MESE` | `2` | domande allo psicologo al mese per famiglia |
+| `CONSERVAZIONE_DOMANDE_MESI` | `12` | provvisorio, finché Elena non dà le regole (LUC-160) |
 
 ## 2. Come gira in produzione
 
@@ -157,6 +161,9 @@ Ogni colonna corrisponde a una riga di `docs/piazza-backend.md` §3. Il test `te
 | `invio_notifica` | account, canale, data | limiti 1/giorno, 3/settimana | 14 giorni |
 | `candidatura` | 6 campi, informativa, data, stato, lista di controllo | candidature dei professionisti | 90 giorni dopo la chiusura, al massimo 12 mesi |
 | `ritrovo` | discussione, inizio, fine, chi, apertura, chiusura | Ritrovo | 12 mesi |
+| `domanda_psicologo` (LUC-163) | account del genitore (**mai** il bambino), testo (1000), stato, esito del filtro, presa in carico, risposta (4000) e chi l'ha scritta, motivo del rifiuto (**codice fisso**), lettura, consenso FAQ e data, data | Domande allo psicologo | 12 mesi (`CONSERVAZIONE_DOMANDE_MESI`, provvisorio fino alle regole di Elena, LUC-160); cancellabile dal genitore; con l'account |
+| `domanda_mese` | account, mese, numero | limite di domande al mese | mese in corso e precedente |
+| `segnalazione`, `allerta` (LUC-163) | `domanda_id` | domanda della Lista A nella via P0 | come sopra |
 
 (*) §3 dice "durata dell'account + termine indicato dal legale": oggi i consensi si cancellano con l'account. Se il legale chiede di conservarli più a lungo, va deciso come (vedi §6).
 
@@ -210,6 +217,16 @@ Verificata il 7 dicembre 2026 con `npm test`: **90/90 su PGlite** (su questa mac
 | AG6, BL4: notifiche spente, limiti, fascia oraria, push solo con `PUSH_ATTIVE` | `app-genitori.test.js`, `rete.test.js` |
 | PR2-PR3: 6 campi, conferma, verifica manuale | `app-genitori.test.js` |
 | NL1-NL4, BL1, BL3: zone accese solo con notizie vere, guide complete | `app-genitori.test.js` |
+
+### Domande allo psicologo (LUC-163) in locale
+
+`npm run dev` accende `DOMANDE_PSICOLOGO`. Lo psicologo di prova si crea **solo in locale** (lo script si ferma se il database non è PGlite o PostgreSQL su localhost, o con `NODE_ENV=production`):
+
+```sh
+npm run seed        # psicologa@prova.localhost, ruolo psicologo; stampa l'otpauth:// per FreeOTP o Aegis
+```
+
+Si entra da `/moderazione/` (link in `var/posta`, poi codice TOTP) e si apre `/psicologo/`: elenco, apri, prendi, rispondi, rifiuta con motivo. Prove: `test/domande-psicologo.test.js`.
 
 ## 7. Cosa manca per il deploy
 

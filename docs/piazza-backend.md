@@ -86,6 +86,14 @@ Il backend serve **solo alla Piazza** e, se il Titolare lo approva, alla richies
 | Candidature dei professionisti: nome, professione, Albo e numero, regione, email, messaggio facoltativo, versione dell'informativa, data, stato e lista di controllo (Albo, identità, accordo) | PR2-PR3. Mai dati di pazienti | **90 giorni** dopo la chiusura; quelle mai chiuse **12 mesi** (proposta, da confermare con il legale). L'accordo firmato si conserva fuori dal backend |
 | Ritrovo: discussione, inizio, fine, chi l'ha creato, apertura e chiusura | §1.3, CO7 | 12 mesi |
 
+**Dati nuovi delle Domande allo psicologo (LUC-159, LUC-163).** Da aggiungere alla DPIA e a `docs/privacy-inventario.md` (Elena, LUC-160).
+
+| Dato | Perché | Conservazione |
+|---|---|---|
+| Domanda allo psicologo: testo (al massimo 1000 caratteri), stato, esito del filtro, data, **account del genitore** (mai il bambino); risposta, chi l'ha scritta, data; motivo del rifiuto (codice fisso); data di lettura | servizio "Domande allo psicologo" (Lucciola Famiglia). Lista A → via P0 dei moderatori, non la coda dello psicologo. Lo psicologo **non** vede chi ha scritto | **12 mesi** (proposta, da confermare con Elena); cancellabile dal genitore (domanda e risposta); con l'account |
+| Consenso al riuso come domanda frequente **anonima**: sì/no e data | consenso separato, spento di default, revocabile | come la domanda |
+| Numero di domande del mese per account | limite di 2 al mese (`DOMANDE_AL_MESE`) | mese in corso e precedente |
+
 **Non si salvano mai** (v1.2): il riepilogo del bambino in chiaro e la chiave per leggerlo; l'ora di arrivo dei pacchetti, né nel database né nei log (il reverse proxy non deve scrivere log di accesso per `/api/legame`); chi è connesso alla Piazza (la presenza sta solo in memoria, CO2); posizione, CAP, scuola o IP per indovinare la città (NL1).
 
 **Non si salvano:** nome, età, scuola, foto o diagnosi del bambino in nessun campo strutturato; telefono del genitore; dati dell'app; cookie di profilazione; analytics di terze parti. Solo un cookie tecnico di sessione.

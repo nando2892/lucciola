@@ -1,0 +1,323 @@
+// Domande allo psicologo (LUC-159 §A, LUC-163): invio, limite mensile, filtro e via P0, risposta dello psicologo,
+// cancellazione, consenso FAQ, interruttori spenti, conservazione, seed solo in locale.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { avviaAmbiente } from './aiuto.js';
+
+const ACCESE = { domandePsicologo: true, famigliaPlus: true };
+// Martedì 15 dicembre 2026 in Italia; il limite si rinnova il 1° gennaio.
+const DICEMBRE = () => new Date('2026-12-15T10:00:00Z');
+
+async function psicologo(amb, email = 'psi-dom@lucciola.test') {
+  const p = await amb.staff(email, 'psicologo', 'Psicologa');
+  await p.secondoFattore();
+  return p;
+}
+
+test('invio: la domanda va nella coda dello psicologo, che la vede senza sapere chi l\'ha scritta', async () => {
+  const amb = await avviaAmbiente({ ...ACCESE, adesso: DICEMBRE });
+  try {
+    const g = await amb.iscrivi('dom-invio@esempio.it', 'Genitore Dom');
+    assert.deepEqual((await g.get('/api/domande/stato')).body,
+      { disponibile: true, famiglia_plus: true, limite: 2, usate: 0, rimaste: 2, rinnovo: '2027-01-01' });
+    const r = await g.post('/api/domande', { testo: 'Come posso aiutare mio figlio a fare i compiti senza litigare?' });
+    assert.equal(r.status, 201);
+    assert.deepEqual([r.body.stato, r.body.rischio], ['in_attesa', false]);
+    // Solo i campi previsti, testo al massimo 1000 caratteri; mai campi sul bambino.
+    for (const c of [{ testo: '' }, { testo: 'a'.repeat(1001) }, { testo: 'Domanda', eta_bambino: 8 }, { testo: 'Domanda', consenso_faq: 'si' }, {}]) {
+      assert.equal((await g.post('/api/domande', c)).status, 422, JSON.stringify(c).slice(0, 40));
+    }
+    const colonne = (await amb.db.query(`select column_name from information_schema.columns where table_name = 'domanda_psicologo'`)).rows.map((x) => x.column_name);
+    assert.equal(colonne.some((c) => /bambin|figli|nome|eta/.test(c)), false);
+
+    const mie = (await g.get('/api/domande')).body.domande;
+    assert.equal(mie.length, 1);
+    assert.deepEqual([mie[0].stato, mie[0].consenso_faq, mie[0].risposta], ['in_attesa', false, null]);
+
+    const p = await psicologo(amb);
+    const coda = (await p.get('/api/psicologo/domande')).body.domande;
+    assert.equal(coda.length, 1);
+    assert.equal(coda[0].testo, 'Come posso aiutare mio figlio a fare i compiti senza litigare?');
+    assert.equal(JSON.stringify(coda).includes('dom-invio@esempio.it') || JSON.stringify(coda).includes(g.id) || JSON.stringify(coda).includes('Genitore Dom'), false);
+    // Un moderatore, un amministratore e un genitore non entrano nella coda dello psicologo.
+    const mod = await amb.staff('mod-dom@lucciola.test');
+    await mod.secondoFattore();
+    const admin = await amb.staff('admin-dom@lucciola.test', 'amministratore', 'Responsabile');
+    await admin.secondoFattore();
+    for (const c of [mod, admin, g]) assert.equal((await c.get('/api/psicologo/domande')).status, 403);
+    // Lo psicologo senza secondo fattore: 401.
+    const senza = await amb.staff('psi-senza@lucciola.test', 'psicologo', 'Psicologa due');
+    assert.deepEqual([(await senza.get('/api/psicologo/domande')).status, (await senza.get('/api/psicologo/domande')).body.errore], [401, 'secondo_fattore']);
+  } finally {
+    await amb.chiudi();
+  }
+});
+
+test('limite: 2 domande al mese per famiglia (configurabile), errore chiaro; una domanda rifiutata non conta', async () => {
+  const amb = await avviaAmbiente({ ...ACCESE, adesso: DICEMBRE });
+  try {
+    const g = await amb.iscrivi('dom-limite@esempio.it', 'Genitore Limite');
+    const a = await g.post('/api/domande', { testo: 'Prima domanda sulla lettura ad alta voce.' });
+    assert.equal((await g.post('/api/domande', { testo: 'Seconda domanda sul PDP.' })).status, 201);
+    const oltre = await g.post('/api/domande', { testo: 'Terza domanda sui compiti.' });
+    assert.equal(oltre.status, 429);
+    assert.deepEqual(oltre.body, { errore: 'limite_domande', limite: 2, rinnovo: '2027-01-01' });
+    assert.deepEqual((await g.get('/api/domande/stato')).body.rimaste, 0);
+    // Cancellare una domanda non restituisce il posto.
+    assert.equal((await g.del(`/api/domande/${a.body.id}`)).status, 204);
+    assert.equal((await g.post('/api/domande', { testo: 'Terza domanda sui compiti.' })).status, 429);
+    // Un'altra famiglia ha il suo limite.
+    const altra = await amb.iscrivi('dom-limite2@esempio.it', 'Genitore Altro');
+    assert.equal((await altra.post('/api/domande', { testo: 'Domanda sulla scrittura.' })).status, 201);
+    // Rifiutata dallo psicologo → il posto torna.
+    const p = await psicologo(amb);
+    const seconda = (await g.get('/api/domande')).body.domande[0];
+    assert.equal((await p.post(`/api/psicologo/domande/${seconda.id}/rifiuta`, { motivo: 'fuori_ambito' })).status, 204);
+    assert.equal((await g.get('/api/domande/stato')).body.rimaste, 1);
+    assert.equal((await g.post('/api/domande', { testo: 'Domanda nuova sulla lettura.' })).status, 201);
+  } finally {
+    await amb.chiudi();
+  }
+
+  // Il numero si cambia dalla configurazione (DOMANDE_AL_MESE).
+  const amb3 = await avviaAmbiente({ ...ACCESE, adesso: DICEMBRE, domandeAlMese: 3 });
+  try {
+    const g = await amb3.iscrivi('dom-tre@esempio.it', 'Genitore Tre');
+    for (let i = 1; i <= 3; i++) assert.equal((await g.post('/api/domande', { testo: `Domanda numero ${i} sui compiti.` })).status, 201);
+    assert.equal((await g.post('/api/domande', { testo: 'Quarta domanda.' })).status, 429);
+  } finally {
+    await amb3.chiudi();
+  }
+});
+
+test('filtro: dati identificativi da togliere; Lista B caso delicato; Lista A nella via P0 e non nella coda dello psicologo', async () => {
+  const amb = await avviaAmbiente({ ...ACCESE, adesso: DICEMBRE });
+  try {
+    const g = await amb.iscrivi('dom-filtro@esempio.it', 'Genitore Filtro');
+    const dati = await g.post('/api/domande', { testo: 'Mia figlia Giulia va alla scuola Manzoni e non vuole leggere. Scrivetemi a dom@esempio.it' });
+    assert.equal(dati.status, 422);
+    assert.equal(dati.body.errore, 'domanda_con_dati');
+    assert.ok(dati.body.dati.includes('nome') && dati.body.dati.includes('email'));
+    assert.equal((await g.get('/api/domande/stato')).body.usate, 0); // non conta nel limite
+
+    // Lista A: riquadro di urgenza subito (rischio:true), P0 con allerta al reperibile, mai il testo nell'email.
+    const p0 = await g.post('/api/domande', { testo: 'Non ce la faccio più, a volte vorrei farla finita.' });
+    assert.deepEqual([p0.status, p0.body.stato, p0.body.rischio], [201, 'urgente', true]);
+    assert.ok(amb.posta.inviate.some((m) => m.a === 'reperibile@lucciola.test' && m.testo.includes(`#domanda=${p0.body.id}`)));
+    assert.equal(amb.posta.inviate.some((m) => m.testo.includes('finita')), false);
+    assert.equal((await g.get('/api/domande/stato')).body.usate, 0); // la sicurezza non consuma il limite
+
+    const p = await psicologo(amb);
+    assert.deepEqual((await p.get('/api/psicologo/domande')).body.domande, []);
+    assert.equal((await p.get(`/api/psicologo/domande/${p0.body.id}`)).status, 404);
+    assert.equal((await p.post(`/api/psicologo/domande/${p0.body.id}/risposta`, { testo: 'Risposta' })).status, 404);
+
+    const mod = await amb.staff('mod-filtro@lucciola.test');
+    await mod.secondoFattore();
+    const voce = (await mod.get('/api/moderazione/coda')).body.coda.find((v) => v.domanda_id === p0.body.id);
+    assert.equal(voce.priorita, 'P0');
+    assert.equal(voce.messaggio_id, null);
+    assert.deepEqual([voce.domanda.testo, voce.domanda.contenuto_forte, voce.domanda.autore.id], [null, true, g.id]);
+    assert.equal((await mod.get(`/api/moderazione/messaggi/${p0.body.id}`)).body.testo, 'Non ce la faccio più, a volte vorrei farla finita.');
+    // Stessi tempi dei P0: richiamo dopo 30 minuti, "Prendo io", "Passa allo Psicologo", lo Psicologo scrive al genitore.
+    await amb.db.query(`update segnalazione set creata_il = now() - interval '31 minutes' where domanda_id = $1`, [p0.body.id]);
+    assert.deepEqual(await amb.piazza.controllaP0(), [{ domanda_id: p0.body.id, tipo: 'p0_30' }]);
+    assert.equal((await mod.post(`/api/moderazione/messaggi/${p0.body.id}/prendi`)).status, 204);
+    assert.equal((await mod.post(`/api/moderazione/messaggi/${p0.body.id}/passa`)).status, 204);
+    assert.ok((await p.get('/api/moderazione/coda')).body.coda.some((v) => v.domanda_id === p0.body.id));
+    assert.equal((await p.post(`/api/moderazione/account/${g.id}/scrivi`, { testo: 'Ti abbiamo letto. Ti scriviamo noi.' })).status, 201);
+    assert.equal((await mod.post(`/api/moderazione/messaggi/${p0.body.id}/chiudi`, { esito: 'provvedimenti', motivo: 'rischio_p0' })).status, 204);
+
+    // Lista A anche oltre il limite e con dati identificativi: la domanda passa comunque (sicurezza prima).
+    await g.post('/api/domande', { testo: 'Domanda sulla lettura.' });
+    await g.post('/api/domande', { testo: 'Domanda sulla scrittura.' });
+    const oltre = await g.post('/api/domande', { testo: 'Mio figlio Marco dice che vuole morire.' });
+    assert.deepEqual([oltre.status, oltre.body.rischio], [201, true]);
+
+    // Lista B → caso delicato nella coda dello psicologo.
+    const g2 = await amb.iscrivi('dom-b@esempio.it', 'Genitore Bi');
+    const b = await g2.post('/api/domande', { testo: 'Mio figlio piange ogni sera prima dei compiti e dice che è stupido. Come lo aiuto?' });
+    assert.deepEqual([b.status, b.body.stato, b.body.rischio], [201, 'in_attesa', false]);
+    const vb = (await p.get('/api/psicologo/domande')).body.domande.find((d) => d.id === b.body.id);
+    assert.equal(vb.caso_delicato, true);
+  } finally {
+    await amb.chiudi();
+  }
+});
+
+test('risposta dello psicologo: prendi, rispondi, il genitore legge; rifiuto con motivo da lista fissa', async () => {
+  const amb = await avviaAmbiente({ ...ACCESE, adesso: DICEMBRE });
+  try {
+    const g = await amb.iscrivi('dom-risposta@esempio.it', 'Genitore Risp');
+    const d1 = (await g.post('/api/domande', { testo: 'Cosa chiedere alla scuola per il PDP?' })).body.id;
+    const d2 = (await g.post('/api/domande', { testo: 'Che voto prenderà mio figlio in pagella?' })).body.id;
+    const p = await psicologo(amb);
+    assert.equal((await p.get(`/api/psicologo/domande/${d1}`)).body.domanda.testo, 'Cosa chiedere alla scuola per il PDP?');
+    assert.equal((await p.post(`/api/psicologo/domande/${d1}/prendi`)).status, 204);
+    const presa = (await p.get('/api/psicologo/domande')).body.domande.find((d) => d.id === d1);
+    assert.deepEqual([presa.stato, presa.presa_da], ['presa', 'Psicologa']);
+    assert.equal((await p.post(`/api/psicologo/domande/${d1}/risposta`, { testo: '' })).status, 422);
+    assert.equal((await p.post(`/api/psicologo/domande/${d1}/risposta`, { testo: 'a'.repeat(4001) })).status, 422);
+    assert.equal((await p.post(`/api/psicologo/domande/${d1}/risposta`, { testo: 'Potete chiedere un incontro con il team docenti.' })).status, 204);
+    const di = await p.post(`/api/psicologo/domande/${d1}/risposta`, { testo: 'Di nuovo' });
+    assert.deepEqual([di.status, di.body.errore], [409, 'domanda_chiusa']);
+    // Fuori dalla coda una volta risolta.
+    assert.equal((await p.get('/api/psicologo/domande')).body.domande.some((d) => d.id === d1), false);
+
+    // Rifiuto: solo codici fissi.
+    assert.equal((await p.post(`/api/psicologo/domande/${d2}/rifiuta`, { motivo: 'perché sì' })).status, 422);
+    assert.equal((await p.post(`/api/psicologo/domande/${d2}/rifiuta`, { motivo: 'fuori_ambito', nota: 'x' })).status, 422);
+    assert.equal((await p.post(`/api/psicologo/domande/${d2}/rifiuta`, { motivo: 'fuori_ambito' })).status, 204);
+
+    const letta = (await g.get(`/api/domande/${d1}`)).body.domanda;
+    assert.deepEqual([letta.stato, letta.risposta, letta.risposta_da], ['risposta', 'Potete chiedere un incontro con il team docenti.', 'Psicologa']);
+    assert.ok(letta.letta_il);
+    const rif = (await g.get(`/api/domande/${d2}`)).body.domanda;
+    assert.deepEqual([rif.stato, rif.motivo_rifiuto, rif.risposta], ['rifiutata', 'fuori_ambito', null]);
+    // Un altro genitore non legge le domande altrui.
+    const altro = await amb.iscrivi('dom-altro@esempio.it', 'Genitore Altro');
+    assert.equal((await altro.get(`/api/domande/${d1}`)).status, 404);
+    assert.deepEqual((await altro.get('/api/domande')).body.domande, []);
+  } finally {
+    await amb.chiudi();
+  }
+});
+
+test('cancellazione: il genitore cancella domanda e risposta; export e cancellazione dell\'account le comprendono', async () => {
+  const amb = await avviaAmbiente({ ...ACCESE, adesso: DICEMBRE });
+  try {
+    const g = await amb.iscrivi('dom-canc@esempio.it', 'Genitore Canc');
+    const d = (await g.post('/api/domande', { testo: 'Come spiego la dislessia ai nonni?' })).body.id;
+    const p = await psicologo(amb);
+    await p.post(`/api/psicologo/domande/${d}/risposta`, { testo: 'Con parole semplici, e con esempi.' });
+    const altro = await amb.iscrivi('dom-canc2@esempio.it', 'Genitore Altro');
+    assert.equal((await altro.del(`/api/domande/${d}`)).status, 404);
+    const esportati = (await g.get('/api/account/dati')).body;
+    assert.deepEqual(esportati.domande_psicologo.map((x) => [x.testo, x.risposta]), [['Come spiego la dislessia ai nonni?', 'Con parole semplici, e con esempi.']]);
+    assert.equal((await g.del(`/api/domande/${d}`)).status, 204);
+    assert.equal((await amb.db.query('select count(*)::int n from domanda_psicologo where id = $1', [d])).rows[0].n, 0);
+    assert.equal((await g.get(`/api/domande/${d}`)).status, 404);
+
+    // Una domanda P0 cancellata chiude la sua voce nella coda dei moderatori.
+    const p0 = (await g.post('/api/domande', { testo: 'Ho pensieri di suicidio.' })).body.id;
+    assert.equal((await g.del(`/api/domande/${p0}`)).status, 204);
+    const mod = await amb.staff('mod-canc@lucciola.test');
+    await mod.secondoFattore();
+    assert.equal((await mod.get('/api/moderazione/coda')).body.coda.some((v) => v.domanda_id === p0), false);
+    assert.equal((await amb.db.query(`select count(*)::int n from segnalazione where esito = 'messaggio_cancellato' and chiusa_il is not null`)).rows[0].n, 1);
+
+    // Cancellando l'account spariscono anche domande e conteggio del mese.
+    await g.post('/api/domande', { testo: 'Ultima domanda prima di andare via.' });
+    assert.equal((await g.del('/api/account')).status, 204);
+    for (const t of ['domanda_psicologo', 'domanda_mese']) {
+      assert.equal((await amb.db.query(`select count(*)::int n from ${t} where account_id = $1`, [g.id])).rows[0].n, 0, t);
+    }
+  } finally {
+    await amb.chiudi();
+  }
+});
+
+test('consenso FAQ: separato, spento di default, si attiva e si revoca; lo psicologo lo vede', async () => {
+  const amb = await avviaAmbiente({ ...ACCESE, adesso: DICEMBRE });
+  try {
+    const g = await amb.iscrivi('dom-faq@esempio.it', 'Genitore Faq');
+    const d = (await g.post('/api/domande', { testo: 'Quanto tempo di compiti è giusto?' })).body.id;
+    assert.equal((await g.get(`/api/domande/${d}`)).body.domanda.consenso_faq, false);
+    for (const c of [{}, { consenso_faq: 'si' }, { consenso_faq: true, altro: 1 }]) {
+      assert.equal((await g.post(`/api/domande/${d}/consenso`, c)).status, 422);
+    }
+    const si = await g.post(`/api/domande/${d}/consenso`, { consenso_faq: true });
+    assert.equal(si.status, 200);
+    assert.equal(si.body.consenso_faq, true);
+    assert.ok(si.body.consenso_faq_il);
+    const p = await psicologo(amb);
+    assert.equal((await p.get('/api/psicologo/domande')).body.domande[0].consenso_faq, true);
+    const no = await g.post(`/api/domande/${d}/consenso`, { consenso_faq: false });
+    assert.deepEqual(no.body, { consenso_faq: false, consenso_faq_il: null });
+    // Si può dare già all'invio.
+    const d2 = (await g.post('/api/domande', { testo: 'Come scelgo un buon doposcuola?', consenso_faq: true })).body.id;
+    assert.equal((await g.get(`/api/domande/${d2}`)).body.domanda.consenso_faq, true);
+    // Solo sulle proprie domande.
+    const altro = await amb.iscrivi('dom-faq2@esempio.it', 'Genitore Altro');
+    assert.equal((await altro.post(`/api/domande/${d}/consenso`, { consenso_faq: true })).status, 404);
+  } finally {
+    await amb.chiudi();
+  }
+});
+
+test('interruttori spenti: niente invio né coda dello psicologo; leggere, cancellare e revocare restano possibili', async () => {
+  // Di default (produzione) domandePsicologo è spento.
+  const amb = await avviaAmbiente({ adesso: DICEMBRE });
+  try {
+    assert.equal(amb.config.domandePsicologo, false);
+    assert.equal(amb.config.famigliaPlus, true);
+    const g = await amb.iscrivi('dom-spento@esempio.it', 'Genitore Spento');
+    assert.deepEqual((await g.get('/api/domande/stato')).body,
+      { disponibile: false, famiglia_plus: true, limite: 2, usate: 0, rimaste: 0, rinnovo: null });
+    const r = await g.post('/api/domande', { testo: 'Domanda' });
+    assert.deepEqual([r.status, r.body.errore], [503, 'non_disponibile']);
+    const p = await psicologo(amb);
+    assert.deepEqual([(await p.get('/api/psicologo/domande')).status, (await p.get('/api/psicologo/domande')).body.errore], [503, 'non_disponibile']);
+    // Con una domanda già salvata (interruttore spento dopo l'invio), i diritti del genitore restano.
+    amb.config.domandePsicologo = true;
+    const d = (await g.post('/api/domande', { testo: 'Domanda prima dello spegnimento.', consenso_faq: true })).body.id;
+    amb.config.domandePsicologo = false;
+    assert.equal((await g.get('/api/domande')).body.domande.length, 1);
+    assert.equal((await g.get(`/api/domande/${d}`)).status, 200);
+    assert.equal((await g.post(`/api/domande/${d}/consenso`, { consenso_faq: false })).status, 200);
+    assert.equal((await p.post(`/api/psicologo/domande/${d}/risposta`, { testo: 'Risposta' })).status, 503);
+    assert.equal((await g.del(`/api/domande/${d}`)).status, 204);
+
+    // famigliaPlus spento: la funzione non c'è nemmeno con domandePsicologo acceso.
+    amb.config.domandePsicologo = true;
+    amb.config.famigliaPlus = false;
+    assert.deepEqual([(await g.get('/api/domande/stato')).body.disponibile, (await g.get('/api/domande/stato')).body.famiglia_plus], [false, false]);
+    assert.equal((await g.post('/api/domande', { testo: 'Domanda' })).status, 503);
+    assert.equal((await p.get('/api/psicologo/domande')).status, 503);
+  } finally {
+    await amb.chiudi();
+  }
+});
+
+test('configurazione: domande spente di default, accese da DOMANDE_PSICOLOGO=1; famigliaPlus attivo salvo FAMIGLIA_PLUS=0', async () => {
+  const { leggiConfig } = await import('../src/config.js');
+  assert.deepEqual([leggiConfig({}).domandePsicologo, leggiConfig({}).famigliaPlus, leggiConfig({}).domandeAlMese], [false, true, 2]);
+  const c = leggiConfig({ DOMANDE_PSICOLOGO: '1', FAMIGLIA_PLUS: '0', DOMANDE_AL_MESE: '4' });
+  assert.deepEqual([c.domandePsicologo, c.famigliaPlus, c.domandeAlMese], [true, false, 4]);
+});
+
+test('conservazione: la pulizia toglie domande scadute e conteggi dei mesi passati', async () => {
+  const amb = await avviaAmbiente({ ...ACCESE });
+  try {
+    const g = await amb.iscrivi('dom-pulizia@esempio.it', 'Genitore Pulizia');
+    await amb.db.query(
+      `insert into domanda_psicologo (id, account_id, testo, creata_il) values
+         (gen_random_uuid(), $1, 'vecchia', now() - interval '13 months'), (gen_random_uuid(), $1, 'recente', now() - interval '11 months')`, [g.id]);
+    await amb.db.query(
+      `insert into domanda_mese (account_id, mese, numero) values
+         ($1, date_trunc('month', now() - interval '3 months'), 2), ($1, date_trunc('month', now()), 1)`, [g.id]);
+    const fatto = await amb.piazza.pulizia();
+    assert.equal(fatto.domanda_psicologo, 1);
+    assert.equal(fatto.domanda_mese, 1);
+    assert.deepEqual((await amb.db.query('select testo from domanda_psicologo')).rows.map((r) => r.testo), ['recente']);
+  } finally {
+    await amb.chiudi();
+  }
+});
+
+test('seed: l\'account psicologo di prova si crea solo con un database locale', () => {
+  const r = spawnSync(process.execPath, ['scripts/seed-locale.js'], {
+    cwd: new URL('..', import.meta.url).pathname,
+    env: { ...process.env, DATABASE_URL: 'postgres://piazza:x@db.esempio.eu:5432/piazza' },
+    encoding: 'utf8',
+  });
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /solo in locale/);
+  const prod = spawnSync(process.execPath, ['scripts/seed-locale.js'], {
+    cwd: new URL('..', import.meta.url).pathname,
+    env: { ...process.env, DATABASE_URL: 'pglite://memoria', NODE_ENV: 'production' },
+    encoding: 'utf8',
+  });
+  assert.equal(prod.status, 1);
+});

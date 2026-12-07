@@ -55,6 +55,8 @@ function preparaRuolo(){
   document.querySelectorAll('[data-scheda]').forEach(b=>{b.hidden=nascoste.includes(b.dataset.scheda)});
   $('mProvaAllerte').hidden=!staff();
   $('mInviti').hidden=ruolo!=='admin';
+  /* Domande allo psicologo (LUC-163): pagina a parte, solo per lo Psicologo */
+  $('mDomande').hidden=ruolo!=='psicologo';
 }
 /* link dell'email al team: /moderazione/#candidatura=<id>. L'id si tiene da parte per un'ora, così vale anche
    dopo l'ingresso con il link via email (che si apre in un'altra scheda del browser). Solo l'id, nessun dato. */
@@ -165,7 +167,57 @@ function testoMessaggio(box,m){
   if(m.titolo)box.appendChild(el('h3',null,m.titolo));
   box.appendChild(el('div','txt',m.testo??t('mod.messaggio.vuoto')));
 }
+/* Feedback dei genitori (FB2) e domande allo psicologo (LUC-163) della Lista A o B: non sono pubblici, quindi niente
+   azioni sul messaggio. Si prende, si passa allo Psicologo, si chiude; la risposta va sempre in privato al genitore. */
+function vocePrivata(v){
+  const tipo=v.feedback_id?'feedback':'domanda',x=v[tipo],id=v.feedback_id||v.domanda_id,n='p'+id.slice(0,8);
+  const li=el('li','voce '+v.priorita);
+  const testa=el('h3');testa.append(el('span','prio',v.priorita),t('mod.prio.'+v.priorita));li.appendChild(testa);
+  const meta=el('div','meta');
+  meta.append(el('span',null,t('mod.coda.attesa',{minuti:v.minuti_trascorsi})),el('span',null,t('mod.coda.tipo.'+tipo)));
+  if(x.autore)meta.appendChild(el('span',null,t('mod.coda.autore',{nome:x.autore.nome})));
+  meta.appendChild(el('span',null,v.presa_da?t('mod.coda.presada',{nome:v.presa_da}):t('mod.coda.libera')));
+  if(v.passata_psicologo)meta.appendChild(el('span',null,t('mod.coda.passata')));
+  li.appendChild(meta);
+  if(v.allerte&&v.allerte.length){
+    const ua=el('ul','segn');ua.setAttribute('aria-label',t('mod.coda.allerte'));
+    for(const a of v.allerte)ua.appendChild(el('li',null,t('mod.coda.allerta',{tipo:t('piazza.allerta.'+a.tipo),
+      stato:a.confermata_il?t('mod.coda.allerta.letta',{quando:soloOra(a.confermata_il)}):a.inviata_il?t('mod.coda.allerta.inviata',{quando:soloOra(a.inviata_il)}):t('mod.coda.allerta.nonpartita')})));
+    li.appendChild(ua);
+  }
+  const corpo=el('div');li.appendChild(corpo);
+  if(x.contenuto_forte){
+    const f=el('div','forte');f.appendChild(el('p',null,t('mod.forte.avviso')));
+    f.appendChild(bottone(t('mod.forte.apri'),null,async()=>{
+      try{const d=await api('GET','/moderazione/messaggi/'+id);testoMessaggio(corpo,d);corpo.querySelector('.txt').tabIndex=-1;corpo.querySelector('.txt').focus()}
+      catch(e){gestisciErrore(e)}}));
+    corpo.appendChild(f);
+  }else testoMessaggio(corpo,x);
+  li.appendChild(el('p','lead',t('mod.coda.privato')));
+  const st=el('div','status');st.setAttribute('role','status');
+  if(!staff()){
+    if(x.autore)li.appendChild(scriviAlGenitore(x.autore,n,st));
+    li.appendChild(st);
+    return li;
+  }
+  const r=el('div','row');
+  if(!v.presa_da)r.appendChild(bottone(t('mod.prendo'),'primary',async e=>{
+    try{await api('POST','/moderazione/messaggi/'+id+'/prendi');e.target.remove();stato(st,t('mod.prendo.ok'))}catch(err){gestisciErrore(err,st)}}));
+  if((v.priorita==='P0'||v.priorita==='D')&&!v.passata_psicologo)r.appendChild(bottone(t('mod.passa'),null,async e=>{
+    try{await api('POST','/moderazione/messaggi/'+id+'/passa');e.target.remove();stato(st,t('mod.passa.ok'))}catch(err){gestisciErrore(err,st)}}));
+  li.appendChild(r);
+  const c=el('details');c.appendChild(el('summary',null,t('mod.chiudi.titolo')));
+  const cm=campoMotivo(n+'cm','rischio_p0');
+  const cr=el('div','row');
+  const chiudi=esito=>async()=>{try{await api('POST','/moderazione/messaggi/'+id+'/chiudi',esito==='provvedimenti'?{esito,motivo:cm.s.value||'verificato_ok'}:{esito});
+    li.remove();stato(statoPagina,t('mod.chiudi.ok'));$('hCoda').focus();caricaCoda()}catch(e){gestisciErrore(e,st)}};
+  cr.append(bottone(t('mod.chiudi.provvedimenti'),'primary',chiudi('provvedimenti')),bottone(t('mod.chiudi.nessuna'),null,chiudi('nessuna_violazione')));
+  c.append(cm.w,cr);li.appendChild(c);
+  li.appendChild(st);
+  return li;
+}
 function voce(v){
+  if(!v.messaggio_id)return vocePrivata(v);
   const li=el('li','voce '+v.priorita),m=v.messaggio,id=v.messaggio_id,n='m'+id.slice(0,8);
   const radice=!m.discussione_id;
   const testa=el('h3');testa.append(el('span','prio',v.priorita),t('mod.prio.'+v.priorita));li.appendChild(testa);

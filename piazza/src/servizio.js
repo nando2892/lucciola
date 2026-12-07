@@ -147,6 +147,11 @@ export class Piazza {
     return this.#liste();
   }
 
+  // Stesso filtro della Piazza per le domande allo psicologo (domande.js).
+  async analizzaTesto(testo) {
+    return this.#analizza(testo);
+  }
+
   // Lo Psicologo (o un amministratore) cambia le liste dal pannello, senza un nuovo rilascio (§2).
   async cambiaListe(chi, dati) {
     if (chi.ruolo !== 'psicologo' && chi.ruolo !== 'amministratore') throw errore(403, 'vietato');
@@ -424,6 +429,9 @@ export class Piazza {
       preferenze: (await q(`select regione_notizie, citta_notizie, canale_app, canale_email, canale_push, temi, notizie, cambiata_il
                             from preferenza where account_id = $1`))[0] ?? null,
       iscrizioni_push: await q(`select endpoint, creata_il from iscrizione_push where account_id = $1 order by creata_il`),
+      // Domande allo psicologo (LUC-163): domande, risposte e consenso al riuso anonimo.
+      domande_psicologo: await q(`select id, testo, stato, risposta, risposta_il, motivo_rifiuto, consenso_faq, consenso_faq_il, creata_il
+                                  from domanda_psicologo where account_id = $1 order by creata_il`),
     };
   }
 
@@ -587,10 +595,16 @@ export class Piazza {
     return [...new Set(lista)];
   }
 
-  // Un'allerta riguarda un messaggio della Piazza oppure un feedback dei genitori (FB2): mai tutti e due.
-  async #inviaAllerta(tipo, messaggioId, feedbackId = null) {
-    await this.db.query('insert into allerta (id, tipo, messaggio_id, feedback_id) values ($1, $2, $3, $4)', [nuovoId(), tipo, messaggioId, feedbackId]);
+  // Un'allerta riguarda un messaggio della Piazza, un feedback o una domanda allo psicologo (FB2): mai due insieme.
+  async #inviaAllerta(tipo, messaggioId, feedbackId = null, domandaId = null) {
+    await this.db.query('insert into allerta (id, tipo, messaggio_id, feedback_id, domanda_id) values ($1, $2, $3, $4, $5)',
+      [nuovoId(), tipo, messaggioId, feedbackId, domandaId]);
     await this.inviaAllertePendenti();
+  }
+
+  // Domanda allo psicologo con una parola della Lista A: allerta al reperibile, come un feedback P0.
+  async allertaDomanda(domandaId) {
+    await this.#inviaAllerta('lista_a', null, null, domandaId);
   }
 
   // Notifica: subito, e ogni 30 secondi per i tentativi falliti (B4: meno di 1 minuto).
@@ -608,7 +622,8 @@ export class Piazza {
         const valori = {
           tipo,
           link: a.messaggio_id ? `${this.config.urlCodaModeratori}#messaggio=${a.messaggio_id}`
-            : a.feedback_id ? `${this.config.urlCodaModeratori}#feedback=${a.feedback_id}` : this.config.urlCodaModeratori,
+            : a.feedback_id ? `${this.config.urlCodaModeratori}#feedback=${a.feedback_id}`
+              : a.domanda_id ? `${this.config.urlCodaModeratori}#domanda=${a.domanda_id}` : this.config.urlCodaModeratori,
           conferma: `${this.config.urlSito}/api/allerte/conferma?token=${token}`,
         };
         for (const destinatario of destinatari) {
@@ -637,19 +652,20 @@ export class Piazza {
   // §2 5a: P0 senza "Prendo io". Dopo 30 minuti allerta al secondo di turno e al responsabile, dopo 60 di nuovo
   // al responsabile (LUC-30). Ogni P0 non preso entro 30 minuti va nel registro, senza colpe. Gira ogni minuto.
   async controllaP0() {
-    // Valgono anche per i feedback P0 (FB2: stessi tempi, stesso controllo dei 30 minuti).
+    // Valgono anche per i feedback e le domande P0 (FB2: stessi tempi, stesso controllo dei 30 minuti).
     const { rows } = await this.db.query(
-      `select messaggio_id, feedback_id, extract(epoch from now() - min(creata_il))::int / 60 as minuti from segnalazione
-       where priorita = 'P0' and chiusa_il is null and (messaggio_id is not null or feedback_id is not null)
-       group by messaggio_id, feedback_id having count(presa_il) = 0`);
+      `select messaggio_id, feedback_id, domanda_id, extract(epoch from now() - min(creata_il))::int / 60 as minuti from segnalazione
+       where priorita = 'P0' and chiusa_il is null and coalesce(messaggio_id, feedback_id, domanda_id) is not null
+       group by messaggio_id, feedback_id, domanda_id having count(presa_il) = 0`);
     const partite = [];
-    for (const { messaggio_id: messaggioId, feedback_id: feedbackId, minuti } of rows) {
-      const id = messaggioId ?? feedbackId;
+    for (const { messaggio_id: messaggioId, feedback_id: feedbackId, domanda_id: domandaId, minuti } of rows) {
+      const id = messaggioId ?? feedbackId ?? domandaId;
       for (const [tipo, soglia] of [['p0_30', this.config.minutiP0Secondo], ['p0_60', this.config.minutiP0Responsabile]]) {
         if (minuti < soglia) continue;
         const nuova = await this.db.transazione(async (tx) => {
-          if ((await tx.query('select 1 from allerta where (messaggio_id = $1 or feedback_id = $1) and tipo = $2', [id, tipo])).rows.length) return false;
-          await tx.query('insert into allerta (id, tipo, messaggio_id, feedback_id) values ($1, $2, $3, $4)', [nuovoId(), tipo, messaggioId, feedbackId]);
+          if ((await tx.query('select 1 from allerta where (messaggio_id = $1 or feedback_id = $1 or domanda_id = $1) and tipo = $2', [id, tipo])).rows.length) return false;
+          await tx.query('insert into allerta (id, tipo, messaggio_id, feedback_id, domanda_id) values ($1, $2, $3, $4, $5)',
+            [nuovoId(), tipo, messaggioId, feedbackId, domandaId]);
           if (tipo === 'p0_30') {
             await tx.query(
               `insert into registro (id, azione, motivo, messaggio_id, automatico) values ($1, 'p0_non_preso', 'p0_non_preso', $2, true)`,
@@ -657,7 +673,9 @@ export class Piazza {
           }
           return true;
         });
-        if (nuova) partite.push(feedbackId ? { feedback_id: feedbackId, tipo } : { messaggio_id: messaggioId, tipo });
+        if (nuova) {
+          partite.push(feedbackId ? { feedback_id: feedbackId, tipo } : domandaId ? { domanda_id: domandaId, tipo } : { messaggio_id: messaggioId, tipo });
+        }
       }
     }
     if (partite.length) await this.inviaAllertePendenti();
@@ -1022,9 +1040,12 @@ export class Piazza {
 
   // ---------- Moderazione ----------
 
-  // livello: staff (moderatore, amministratore) · team (staff + Psicologo) · admin. Sempre con secondo fattore.
+  // livello: staff (moderatore, amministratore) · team (staff + Psicologo) · admin · psicologo (coda delle domande,
+  // solo lo Psicologo). Sempre con secondo fattore.
   verificaStaff(account, livello = 'staff') {
-    const ok = { staff: ruoloStaff(account), team: ruoloTeam(account), admin: account.ruolo === 'amministratore' }[livello];
+    const ok = {
+      staff: ruoloStaff(account), team: ruoloTeam(account), admin: account.ruolo === 'amministratore', psicologo: account.ruolo === 'psicologo',
+    }[livello];
     if (!ok) throw errore(403, 'vietato');
     if (!account.secondo_fattore_ok) throw errore(401, 'secondo_fattore');
   }
@@ -1032,7 +1053,8 @@ export class Piazza {
   // Lo Psicologo vede solo i casi che un moderatore gli ha passato (§2 Psicologo 1).
   async coda(chi) {
     const soloPassati = chi?.ruolo === 'psicologo';
-    // Ogni voce è un messaggio della Piazza oppure un feedback dei genitori della Lista A o B (FB2, FB9).
+    // Ogni voce è un messaggio della Piazza, un feedback dei genitori della Lista A o B (FB2, FB9)
+    // oppure una domanda allo psicologo della Lista A (LUC-163).
     const { rows } = await this.db.query(
       `select s.id, s.messaggio_id, s.feedback_id, s.origine, s.motivo, s.priorita, s.nota, s.creata_il, s.presa_il, s.passata_il,
               sa.nome_visibile as segnalante, pa.nome_visibile as presa_da,
@@ -1041,28 +1063,35 @@ export class Piazza {
               aa.nome_visibile as autore_nome, aa.stato as autore_stato, aa.ruolo as autore_ruolo,
               f.categoria as f_categoria, f.valutazione as f_valutazione, f.testo as f_testo, f.contenuto_forte as f_forte,
               f.ricontatto as f_ricontatto, f.creato_il as f_creato, f.account_id as f_autore, fa.nome_visibile as f_autore_nome,
+              s.domanda_id, d.creata_il as d_creata, d.contenuto_forte as d_forte, d.testo as d_testo,
+              d.account_id as d_autore, da.nome_visibile as d_autore_nome,
               rt.id as ritrovo_id,
               extract(epoch from now() - s.creata_il)::int as secondi
        from segnalazione s
        left join messaggio m on m.id = s.messaggio_id
        left join feedback f on f.id = s.feedback_id
        left join account fa on fa.id = f.account_id
+       left join domanda_psicologo d on d.id = s.domanda_id
+       left join account da on da.id = d.account_id
        left join account sa on sa.id = s.segnalante_id
        left join account pa on pa.id = s.presa_da
        left join account aa on aa.id = m.autore_id
        left join account sd on sd.id = m.scritto_da
        left join ritrovo rt on rt.discussione_id = coalesce(m.discussione_id, m.id) and now() between rt.inizio and rt.fine
        where s.chiusa_il is null
-         and (not $1 or coalesce(s.messaggio_id, s.feedback_id) in
-              (select coalesce(messaggio_id, feedback_id) from segnalazione where chiusa_il is null and passata_il is not null))
+         and (not $1 or coalesce(s.messaggio_id, s.feedback_id, s.domanda_id) in
+              (select coalesce(messaggio_id, feedback_id, domanda_id) from segnalazione where chiusa_il is null and passata_il is not null))
        order by s.creata_il`, [soloPassati]);
     const allerte = (await this.db.query(
-      `select coalesce(messaggio_id, feedback_id) as rif, tipo, inviata_il, confermata_il from allerta
-       where coalesce(messaggio_id, feedback_id) in (select coalesce(messaggio_id, feedback_id) from segnalazione where chiusa_il is null)
+      `select coalesce(messaggio_id, feedback_id, domanda_id) as rif, tipo, inviata_il, confermata_il from allerta
+       where coalesce(messaggio_id, feedback_id, domanda_id) in
+             (select coalesce(messaggio_id, feedback_id, domanda_id) from segnalazione where chiusa_il is null)
        order by creata_il`)).rows;
     const perMessaggio = new Map();
     for (const r of rows) {
-      const rif = r.messaggio_id ?? r.feedback_id;
+      const rif = r.messaggio_id ?? r.feedback_id ?? r.domanda_id;
+      // Riferimento cancellato dal genitore (feedback o domanda): la segnalazione resta senza contenuto.
+      if (!rif) continue;
       let voce = perMessaggio.get(rif);
       if (!voce) {
         voce = {
@@ -1096,6 +1125,16 @@ export class Piazza {
             testo: r.f_forte ? null : r.f_testo,
           };
         }
+        if (r.domanda_id) {
+          // Domanda allo psicologo della Lista A: via P0, la risposta va in privato al genitore.
+          voce.domanda_id = r.domanda_id;
+          voce.domanda = {
+            creato_il: r.d_creata,
+            autore: r.d_autore ? { id: r.d_autore, nome: r.d_autore_nome } : null,
+            contenuto_forte: r.d_forte,
+            testo: r.d_forte ? null : r.d_testo,
+          };
+        }
         // Ritrovo in corso (CO7): i messaggi "R" del ritrovo vanno in testa dopo i P0, con l'avviso a 5 minuti.
         if (r.ritrovo_id) voce.ritrovo = r.ritrovo_id;
         perMessaggio.set(rif, voce);
@@ -1124,13 +1163,20 @@ export class Piazza {
               f.account_id as autore_id, a.nome_visibile as autore_nome
        from feedback f left join account a on a.id = f.account_id
        where f.id = $1 and exists (select 1 from segnalazione s where s.feedback_id = f.id)`, [id])).rows[0];
-    if (!f) throw errore(404, 'non_trovato');
-    return f;
+    if (f) return f;
+    // Domanda allo psicologo della Lista A: solo se è nella coda dei moderatori.
+    const d = (await this.db.query(
+      `select d.id, true as domanda, d.testo, d.contenuto_forte, d.creata_il as creato_il,
+              d.account_id as autore_id, a.nome_visibile as autore_nome
+       from domanda_psicologo d left join account a on a.id = d.account_id
+       where d.id = $1 and exists (select 1 from segnalazione s where s.domanda_id = d.id)`, [id])).rows[0];
+    if (!d) throw errore(404, 'non_trovato');
+    return d;
   }
 
   async #passatoAllPsicologo(rif) {
     const { rows } = await this.db.query(
-      `select 1 from segnalazione where (messaggio_id = $1 or feedback_id = $1) and chiusa_il is null and passata_il is not null`, [rif]);
+      `select 1 from segnalazione where (messaggio_id = $1 or feedback_id = $1 or domanda_id = $1) and chiusa_il is null and passata_il is not null`, [rif]);
     if (!rows.length) throw errore(403, 'vietato');
   }
 
@@ -1140,9 +1186,10 @@ export class Piazza {
     await this.db.transazione(async (tx) => {
       await tx.query(
         `update segnalazione set presa_il = now(), presa_da = $2
-         where (messaggio_id = $1 or feedback_id = $1) and chiusa_il is null and presa_il is null`,
+         where (messaggio_id = $1 or feedback_id = $1 or domanda_id = $1) and chiusa_il is null and presa_il is null`,
         [messaggioId, mod.id]);
-      await tx.query(`update allerta set confermata_il = coalesce(confermata_il, now()) where messaggio_id = $1 or feedback_id = $1`, [messaggioId]);
+      await tx.query(`update allerta set confermata_il = coalesce(confermata_il, now())
+                      where messaggio_id = $1 or feedback_id = $1 or domanda_id = $1`, [messaggioId]);
     });
   }
 
@@ -1151,7 +1198,7 @@ export class Piazza {
     const n = await this.db.transazione(async (tx) => {
       const { rows } = await tx.query(
         `update segnalazione set passata_il = coalesce(passata_il, now())
-         where (messaggio_id = $1 or feedback_id = $1) and chiusa_il is null returning id`,
+         where (messaggio_id = $1 or feedback_id = $1 or domanda_id = $1) and chiusa_il is null returning id`,
         [messaggioId]);
       if (!rows.length) return 0;
       await this.#registra(tx, { azione: 'passa_psicologo', motivo: 'caso_delicato', messaggioId, decisoDa: mod.id });
@@ -1228,7 +1275,7 @@ export class Piazza {
     await this.db.transazione(async (tx) => {
       const { rows } = await tx.query(
         `update segnalazione set chiusa_il = now(), esito = $2, presa_il = coalesce(presa_il, now()), presa_da = coalesce(presa_da, $3)
-         where (messaggio_id = $1 or feedback_id = $1) and chiusa_il is null returning segnalante_id`,
+         where (messaggio_id = $1 or feedback_id = $1 or domanda_id = $1) and chiusa_il is null returning segnalante_id`,
         [messaggioId, esito, mod.id]);
       if (!rows.length) throw errore(404, 'non_trovato');
       // Chi ha segnalato riceve un esito generico (LUC-8 §4.3 punto 5).
@@ -1340,7 +1387,8 @@ export class Piazza {
     if (chi.ruolo === 'psicologo') {
       const { rows } = await this.db.query(
         `select 1 from segnalazione s left join messaggio m on m.id = s.messaggio_id left join feedback f on f.id = s.feedback_id
-         where (m.autore_id = $1 or f.account_id = $1) and s.chiusa_il is null and s.passata_il is not null`, [a.id]);
+         left join domanda_psicologo d on d.id = s.domanda_id
+         where (m.autore_id = $1 or f.account_id = $1 or d.account_id = $1) and s.chiusa_il is null and s.passata_il is not null`, [a.id]);
       if (!rows.length) throw errore(403, 'vietato');
     }
     const testo = this.#validaTesto(dati.testo);
@@ -1566,6 +1614,10 @@ export class Piazza {
       // PR2: candidature chiuse dopo 90 giorni; quelle mai chiuse dopo 12 mesi. L'accordo firmato si conserva fuori da qui.
       candidatura: `delete from candidatura where chiusa_il < now() - interval '90 days' or ricevuta_il < now() - interval '12 months'`,
       ritrovo: `delete from ritrovo where fine < now() - interval '12 months'`,
+      // Domande allo psicologo (LUC-163): provvisorio, CONSERVAZIONE_DOMANDE_MESI (12) finché Elena non dà le regole (LUC-160).
+      // Il conteggio del limite mensile serve solo per il mese in corso.
+      domanda_psicologo: `delete from domanda_psicologo where creata_il < now() - make_interval(months => ${Math.trunc(this.config.conservazioneDomandeMesi ?? 12)})`,
+      domanda_mese: `delete from domanda_mese where mese < date_trunc('month', now() - interval '1 month')`,
     };
     const fatto = {};
     for (const [nome, sql] of Object.entries(passi)) {

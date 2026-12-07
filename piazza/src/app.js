@@ -9,6 +9,7 @@ import { Contenuti } from './contenuti.js';
 import { Candidature } from './candidature.js';
 import { Pareri } from './pareri.js';
 import { Notifiche } from './notifiche.js';
+import { Domande } from './domande.js';
 import { creaPush } from './push.js';
 
 const COOKIE = 'piazza_sessione';
@@ -61,12 +62,12 @@ async function leggiCorpo(req) {
 const vuota = (stato = 204) => ({ stato, corpo: undefined });
 const creata = (corpo) => ({ stato: 201, corpo });
 
-// Tabella delle rotte: [metodo, percorso, accesso, funzione]. accesso: pubblico | legame | genitore | staff | team | admin.
+// Tabella delle rotte: [metodo, percorso, accesso, funzione]. accesso: pubblico | legame | genitore | staff | team | admin | psicologo.
 // "legame" = app del bambino o app genitori con il token del passaggio cifrato (Authorization: Bearer), senza cookie.
 // "genitore" = qualsiasi account con sessione (anche lo staff); "staff" = moderatore o admin; "team" = staff + Psicologo;
-// "admin" = amministratore. staff, team e admin sempre con secondo fattore.
+// "admin" = amministratore; "psicologo" = solo lo Psicologo (coda delle domande). staff, team, admin e psicologo sempre con secondo fattore.
 function rotte(p, c, config, x) {
-  const { legame: l, vivo: v, contenuti: ct, candidature: cand, pareri: par, notifiche: n } = x;
+  const { legame: l, vivo: v, contenuti: ct, candidature: cand, pareri: par, notifiche: n, domande: dom } = x;
   return [
     // ---- Passaggio cifrato del riepilogo (§0.1, LUC-110). Nessun cookie, nessun account del bambino. ----
     ['POST', '/api/legame', 'pubblico', async ({ corpo, ip }) => creata(await l.apri(corpo, ip))],
@@ -104,6 +105,19 @@ function rotte(p, c, config, x) {
     ['POST', '/api/notifiche', 'genitore', ({ account, corpo }) => n.salva(account, corpo)],
     ['POST', '/api/notifiche/push', 'genitore', async ({ account, corpo }) => { await n.iscriviPush(account, corpo); return creata({}); }],
     ['DELETE', '/api/notifiche/push', 'genitore', async ({ account }) => { await n.togliPush(account); return vuota(); }],
+
+    // ---- Domande allo psicologo (LUC-163). Interruttori DOMANDE_PSICOLOGO e FAMIGLIA_PLUS. ----
+    ['GET', '/api/domande/stato', 'genitore', ({ account }) => dom.stato(account)],
+    ['POST', '/api/domande', 'genitore', async ({ account, corpo }) => creata(await dom.invia(account, corpo))],
+    ['GET', '/api/domande', 'genitore', ({ account }) => dom.mie(account)],
+    ['GET', '/api/domande/:id', 'genitore', ({ account, params }) => dom.leggi(account, params.id)],
+    ['DELETE', '/api/domande/:id', 'genitore', async ({ account, params }) => { await dom.cancella(account, params.id); return vuota(); }],
+    ['POST', '/api/domande/:id/consenso', 'genitore', ({ account, corpo, params }) => dom.consensoFaq(account, params.id, corpo)],
+    ['GET', '/api/psicologo/domande', 'psicologo', () => dom.coda()],
+    ['GET', '/api/psicologo/domande/:id', 'psicologo', ({ params }) => dom.apri(params.id)],
+    ['POST', '/api/psicologo/domande/:id/prendi', 'psicologo', async ({ account, params }) => { await dom.prendi(account, params.id); return vuota(); }],
+    ['POST', '/api/psicologo/domande/:id/risposta', 'psicologo', async ({ account, corpo, params }) => { await dom.rispondi(account, params.id, corpo); return vuota(); }],
+    ['POST', '/api/psicologo/domande/:id/rifiuta', 'psicologo', async ({ account, corpo, params }) => { await dom.rifiuta(account, params.id, corpo); return vuota(); }],
 
     // Richiesta di colloquio (§7): nessuna sessione, 3 richieste l'ora per IP.
     ['POST', '/api/colloqui', 'pubblico', async ({ corpo, ip }) => { await c.richiedi(corpo, ip); return creata({}); }],
@@ -213,6 +227,7 @@ export async function creaApp({ db, config, posta }) {
     candidature: new Candidature({ db, config, posta }),
     pareri: new Pareri({ db, config }),
     notifiche: new Notifiche({ db, config, posta, contenuti, push }),
+    domande: new Domande({ db, config, piazza }),
   };
   const tabella = rotte(piazza, colloqui, config, x);
 

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- Tutti gli indirizzi relativi partono dalla radice del sito (testi/, fonts/, js/) -->
+<base href="../">
+<title data-t="mod.dom.titolo.pagina">Domande allo psicologo – Lucciola</title>
+<link rel="preload" href="fonts/lexend-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="preload" href="testi/it.json" as="fetch" crossorigin>
+<style>
+/* Coda dello psicologo (LUC-163): stessi stili di moderazione/, senza dipendenze esterne. */
+:root{
+  --bg:#F2F6F0;--surface:#FFFFFF;--ink:#1C2340;--muted:#545C74;--line:#D7E0D4;
+  --glow:#FFC83D;--glow-soft:#FFEDB5;--coral:#F0604A;--coral-ink:#B83A27;--sky:#4D6CF0;--sage-ink:#2F6B45;
+  --f-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Lexend","Verdana",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E1330;--surface:#181F45;--ink:#EEF1FF;--muted:#AAB2D3;--line:#29315E;
+  --glow:#FFD45C;--glow-soft:#3A3622;--coral:#FF8A75;--coral-ink:#FF8A75;--sky:#8EA4FF;--sage-ink:#8FD6A6;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1330;--surface:#181F45;--ink:#EEF1FF;--muted:#AAB2D3;--line:#29315E;
+  --glow:#FFD45C;--glow-soft:#3A3622;--coral:#FF8A75;--coral-ink:#FF8A75;--sky:#8EA4FF;--sage-ink:#8FD6A6;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;letter-spacing:.012em}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--glow);color:#1C2340;padding:8px 14px;border-radius:999px;z-index:10}
+.skip:focus{left:12px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;min-height:64px}
+.wordmark{font-family:var(--f-display);font-weight:800;font-size:1.4rem;letter-spacing:-.03em;text-decoration:none}
+main{padding-block:28px 64px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(1.8rem,4vw,2.4rem)}
+h2{font-size:1.3rem;margin-bottom:12px}
+h3{font-size:1.05rem}
+.lead{color:var(--muted);margin:8px 0 0;max-width:66ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-top:20px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select,textarea{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;max-width:100%}
+textarea{width:100%;min-height:120px}
+.btn{font:inherit;font-weight:600;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);padding:6px 16px;min-height:44px;cursor:pointer}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.btn.primary{background:var(--glow);border-color:var(--glow);color:#1C2340}
+.btn.danger{border-color:var(--coral-ink);color:var(--coral-ink)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.status:empty{display:none}
+.status{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--glow-soft)}
+.status.alert{background:transparent;border:2px dashed var(--coral)}
+.status p{margin:0}
+nav.schede{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+nav.schede button[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.coda{list-style:none;padding:0;margin:0}
+.voce{background:var(--surface);border:1px solid var(--line);border-left:8px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.voce.P0{border-left-color:var(--coral)}
+.voce.D{border-left-color:var(--sky)}
+.voce.P1{border-left-color:var(--glow)}
+.voce.R{border-left-color:var(--sage-ink)}
+.allerte-box{margin-top:16px}
+.allerte-box .row{margin-top:6px}
+.prio{display:inline-block;font-weight:800;font-family:var(--f-display);padding:2px 10px;border-radius:999px;background:var(--glow-soft);margin-right:8px}
+.voce.P0 .prio{background:var(--coral);color:#1C2340}
+.meta{color:var(--muted);font-size:.92rem;display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--bg)}
+.forte{margin-top:10px;padding:12px 14px;border-radius:10px;border:2px dashed var(--coral)}
+.segn{margin:10px 0 0;padding-left:1.2em;font-size:.95rem}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:8px 14px 14px;margin:10px 0 0}
+legend{font-weight:600;padding:0 6px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.empty{color:var(--muted)}
+.voce.c-nuova{border-left-color:var(--glow)}
+.voce.c-in_verifica{border-left-color:var(--sky)}
+.voce.c-accettata{border-left-color:var(--sage-ink)}
+.dati{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:12px 0 0}
+.dati dt{font-weight:600}
+.dati dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:520px){.dati{grid-template-columns:1fr}.dati dd{margin-bottom:6px}}
+.controllo label,label.spunta{display:flex;gap:10px;align-items:center;font-weight:400;margin:8px 0}
+.controllo input,label.spunta input{min-height:0;width:22px;height:22px;flex:none}
+footer{border-top:1px solid var(--line);padding-block:24px;font-size:.9rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>try{const t=localStorage.getItem('lu-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#contenuto" data-t="mod.salta">Vai al contenuto</a>
+<header><div class="wrap">
+  <a class="wordmark" href="moderazione/" data-t="mod.dom.marchio">Lucciola · Domande allo psicologo</a>
+  <a class="btn" href="moderazione/" data-t="mod.dom.vai.moderazione">Coda dei moderatori</a>
+</div></header>
+<main id="contenuto" tabindex="-1"><div class="wrap">
+  <h1 id="dTitolo" tabindex="-1" data-t="mod.dom.titolo">Domande dei genitori</h1>
+  <p class="lead" data-t="mod.dom.intro">Domande brevi e non urgenti. Rispondete per iscritto, con parole semplici. Non è terapia e non è una diagnosi. Non sapete chi ha scritto, e nella risposta non chiedete dati del bambino.</p>
+  <div class="status" id="dStato" role="status" aria-live="polite"></div>
+  <noscript><p class="status alert" data-t="mod.noscript">Per usare la coda serve JavaScript.</p></noscript>
+
+  <!-- Non entrato: si entra dalla pagina della moderazione (link via email) -->
+  <div class="panel" id="dAccesso" hidden>
+    <h2 data-t="mod.dom.accesso.titolo">Prima entrate</h2>
+    <p data-t="mod.dom.accesso.testo">Entrate dalla coda dei moderatori con il link via email e il codice dell'app di autenticazione. Poi tornate qui.</p>
+    <div class="row"><a class="btn primary" href="moderazione/" data-t="mod.dom.accesso.vai">Vai all'accesso</a></div>
+  </div>
+
+  <!-- Secondo fattore (TOTP) -->
+  <form class="panel" id="dCodice" hidden>
+    <h2 data-t="mod.codice.titolo">Codice dell'app di autenticazione</h2>
+    <label for="dOtp" data-t="mod.codice.etichetta">Codice di 6 cifre</label>
+    <input id="dOtp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+    <div class="row"><button class="btn primary" type="submit" data-t="mod.codice.invia">Conferma</button></div>
+    <div class="status" role="status"></div>
+  </form>
+
+  <section class="panel" id="dLavoro" aria-labelledby="hDomande" hidden>
+    <div class="row" style="justify-content:space-between;margin-top:0">
+      <h2 id="hDomande" tabindex="-1" style="margin:0" data-t="mod.dom.coda.titolo">Da rispondere</h2>
+      <button class="btn" type="button" id="dAggiorna" data-t="mod.aggiorna">Aggiorna</button>
+    </div>
+    <p class="lead" data-t="mod.dom.coda.ordine">Prima chi aspetta da più tempo. Le domande con parole di rischio non arrivano qui: le gestiscono i moderatori come P0.</p>
+    <ul class="coda" id="dCoda" aria-live="off"></ul>
+  </section>
+</div></main>
+<footer><div class="wrap"><a href="regolamento.html" data-t="mod.regolamento">Regolamento della Piazza</a></div></footer>
+<script src="js/testi.js"></script>
+<script src="js/psicologo.js"></script>
+</body>
+</html>
