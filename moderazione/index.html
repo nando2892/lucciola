@@ -79,6 +79,15 @@ table{border-collapse:collapse;width:100%;font-size:.93rem}
 th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 .scroll{overflow-x:auto}
 .empty{color:var(--muted)}
+.voce.c-nuova{border-left-color:var(--glow)}
+.voce.c-in_verifica{border-left-color:var(--sky)}
+.voce.c-accettata{border-left-color:var(--sage-ink)}
+.dati{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:12px 0 0}
+.dati dt{font-weight:600}
+.dati dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:520px){.dati{grid-template-columns:1fr}.dati dd{margin-bottom:6px}}
+.controllo label,label.spunta{display:flex;gap:10px;align-items:center;font-weight:400;margin:8px 0}
+.controllo input,label.spunta input{min-height:0;width:22px;height:22px;flex:none}
 footer{border-top:1px solid var(--line);padding-block:24px;font-size:.9rem;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -130,6 +139,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:.9rem;color
       <button class="btn" type="button" data-scheda="report" data-t="mod.scheda.report">Report del mese</button>
       <button class="btn" type="button" data-scheda="piazza" data-t="mod.scheda.piazza">Piazza</button>
       <button class="btn" type="button" data-scheda="liste" data-t="mod.scheda.liste">Liste del filtro</button>
+      <button class="btn" type="button" data-scheda="candidature" hidden data-t="mod.scheda.candidature">Candidature</button>
     </nav>
 
     <section class="panel" id="sCoda" aria-labelledby="hCoda">
@@ -232,6 +242,17 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:.9rem;color
         <div class="row"><button class="btn primary" type="submit" id="mListeSalva" data-t="mod.liste.salva">Salva le liste</button></div>
         <div class="status" role="status"></div>
       </form>
+    </section>
+
+    <section class="panel" id="sCandidature" aria-labelledby="hCandidature" hidden>
+      <div class="row" style="justify-content:space-between;margin-top:0">
+        <h2 id="hCandidature" tabindex="-1" style="margin:0" data-t="mod.candidature.titolo">Candidature dei professionisti</h2>
+        <button class="btn" type="button" id="mCandidatureAggiorna" data-t="mod.aggiorna">Aggiorna</button>
+      </div>
+      <p class="lead" data-t="mod.candidature.intro">Nessuno compare nel sito prima di questa verifica. Controllate l'iscrizione sul sito dell'Ordine, l'identità della persona e l'accordo firmato. Si accetta solo con tutte e tre le spunte. La scheda nel sito si aggiunge poi a mano.</p>
+      <label class="spunta"><input type="checkbox" id="mCandidatureChiuse"> <span data-t="mod.candidature.mostrachiuse">Mostra anche le candidature chiuse</span></label>
+      <div class="status" id="mCandidatureStato" role="status"></div>
+      <ul class="coda" id="mCandidature"></ul>
     </section>
   </section>
 </div></main>

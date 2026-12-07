@@ -48,15 +48,36 @@ function mostraPasso(passo){
   $('mEsci').hidden=passo==='accesso';
   const f={accesso:'mEmail',codice:'mOtp'}[passo];if(f)$(f).focus();
 }
-/* lo Psicologo vede solo coda e liste (le altre rotte gli rispondono 403) */
+/* lo Psicologo vede solo coda e liste (le altre rotte gli rispondono 403); le candidature solo l'amministratore */
 function preparaRuolo(){
   const nascoste=staff()?[]:['revisioni','registro','report','piazza'];
+  if(ruolo!=='admin')nascoste.push('candidature');
   document.querySelectorAll('[data-scheda]').forEach(b=>{b.hidden=nascoste.includes(b.dataset.scheda)});
   $('mProvaAllerte').hidden=!staff();
   $('mInviti').hidden=ruolo!=='admin';
 }
-function entraNelLavoro(){preparaRuolo();mostraPasso('lavoro');scheda('coda');caricaAllerte()}
+/* link dell'email al team: /moderazione/#candidatura=<id>. L'id si tiene da parte per un'ora, così vale anche
+   dopo l'ingresso con il link via email (che si apre in un'altra scheda del browser). Solo l'id, nessun dato. */
+const CHIAVE_CANDIDATURA='lu-mod-candidatura';
+function candidaturaDalLink(){
+  const m=/^#candidatura=([0-9a-f-]{36})$/i.exec(location.hash);
+  try{
+    if(m){localStorage.setItem(CHIAVE_CANDIDATURA,JSON.stringify({id:m[1].toLowerCase(),il:Date.now()}));return m[1].toLowerCase()}
+    const s=JSON.parse(localStorage.getItem(CHIAVE_CANDIDATURA)||'null');
+    if(s&&Date.now()-s.il<36e5)return s.id;
+  }catch(e){if(m)return m[1].toLowerCase()}
+  return null;
+}
+const dimenticaCandidatura=()=>{try{localStorage.removeItem(CHIAVE_CANDIDATURA)}catch(e){}};
+function entraNelLavoro(){
+  preparaRuolo();mostraPasso('lavoro');caricaAllerte();
+  const id=candidaturaDalLink();
+  if(id&&ruolo==='admin'){candidaturaDaAprire=id;scheda('candidature',true);return}
+  if(id){dimenticaCandidatura();stato(statoPagina,t('mod.candidature.soloadmin'),true)}
+  scheda('coda');
+}
 async function avvia(){
+  candidaturaDalLink();
   /* conferma di lettura arrivata dal link nell'email dell'allerta */
   if(location.hash==='#allerta-letta')stato(statoPagina,t('mod.allerte.letta'));
   else if(location.hash==='#allerta-non-valida')stato(statoPagina,t('mod.allerte.nonvalida'),true);
@@ -99,7 +120,8 @@ $('mProvaAllerte').addEventListener('click',async()=>{const st=$('mAllerteStato'
 /* ---------- schede ---------- */
 const SCHEDE={coda:['sCoda','hCoda',caricaCoda],revisioni:['sRevisioni','hRevisioni',caricaRevisioni],
   registro:['sRegistro','hRegistro',caricaRegistro],report:['sReport','hReport',()=>{}],
-  piazza:['sPiazza','hPiazza',caricaPiazza],liste:['sListe','hListe',caricaListe]};
+  piazza:['sPiazza','hPiazza',caricaPiazza],liste:['sListe','hListe',caricaListe],
+  candidature:['sCandidature','hCandidature',caricaCandidature]};
 function scheda(nome,fuoco){
   for(const [k,[sez]] of Object.entries(SCHEDE))$(sez).hidden=k!==nome;
   document.querySelectorAll('[data-scheda]').forEach(b=>{if(b.dataset.scheda===nome)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
@@ -436,6 +458,89 @@ $('mListeForm').addEventListener('submit',async e=>{e.preventDefault();const st=
   const voci=id=>$(id).value.split('\n').map(x=>x.trim()).filter(Boolean);
   try{const l=await api('POST','/moderazione/liste',{lista_a:voci('mListaA'),lista_b:voci('mListaB')});mostraListe(l);stato(st,t('mod.liste.ok'))}
   catch(err){gestisciErrore(err,st)}});
+
+/* ---------- candidature dei professionisti (roadmap §6.4 PR3, §6.3): solo l'amministratore ----------
+   Nessuno compare nel sito prima della verifica fatta da una persona: Albo, identità, accordo firmato.
+   I campi arrivano da un modulo pubblico: si mostrano solo con textContent, il messaggio libero compreso. */
+let candidatureCache=[],candidaturaDaAprire=null;
+const CONTROLLI=['verifica_albo','verifica_identita','accordo_firmato'];
+const CHIUSE=['accettata','respinta','ritirata'];
+const testoOCodice=(prefisso,v)=>LuTesti.ha(prefisso+v)?t(prefisso+v):v;
+async function caricaCandidature(){
+  const ul=$('mCandidature');ul.setAttribute('aria-busy','true');ul.textContent='';
+  try{candidatureCache=(await api('GET','/moderazione/candidature')).candidature;mostraCandidature()}
+  catch(e){gestisciErrore(e,$('mCandidatureStato'))}
+  ul.setAttribute('aria-busy','false');
+}
+function mostraCandidature(){
+  const ul=$('mCandidature'),tutte=$('mCandidatureChiuse').checked;ul.textContent='';
+  const aperte=candidatureCache.filter(c=>!CHIUSE.includes(c.stato));
+  $('hCandidature').textContent=t('mod.candidature.titolo.n',{n:aperte.length});
+  /* la candidatura del link si vede anche se è già chiusa */
+  const lista=candidatureCache.filter(c=>tutte||!CHIUSE.includes(c.stato)||c.id===candidaturaDaAprire);
+  if(!lista.length)ul.appendChild(el('li','empty',t(tutte?'mod.candidature.vuota.tutte':'mod.candidature.vuota')));
+  lista.forEach(c=>ul.appendChild(voceCandidatura(c)));
+  if(candidaturaDaAprire){
+    const li=document.getElementById('cand-'+candidaturaDaAprire);
+    if(li){li.tabIndex=-1;li.scrollIntoView({block:'start'});li.focus()}
+    else stato($('mCandidatureStato'),t('mod.candidature.nontrovata'),true);
+    candidaturaDaAprire=null;dimenticaCandidatura();
+  }
+}
+$('mCandidatureChiuse').addEventListener('change',mostraCandidature);
+$('mCandidatureAggiorna').addEventListener('click',()=>{stato($('mCandidatureStato'),'');caricaCandidature()});
+
+function voceCandidatura(c){
+  const li=el('li','voce c-'+c.stato),n='c'+c.id.slice(0,8),chiusa=CHIUSE.includes(c.stato);
+  li.id='cand-'+c.id;
+  li.appendChild(el('h3',null,c.nome));
+  const meta=el('div','meta');
+  meta.append(el('span',null,t('mod.candidature.stato.'+c.stato)),el('span',null,t('mod.candidature.ricevuta',{quando:ora(c.ricevuta_il)})));
+  if(c.chiusa_il)meta.appendChild(el('span',null,t('mod.candidature.chiusa',{quando:ora(c.chiusa_il)})));
+  li.appendChild(meta);
+  /* dati della candidatura: etichetta e valore, sempre come testo */
+  const dl=el('dl','dati');
+  const riga=(chiave,valore)=>{dl.append(el('dt',null,t(chiave)),el('dd',null,valore))};
+  riga('mod.candidature.professione',testoOCodice('mod.candidature.professione.',c.professione));
+  riga('mod.candidature.albo',c.albo);
+  riga('mod.candidature.regione',testoOCodice('regione.',c.regione));
+  riga('mod.candidature.email',c.email);
+  riga('mod.candidature.versioni',t('mod.candidature.versioni.valore',{informativa:c.informativa_versione||'—',regole:c.regole_versione||'—'}));
+  li.appendChild(dl);
+  li.appendChild(el('p','lead',t('mod.candidature.messaggio')));
+  li.appendChild(c.messaggio?el('div','txt',c.messaggio):el('p','empty',t('mod.candidature.messaggio.vuoto')));
+
+  const st=el('div','status');st.setAttribute('role','status');
+  /* lista di controllo di PR3 */
+  const fs=el('fieldset','controllo');fs.appendChild(el('legend',null,t('mod.candidature.controllo')));
+  const caselle={};
+  for(const k of CONTROLLI){
+    const l=el('label'),x=el('input');x.type='checkbox';x.id=n+k;x.checked=!!c[k];x.disabled=chiusa;
+    l.htmlFor=x.id;l.append(x,el('span',null,t('mod.candidature.'+k)));fs.appendChild(l);caselle[k]=x;
+  }
+  li.appendChild(fs);
+  const completa=()=>CONTROLLI.every(k=>caselle[k].checked);
+  const invia=async(corpo,ok)=>{
+    try{const r=await api('POST','/moderazione/candidature/'+c.id,corpo);
+      Object.assign(c,r);const nuova=voceCandidatura(c);li.replaceWith(nuova);
+      const s=nuova.querySelector('.status');stato(s,t(ok));nuova.tabIndex=-1;nuova.focus();
+      $('hCandidature').textContent=t('mod.candidature.titolo.n',{n:candidatureCache.filter(x=>!CHIUSE.includes(x.stato)).length})}
+    catch(e){gestisciErrore(e,st)}};
+  const spunte=()=>Object.fromEntries(CONTROLLI.map(k=>[k,caselle[k].checked]));
+  const r=el('div','row');
+  if(!chiusa){
+    r.appendChild(bottone(t('mod.candidature.salva'),null,()=>invia({...spunte(),...(c.stato==='nuova'?{stato:'in_verifica'}:{})},'mod.candidature.ok.salva')));
+    r.appendChild(bottone(t('mod.candidature.accetta'),'primary',()=>{
+      if(!completa()){stato(st,t('mod.errore.verifica_incompleta'),true);caselle[CONTROLLI.find(k=>!caselle[k].checked)].focus();return}
+      invia({...spunte(),stato:'accettata'},'mod.candidature.ok.accettata')}));
+    r.appendChild(bottone(t('mod.candidature.respingi'),'danger',()=>{
+      if(!confirm(t('mod.candidature.respingi.conferma',{nome:c.nome})))return;
+      invia({...spunte(),stato:'respinta'},'mod.candidature.ok.respinta')}));
+    r.appendChild(bottone(t('mod.candidature.ritirata'),null,()=>invia({...spunte(),stato:'ritirata'},'mod.candidature.ok.ritirata')));
+  }else r.appendChild(bottone(t('mod.candidature.riapri'),null,()=>invia({stato:'in_verifica'},'mod.candidature.ok.riaperta')));
+  li.append(r,st);
+  return li;
+}
 
 LuTesti.pronto.then(avvia);
 })();

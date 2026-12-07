@@ -169,9 +169,28 @@ try{
   check('PR5 regole di §6.3 nella pagina "Per i professionisti"',await A.ev("return document.querySelectorAll('[data-view=\"pro-professionisti\"] ol li').length===6"));
   await A.ev("location.hash='pro-iscrizione'");await A.aspetta("document.getElementById('proRegione').options.length>20");await sleep(600);
   check('PR2 modulo: 6 campi + informativa + regole',await A.ev("return document.querySelectorAll('#proForm input:not([type=checkbox]),#proForm select,#proForm textarea').length===6&&document.querySelectorAll('#proForm input[type=checkbox]').length===2"));
-  await A.ev("document.getElementById('proForm').requestSubmit()");
-  check('PR2 modulo vuoto: errore e focus sul primo campo',await A.ev("return document.activeElement.id==='proNome'&&document.getElementById('proStato').classList.contains('alert')"),
-    await A.ev("return document.activeElement.id+' | '+document.getElementById('proStato').className+' | '+document.getElementById('proStato').innerText"));
+  /* LUC-149 (WCAG 3.3.1): invio vuoto → tutti i campi segnati, testo per campo sotto il campo e collegato, focus sul primo, riepilogo */
+  const VUOTO=`const q=id=>document.getElementById(id),obb=['proNome','proProfessione','proAlbo','proRegione','proEmail','proPrivacy','proRegole'];
+    const dentro=el=>{const r=el.getBoundingClientRect();return r.height>0&&r.top>=0&&r.bottom<=innerHeight};
+    const testi=obb.map(id=>q(id+'Errore').textContent.trim());
+    return {focus:document.activeElement.id,
+      segnati:obb.every(id=>q(id).getAttribute('aria-invalid')==='true'&&q(id).getAttribute('aria-describedby').split(' ').includes(id+'Errore')),
+      testiDiversi:testi.every(Boolean)&&new Set(testi).size===testi.length,nome:testi[0],
+      visibile:dentro(q('proNome'))&&dentro(q('proNomeErrore')),
+      bordo:getComputedStyle(q('proNome')).borderTopWidth,
+      riepilogo:q('proStato').classList.contains('alert')&&q('proStato').innerText.includes('7')}`;
+  const vuoto=async()=>{await A.ev("window.scrollTo(0,0);document.getElementById('proForm').requestSubmit()");await sleep(900);return A.ev(VUOTO)};
+  for(const t200 of [false,true]){
+    if(t200)await A.ev(TESTO_200);
+    const v=await vuoto(),dove=t200?' (testo al 200%)':'';
+    check('LUC-149 modulo vuoto: focus sul primo campo, 7 campi segnati e collegati'+dove,v.focus==='proNome'&&v.segnati,JSON.stringify(v));
+    check('LUC-149 testo diverso per ogni campo, nomina il campo'+dove,v.testiDiversi&&/nome e cognome/i.test(v.nome),JSON.stringify(v));
+    check('LUC-149 campo ed errore visibili senza scorrere a 360px'+dove,v.visibile,JSON.stringify(v));
+    check('LUC-149 campo segnato non solo dal colore (bordo 3px) e riepilogo con il numero'+dove,v.bordo==='3px'&&v.riepilogo,JSON.stringify(v));
+  }
+  await A.ev("document.getElementById('t200').remove()");
+  await A.ev("const n=document.getElementById('proNome');n.value='Anna';n.dispatchEvent(new Event('input'))");
+  check('LUC-149 il segno sparisce quando il campo va bene',await A.ev("const n=document.getElementById('proNome');return !n.hasAttribute('aria-invalid')&&!document.getElementById('proNomeErrore').textContent"));
   await A.ev(`const q=id=>document.getElementById(id);q('proNome').value='Anna Prova';q('proProfessione').value='logopedista';q('proAlbo').value='Ordine TSRM PSTRP Roma n. 1';
     q('proRegione').value='lazio';q('proEmail').value='anna@example.org';q('proPrivacy').checked=true;q('proRegole').checked=true;q('proForm').requestSubmit()`);
   await A.aspetta("document.getElementById('proStato').innerText.includes('Grazie')");
@@ -187,7 +206,7 @@ try{
     await A.ev(`const q=id=>document.getElementById(id);q('proNome').value='Bruno Prova';q('proProfessione').value='psicologo';q('proAlbo').value='Ordine degli Psicologi del Lazio n. 2';
       q('proRegione').value='lazio';q('proEmail').value='bruno@example.org';q('proMessaggio').value='Chiamatemi al 333 123 4567';q('proPrivacy').checked=true;q('proRegole').checked=true;q('proForm').requestSubmit()`);
     await A.aspetta("document.getElementById('proMessaggio').getAttribute('aria-invalid')==='true'");
-    check('PR2 backend vero: messaggio con dati personali rifiutato, focus sul messaggio',await A.ev("return document.activeElement.id==='proMessaggio'&&document.getElementById('proStato').classList.contains('alert')"));
+    check('PR2 backend vero: messaggio con dati personali rifiutato, focus sul messaggio e testo sotto il campo',await A.ev("return document.activeElement.id==='proMessaggio'&&document.getElementById('proStato').classList.contains('alert')&&/telefono/.test(document.getElementById('proMessaggioErrore').textContent)"));
   }
 
   /* desktop: le voci della barra non escono dallo schermo */

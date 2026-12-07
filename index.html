@@ -461,6 +461,12 @@ select:focus-visible{border-radius:14px}
 .note{font-size:.88rem;color:var(--muted)}
 .remind{font-size:.9rem;padding:10px 12px;border-radius:12px;background:var(--glow-soft)}
 .err{font-size:.92rem;color:var(--coral-ink);font-weight:600}
+/* campo da sistemare (LUC-149, WCAG 3.3.1): bordo più spesso, segno "!" e testo sotto il campo, non solo il colore */
+:is(input,select,textarea)[aria-invalid=true]{border-width:3px;border-color:var(--coral-ink)}
+input[type=checkbox][aria-invalid=true]{outline:3px solid var(--coral-ink);outline-offset:2px}
+.field-error{display:flex;gap:8px;align-items:baseline;margin-top:8px;font-size:.92rem;color:var(--coral-ink);font-weight:600}
+.field-error:empty{display:none}
+.field-error::before{content:"!";flex:none;display:grid;place-items:center;width:1.3em;height:1.3em;border-radius:50%;border:2px solid currentColor;font-size:.85em;line-height:1;translate:0 .1em}
 .status:empty{display:none}
 .status{padding:14px 16px;border-radius:16px;background:var(--glow-soft);font-size:.95rem;display:grid;gap:10px}
 .status.alert{background:var(--surface);border:2px solid var(--coral-ink)}
@@ -722,7 +728,7 @@ Di solito non prima della fine della seconda primaria (terza per la discalculia)
             <ul><li data-t="home.app.1">Giochi brevi, senza voti</li><li data-t="home.app.2">Strumenti che leggono e contano con te</li><li data-t="home.app.3">Lu ti mostra lo strumento giusto</li></ul>
             <a class="btn btn-glow" href="app.html" data-t="home.app.cta">Apri l'app →</a>
             <div class="free"><b data-t="home.gratis">Lucciola è gratuita.
-Gli strumenti resteranno sempre gratis.</b><small data-t="home.gratis.futuro">In futuro arriveranno piani per famiglie, professionisti e scuole.</small></div>
+Gli strumenti resteranno sempre gratis.</b><small data-t="home.gratis.futuro">Per scuole ed enti Lucciola è gratis. Per i professionisti l'iscrizione è gratuita in questa fase.</small></div>
           </div>
           <div class="mini-phone" aria-hidden="true"><b>Ciao! Giochiamo?</b><i style="background:#FFC83D"></i><i style="background:#9FE3CF"></i><i style="background:#C9D3FF"></i><i style="background:#FFB4A6"></i></div>
         </div>
@@ -1163,7 +1169,7 @@ solo la scuola.</h1>
       <div class="trova">
         <div><label for="trRegione" data-t="psi.trova.regione">Regione</label>
           <select id="trRegione"><option value="" data-t="psi.trova.scegli">Scegliete la regione</option></select></div>
-        <ul><li data-t="psi.trova.verificato">Abbiamo controllato l'iscrizione all'Albo. Non è un giudizio sul lavoro del professionista.</li><li data-t="psi.trova.ordine">L'elenco è in ordine alfabetico ed è uguale per tutti. Una scheda non è un nostro consiglio.</li><li data-t="psi.trova.ssn">La valutazione per i DSA si può fare anche con il Servizio Sanitario Nazionale, nei servizi di neuropsichiatria infantile della ASL.</li></ul>
+        <ul><li data-t="psi.trova.verificato">Abbiamo controllato l'iscrizione all'Albo. Non è un giudizio sul lavoro del professionista.</li><li data-t="psi.trova.ordine">L'elenco è in ordine alfabetico ed è uguale per tutti. Nessuno paga per stare più in alto. Una scheda non è un nostro consiglio.</li><li data-t="psi.trova.ssn">La valutazione per i DSA si può fare anche con il Servizio Sanitario Nazionale, nei servizi di neuropsichiatria infantile della ASL.</li></ul>
       </div>
       <div class="status" role="status" id="trStato"></div>
       <ul class="profs" id="trLista"></ul>

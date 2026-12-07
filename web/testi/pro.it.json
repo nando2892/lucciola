@@ -1,6 +1,6 @@
 {
   "pro.meta.titolo": "Lucciola · Per professionisti, scuole ed enti",
-  "pro.meta.descrizione": "Collaborate con Lucciola: guide per i genitori, una scheda chiara con l'iscrizione all'Albo verificata, proposte per scuole ed enti.",
+  "pro.meta.descrizione": "Collaborate con Lucciola: guide per i genitori, una scheda chiara con l'iscrizione all'Albo verificata, strumenti gratuiti per scuole ed enti.",
 
   "pro.nav.etichetta": "Area professionisti ed enti",
   "pro.nav.voce": "Professionisti ed enti",
@@ -20,9 +20,9 @@
   "pro.hero.per": "Quest'area è per:",
   "pro.hero.per.1": "psicologi e psicoterapeuti",
   "pro.hero.per.2": "logopedisti",
-  "pro.hero.per.3": "terapisti della neuro e psicomotricità dell'età evolutiva",
+  "pro.hero.per.3": "terapisti della neuro e psicomotricità dell'età evolutiva (TNPEE)",
   "pro.hero.per.4": "neuropsichiatri infantili",
-  "pro.hero.per.5": "scuole, comuni, ASL e altri enti pubblici",
+  "pro.hero.per.5": "scuole ed enti pubblici",
 
   "pro.perche.eyebrow": "Perché collaborare",
   "pro.perche.titolo": "Un posto tranquillo dove le famiglie possono trovarvi",
@@ -55,7 +55,7 @@
   "pro.professionisti.scheda.testo": "Nome, professione, Albo e numero di iscrizione, regione e città, studio o online, contatto.",
   "pro.professionisti.scheda.link": "Accanto al numero c'è il link all'Albo. Così il genitore può controllare da solo.",
   "pro.professionisti.scheda.ordine": "L'elenco è in ordine alfabetico, dentro ogni regione. È uguale per tutti.",
-  "pro.professionisti.scheda.trasparenza": "Alle famiglie diciamo come funziona l'elenco. Se c'è una quota per esserci, lo scriviamo. E scriviamo che la scheda non è un nostro consiglio.",
+  "pro.professionisti.scheda.trasparenza": "Alle famiglie diciamo come funziona l'elenco. E scriviamo che la scheda non è un nostro consiglio.",
 
   "pro.professionisti.zona.titolo": "Le famiglie della vostra zona possono trovarvi",
   "pro.professionisti.zona.testo": "Il genitore sceglie la regione e il tipo di professionista. Vede l'elenco ed è il genitore a decidere chi contattare.",
@@ -70,9 +70,9 @@
   "pro.professionisti.regole.1": "Compare solo chi è verificato: iscrizione all'Albo, identità e accordo firmato.",
   "pro.professionisti.regole.2": "Tutte le schede hanno la stessa forma. Nessuno è \"in evidenza\".",
   "pro.professionisti.regole.3": "Niente recensioni, stelline o \"più votati\".",
-  "pro.professionisti.regole.4": "Le guide informano, non vendono. Nessuno paga per scrivere o per essere pubblicato.",
+  "pro.professionisti.regole.4": "Le guide informano, non vendono. Nessuno paga per scriverle o per pubblicarle. Non hanno link promozionali.",
   "pro.professionisti.regole.5": "Non vedete dati di famiglie o bambini. Nella Piazza non si fanno consulenze e non ci sono messaggi privati.",
-  "pro.professionisti.regole.6": "Se c'è una quota, si paga per esserci. Mai per stare più in alto.",
+  "pro.professionisti.regole.6": "Nessuno paga per stare più in alto nell'elenco.",
 
   "pro.professionisti.non.titolo": "Cosa non trovate su Lucciola",
   "pro.professionisti.non.1": "Classifiche, stelline o recensioni.",
@@ -102,8 +102,8 @@
   "pro.iscrizione.segnalazioni": "Se una famiglia ci segnala un problema, non giudichiamo noi il vostro lavoro: la indirizziamo al vostro Ordine.",
 
   "pro.iscrizione.costo.titolo": "Quanto costa",
-  "pro.iscrizione.costo.testo": "{prezzo_professionisti}",
-  "pro.iscrizione.costo.nota": "Il costo è scritto nell'accordo prima di iniziare. Non ci sono altre spese.",
+  "pro.iscrizione.costo.testo": "In questa fase l'iscrizione è gratuita.",
+  "pro.iscrizione.costo.nota": "Se in futuro cambierà, ve lo diremo prima. E nessuno paga per stare più in alto.",
 
   "pro.modulo.titolo": "Candidatura",
   "pro.modulo.intro": "Tutti i campi servono, tranne il messaggio.",
@@ -123,24 +123,31 @@
   "pro.modulo.regole.link": "Leggi le regole",
   "pro.modulo.invia": "Invia la candidatura",
   "pro.modulo.invio": "Invio in corso…",
-  "pro.modulo.errore.vuoto": "Questo campo serve.",
+  "pro.modulo.errore.nome": "Scrivete nome e cognome.",
+  "pro.modulo.errore.professione": "Scegliete la professione.",
+  "pro.modulo.errore.albo": "Scrivete l'Ordine e il numero di iscrizione all'Albo.",
+  "pro.modulo.errore.regione": "Scegliete la regione in cui lavorate.",
+  "pro.modulo.errore.email.vuota": "Scrivete l'email.",
   "pro.modulo.errore.email": "Controllate l'email: sembra scritta male.",
-  "pro.modulo.errore.spunta": "Per inviare, mettete la spunta.",
+  "pro.modulo.errore.privacy": "Per inviare, mettete la spunta sull'informativa privacy.",
+  "pro.modulo.errore.regole": "Per inviare, mettete la spunta sulle regole.",
+  "pro.modulo.errore.riepilogo.uno": "C'è 1 campo da sistemare. Lo trovate segnato con il punto esclamativo.",
+  "pro.modulo.errore.riepilogo": "Ci sono {n} campi da sistemare. Li trovate segnati con il punto esclamativo.",
   "pro.modulo.errore.invio": "Non siamo riusciti a inviare. Riprovate tra poco.",
   "pro.modulo.errore.dati": "Togliete dal messaggio numeri di telefono, email e dati dei pazienti.",
   "pro.modulo.ok.titolo": "Grazie, candidatura ricevuta",
-  "pro.modulo.ok.testo": "Vi abbiamo mandato una email di conferma. Se non la trovate, guardate nella posta indesiderata. Vi rispondiamo entro {tempo_risposta_pro}.",
-  "pro.iscrizione.contatto": "Avete una domanda? Scriveteci a {email_professionisti}.",
+  "pro.modulo.ok.testo": "Vi abbiamo mandato una email di conferma. Se non la trovate, guardate nella posta indesiderata. Vi scriviamo dopo aver controllato l'Albo.",
+  "pro.iscrizione.contatto": "Avete una domanda? Scrivetela nel messaggio della candidatura.",
 
   "pro.scuole.eyebrow": "Scuole ed enti pubblici",
-  "pro.scuole.titolo": "Una proposta per scuole, comuni e ASL",
+  "pro.scuole.titolo": "Cosa offre Lucciola a scuole ed enti pubblici",
   "pro.scuole.testo.1": "Nelle classi ci sono bambini con DSA. Le famiglie chiedono strumenti semplici e un aiuto per orientarsi.",
   "pro.scuole.testo.2": "Lucciola può dare una mano, accanto al lavoro di insegnanti e servizi.",
 
   "pro.scuole.strumenti.titolo": "Strumenti gratuiti",
   "pro.scuole.strumenti.testo": "Nell'app ci sono cinque strumenti, gratis: Leggi per me (Lu legge ad alta voce), Righello di lettura, Lettere comode (carattere, grandezza e spazi), Tavola pitagorica e La mia lista (per i compiti). Servono per leggere, fare i calcoli e organizzarsi.",
 
-  "pro.scuole.cosa.titolo": "Cosa possiamo fare insieme",
+  "pro.scuole.cosa.titolo": "Cosa offre Lucciola",
   "pro.scuole.cosa.1": "**L'app a scuola e a casa.** Gli strumenti dell'app sono gratis. Non servono account per i bambini.",
   "pro.scuole.cosa.2": "**Materiali per le famiglie.** Pagine semplici da condividere con i genitori, anche stampate.",
 
@@ -154,9 +161,9 @@
   "pro.scuole.limiti.4": "Non fa screening e non individua i DSA.",
   "pro.scuole.limiti.5": "Non è uno sportello d'ascolto. Se un bambino dice a Lu che sta male, Lu gli dice di parlarne con un adulto di fiducia. L'app non avvisa nessuno.",
 
-  "pro.scuole.costo": "{condizioni_enti}",
-  "pro.scuole.cta": "Parliamone",
-  "pro.scuole.contatto": "Scriveteci a {email_enti}. Raccontateci chi siete e cosa vi serve. Vi rispondiamo entro {tempo_risposta_enti}.",
+  "pro.scuole.costo": "Per scuole ed enti è tutto gratis. Non serve una convenzione.",
+  "pro.scuole.cta": "Apri l'app di Lu",
+  "pro.scuole.contatto": "Non serve iscriversi né firmare una convenzione. La scuola può usare l'app da subito.",
 
   "pro.guide.eyebrow": "Scrivere per Lucciola",
   "pro.guide.titolo": "Guide che aiutano, senza vendere",
@@ -173,7 +180,7 @@
   "pro.guide.regole.7": "Nessuna lista di \"segnali\" per capire da soli se c'è un DSA. Scrivete sempre a chi rivolgersi.",
   "pro.guide.regole.8": "Parole rispettose verso i bambini e i genitori: niente colpe, niente \"malattia\".",
   "pro.guide.regole.9": "Se parlate di emozioni forti, dite sempre di cercare un adulto di fiducia o un professionista.",
-  "pro.guide.regole.10": "Nessun link al vostro studio dentro il testo. I vostri dati stanno nella firma, in fondo.",
+  "pro.guide.regole.10": "Nessun link promozionale: niente link al vostro studio, a corsi o a prodotti. I vostri dati stanno nella firma, in fondo.",
   "pro.guide.regole.11": "Scrivete le fonti e dite se avete un conflitto di interessi.",
 
   "pro.guide.passi.titolo": "Dalla proposta alla pubblicazione",
@@ -182,8 +189,8 @@
   "pro.guide.passi.3": "**La rileggiamo.** Controlliamo che sia facile da leggere, corretta e che rispetti le regole.",
   "pro.guide.passi.4": "**Approvate voi.** Il nome è il vostro: niente esce senza il vostro ok.",
   "pro.guide.passi.5": "**La pubblichiamo.** Nel sito e nell'app per i genitori, con la data e il nome di chi l'ha rivista.",
-  "pro.guide.tempo": "Di solito servono 2 o 3 settimane dalla proposta.",
+  "pro.guide.tempo": "I tempi dipendono dal tema e dalle riletture. Vi teniamo aggiornati.",
   "pro.guide.revisione": "Se un testo non rispetta le regole, non lo pubblichiamo. Ogni anno lo rileggiamo con voi.",
-  "pro.guide.gratis": "Pubblicare una guida non costa nulla. Nessun compenso dipende dai clic.",
+  "pro.guide.gratis": "Le guide non si pagano mai: pubblicarle non costa nulla. Nessun compenso dipende dai clic.",
   "pro.guide.cta": "Voglio proporre una guida"
 }

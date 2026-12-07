@@ -20,9 +20,6 @@ const FILE_PRO=join(ROOT,'testi','pro.it.json');
 const SEGNAPOSTO=/\{(prezzo|email|tempo_risposta|condizioni|criterio)_\w+\}/;
 /* chiavi di pro.it.json tenute fuori dalla pagina, con il motivo (si stampano a ogni controllo) */
 const SOSPESE={
-  'pro.iscrizione.costo.titolo':'il costo dipende da D2',
-  'pro.iscrizione.costo.nota':'il costo dipende da D2',
-  'pro.scuole.cta':'senza email per gli enti (D3 d) il pulsante non porta da nessuna parte',
 };
 const cmd=process.argv[2]||'controlla';
 

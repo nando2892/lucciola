@@ -16,15 +16,27 @@ function stato(testo,allarme,titolo){
   if(titolo){const b=document.createElement('strong');b.textContent=titolo;statoBox.appendChild(b)}
   if(testo){const p=document.createElement('p');p.textContent=testo;statoBox.appendChild(p)}
 }
-const campi=[['proNome','pro.modulo.errore.vuoto'],['proProfessione','pro.modulo.errore.vuoto'],['proAlbo','pro.modulo.errore.vuoto'],
-  ['proRegione','pro.modulo.errore.vuoto'],['proEmail','pro.modulo.errore.email'],['proMessaggio',null],
-  ['proPrivacy','pro.modulo.errore.spunta'],['proRegole','pro.modulo.errore.spunta']];
+/* errori per campo (LUC-149, WCAG 3.3.1): il testo sta sotto il campo (<id>Errore, collegato con aria-describedby),
+   all'invio si segnano tutti i campi da sistemare e il focus va sul primo; in #proStato resta il riepilogo */
+const campi=[['proNome',()=>t('pro.modulo.errore.nome')],['proProfessione',()=>t('pro.modulo.errore.professione')],
+  ['proAlbo',()=>t('pro.modulo.errore.albo')],['proRegione',()=>t('pro.modulo.errore.regione')],
+  ['proEmail',el=>el.validity.valueMissing?t('pro.modulo.errore.email.vuota'):t('pro.modulo.errore.email')],['proMessaggio',null],
+  ['proPrivacy',()=>t('pro.modulo.errore.privacy')],['proRegole',()=>t('pro.modulo.errore.regole')]];
+function segna(id,testo){const el=$(id);el.setAttribute('aria-invalid','true');$(id+'Errore').textContent=testo}
+function pulisci(id){$(id).removeAttribute('aria-invalid');$(id+'Errore').textContent=''}
+function mostra(id){$(id).focus({preventScroll:true});$(id+'Errore').scrollIntoView({block:'center'})}
+/* il segno sparisce appena il campo va bene, senza aspettare un nuovo invio */
+campi.forEach(([id])=>{const el=$(id);
+  el.addEventListener(el.tagName==='INPUT'&&el.type!=='checkbox'?'input':'change',()=>{if(el.hasAttribute('aria-invalid')&&el.checkValidity())pulisci(id)})});
 
 form.addEventListener('submit',async e=>{
   e.preventDefault();
-  campi.forEach(([id])=>$(id).removeAttribute('aria-invalid'));
-  const sbagliato=campi.find(([id])=>!$(id).checkValidity());
-  if(sbagliato){const [id,k]=sbagliato;$(id).setAttribute('aria-invalid','true');stato(t(k),true);$(id).focus();return}
+  campi.forEach(([id])=>pulisci(id));
+  const sbagliati=campi.filter(([id])=>!$(id).checkValidity());
+  if(sbagliati.length){
+    sbagliati.forEach(([id,msg])=>segna(id,msg($(id))));
+    const n=sbagliati.length;stato(n===1?t('pro.modulo.errore.riepilogo.uno'):t('pro.modulo.errore.riepilogo',{n}),true);
+    mostra(sbagliati[0][0]);return}
   const b=form.querySelector('[type=submit]');b.disabled=true;stato(t('pro.modulo.invio'));
   try{
     const r=await fetch(API+'/candidature',{method:'POST',credentials:'same-origin',cache:'no-store',
@@ -35,11 +47,10 @@ form.addEventListener('submit',async e=>{
     if(!r.ok){
       /* il backend risponde solo con codici: messaggio_con_dati = telefoni, email o dati personali nel messaggio */
       const e=await r.json().catch(()=>({}));
-      if(e.errore==='messaggio_con_dati'){$('proMessaggio').setAttribute('aria-invalid','true');stato(t('pro.modulo.errore.dati'),true);$('proMessaggio').focus();b.disabled=false;return}
+      if(e.errore==='messaggio_con_dati'){segna('proMessaggio',t('pro.modulo.errore.dati'));stato(t('pro.modulo.errore.riepilogo.uno'),true);mostra('proMessaggio');b.disabled=false;return}
       throw r.status}
     form.reset();
-    /* pro.modulo.ok.testo contiene ancora {tempo_risposta_pro} (D3 d): finché non c'è la risposta si mostra solo il titolo */
-    stato('',false,t('pro.modulo.ok.titolo'));statoBox.tabIndex=-1;statoBox.focus();
+    stato(t('pro.modulo.ok.testo'),false,t('pro.modulo.ok.titolo'));statoBox.tabIndex=-1;statoBox.focus();
   }catch(err){stato(t('pro.modulo.errore.invio'),true)}
   b.disabled=false;
 });
