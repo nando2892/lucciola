@@ -70,7 +70,8 @@ Se il bambino parla di emozioni forti o di un pericolo, Lu gli dice di parlarne 
 
 ## 7. La voce di Lu
 
-La lettura ad alta voce usa la sintesi vocale del dispositivo. L'app sceglie una voce installata sul dispositivo.
+Le frasi fisse di Lu sono registrazioni audio già pronte dentro l'app. Le abbiamo create noi, una volta sola, con il servizio ElevenLabs, partendo solo da testi scritti da noi. L'app non contatta ElevenLabs e non gli manda mai dati dei bambini o dei genitori.
+Il resto, compresa la funzione "Leggi per me" con il testo scritto dal bambino, usa la sintesi vocale del dispositivo. L'app sceglie una voce installata sul dispositivo.
 Se sul dispositivo non c'è una voce italiana installata, il browser potrebbe usare una voce online del proprio fornitore: in quel caso il testo da leggere passa dal server di quel fornitore.
 Decisione del Titolare su questo punto: [DA COMPILARE DAL TITOLARE]
 

@@ -1,6 +1,6 @@
 # Inventario dati e terze parti – Lucciola v1
 
-Stato: **verifica tecnica del codice al 2 dicembre 2026** (LUC-17). Aggiunto il §9 il 7 dicembre 2026 (LUC-108, decisione del Titolare: riepilogo per l'app genitori, non ancora implementato). Non è un parere legale.
+Stato: **verifica tecnica del codice al 2 dicembre 2026** (LUC-17). Aggiunto il §9 il 7 dicembre 2026 (LUC-108, decisione del Titolare: riepilogo per l'app genitori, non ancora implementato). Aggiornato il §4 il 7 dicembre 2026 (LUC-156: voce di Lu registrata con ElevenLabs, LUC-155). Non è un parere legale.
 File controllati: `index.html`, `app.html`, `web/index.html`, `web/app/index.html`, `web/app/sw.js`, `mobile/index.html`, `mobile/sw.js`, i due `manifest.webmanifest`, `capacitor.config.json`, `package.json`, `.github/workflows/`.
 
 ## Obiettivo v1
@@ -10,7 +10,7 @@ File controllati: `index.html`, `app.html`, `web/index.html`, `web/app/index.htm
 | Nessun cookie di profilazione | ✅ Nessun cookie (`document.cookie` non usato da nessuna parte) |
 | Nessun tracciamento / analytics | ✅ Nessuno script esterno, nessun pixel, nessun analytics |
 | Nessun dato del bambino inviato fuori dal dispositivo | ✅ con una riserva sulla voce (vedi § 4). Con la G5 decisa il 7 dicembre esce solo il riepilogo cifrato del §9, e solo se un genitore abbina i dispositivi con il QR |
-| Nessuna richiesta a server esterni | ✅ dopo LUC-17: i font sono serviti dal sito stesso |
+| Nessuna richiesta a server esterni | ✅ dopo LUC-17: i font sono serviti dal sito stesso. Anche gli mp3 della voce di Lu (LUC-155) stanno nell'app: l'app non contatta ElevenLabs (§ 4.1) |
 
 ## 1. Cosa resta nel dispositivo (localStorage)
 
@@ -27,7 +27,8 @@ Non vengono salvati: nome, età, messaggi della chat, testi scritti nel “Leggi
 
 ## 2. Cache della PWA (service worker)
 
-`web/app/sw.js` e `mobile/sw.js` (cache `lucciola-v2`) salvano solo i file dell'app: pagina, manifest, icone, font. Nessun dato inserito dall'utente.
+`web/app/sw.js` e `mobile/sw.js` (cache `lucciola-vN`) salvano solo i file dell'app: pagina, manifest, icone, font, testi. Nessun dato inserito dall'utente.
+Dal LUC-155 c'è una seconda cache, `lucciola-voce-N`, con gli mp3 della voce di Lu e il loro indice (`voce/indice.json`). Sono file fissi uguali per tutti, scaricati dal sito stesso. Nessun dato inserito dall'utente.
 Nota: il service worker mette in cache ogni risposta GET che passa da lui. Oggi passano solo file dell'app. Se in futuro si aggiungono chiamate a un server, va escluso dalla cache tutto ciò che contiene dati personali.
 
 ## 3. Moduli e campi di testo
@@ -35,12 +36,33 @@ Nota: il service worker mette in cache ogni risposta GET che passa da lui. Oggi 
 | Campo | Dove | Cosa succede oggi | Attenzione per la versione reale |
 |---|---|---|---|
 | Chat con Lu (`#say`) | app | Risposte da regole fisse **nel codice**, nessun servizio esterno, nessuna IA online. Messaggi solo a schermo, spariscono ricaricando. | Se si collega un'IA o un server → decisione del Titolare (minori, art. 8 GDPR e art. 2-quinquies Codice privacy). |
-| “Leggi per me” (`#rText`) | app | Testo modificabile dal bambino, letto ad alta voce. Non salvato. | Vedi § 4 sulla voce. |
+| “Leggi per me” (`#rText`) | app | Testo modificabile dal bambino, letto ad alta voce. Non salvato. | Usa solo la voce del dispositivo, mai ElevenLabs: vedi § 4.2. |
 | Piazza – Apri una discussione (`#newThread`) | sito | Titolo e argomento restano in memoria della pagina. Non salvati, non inviati. | Una Piazza vera richiede account, moderazione e informativa specifica. |
 | Spazio psicologia – Richiesta colloquio (`#bookForm`) | sito | Nome, fascia d'età del figlio, preoccupazioni (incluse “Ansia”, “Diagnosi”), testo libero. **Non inviati, non salvati**: compare solo un messaggio di conferma. | Nella versione reale sono **dati relativi alla salute di un minore** (categorie particolari, art. 9 GDPR). Serve decisione del Titolare prima di attivare l'invio. |
 
-## 4. Voce di Lu (sintesi vocale)
+## 4. Voce di Lu
 
+Lu parla in due modi: le sue frasi fisse sono **mp3 registrati prima** (§ 4.1); tutto il resto, compreso il "Leggi per me", usa la **voce del dispositivo** (§ 4.2).
+
+### 4.1 Frasi fisse di Lu: mp3 registrati con ElevenLabs (LUC-155)
+
+Decisione del Titolare (LUC-155): la voce di Lu è "Carlotta", voce della libreria pubblica di **ElevenLabs** (`voice_id` in `design/voce-lu-carlotta/voce.json`).
+
+| Domanda | Risposta |
+|---|---|
+| Chi usa ElevenLabs | **Solo il team, in fase di sviluppo**, sul computer di sviluppo, con `tools/voce-lu.py`. Gli mp3 si creano una volta sola e si rifanno solo se cambiano i testi. |
+| Cosa riceve ElevenLabs | Solo le **412 frasi fisse di Lu scritte da noi** (`testi/app.it.json`, `testi/giochi.it.json`; elenco completo in `design/voce-lu-carlotta/frasi.json`). |
+| Cosa non riceve mai | **Nessun dato dei bambini**: niente testi scritti dai bambini (chat, "Leggi per me"), niente dati d'uso, niente dati del dispositivo. **Nessun dato dei genitori.** |
+| L'app contatta ElevenLabs? | **No, mai.** Gli mp3 sono file dell'app (`web/app/voce/`, `mobile/voce/`), scaricati dal sito stesso e tenuti nella cache offline `lucciola-voce-N` (§ 2). L'app li suona e basta. |
+| Chiave API | Solo sul computer di sviluppo (`~/.config/lucciola/elevenlabs.env`). Non è nel repo, non è nell'app. |
+| Se manca un mp3 | L'app usa la voce del dispositivo, come in § 4.2. |
+
+Controllo automatico: `tools/prova-app.mjs` verifica che l'app non faccia **nessuna richiesta fuori dal sito** e che in `app.html`, `web/app/index.html`, `web/app/sw.js`, `mobile/index.html`, `mobile/sw.js` non ci siano indirizzi di ElevenLabs né chiavi.
+Per l'informativa: ElevenLabs **non è un fornitore che tratta dati degli utenti** di Lucciola, perché non riceve nulla da loro. Resta da verificare per il Titolare la licenza d'uso commerciale della voce e degli mp3 (non è un tema privacy).
+
+### 4.2 Voce del dispositivo ("Leggi per me" e frasi senza mp3)
+
+Il "Leggi per me" legge il testo scritto o incollato dal bambino: usa **sempre** la voce del dispositivo e non passa mai da ElevenLabs (nel codice: `speak(..., {telefono:true})`).
 L'app usa la Web Speech API del browser (`speechSynthesis`). Nella maggior parte dei casi la voce è generata sul dispositivo.
 **Riserva:** alcuni browser offrono voci online (es. le voci “Google” in Chrome desktop). Con quelle voci il testo da leggere viene mandato al server del fornitore.
 
@@ -63,7 +85,8 @@ L'app usa la Web Speech API del browser (`speechSynthesis`). Nella maggior parte
 | GitHub Pages (GitHub Inc., USA) | hosting del sito e della PWA (cartella `web/`) | IP, user agent, pagina richiesta nei log del server | Tecnicamente inevitabile per ogni hosting. Da indicare nell'informativa. Trasferimento extra-UE: da valutare per il Titolare. |
 | GitHub Releases | distribuzione APK Android | IP di chi scarica | Come sopra. |
 | Google Play / App Store | eventuale distribuzione futura | secondo i loro termini | Per app per bambini servono le sezioni “Famiglie” / “Kids” e un URL di informativa privacy. |
-| Motore di sintesi vocale del sistema | voce di Lu | testo da leggere (solo se la voce è online) | Vedi § 4. |
+| Motore di sintesi vocale del sistema | voce di Lu | testo da leggere (solo se la voce è online) | Vedi § 4.2. |
+| ElevenLabs | voce di Lu, **solo in fase di sviluppo** | solo le frasi fisse scritte da noi (`frasi.json`); **nessun dato di bambini o genitori** | L'app installata non lo contatta mai. Vedi § 4.1. |
 
 Nessun'altra libreria esterna: niente CDN, niente analytics, niente social, niente mappe, niente video incorporati. Capacitor (`@capacitor/core`, `@capacitor/android`) non ha plugin aggiuntivi e non invia dati.
 
@@ -79,6 +102,7 @@ grep -rnE "https?://" --include='*.html' --include='*.js' --include='*.css' --in
 grep -rn "localStorage\|document.cookie\|fetch(\|XMLHttpRequest\|sendBeacon\|WebSocket" --include='*.html' --include='*.js' .
 ```
 Il primo comando non deve trovare indirizzi esterni (a parte i commenti nei file di licenza).
+`node tools/prova-app.mjs` controlla anche, con l'app aperta, che non partano richieste fuori dal sito e che nell'app non ci siano indirizzi o chiavi di ElevenLabs (§ 4.1).
 
 ## 9. Riepilogo per l'app genitori (LUC-108, deciso dal Titolare il 7 dicembre 2026)
 
