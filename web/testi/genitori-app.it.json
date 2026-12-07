@@ -214,7 +214,7 @@
   "genitori.app.report.scuola.titolo.nome": "Lucciola: cosa ha usato {nome} a casa",
   "genitori.app.report.terapista.titolo": "Lucciola: attività per settimana",
   "genitori.app.report.terapista.titolo.nome": "Lucciola: attività di {nome} per settimana",
-  "genitori.app.report.periodo": "Dal {inizio} al {fine} ({n} settimane)",
+  "genitori.app.report.periodo": "{da} {a} ({n} settimane)",
   "genitori.app.report.per.scuola": "Per la scuola",
   "genitori.app.report.per.terapista": "Per lo specialista: logopedista, neuropsichiatra infantile, neuropsicomotricista, psicologo…",
   "genitori.app.report.creato": "Creato il {data}",

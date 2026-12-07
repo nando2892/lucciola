@@ -98,10 +98,12 @@ function modello(r,opz,dip){
   const titolo=nome?t(`genitori.app.report.${ver}.titolo.nome`,{nome}):t(`genitori.app.report.${ver}.titolo`);
   const inizio=fmt(r.periodo.inizio,anno(r.periodo.inizio)===anno(r.periodo.fine)?{day:'numeric',month:'long'}:{day:'numeric',month:'long',year:'numeric'});
   const fine=fmt(r.periodo.fine,{day:'numeric',month:'long',year:'numeric'});
-  const quando=t('genitori.app.report.periodo',{inizio,fine,n:tot});
-  const per=t('genitori.app.report.per.'+ver);
   /* "dal 9 novembre", "dall'8 novembre", "all'11 ottobre": 8 e 11 si leggono con la vocale */
   const conArticolo=(prep,data)=>t(`genitori.app.report.data.${prep}${/^(8|11) /.test(data)?'.vocale':''}`,{data});
+  /* il periodo apre la riga: "Dal 9 novembre…", "Dall'8 novembre…" (LUC-177) */
+  const da=conArticolo('dal',inizio);
+  const quando=t('genitori.app.report.periodo',{da:da[0].toUpperCase()+da.slice(1),a:conArticolo('al',fine),n:tot});
+  const per=t('genitori.app.report.per.'+ver);
   B.push(H('h1',titolo),P(quando,'meta'),P(per,'meta'),P(t('genitori.app.report.creato',{data:fmt(opz.oggi,{day:'numeric',month:'long',year:'numeric'})}),'meta'));
   /* prima di ogni numero, la frase "non è una valutazione" (§5.1) */
   B.push(P(dip.grezzo('genitori.app.report.apertura'),'apertura'));

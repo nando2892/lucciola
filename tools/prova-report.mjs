@@ -94,6 +94,14 @@ await ok('8 settimane per lo specialista: due tabelle di 4 settimane, totale nel
   assert.equal(tab.length,2);assert.equal(tab[0].testa.includes('In tutto'),false);assert.equal(tab[1].testa.at(-1),'In tutto');
   assert.equal(tab[1].righe.find(r=>r.th.startsWith('Leggi')).celle.at(-1).x,'circa 4,5 ore');
 });
+await ok('periodo e nome delle tabelle: "dall\'8", "all\'11" (LUC-177)',()=>{
+  const m=(oggi,ver)=>R.modello(R.riassumi(G,R.periodo(oggi,4),CODICI),{versione:ver,oggi},dip);
+  const a=m('2026-07-08','terapista'),b=m('2026-10-14','scuola');
+  assert.ok(R.testoDi(a).includes('Dall\'8 giugno al 5 luglio 2026 (4 settimane)'));
+  assert.deepEqual(R.modello(r8,{versione:'terapista',oggi:OGGI},dip).blocchi.filter(x=>x.t==='tabella').map(x=>x.nome),
+    ['Minuti per settimana, dal 12 ottobre all\'8 novembre','Minuti per settimana, dal 9 novembre al 6 dicembre']);
+  assert.ok(R.testoDi(b).includes('Dal 14 settembre all\'11 ottobre 2026 (4 settimane)'));
+});
 await ok('mai lucciole, mai "terapista", mai il tipo di DSA (regole 6, 7, D3)',()=>{
   for(const x of [txtS,txtT])for(const p of [/lucciol[ae]\b(?! sul)/i,/terapist/i,/\bdislessi|\bdiscalcul|\bdisgraf|\bDSA\b/i])assert.equal(p.test(x.replace(/^Lucciola[^\n]*$/gm,'').replace(/Lucciola/g,'')),false,String(p));
 });
