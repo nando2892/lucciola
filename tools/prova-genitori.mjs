@@ -132,8 +132,9 @@ await ok('collegamento con il codice breve: 3 figure uguali sui due lati, prova 
 await ok('riepilogo: settimana, prima il perché, niente ore né percentuali, TU5-TU9',async()=>{
   const pacchetti=await page.evaluate(async()=>{
     const L=LuLegame,x=window.__bimbo,iso=k=>{const d=new Date();d.setDate(d.getDate()-k);return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
-    const out=[];
-    for(const k of [1,2,9,80]){const testo=L.serializza({data:iso(k),attivita:[{c:'game:bdpq',min:15,fatte:2,lucciole:2},{c:'tool:read',min:45,fatte:0,lucciole:0}]});
+    /* lunedì e martedì della settimana scorsa, un lunedì di due settimane fa e un giorno di 80 giorni fa: così la prova non dipende dal giorno in cui la lanci (LUC-174) */
+    const dl=(new Date().getDay()+6)%7,out=[];
+    for(const k of [dl+7,dl+6,dl+14,80]){const testo=L.serializza({data:iso(k),attivita:[{c:'game:bdpq',min:15,fatte:2,lucciole:2},{c:'tool:read',min:45,fatte:0,lucciole:0}]});
       out.push({id:crypto.randomUUID(),contenuto:await L.cifra(x.chiave,L.riempi(testo),x.pid)})}
     return out});
   let confermati=null;
@@ -146,7 +147,7 @@ await ok('riepilogo: settimana, prima il perché, niente ore né percentuali, TU
   await page.click('#agAggiorna');await new Promise(r=>setTimeout(r,800));
   page.off('request',finto);await page.setRequestInterception(false);
   assert.equal(confermati?.length,4,'conferma solo dopo aver salvato');
-  await page.click('#agSettPrima');await new Promise(r=>setTimeout(r,300));    // i giorni di prova sono di ieri e l'altro ieri
+  await page.click('#agSettPrima');await new Promise(r=>setTimeout(r,300));    // i primi due giorni di prova sono nella settimana scorsa
   const r=await testo('#agRiepilogo');
   const perche=r.indexOf('Allena a riconoscere'),minuti=r.search(/circa \d+ minuti/);
   assert.ok(perche>=0&&minuti>perche,'il perché deve venire prima dei minuti (TU1)');
