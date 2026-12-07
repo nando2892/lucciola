@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Prova del report per la scuola e per lo specialista (LUC-165), senza browser.
-   node tools/prova-report.mjs            → controlli + i due PDF di prova in $OUT (default: cartella temporanea)
+   node tools/prova-report.mjs            → controlli + i PDF di prova in $OUT (default: cartella temporanea)
    Controlla sui dati di prova del §6 di docs/report-scuola-terapista.md: periodo, settimane, "usato più spesso",
    partite finite, tempi; niente lucciole, niente "terapista", nome solo nel titolo; PDF con tag, lingua, titolo,
    font incorporato; nessuna chiamata di rete nel codice del report e nella libreria. */
@@ -63,7 +63,7 @@ await ok('giorni fuori dal periodo e codici sconosciuti non contano',()=>{
 const scuola8=R.modello(r8,{versione:'scuola',nome:'',note:NOTE,oggi:OGGI},dip),txtS=R.testoDi(scuola8);
 const spec4=R.modello(r4,{versione:'terapista',nome:'',note:NOTE,oggi:OGGI},dip),txtT=R.testoDi(spec4);
 await ok('versione scuola, 8 settimane: le frasi dell\'esempio §6.1',()=>{
-  for(const f of ['Lucciola: cosa ha usato a casa','Dal 12 ottobre al 6 dicembre 2026 (8 settimane)','Questo report non è una valutazione.',
+  for(const f of ['Lucciola: cosa ha usato a casa','Dal 12 ottobre al 6 dicembre 2026 (8 settimane) · Creato il 7 dicembre 2026','Questo report non è una valutazione.',
     'Strumenti compensativi usati a casa','Usato in 6 settimane su 8.','Usata in 5 settimane su 8.','Usato in 2 settimane su 8.',
     'Per il PDP: Sintesi vocale (lettura ad alta voce del testo).','Usare gli strumenti compensativi è un diritto',
     'Altro che usa per organizzarsi','Lo strumento usato più spesso: Leggi per me. In 6 settimane su 8.',
@@ -73,13 +73,14 @@ await ok('versione scuola, 8 settimane: le frasi dell\'esempio §6.1',()=>{
   /* La mia lista non è tra gli strumenti compensativi (§2) */
   const s3=scuola8.blocchi.find(b=>b.t==='ul');assert.equal(s3.voci.some(v=>v[0].x.startsWith('La mia lista')),false);
   assert.equal(txtS.includes('Minuti per settimana'),false,'niente tabella per settimana nella versione scuola');
-  assert.equal(scuola8.blocchi[4].cl,'apertura','l\'apertura viene prima di ogni dato');
+  assert.equal(scuola8.blocchi[3].cl,'apertura','l\'apertura viene prima di ogni dato');
 });
 await ok('versione per lo specialista, 4 settimane: le frasi dell\'esempio §6.2',()=>{
   for(const f of ['Lucciola: attività per settimana','Dal 9 novembre al 6 dicembre 2026 (4 settimane)','Per lo specialista: logopedista',
     'Cosa non c\'è in questo report.','Ha usato giochi o strumenti in 3 settimane su 4.','Lo strumento usato più spesso: Leggi per me. In 3 settimane su 4.',
     'Il gioco usato più spesso: Treno delle sillabe. In 3 settimane su 4.','Specchio: 4 partite finite.','Treno delle sillabe: 9 partite finite.',
-    'Cornice del 10: 2 partite finite.','una partita non finita non dice niente','Nel PDP: Sintesi vocale','È un aiuto per organizzarsi.',
+    'Cornice del 10: 2 partite finite.','una partita non finita non dice niente','Leggi per me: legge il testo ad alta voce (sintesi vocale).',
+    'La mia lista: mette in ordine i compiti. È un aiuto per organizzarsi.',
     'Per domande, chiedete alla famiglia.'])
     assert.ok(txtT.includes(f),'manca: '+f);
   const tab=spec4.blocchi.filter(b=>b.t==='tabella');assert.equal(tab.length,1);
@@ -93,6 +94,19 @@ await ok('8 settimane per lo specialista: due tabelle di 4 settimane, totale nel
   const m=R.modello(r8,{versione:'terapista',oggi:OGGI},dip),tab=m.blocchi.filter(b=>b.t==='tabella');
   assert.equal(tab.length,2);assert.equal(tab[0].testa.includes('In tutto'),false);assert.equal(tab[1].testa.at(-1),'In tutto');
   assert.equal(tab[1].righe.find(r=>r.th.startsWith('Leggi')).celle.at(-1).x,'circa 4,5 ore');
+  /* a 8 settimane niente "In breve": si legge nelle colonne, e il foglio resta in 2 pagine (LUC-176) */
+  assert.equal(R.testoDi(m).includes('In breve'),false);assert.equal(R.testoDi(spec4).includes('In breve'),true);
+});
+await ok('"A cosa serve ogni attività" per lo specialista: una riga per attività, per ogni codice (LUC-176)',()=>{
+  /* larghezza vera nel PDF: Lexend 12 pt, nome in grassetto, elenco largo 170 mm meno il pallino */
+  const d=new PDFDocument({autoFirstPage:false}),o={characterSpacing:.24},largo=(595.28-44*72/25.4)-16;
+  d.registerFont('L',font.normale);d.registerFont('LB',font.grassetto);
+  for(const c of ['game:bdpq','game:syl','game:ten','game:orecchio','game:pezzetti','game:rana','tool:read','tool:ruler','tool:pita','tool:font','tool:lista']){
+    const w=d.font('LB').fontSize(12).widthOfString(t('genitori.attivita.'+c+'.nome')+':',o)+d.font('L').fontSize(12).widthOfString(' '+t('genitori.app.report.serve.breve.'+c),o);
+    assert.ok(w<=largo,c+': '+Math.round(w)+' pt');
+  }
+  const ul=spec4.blocchi.filter(b=>b.t==='ul').at(-1);assert.equal(ul.voci.length,8);
+  assert.equal(R.testoDi(spec4).includes('Nel PDP'),false,'le voci per il PDP sono nella versione scuola');
 });
 await ok('periodo e nome delle tabelle: "dall\'8", "all\'11" (LUC-177)',()=>{
   const m=(oggi,ver)=>R.modello(R.riassumi(G,R.periodo(oggi,4),CODICI),{versione:ver,oggi},dip);
@@ -120,11 +134,15 @@ await ok('nel codice del report e nella libreria PDF non c\'è nessuna chiamata 
   }
 });
 
-/* i due PDF di prova */
+/* i PDF di prova */
 const pdfTesto=b=>{let s=Buffer.from(b).toString('latin1');
   /* i flussi compressi (oggetti, metadati) si aprono per cercare le chiavi */
   for(const m of s.matchAll(/stream\r?\n([\s\S]*?)endstream/g)){try{s+=inflateSync(Buffer.from(m[1],'latin1')).toString('latin1')}catch(e){}}return s};
-for(const [nome,m] of [['scuola-8-settimane',scuola8],['specialista-4-settimane',spec4],['specialista-8-settimane',R.modello(r8,{versione:'terapista',note:NOTE,oggi:OGGI},dip)]]){
+/* il caso più lungo: nome di 30 caratteri (titolo su due righe) e note di 500 caratteri (LUC-176) */
+const LUNGO={nome:'Maria Francesca Ludovica Rossi'.slice(0,R.NOME_MAX),note:(NOTE+' ').repeat(7).slice(0,R.NOTE_MAX),oggi:OGGI};
+assert.equal(LUNGO.note.length,500);
+for(const [nome,m] of [['scuola-8-settimane',scuola8],['specialista-4-settimane',spec4],['specialista-8-settimane',R.modello(r8,{versione:'terapista',note:NOTE,oggi:OGGI},dip)],
+  ...[['scuola',4],['scuola',8],['terapista',4],['terapista',8]].map(([v,n])=>[(v==='scuola'?v:'specialista')+'-'+n+'-settimane-note-lunghe',R.modello(n===4?r4:r8,{versione:v,...LUNGO},dip)])]){
   await ok('PDF '+nome+': tag, lingua it-IT, titolo mostrato, PDF/UA, font incorporato, numero di pagine',async()=>{
     const {byte,pagine}=await R.pdf(m,{PDFDocument,font,t});
     writeFileSync(join(OUT,'lucciola-report-'+nome+'.pdf'),byte);
@@ -134,9 +152,8 @@ for(const [nome,m] of [['scuola-8-settimane',scuola8],['specialista-4-settimane'
       assert.ok(s.includes(k),'manca '+k);
     if(m.versione==='terapista')for(const k of ['/Table','/TR','/TH','/TD','/Scope /Column','/Scope /Row','/ActualText'])assert.ok(s.includes(k),'manca '+k);
     assert.ok(/\/Title \d+ 0 R/.test(s)&&/<dc:title>[\s\S]*Lucciola: /.test(s),'titolo nei metadati (Info e XMP)');
-    /* scuola e specialista a 4 settimane in 1-2 pagine; a 8 settimane lo specialista ha due tabelle e arriva a 3, mai di più (LUC-170) */
-    const max=m.versione==='terapista'&&nome.endsWith('8-settimane')?3:2;
-    assert.ok(pagine>=1&&pagine<=max,'pagine: '+pagine);
+    /* tutte le versioni in 1-2 pagine, anche lo specialista a 8 settimane con nome e note lunghi (richiesta del Titolare, LUC-176) */
+    assert.ok(pagine>=1&&pagine<=2,'pagine: '+pagine);
     assert.equal(/CreationDate \(D:\d{8}(?!120000)/.test(s),false,'nei metadati solo il giorno, nessun orario');
   });
 }

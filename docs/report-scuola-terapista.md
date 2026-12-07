@@ -117,9 +117,14 @@ Per insegnanti e team del PDP. Linguaggio semplice, niente tabelle per settimana
 
 **Niente minuti per gli strumenti nella versione scuola**: per il PDP conta **se** e **quanto spesso** il bambino li usa, non per quanti minuti. Un numero di minuti in mano alla scuola si legge facilmente come "poco" o "tanto".
 
-### 4.2 Versione specialista (1-2 pagine; 3 con 8 settimane)
+### 4.2 Versione specialista (1-2 pagine)
 
-Con 8 settimane le tabelle dei minuti sono due (4 settimane ciascuna) e il foglio arriva a 3 pagine, mai di più. Si accetta così: per stare in 2 pagine bisognerebbe togliere contenuti o rimpicciolire il testo, e non si fa (LUC-170).
+**Mai più di 2 pagine, anche con 8 settimane.** È un requisito del Titolare per tutte le versioni (LUC-176; annulla l'eccezione delle 3 pagine di LUC-170). Testo continuo a 12 pt e celle a 10,5 pt restano. Per starci, solo nella versione specialista:
+- **T6 "A cosa serve ogni attività": una riga per attività** (anche a 4 settimane, che con note lunghe arrivava a 3 pagine). Frase breve, il nome tecnico tra parentesi dove serve allo specialista ("sintesi vocale"). Le voci per il PDP restano nella versione scuola.
+- **T3 "In breve" solo fino a 4 settimane.** A 8 settimane le tabelle sono due e il riassunto si legge già nelle colonne (settimane usate, "pausa"). Così la seconda tabella sta nella prima pagina.
+- Celle della tabella con 3 pt di margine interno (prima 4) e meno spazio tra le due tabelle delle 8 settimane. Una tabella non si spezza mai tra due pagine.
+
+In tutte le versioni "Creato il …" sta sulla stessa riga del periodo. Prova: `tools/prova-report.mjs`, con i dati del §6, note di 500 caratteri e nome di 30 caratteri: tutte le versioni in 2 pagine.
 
 Per logopedista, neuropsichiatra infantile, neuropsicomotricista, psicologo che segue il bambino. Più dettagli su tempi e attività, sempre senza giudizi.
 
@@ -127,10 +132,10 @@ Per logopedista, neuropsichiatra infantile, neuropsicomotricista, psicologo che 
 |---|---|---|---|
 | T1 | Titolo | "Lucciola: attività per settimana" + periodo + nome solo se il genitore lo scrive (D2) | date; campo nome |
 | T2 | Apertura (fissa) | Frase "non è una valutazione" (§5.1) + "Cosa non c'è in questo report" (§5.2) | — |
-| T3 | In breve | "Ha usato giochi o strumenti in {n} settimane su {tot}." Le frasi del §3 | settimane |
+| T3 | In breve (solo fino a 4 settimane) | "Ha usato giochi o strumenti in {n} settimane su {tot}." Le frasi del §3. A 8 settimane non c'è: si legge nelle colonne della tabella (LUC-176) | settimane |
 | T4 | **Tabella per settimana** | Righe: attività, nell'ordine fisso dei codici. Colonne: le settimane ("12-18 ott"…), poi "In tutto". Cella: minuti (circa). Cella vuota = "—" con testo alternativo "non usato". Settimana senza nulla: colonna con "pausa" | `min` per settimana |
 | T5 | Partite finite (giochi) | Per ogni gioco: "{n} partite finite nel periodo". Nota: "Una partita finita vuol dire che il gioco è arrivato alla fine. Non dice quante risposte erano giuste: questo dato non esiste. Si può smettere di giocare quando si vuole: una partita non finita non dice niente." Se la nota non può stare accanto ai numeri, T5 si toglie (Elena) | `fatte` |
-| T6 | A cosa serve ogni attività | Elenco breve: nome + frase; per gli strumenti anche la voce PDP | testi |
+| T6 | A cosa serve ogni attività | **Una riga per attività**: nome + frase breve (chiavi `genitori.app.report.serve.breve.*`). I giochi iniziano con "allena a", gli strumenti hanno il nome tecnico tra parentesi dove serve. Le voci PDP sono nella versione scuola (LUC-176) | testi |
 | T7 | Note del genitore | Solo se ci sono (D1) | note |
 | T8 | Chiusura (fissa) | §5.4 | — |
 
@@ -205,7 +210,7 @@ Valgono per testi fissi, frasi generate e titoli delle sezioni (chiavi `genitori
 | ➕ Elena: quantità con giudizio | molto, pochissimo, almeno, raramente, sempre, ogni giorno/tutti i giorni, di più/di meno, si consiglia, suggeriamo, raccomandiamo, sarebbe utile, è opportuno | Prescrizioni e quantità con giudizio. "Spesso" solo nelle frasi fisse del §3 |
 | ➕ Elena: difficoltà | problema/i (tranne "pensare al problema" nella frase della Tavola pitagorica), ostacolo, blocco, fragile | Come G5 |
 
-**Per Davide (DP12):** la ricerca è **a parola intera** ("test" non deve trovare "testo"; "punti" non "appunti"; "media" non "multimedia"; "cura" non "sicura"). Serve un **elenco di frasi approvate** che fanno eccezione: l'apertura (§5.1: valutazione, diagnosi, capacità); il §5.2 (giuste, sbagliate, test); la nota di T5 ("giuste", in negativo); Leggi per me ("da solo", "stanca"); Tavola pitagorica ("risultati", "problema"); le frasi del §3 ("spesso"). Le note della famiglia non si controllano.
+**Per Davide (DP12):** la ricerca è **a parola intera** ("test" non deve trovare "testo"; "punti" non "appunti"; "media" non "multimedia"; "cura" non "sicura"). Serve un **elenco di frasi approvate** che fanno eccezione: l'apertura (§5.1: valutazione, diagnosi, capacità); il §5.2 (giuste, sbagliate, test); la nota di T5 ("giuste", in negativo); Leggi per me ("da solo", "stanca"); Tavola pitagorica ("risultati", "problema"; anche "dà i risultati delle tabelline", la riga breve di T6); le frasi del §3 ("spesso"). Le note della famiglia non si controllano.
 
 **Differenze rispetto alla tabella di Elena** (non toccano giudizi clinici né emozioni, tranne dove segnato):
 - Nella colonna "Al posto" Elena propone "È tornato spesso a…". Io uso **"usato più spesso"** (§3): "è tornato" è al maschile e il foglio non sa se è un bambino o una bambina.
@@ -243,7 +248,7 @@ La settimana dal 9 al 15 novembre è vuota (pausa), per provare TU5. Specchio e 
 ### 6.1 Esempio: versione scuola, 8 settimane
 
 > # Lucciola: cosa ha usato a casa
-> Dal 12 ottobre al 6 dicembre 2026 (8 settimane)
+> Dal 12 ottobre al 6 dicembre 2026 (8 settimane) · Creato il 7 dicembre 2026
 >
 > **Questo report non è una valutazione.** Racconta quali giochi e strumenti di Lucciola ha usato, e per quanto tempo, più o meno. Non dice com'è andata. Non misura le capacità e non è una diagnosi.
 >
@@ -287,7 +292,7 @@ La settimana dal 9 al 15 novembre è vuota (pausa), per provare TU5. Specchio e 
 ### 6.2 Esempio: versione specialista, 4 settimane
 
 > # Lucciola: attività per settimana
-> Dal 9 novembre al 6 dicembre 2026 (4 settimane)
+> Dal 9 novembre al 6 dicembre 2026 (4 settimane) · Creato il 7 dicembre 2026
 >
 > **Questo report non è una valutazione.** Racconta quali giochi e strumenti di Lucciola ha usato, e per quanto tempo, più o meno. Non dice com'è andata. Non misura le capacità e non è una diagnosi.
 >
@@ -319,12 +324,12 @@ La settimana dal 9 al 15 novembre è vuota (pausa), per provare TU5. Specchio e 
 >
 > ## A cosa serve ogni attività
 > - **Specchio:** allena a riconoscere le lettere che si somigliano: b, d, p e q.
-> - **Treno delle sillabe:** allena ad ascoltare una parola e a mettere in fila le sue sillabe.
-> - **Cornice del 10:** allena a vedere le quantità a colpo d'occhio, a gruppi di cinque e di dieci.
-> - **Leggi per me:** legge il testo ad alta voce. Nel PDP: sintesi vocale.
-> - **Righello di lettura:** mostra una riga alla volta. Nel PDP: righello di lettura.
-> - **Tavola pitagorica:** dà i risultati delle tabelline. Nel PDP: tavola pitagorica.
-> - **Lettere comode:** sceglie carattere, grandezza e spazio tra le lettere. Nel PDP: testi ad alta leggibilità.
+> - **Treno delle sillabe:** allena a ordinare le sillabe di una parola ascoltata.
+> - **Cornice del 10:** allena a vedere le quantità a gruppi di cinque e di dieci.
+> - **Leggi per me:** legge il testo ad alta voce (sintesi vocale).
+> - **Righello di lettura:** mostra una riga alla volta.
+> - **Tavola pitagorica:** dà i risultati delle tabelline.
+> - **Lettere comode:** fa scegliere carattere, grandezza e spazio tra le lettere.
 > - **La mia lista:** mette in ordine i compiti. È un aiuto per organizzarsi.
 >
 > ## Note della famiglia

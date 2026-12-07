@@ -104,7 +104,9 @@ function modello(r,opz,dip){
   const da=conArticolo('dal',inizio);
   const quando=t('genitori.app.report.periodo',{da:da[0].toUpperCase()+da.slice(1),a:conArticolo('al',fine),n:tot});
   const per=t('genitori.app.report.per.'+ver);
-  B.push(H('h1',titolo),P(quando,'meta'),P(per,'meta'),P(t('genitori.app.report.creato',{data:fmt(opz.oggi,{day:'numeric',month:'long',year:'numeric'})}),'meta'));
+  /* periodo e data di creazione sulla stessa riga: una riga in meno per tutte le versioni (LUC-176) */
+  const creato=t('genitori.app.report.creato',{data:fmt(opz.oggi,{day:'numeric',month:'long',year:'numeric'})});
+  B.push(H('h1',titolo),P(quando+' · '+creato,'meta'),P(per,'meta'));
   /* prima di ogni numero, la frase "non è una valutazione" (§5.1) */
   B.push(P(dip.grezzo('genitori.app.report.apertura'),'apertura'));
 
@@ -127,7 +129,9 @@ function modello(r,opz,dip){
     }
   }else{
     B.push(P([{x:t('genitori.app.report.terapista.manca.titolo'),b:true},{x:' '+t('genitori.app.report.terapista.manca.testo')}]));
-    B.push(H('h2',t('genitori.app.report.terapista.breve.titolo')),P(t('genitori.app.report.terapista.breve.uso',{settimane:sett(r.settimaneUso)})),...spesso);
+    /* T3 solo fino a 4 settimane: a 8 le tabelle sono due e il riassunto si legge già nelle colonne (settimane, "pausa").
+       Così la seconda tabella sta nella prima pagina e il foglio resta in 2 pagine (LUC-176) */
+    if(tot<=4)B.push(H('h2',t('genitori.app.report.terapista.breve.titolo')),P(t('genitori.app.report.terapista.breve.uso',{settimane:sett(r.settimaneUso)})),...spesso);
     if(r.usate.length){
       B.push(H('h2',t('genitori.app.report.tabella.titolo')));
       /* tabelle di 4 settimane al massimo: a 8 settimane ne servono due, così il testo resta grande (mai sotto 10 pt) */
@@ -156,8 +160,8 @@ function modello(r,opz,dip){
     }
     if(r.usate.length){
       B.push(H('h2',t('genitori.app.report.serve.titolo')));
-      B.push({t:'ul',voci:r.usate.map(c=>[{x:nomeA(c)+':',b:true},{x:' '+serve(c)+
-        (c==='tool:lista'?' '+t('genitori.app.report.serve.lista'):c.startsWith('tool:')?' '+t('genitori.app.report.serve.pdp',{voce:t('genitori.app.report.pdp.'+c)}):'')}])});
+      /* una riga per attività, così il foglio resta in 2 pagine anche a 8 settimane (LUC-176); le voci per il PDP sono nella versione scuola */
+      B.push({t:'ul',voci:r.usate.map(c=>[{x:nomeA(c)+':',b:true},{x:' '+t('genitori.app.report.serve.breve.'+c)}])});
     }
   }
   /* note della famiglia: parole del genitore, mai corrette (D1) */
@@ -284,7 +288,7 @@ function pdf(m,{PDFDocument,font,t}){
     /* tabella vera: TH di colonna nella prima riga, TH di riga nella colonna "Attività", righe mai spezzate */
     /* misure della tabella: prima colonna larga per il nome, "In tutto" solo nell'ultima */
     function misuraTabella(b){
-      const o={size:10.5,lineGap:1.5,characterSpacing:.1},pad=4;
+      const o={size:10.5,lineGap:1.5,characterSpacing:.1},pad=3;   // 3 pt: la seconda tabella delle 8 settimane sta nella prima pagina (LUC-176)
       const largo=(xs,bold)=>{doc.font(bold?'LB':'L').fontSize(o.size);return Math.ceil(Math.max(...xs.map(x=>doc.widthOfString(x,o))))+2*pad+1};
       /* prima colonna larga quanto il nome più lungo, così ogni attività sta su una riga (massimo 200 pt);
          "In tutto" larga quanto serve; le settimane si dividono il resto */
@@ -298,7 +302,8 @@ function pdf(m,{PDFDocument,font,t}){
     }
     function tabella(b){
       const {w,o,pad,hTesta,hRighe,tutta}=misuraTabella(b);
-      if(resta()<tutta&&tutta<maxY()-PAG.su)doc.addPage();
+      /* la tabella non si spezza: si conta anche lo spazio di 4 pt sopra, se no l'ultima riga finisce da sola nella pagina dopo (LUC-176) */
+      if(resta()<tutta+4&&tutta+4<maxY()-PAG.su)doc.addPage();
       doc.y+=4;
       const T=doc.struct('Table');radice.add(T);
       const riga=(celle,h,tipo)=>{
@@ -315,7 +320,8 @@ function pdf(m,{PDFDocument,font,t}){
       };
       riga(b.testa.map(x=>({x})),hTesta,'testa');
       b.righe.forEach((r,i)=>riga([{x:r.th},...r.celle],hRighe[i]));
-      T.end();doc.y+=10;
+      /* tra le due tabelle delle 8 settimane basta poco spazio: la seconda ha la sua riga di intestazione (LUC-176) */
+      T.end();doc.y+=b.ultima?10:2;
     }
 
     /* logo in alto e numeri di pagina in basso: artefatti, il lettore di schermo non li legge */
