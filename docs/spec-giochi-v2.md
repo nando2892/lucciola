@@ -868,3 +868,59 @@ A 32 kbps mono (`design/voce-lu/README.md`) sono circa 8–10 MB. Si può ridurr
 1. **Tolleranze di "Salta sulla linea"** e **pausa tra i suoni di "Pesca il suono"**: valori di partenza, da provare con bambini veri (nella prova con 4–5 famiglie di LUC-219, fase 2, o prima se si può).
 2. **Figure:** circa 190 disegni diversi tra i 4 giochi (molti in comune tra Completa la parola e Pesca il suono). Lista per Sofia: le colonne "Figura" di §1.8 e §2.6. Fino ad allora emoji segnaposto dove esistono; gli item senza figura non si usano.
 3. **Revisioni:** Elena (aspetto emotivo, età, frasi di H e AP), Sofia (come si vedono), stime di Matteo e Luca. Partono alla chiusura di questo task.
+
+---
+
+## Note di Elena (LUC-222)
+
+> Elena (Psicologa dell'età evolutiva), 8 dicembre 2026. Revisione di aspetto emotivo, età e frasi di Lu, sulle regole di `docs/giochi-strumenti-v2.md` §5. Le frasi tra «…» sono **pronte**: Giorgio può rifinirle senza cambiarne il senso.
+
+**Verdetto generale: ok con correzioni.** La regola più delicata, **mai una parola scritta male** in Completa la parola, è scritta bene ed è verificabile (PA1): la approvo così. Aiuti a 3 scalini, nessun tempo, "Puoi contare anche con le dita", figure non infantili in B e C, riepilogo solo uso: tutto in linea con §5. Le correzioni riguardano la fatica dentro una partita e tre frasi di fine.
+
+| Scheda | Verdetto | Correzioni |
+|---|---|---|
+| §0 Regole comuni | ok con correzioni | G1, G2 |
+| §1 Completa la parola | ok con correzioni | G3, G4, G5 |
+| §1.8 Frasi di H e AP (richiesta di Paolo) | **ok** | G5 (solo l'aiuto di "l'ago / lago") |
+| §1.11 Selezione per il prototipo | ok | G4 (figura del ragno) |
+| §2 Pesca il suono | ok con correzioni | G2 (frase di fine) |
+| §3 Salta sulla linea | ok con correzioni | G2 (frase di fine), G6 |
+| §4 Calcolo con i trucchi | ok | — |
+
+### G1. Quando la partita pesa: Lu propone, non decide (§0)
+
+Il gioco non ha un campo di testo, quindi la regola delle emozioni forti (§0.7) qui scatta poco. Il segnale di fatica che abbiamo è un altro: **lo scalino 3 tante volte di fila**. Regola per tutti e 4 i giochi:
+- Se **3 prove di fila** della stessa partita finiscono con lo scalino 3, prima della prova dopo Lu propone una scelta. Il bambino può anche continuare.
+  - Lu: «Queste oggi sono toste. Pausa, o cambiamo gioco?» (pulsanti **«Pausa»** · **«Cambia gioco»** · **«Continuo»**)
+- La proposta compare **una volta sola** per partita. Non si scende di livello da soli (§0.6) e Lu non nomina il Ripasso come "più facile".
+- Non si registra e non va nel riepilogo.
+
+Criterio in più per Davide (GI): chiudere 3 prove di fila con lo scalino 3 fa comparire la frase una volta; con «Continuo» la partita va avanti normale.
+
+### G2. Le frasi di fine devono essere vere anche dopo tanti aiuti (§2.4, §3.4)
+
+Se Lu ha fatto lei metà delle prove, "Che orecchio!" e "Hai trovato tutti i posti!" suonano false, e il bambino lo sente. Poi "che orecchio" loda un talento, non l'impegno. Frasi nuove:
+- Pesca il suono, `fine`: «Hai ascoltato fino in fondo. Accendi la lucciola.»
+- Salta sulla linea, `fine`: «Ogni numero ha trovato il suo posto. Accendi la lucciola.»
+
+"Parole complete!" e "Trucchi usati!" vanno bene: sono vere comunque.
+
+### G3. Il pezzo che non entra torna giù piano (§1.2, §1.3)
+
+La regola "il pezzo non entra" è giusta. Va detto anche **come** torna: il pezzo torna al suo posto **piano, senza tremare**, senza suono e senza cambiare colore. Un pezzo che vibra o "rimbalza" è un "no" detto con il corpo. Lo stesso vale per i pezzi, le figure e le risposte degli altri 3 giochi.
+
+Criterio in più (PA1): con un pezzo non giusto non c'è nessun movimento di scossa, nessun suono e nessun colore nuovo.
+
+### G4. Nomi e figure in fascia C e nel prototipo
+
+- Il nome della famiglia D3 che vede il bambino è solo **"Doppie"**: "da grandi" resta un nome interno, come "Ripasso" non diventa mai "facile".
+- La figura del **ragno** (S1-01, anche nel prototipo) va disegnata simpatica e a linea, non realistica: tanti bambini hanno paura dei ragni. Nel prototipo l'emoji 🕷️ va bene solo come segnaposto.
+
+### G5. Frasi di H e AP (richiesta di Paolo)
+
+Le frasi sono **tutte ok**: concrete, neutre, nessun bambino "che sbaglia", e "Ce l'ho fatta!" con il bambino in cima alla salita è una bella frase da far scrivere giusta. Unica correzione nell'aiuto di "l'ago / lago" (AP l'/l): "è una cosa o due parole?" mescola due idee diverse. Con l'articolo indeterminativo le due parole si sentono diverse:
+- Lu: «Guarda la figura: è un ago o un lago?» (`aiuto1.AP.lago`)
+
+### G6. Salta sulla linea: il segno giusto non anticipa la risposta (§3.2)
+
+In §3.2 dopo ogni tocco "compare un segno sul posto giusto", ma subito dopo, fuori dalla tolleranza, il bambino riprova sullo stesso numero: se il segno c'è già, la nuova prova è solo copiare e diventa un piccolo "te l'avevo detto". Proposta: il segno sul posto giusto compare solo **quando il bambino ci arriva** (dentro la tolleranza) o allo **scalino 3**. Fuori dalla tolleranza Lu resta dove ha toccato il bambino, senza commenti, e parte lo scalino 1. (Decisione didattica finale a Paolo.)
