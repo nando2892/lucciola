@@ -160,6 +160,9 @@ textarea{width:100%;min-height:110px;font:inherit;letter-spacing:inherit;word-sp
 .grid10 .h.sel{background:var(--glow);color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)}
 .grid10 span.corner{background:var(--card);left:0;position:sticky;z-index:3}
 .grid10 button.hl{background:var(--sky)}
+/* §14.2: caselle nascoste vuote e dello stesso colore; la riga scelta ha il numero in testa giallo + filo navy (Sofia) */
+.pitaComandi{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.grid10 .h.row.riga{background:var(--glow);color:var(--ink);box-shadow:inset 0 0 0 4px var(--glow),0 0 0 2px var(--ink)}
 .grid10 button.pick{background:var(--glow);transform:scale(1.1);box-shadow:0 0 0 3px var(--ink);z-index:1}
 .result{font-family:var(--f-display);font-size:2rem;font-weight:800;text-align:center;min-height:1.3em}
 .opts{display:grid;gap:10px}
@@ -649,6 +652,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
         <p class="muted" id="pStep" data-t="strumento.pita.passo1">Tocca un numero a sinistra.</p>
         <div class="result" id="pRes" aria-live="polite"></div>
         <p class="note" id="pTrick" aria-live="polite"></p>
+        <div class="pitaComandi"><button class="chip" type="button" id="pNascondi" aria-pressed="false" data-t="strumento.pita.nascondi">Nascondi i risultati</button><button class="chip" type="button" id="pCopri" hidden data-t="strumento.pita.copri">Copri di nuovo</button></div>
         <div class="gridwrap"><div class="grid10" id="grid10" role="group" data-t-attr="aria-label=strumento.pita.nome" aria-label="Tavola pitagorica"></div></div>
       </div>
       <div class="subview" data-tool="font" hidden>
@@ -881,6 +885,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 <script src="../js/legame.js"></script>
 <script src="../js/numeri.js"></script>
 <script src="../js/giochi/motore.js"></script>
+<script src="../js/strumenti/pita.js"></script>
 <script>
 LuTesti.pronto.then(()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1234,7 +1239,9 @@ let strumentoAperto=null;
 function tool(n){$$('[data-tool]').forEach(d=>d.hidden=d.dataset.tool!==n);const box=$('#parereStrumento');box.hidden=true;box.innerHTML='';
   if(n==='list'){attStop();const s=strumentoAperto;strumentoAperto=null;
     if(s&&Date.now()-s.t0>=15000&&parereChiedibile('tool:'+s.n))mostraParere(box,'tool:'+s.n,false,()=>$('#strumentiTit'))}
-  else{strumentoAperto={n,t0:Date.now()};attVia('tool:'+n)}if(n==='font')$('#fontPanelHost').appendChild($('#fontPanel'));if(n==='ruler')ruleText();if(n==='lista')paintLista();}
+  else{strumentoAperto={n,t0:Date.now()};attVia('tool:'+n)}if(n==='font')$('#fontPanelHost').appendChild($('#fontPanel'));if(n==='ruler')ruleText();if(n==='lista')paintLista();if(alApri[n])alApri[n]()}
+/* strumenti in file a parte (js/strumenti/<id>.js): quello che deve succedere a ogni apertura */
+const alApri={};
 $$('[data-open-tool]').forEach(b=>b.onclick=()=>tool(b.dataset.openTool));
 $$('[data-backtool]').forEach(b=>b.onclick=()=>{zitto();tool('list');$('#sheet').appendChild($('#fontPanel'));if($('#parereStrumento').hidden)$('#strumentiTit').focus()});
 /* Leggi per me (ST1): 3 velocità con un nome, parola colorata se la voce lo permette, altrimenti lo dice */
@@ -1276,26 +1283,7 @@ $('#rHeight').oninput=e=>{rpref.h=+e.target.value;paintRuler()};
 $('#rShade').onclick=()=>{rpref.dark=!rpref.dark;paintRuler()};
 $('#rColor').onclick=e=>{const b=e.target.closest('button');if(b){rpref.c=b.dataset.v;paintRuler()}};
 paintRuler();
-/* Tavola pitagorica (ST3): tocco un numero a sinistra, poi uno in alto; si illuminano riga e colonna. Resta il tocco diretto sulla casella */
-const g=$('#grid10');let pa=null,visti=new Set(),trucco=false;
-g.innerHTML='<span class="corner" aria-hidden="true">×</span>'+[...Array(10)].map((_,i)=>`<button type="button" class="h col" data-c="${i+1}">${i+1}</button>`).join('');
-for(let r=1;r<=10;r++){g.insertAdjacentHTML('beforeend',`<button type="button" class="h row" data-r="${r}">${r}</button>`);for(let c=1;c<=10;c++){g.insertAdjacentHTML('beforeend',`<button type="button" data-r="${r}" data-c="${c}" aria-label="${t('strumento.pita.risultato.voce',{a:r,b:c,ris:r*c})}">${r*c}</button>`)}}
-function pitaRis(r,c){g.querySelectorAll('button:not(.h)').forEach(x=>{x.classList.toggle('hl',(+x.dataset.r===r&&+x.dataset.c<=c)||(+x.dataset.c===c&&+x.dataset.r<=r));x.classList.remove('pick')});
-  g.querySelector(`button[data-r="${r}"][data-c="${c}"]:not(.h)`).classList.add('pick');
-  $$('#grid10 .h').forEach(x=>x.classList.toggle('sel',+x.dataset.r===r||+x.dataset.c===c));
-  $('#pRes').textContent=t('strumento.pita.risultato',{a:r,b:c,ris:r*c});let voce=t('strumento.pita.risultato.voce',{a:r,b:c,ris:r*c});
-  /* aiuto commutativo: al massimo una volta per sessione, quando tocca il contrario di una coppia già vista */
-  $('#pTrick').textContent='';if(!trucco&&r!==c&&visti.has(c+'x'+r)){trucco=true;const s=t('strumento.pita.trucco',{a:r,b:c});$('#pTrick').textContent=s;voce+='. '+s}
-  visti.add(r+'x'+c);speak(voce);pa=null;$('#pStep').textContent=t('strumento.pita.passo1')}
-g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.classList.contains('row')){pa=+b.dataset.r;$$('#grid10 .h').forEach(x=>x.classList.toggle('sel',x===b));g.querySelectorAll('button:not(.h)').forEach(x=>x.classList.toggle('hl',+x.dataset.r===pa));$('#pStep').textContent=t('strumento.pita.passo2');speak(String(pa));return}
-  if(b.classList.contains('col')){if(pa)pitaRis(pa,+b.dataset.c);else{speak(b.textContent)}return}
-  pitaRis(+b.dataset.r,+b.dataset.c)});
-/* frecce per muoversi nella griglia, un solo elemento nel Tab (audit-a11y A9) */
-const gb=[...g.querySelectorAll('button')];gb.forEach((b,i)=>b.tabIndex=i===0?0:-1);
-g.addEventListener('keydown',e=>{const i=gb.indexOf(document.activeElement);if(i<0)return;const d={ArrowRight:1,ArrowLeft:-1,ArrowDown:11,ArrowUp:-11}[e.key];if(!d)return;
-  e.preventDefault();const j=i+d;
-  if(j<0||j>=gb.length)return;gb[i].tabIndex=-1;gb[j].tabIndex=0;gb[j].focus();gb[j].scrollIntoView({block:'nearest',inline:'nearest'})});
+/* Tavola pitagorica: js/strumenti/pita.js (LUC-237) */
 /* La mia lista (ST5): aggiungi, spunta, cancella. Resta solo sul dispositivo (lu-lista) */
 let lista=store.get('lista',[]);
 function paintLista(){const ul=$('#lista');ul.innerHTML='';
@@ -1620,7 +1608,7 @@ async function inviaPareri(){if(!PARERI_LUCCIOLA||!store.get('pareri-ok',false))
 /* moduli in file a parte (LUC-237): strumenti in js/strumenti/<id>.js, giochi v2 in js/giochi/<id>.js. Ogni file mette in
    LuModuli una funzione che riceve LuApp, così non serve toccare app.html per ogni strumento nuovo */
 const LuApp={$,$$,store,t,root,calmo,shuffle,pick,speak,ascolta,zitto,parla,di,hint,voceHa,vocePronta,annuncia,win,luPosa,luVola,
-  attVia,attStop,attConta,parereChiedibile,mostraParere,numeri:window.LuNumeri,motore:window.LuMotore,
+  attVia,attStop,attConta,alApri:(id,f)=>{alApri[id]=f},parereChiedibile,mostraParere,numeri:window.LuNumeri,motore:window.LuMotore,
   get fascia(){return fascia},item:()=>itemPronti.then(()=>ITEM)};
 window.LuModuli=window.LuModuli||[];const avviaModulo=f=>{try{f(LuApp)}catch(e){console.error(e)}};
 window.LuModuli.forEach(avviaModulo);window.LuModuli={push:avviaModulo};

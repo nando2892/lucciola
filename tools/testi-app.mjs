@@ -3,7 +3,7 @@
    node tools/testi-app.mjs controlla  → ogni chiave usata in app.html esiste in testi/app.it.json, nessuna è orfana,
                                          il testo di riserva nell'HTML coincide, nessuna frase scritta a mano fuori da data-t
    node tools/testi-app.mjs allinea    → riscrive il testo di riserva di app.html a partire da testi/app.it.json */
-import {readFileSync,writeFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
 import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -43,7 +43,9 @@ for(const m of src.matchAll(/<[^>]*data-t-attr="([^"]+)"[^>]*>/g))for(const c of
   const [a,k]=c.split('=').map(x=>x.trim());const v=m[0].match(new RegExp(`\\s${a}="([^"]*)"`));html.set(k+'@'+a,v?decode(v[1]):null)}
 
 /* chiavi usate dal JS dentro app.html: t('…'), prefissi t('a.b.'+x), e chiavi citate come stringa (tabelle, catalogo della chat) */
-const js=[...src.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n');
+/* più i moduli in file a parte (LUC-237): js/strumenti/<id>.js e js/giochi/<id>.js */
+const moduli=['strumenti','giochi'].flatMap(c=>{try{return readdirSync(join(ROOT,'js',c)).filter(f=>f.endsWith('.js')).map(f=>readFileSync(join(ROOT,'js',c,f),'utf8'))}catch(e){return[]}});
+const js=[...src.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).concat(moduli).join('\n');
 const usate=new Set(),prefissi=new Set(),citate=new Set();
 for(const m of js.matchAll(/\bt\('([^']+)'/g))if(!m[1].endsWith('.'))usate.add(m[1]);
 for(const m of js.matchAll(/\bt\('([a-z0-9._\-]+\.)'\s*\+/g))prefissi.add(m[1]);
