@@ -970,12 +970,12 @@ paintStars();
 /* Squadra Scintilla (LUC-231): prototipo da #avventura-prova, fuori dal menu. Regole di Elena: docs/avventure/squadra-scintilla-regole.md.
    Eroe da liste (nome, mantello, simbolo), niente dati: si salva solo sul dispositivo in lu-avventura (SC23), con i gettoni
    e la tappa a metà (si riprende da dove era, SC28). Tappa 3 "Completa la parola": item in testi/giochi.it.json (ortografia),
-   aiuti a 3 scalini come il Treno (Lu legge piano, il pezzo si accende, lo mette Lu); niente timer, niente punti, mai parole scritte male */
+   aiuti a 3 scalini (l'aiuto di Paolo per la parola, il pezzo si accende, lo mette Lu); niente timer, niente punti, mai parole scritte male */
 const AVV={nomi:8,mantelli:{giallo:'#FFC83D',menta:'#9FE3CF',cielo:'#C9D3FF',corallo:'#FFB4A6',lilla:'#B9A3F0',bosco:'#1F8A6E'},
   simboli:['stella','fulmine','foglia','cuore','luna','goccia'],tappe:[{n:1,s:'TUT'},{n:2,s:'TI'},{n:3,s:'IN',gioca:true},{n:4,s:'SIE'},{n:5,s:'ME'}]};
 let avv=store.get('avventura',{}),avvBozza=null,T3=null;
 const avvSalva=()=>store.set('avventura',avv),avvSez=()=>$('[data-s="avventura-prova"]');
-const avvParola=it=>(it.p+it.b+it.d).trim();
+const avvParola=it=>it.leggi||(it.p+it.b+it.d).trim();
 function eroeSvg(el,e){el.innerHTML=$('#pers-eroe').innerHTML;
   el.querySelectorAll('[fill^="var(--mantello"]').forEach(x=>x.setAttribute('fill',AVV.mantelli[e.mantello]||AVV.mantelli.giallo));
   const g=el.querySelector('#eroe-simbolo');if(g){g.removeAttribute('id');if(e.simbolo)g.innerHTML=`<use href="#sim-${e.simbolo}" width="36" height="36"/>`}}
@@ -1020,7 +1020,7 @@ function avvItem(){const s=avv.t3;if(s.n>=s.ordine.length)return avvFineTappa();
   const it=ITEM.ortografia[fascia][s.ordine[s.n]];T3.it=it;T3.err=0;T3.fatto=false;
   $('#avvProg').innerHTML=s.ordine.map((x,i)=>`<i class="${i<s.n?'ok':''}"></i>`).join('');
   $('#avvProva').textContent=t('gioco.comune.prova.aria',{n:s.n+1,totale:s.ordine.length});
-  $('#avvFig').textContent=it.f;
+  $('#avvFig').textContent=it.f||''; /* f null: figura ancora da disegnare (Sofia), un'emoji vicina farebbe dire un'altra parola */
   const v=document.createElement('span');v.className='vuoto';v.textContent=' ';$('#avvTitolo').replaceChildren(it.p,v,it.d);
   const ch=$('#avvPezzi');ch.innerHTML='';shuffle(it.s).forEach(x=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.v=x;b.textContent=x.trim();
     b.setAttribute('aria-label',t('avv.pezzo.aria',{pezzo:x.trim()}));ch.appendChild(b)});
@@ -1031,7 +1031,7 @@ $('#avvLeggi').onclick=e=>{if(T3&&T3.it)ascolta(avvParola(T3.it),e.currentTarget
 $('#avvPezzi').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||!T3||!T3.it||T3.fatto)return;const it=T3.it;
   if(b.dataset.v===it.b)return avvMetti(b,false);
   b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');const n=++T3.err,giusto=[...$$('#avvPezzi .chip')].find(x=>x.dataset.v===it.b);
-  if(n===1){hint('#avvHint',t('gioco.syl.aiuto1'));di(t('gioco.syl.aiuto1'),{onend:()=>speak(avvParola(it),{rate:.55})})}
+  if(n===1){const a1=it.a1||t('gioco.syl.aiuto1');hint('#avvHint',a1);di(a1,{rate:.8})}
   else if(n===2){hint('#avvHint',t('avv.aiuto2'));di(t('avv.aiuto2'));giusto.classList.add('show')}
   else avvMetti(giusto,true)});
 function avvMetti(b,daLu){const cur=T3,it=cur.it;cur.fatto=true;const v=$('#avvTitolo .vuoto');v.textContent=it.b.trim();v.classList.add('pieno');
