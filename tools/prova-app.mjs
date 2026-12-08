@@ -32,6 +32,8 @@ const voce=async()=>{const u=await ultima();return u.map(x=>x.startsWith('mp3:')
 const daMp3=async()=>{const u=await ultima();return u.length>0&&u.every(x=>x.startsWith('mp3:'))};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const click=async s=>{await pg.$eval(s,e=>e.click())};
+/* aspetta che una condizione nella pagina sia vera (al massimo ms); se non arriva non si ferma: lo dice il check che segue */
+const aspetta=(fn,ms)=>pg.waitForFunction(fn,{timeout:ms,polling:20}).then(()=>true,()=>false);
 await pg.goto(URL_APP,{waitUntil:'networkidle0'});await sleep(400);
 check(await pg.$eval('#avvio',e=>e.classList.contains('on')),'primo avvio: si apre la scelta della fascia');
 check(!(await pg.evaluate(()=>__voce.filter(x=>x!=='|').length)),'voce di Lu: niente audio che parte da solo prima di un tocco (LUC-155)');
@@ -153,9 +155,11 @@ await click('#bEsci');await sleep(50);
 await pg.evaluate(()=>location.hash='lu');await sleep(200);
 await pg.click('.tabs a[href="#casa"]');await sleep(100);
 check(await daMp3()&&await voce()===await pg.$eval('#greet',e=>e.textContent)&&await pg.$eval('[data-say="#greet"]',e=>e.getAttribute('aria-label')==='Ferma Lu'),'casa: toccando la scheda Lu dice il saluto e il suo 🔊 è "Ferma Lu" (LUC-208)');
-await sleep(600);
+/* il saluto ha più pezzi mp3: si aspetta l'evento (il 🔊 della missione diventa "Ferma Lu"), non un tempo fisso (LUC-217) */
+await aspetta(()=>document.querySelector('#missAscolta').getAttribute('aria-label')==='Ferma Lu',5000);
 check(/Missione di oggi/.test(await voce())&&await pg.$eval('#missAscolta',e=>e.getAttribute('aria-label')==='Ferma Lu'),'casa: dopo il saluto Lu dice la missione e il 🔊 della missione è "Ferma Lu" (LUC-208)');
-await sleep(500);
+/* prima del tocco la missione deve essere finita, se no il tocco la ferma invece di leggerla */
+await aspetta(()=>document.querySelector('#missAscolta').getAttribute('aria-label')!=='Ferma Lu',10000);
 await click('#missAscolta');await sleep(50);
 check(/Missione di oggi/.test(await voce())&&await pg.$eval('#missAscolta',e=>e.getAttribute('aria-label')==='Ferma Lu'),'casa: il 🔊 della missione la legge e diventa "Ferma Lu" (LUC-208)');
 await click('#missAscolta');await sleep(500);
