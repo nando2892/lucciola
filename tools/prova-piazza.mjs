@@ -109,7 +109,7 @@ try{
   // 1. primo messaggio: in revisione (nuovo account)
   const tit=`Compiti lunghi ${tag}`;
   const es1=await pubblica(A,tit,'Ogni sera i compiti durano due ore. Come fate voi?');
-  check('A: primo messaggio va in revisione',/revision|controll/i.test(es1),es1);
+  check('A: primo messaggio va in revisione',/revision|controll|lo legge una persona/i.test(es1),es1);
 
   // 2. moderatrice: accesso, coda, approva
   await entraStaff(M,'mod@esempio.it');
@@ -150,9 +150,9 @@ try{
   check('coda: con un clic il contenuto forte si apre',await M.ev("return [...document.querySelectorAll('#mCoda .voce.P0')].find(v=>v.textContent.includes('Anna '+TAG)).textContent.includes('morire')"));
   check('coda: il fuoco va sul testo aperto',await M.ev("return document.activeElement?.classList.contains('txt')"));
   check('coda: il P0 mostra l\'allerta partita al reperibile',await M.ev("return [...document.querySelectorAll('#mCoda .voce.P0')].find(v=>v.textContent.includes('Anna '+TAG)).textContent.includes('Lista A')"));
-  await M.ev("[...[...document.querySelectorAll('#mCoda .voce.P0')].find(v=>v.textContent.includes('Anna '+TAG)).querySelectorAll('button')].find(b=>b.textContent==='Passa allo Psicologo').click()");
-  await M.aspetta("/Psicologo/.test([...document.querySelectorAll('#mCoda .voce.P0')].find(v=>v.textContent.includes('Anna '+TAG)).querySelector(':scope > .status').textContent)");
-  check('coda: P0 passato allo Psicologo',await M.ev("return /Psicologo/.test([...document.querySelectorAll('#mCoda .voce.P0')].find(v=>v.textContent.includes('Anna '+TAG)).querySelector(':scope > .status').textContent)"));
+  await M.ev("[...[...document.querySelectorAll('#mCoda .voce.P0')].find(v=>v.textContent.includes('Anna '+TAG)).querySelectorAll('button')].find(b=>b.textContent==='Passa allo Specialista').click()");
+  await M.aspetta("/Specialista/.test([...document.querySelectorAll('#mCoda .voce.P0')].find(v=>v.textContent.includes('Anna '+TAG)).querySelector(':scope > .status').textContent)");
+  check('coda: P0 passato allo Specialista',await M.ev("return /Specialista/.test([...document.querySelectorAll('#mCoda .voce.P0')].find(v=>v.textContent.includes('Anna '+TAG)).querySelector(':scope > .status').textContent)"));
   // M1 ad A dalla voce P0 (autore A)
   await M.ev(`const v=[...document.querySelectorAll('#mCoda .voce.P0')].find(v=>v.textContent.includes('Anna '+TAG));const d=[...v.querySelectorAll('details')].pop();d.open=true;
     const fs=d.querySelector('fieldset');const sel=fs.querySelectorAll('select');sel[0].value='M4';sel[0].dispatchEvent(new Event('change'));sel[2].value='rischio_p0';
@@ -203,7 +203,7 @@ try{
   await M2.ev("document.querySelector('[data-scheda=report]').click();document.getElementById('mReportForm').requestSubmit()");
   await M2.aspetta("document.querySelectorAll('#mReport table').length===8");
   check('report: 8 tabelle di soli numeri (con colloqui e domande)',await M2.ev("return document.querySelectorAll('#mReport table').length")===8);
-  check('report: tabella Domande con la riga dei ritardi (§4 domande-psicologo)',await M2.ev("const t=[...document.querySelectorAll('#mReport table')].find(x=>x.caption?.textContent==='Domande allo psicologo');return !!t&&[...t.querySelectorAll('th')].some(h=>h.textContent==='In ritardo (oltre 3 giorni, o oltre 24 ore se delicate)')"));
+  check('report: tabella Domande con la riga dei ritardi (§4 domande-specialista)',await M2.ev("const t=[...document.querySelectorAll('#mReport table')].find(x=>x.caption?.textContent==='Domande allo specialista');return !!t&&[...t.querySelectorAll('th')].some(h=>h.textContent==='In ritardo (oltre 3 giorni, o oltre 24 ore se delicate)')"));
 
   // 10. A cancella la discussione con la risposta di B (approvata prima) → segnaposto
   await M.ev("document.querySelector('[data-scheda=coda]').click()");await ricaricaCoda(M);
@@ -233,13 +233,13 @@ try{
   const PS=await nuovaScheda('Psicologa');
   await cdp('Page.addScriptToEvaluateOnNewDocument',{source:`window.TAG='${tag}'`},PS.sessionId);
   await entraStaff(PS,'psi@esempio.it');
-  check('Psicologo: in coda solo il caso passato',await PS.ev("const v=[...document.querySelectorAll('#mCoda .voce')];return v.length>0 && v.every(x=>x.textContent.includes('Psicologo')) && v.some(x=>x.textContent.includes('Anna '+TAG))"));
+  check('Psicologo: in coda solo il caso passato',await PS.ev("const v=[...document.querySelectorAll('#mCoda .voce')];return v.length>0 && v.every(x=>x.textContent.includes('Specialista')) && v.some(x=>x.textContent.includes('Anna '+TAG))"));
   check('Psicologo: niente schede di moderazione né "Prendo io"',await PS.ev("return document.querySelector('[data-scheda=registro]').hidden && document.querySelector('[data-scheda=piazza]').hidden && ![...document.querySelectorAll('#mCoda button')].some(b=>b.textContent==='Prendo io')"));
   await PS.ev(`const v=[...document.querySelectorAll('#mCoda .voce')].find(x=>x.textContent.includes('Anna '+TAG));const d=[...v.querySelectorAll('details')].pop();d.open=true;
     d.querySelector('textarea').value='Ciao, sono la psicologa del team. Se ti va, scrivimi qui.';[...d.querySelectorAll('button')].pop().click()`);
   await PS.aspetta("[...document.querySelectorAll('#mCoda .voce')].find(x=>x.textContent.includes('Anna '+TAG)).querySelector(':scope > .status').textContent.length>0");
   await A.vai(BASE+'/#genitori/account');await A.aspetta("document.getElementById('pzTeam').textContent.includes('psicologa del team')");
-  check('A: legge il messaggio dello Psicologo con l\'etichetta',await A.ev("const li=[...document.querySelectorAll('#pzTeam li')].find(l=>l.textContent.includes('psicologa del team'));return !!li && li.querySelector('.badge').textContent==='Psicologo'"));
+  check('A: legge il messaggio dello Psicologo con l\'etichetta',await A.ev("const li=[...document.querySelectorAll('#pzTeam li')].find(l=>l.textContent.includes('psicologa del team'));return !!li && li.querySelector('.badge').textContent==='Specialista'"));
 
   // 11c. A cambia il nome visibile; "Anna Rossi" non va
   await A.ev("document.getElementById('pzNuovoNome').value='Anna Rossi';document.getElementById('pzNomeForm').requestSubmit()");
