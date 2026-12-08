@@ -15,7 +15,7 @@ Restano 2 domande al mese e la risposta entro 3 giorni (`genitori.app.domande.te
 | `genitori.app.domande.voce` | Fai una domanda allo specialista |
 | `genitori.app.domande.titolo` | Domande allo specialista |
 | `genitori.app.domande.intro` | … Ti risponde per iscritto lo specialista di Lucciola. |
-| `genitori.app.domande.consenso.testo` ⚠ | Aggiunto: un'IA aiuta a preparare la bozza, la risposta la controlla, la corregge e la firma sempre lo specialista. |
+| `genitori.app.domande.consenso.testo` ⚠ | Come chiede Elena (`docs/bozze-ia-specialista.md` §4 punto 4): prima copriamo i dati che fanno riconoscere, poi l'IA prepara una prima versione, lo specialista la legge, la corregge e la firma. Se c'è un pericolo l'IA non prepara niente. |
 | `genitori.app.domande.limiti.testo` | Lo specialista di Lucciola, iscritto all'Albo della sua professione. "lo specialista che segue tuo figlio" diventa "chi segue già tuo figlio" (per non confondere le due cose). |
 | `genitori.app.domande.pausa.attesa` | lo specialista non può rispondere |
 | `genitori.app.domande.risposta.titolo` | Risposta dello specialista |
@@ -81,10 +81,12 @@ Sono in **`testi/specialista-ia.it.json`**, separati dal codice (G8). Non li ho 
 | Etichette "Solo tu lo vedi" (§9.1, 9.4, 9.6) | `piazza.etichetta.solotu`, `.solotu.persona`, `.solotu.iaferma` | Luca, Matteo |
 | Motivo nel registro (§8) | `piazza.motivo.ia_ferma` | Luca |
 | Riga breve sotto la Piazza | `piazza.ia.riga` | Matteo |
-| Trasparenza accanto alla firma ⚠ | `guide.firma.ia`, `genitori.app.domande.risposta.ia` | Luca, Matteo; frase finale di Elena (AI Act art. 50) |
+| Trasparenza accanto alla firma | `trasparenza.ia.firma`: riga definitiva di Elena (§3.2). Solo se c'era una bozza IA; sotto il titolo di guide e notizie, sopra la firma nelle risposte; mai nella Piazza, nel report o nell'app del bambino | Luca, Matteo |
+| Chi risponde, nel riquadro "Prima di scrivere" (Elena §2.4) | `genitori.app.domande.limiti.chi`, più `.limiti.chi.orientamento` solo con logopedista o TNPEE | Matteo |
+| Come lavoriamo (Elena §3.2) | `come.lavoriamo.ia` ("senza di lui" → "senza la sua firma": lo specialista può essere una donna) | sito |
 | Chi è lo specialista | `genitori.specialista.chi.titolo`, `.1`-`.4` | Matteo (app genitori) e sito |
 | Come usiamo l'IA ⚠ | `genitori.ia.come.titolo`, `.1`-`.5`, `genitori.ia.come.dati` | Matteo e sito |
-| Domanda fuori competenza ⚠ | `genitori.app.domande.fuori_competenza` | Luca; regola di Elena |
+| Domanda fuori competenza ⚠ | `genitori.app.domande.competenza`: testo di Elena §2.3, parole semplificate (NPIA spiegata). Segnaposto `{professione}`, `{temi_competenza}`, `{tema_emotivo}` | Luca |
 
 Note:
 - `piazza.esito.trattenuto` è uguale a `piazza.esito.revisione` (con il grassetto): se il codice tiene la chiave vecchia, quella nuova si può cancellare.
@@ -103,9 +105,9 @@ Note:
 | `docs/piazza-regolamento.md`, `docs/privacy-inventario.md`, `docs/roadmap-v1.md` | Documenti di Sara, Elena e Chiara | loro |
 
 ## 4. Per Elena (ok sui testi ⚠)
-1. `genitori.app.domande.consenso.testo`: basta dire che un'IA aiuta a preparare la bozza, o serve un consenso a parte per l'IA sui dati della salute?
-2. Frase di trasparenza (`guide.firma.ia`, `genitori.app.domande.risposta.ia`): ho usato le parole del Titolare. Va bene per l'AI Act art. 50?
-3. `genitori.app.domande.fuori_competenza` e `piazza.modello.M4`: vanno bene con la tua regola sulle domande fuori competenza?
+1. `genitori.app.domande.consenso.testo`: riscritto con il tuo §4 punto 4. "Copriamo i nomi e gli altri dati" va bene per "dati coperti"?
+2. ✅ Riga di trasparenza: presa uguale dal tuo §3.2 (`trasparenza.ia.firma`).
+3. `genitori.app.domande.competenza`: ho solo spiegato la sigla NPIA. `piazza.modello.M4` va bene con la tua regola?
 4. `mod.prio.D` "lo Specialista contatta entro 24 ore": se lo specialista non è psicologo, va bene per i casi delicati?
 5. `genitori.ia.come.*` e `genitori.specialista.chi.*`: niente promesse cliniche?
 6. Piazza (regolamento §9.5, T5, T7): riquadro P0 e frase "Una persona del team ti risponde", conferma del motivo 5, testo di notte (il numero dei connessi resta nascosto?). Sara propone anche "Hai fatto bene a scriverlo." sotto il P0: per me va bene, se sei d'accordo lo aggiungo.
