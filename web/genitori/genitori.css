@@ -87,6 +87,7 @@ html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .ag-domande a p{margin:4px 0;overflow-wrap:anywhere}
 .ag-stato{font-weight:700}
 .ag-stato[data-stato="attesa"]{font-weight:400;color:var(--muted)}
+.ag-domande .ag-scuse{font-weight:700;color:var(--ink)}
 .ag-testo-domanda{white-space:pre-wrap;overflow-wrap:anywhere}
 .ag-risposta{background:var(--glow-soft);border-left:6px solid var(--glow);border-radius:16px;padding:16px;max-width:62ch;white-space:pre-wrap;overflow-wrap:anywhere}
 .ag-limiti{background:var(--glow-soft)}
