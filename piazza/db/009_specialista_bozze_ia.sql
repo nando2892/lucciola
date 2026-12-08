@@ -17,8 +17,8 @@ alter table account add constraint account_specialista_professione check (ruolo 
 -- Domande allo specialista: chi ha risposto e come.
 -- risposta_firma: nome, professione e albo copiati quando la risposta parte (non cambiano se l'account cambia).
 -- bozza_ia: la risposta nasce da una bozza dell'IA, rivista e approvata dallo specialista (riga di trasparenza).
--- tema_emotivo: emozioni, ansia o rifiuto della scuola (regola di Elena: se risponde chi non è psicologo,
--- la risposta invita a parlarne con uno psicologo). invito_psicologo: l'invito è stato aggiunto.
+-- tema_emotivo: emozioni, ansia o rifiuto della scuola (regola 2 di docs/bozze-ia-specialista.md: se risponde un
+-- logopedista o un TNPEE, la risposta propone di parlarne con uno psicologo). invito_psicologo: la frase è stata aggiunta.
 alter table domanda_psicologo add column tema_emotivo boolean not null default false;
 alter table domanda_psicologo add column risposta_firma text;
 alter table domanda_psicologo add column risposta_professione text;
@@ -29,8 +29,10 @@ update domanda_psicologo d set risposta_professione = 'psicologo', risposta_firm
   from account a where a.id = d.risposta_da and d.stato = 'risposta';
 update domanda_psicologo set risposta_professione = 'psicologo' where stato = 'risposta' and risposta_professione is null;
 
--- Coda delle bozze IA. Niente esce senza l'approvazione di uno specialista:
+-- Coda delle bozze IA. Niente esce senza l'approvazione di uno specialista (docs/bozze-ia-specialista.md §1):
 -- - risposta: la bozza resta qui; il genitore vede solo domanda_psicologo.risposta, scritta all'approvazione.
+--   Appena lo specialista decide (approva, rifiuta o risponde a mano) la bozza si CANCELLA (§1.6): resta solo
+--   la riga senza testo di bozza_ia_registro.
 -- - guida, articolo, notizia: si esportano per dati/ solo se approvate (contenuti.js rifiuta una bozza IA senza approvazione).
 create table bozza_ia (
   id               uuid primary key,
@@ -51,8 +53,9 @@ create table bozza_ia (
   firma_nome       text,
   firma_professione text,
   firma_albo       text,
-  -- solo codici fissi (MOTIVI_RIFIUTO_BOZZA in bozze.js)
-  motivo_rifiuto   text,
+  -- solo codici fissi: la spunta di §1.3 che non passa (SPUNTE in bozze.js)
+  motivo_rifiuto   text check (motivo_rifiuto is null or motivo_rifiuto in
+                     ('promesse','sicurezza','vero','competenza','tono','privacy','neutralita','firma')),
   creata_il        timestamptz not null default now(),
   check ((tipo = 'risposta') = (domanda_id is not null)),
   check ((tipo = 'risposta') = (argomento is null)),
@@ -62,3 +65,27 @@ create table bozza_ia (
 -- Una sola bozza aperta per domanda.
 create unique index bozza_ia_domanda_aperta on bozza_ia (domanda_id) where stato = 'da_rivedere';
 create index bozza_ia_coda on bozza_ia (tipo, creata_il) where stato = 'da_rivedere';
+
+-- Registro delle decisioni sulle bozze (§1.6): solo numeri per il report mensile, MAI il testo né la domanda.
+-- esito: approvata (senza modifiche) · corretta · riscritta (più di metà del testo cambiato, o risposta scritta a mano
+-- al posto della bozza) · rifiutata (con la spunta che non passa).
+create table bozza_ia_registro (
+  id         uuid primary key,
+  tipo       text not null check (tipo in ('risposta','guida','articolo','notizia')),
+  esito      text not null check (esito in ('approvata','corretta','riscritta','rifiutata')),
+  spunta     text check (spunta is null or spunta in ('promesse','sicurezza','vero','competenza','tono','privacy','neutralita','firma')),
+  deciso_il  timestamptz not null default now(),
+  check ((esito = 'rifiutata') = (spunta is not null))
+);
+create index bozza_ia_registro_mese on bozza_ia_registro (deciso_il);
+
+-- Stop dell'IA per le risposte (§1.6): se più di 1 bozza su 10 è rifiutata per la spunta 1 (promesse) o 2 (sicurezza),
+-- niente più bozze di risposte finché un amministratore non la riaccende (dopo che Elena ha riapprovato le istruzioni).
+-- Si contano le decisioni dall'ultima riaccensione.
+create table ia_fermo (
+  ambito          text primary key check (ambito in ('risposte')),
+  fermata_il      timestamptz,
+  riattivata_il   timestamptz,
+  riattivata_da   uuid references account(id) on delete set null
+);
+insert into ia_fermo (ambito) values ('risposte');

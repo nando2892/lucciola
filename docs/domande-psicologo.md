@@ -242,17 +242,21 @@ Si rifiuta quando la domanda è tutta in §1.2 e non resta niente da dire in gen
 
 **Coda.** La pagina è `/specialista/` (il vecchio `/psicologo/` rimanda lì).
 
-1. Il genitore manda la domanda. Se è **normale**, l'adattatore IA (`piazza/src/ia.js`) prepara una **bozza** di risposta. Per i **casi delicati (Lista B)** e per la **Lista A** niente bozza: scrive lo specialista.
+Regole di Elena: `docs/bozze-ia-specialista.md` (LUC-194). Qui come sono nel codice.
+
+1. Il genitore manda la domanda. Se è **normale**, l'adattatore IA (`piazza/src/ia.js`) prepara una **bozza** di risposta. Per la **Lista A** niente bozza (§1.2 di Elena). Per i **casi delicati (Lista B)** Elena la permetterebbe con la prima frase e "Quando parlarne con qualcuno" scritte dallo specialista; per ora, per prudenza, **niente bozza** anche qui: scrive lo specialista.
 2. La bozza sta nella tabella `bozza_ia`, **fuori** dalla domanda. Il genitore non la vede in nessuna risposta dell'API.
 3. Lo specialista la apre accanto alla domanda, la **corregge** (si salva il testo dell'IA e quello corretto), poi:
-   - **approva** → solo ora la risposta arriva al genitore, con la **firma** (nome, professione, albo) e la riga di **trasparenza** "Bozza preparata con l'aiuto dell'IA, rivista e approvata da …" (testo definitivo di Elena e Giorgio);
-   - **rifiuta** con un motivo da lista fissa → la domanda resta in coda; si può chiedere una nuova bozza o rispondere a mano.
-4. La risposta **a mano** resta sempre possibile: chiude l'eventuale bozza aperta e non ha la riga di trasparenza.
-5. Se l'IA non risponde (o è spenta con `IA=spenta`) la domanda arriva lo stesso e lo specialista scrive a mano.
+   - **approva**, solo con **tutte le 8 spunte** di §1.3 di Elena (il server rifiuta con `controlli_mancanti`), una bozza alla volta → solo ora la risposta arriva al genitore, con la **firma** (nome, professione, albo) e, subito sopra, la riga di **trasparenza** `trasparenza.ia.firma`: "Scritto con l'aiuto dell'IA. Letto, corretto e approvato da …" (§3.2 di Elena);
+   - **rifiuta** indicando la spunta che non passa → la domanda resta in coda; si può chiedere una nuova bozza o rispondere a mano.
+   In tutti e due i casi la bozza della risposta **si cancella** (§1.6): resta solo `bozza_ia_registro`, senza testo (approvata, corretta, riscritta, rifiutata e per quale spunta), che va nel report mensile.
+4. La risposta **a mano** resta sempre possibile: cancella l'eventuale bozza aperta (nel registro: riscritta) e non ha la riga di trasparenza.
+5. **Stop dell'IA** (§1.6): se più di 1 bozza di risposta su 10 è rifiutata per la spunta 1 (promesse) o 2 (sicurezza), niente più bozze di risposte finché un amministratore non la riaccende (`POST /api/moderazione/ia/riattiva`, dopo che Elena ha riapprovato le istruzioni).
+6. Se l'IA non risponde (o è spenta con `IA=spenta`) la domanda arriva lo stesso e lo specialista scrive a mano.
 
-**Guide, articoli e notizie.** Dalla stessa pagina lo specialista chiede una bozza su un argomento, la corregge e la approva con la firma. Solo da una bozza **approvata** si scarica il file per `dati/guide` o `dati/notizie`; il file va completato (fonti, registro editoriale, date: BL1, BL3, NL3). Il server (`contenuti.js`) **scarta** un contenuto con il campo `ia` se manca l'approvazione (data e firma di uno specialista), e l'app genitori mostra la riga di trasparenza.
+**Guide, articoli e notizie.** Dalla stessa pagina lo specialista chiede una bozza su un argomento, la corregge e la approva con la firma e le 8 spunte. Qui la bozza dell'IA **resta salvata** con il testo finale (§1.6). Solo da una bozza **approvata** si scarica il file per `dati/guide` o `dati/notizie`; il file va completato (fonti, registro editoriale, date: BL1, BL3, NL3). Il server (`contenuti.js`) **scarta** un contenuto con il campo `ia` se manca l'approvazione (data e firma di uno specialista), e l'app genitori mostra la riga di trasparenza.
 
-**Regola di Elena: emozioni, ansia, rifiuto della scuola.** Il server segna queste domande (`tema_emotivo`, elenco di parole **provvisorio**, A6). Se risponde uno specialista che **non** è psicologo, alla risposta si aggiunge da sola la frase `piazza.domande.invito_psicologo` (una volta sola). Vale per le bozze approvate e per le risposte a mano.
+**Regola 2 di Elena: emozioni, ansia, rifiuto della scuola.** Il server segna queste domande (`tema_emotivo`, elenco di parole **provvisorio** da §2.2 di Elena, A6). Psicologo e neuropsichiatra infantile rispondono per intero. Se risponde un **logopedista** o un **TNPEE**, alla risposta si aggiunge da sola la frase `genitori.app.domande.competenza` (testo provvisorio da §2.3, Giorgio può semplificarlo), una volta sola. Vale per le bozze approvate e per le risposte a mano. Non ancora fatto: una risposta che è **solo** il rimando non conta nel limite del mese (§2.3).
 
 **Cosa non cambia.** 2 domande al mese, risposta entro 3 giorni (24 ore le delicate), promemoria e sostituto di LUC-181, Lista A ai moderatori. Il **report PDF** per scuola e terapista (`docs/report-scuola-terapista.md`) resta com'è e **senza firma**. Nessun pagamento né contratto economico nel prodotto.
 

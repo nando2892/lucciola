@@ -152,7 +152,7 @@ Tutte le chiamate richiedono la sessione di un membro del team e, dopo l'accesso
 | `GET /moderazione/revisioni` | — | `{"revisioni":[…]}` |
 | `POST /moderazione/revisioni/:id` | `{"esito":"confermato\|annullato"}` | 204; 403 `stessa_persona` se decide chi aveva deciso |
 | `GET /moderazione/registro?da=&a=` | — | `{"registro":[…]}` |
-| `GET /moderazione/report?mese=AAAA-MM` | — | solo numeri; dalla v1.1 anche `p0_non_presi_30_minuti`, `modalita_protetta_attivata` e `colloqui` (`ricevuti`, `con_risposta`, `minuti_medi_risposta`); dalla v1.3 `domande` (`ricevute`, `con_risposta`, `ore_medie_risposta`, `in_ritardo`, `in_ritardo_delicate`, `ore_medie_ritardo`), per le domande inviate nel mese, senza la Lista A; dalla v1.4 `moderazione_ia` (`[{"azione":"ia_blocca\|ia_trattieni","motivo","numero"}]`) |
+| `GET /moderazione/report?mese=AAAA-MM` | — | solo numeri; dalla v1.1 anche `p0_non_presi_30_minuti`, `modalita_protetta_attivata` e `colloqui` (`ricevuti`, `con_risposta`, `minuti_medi_risposta`); dalla v1.3 `domande` (`ricevute`, `con_risposta`, `ore_medie_risposta`, `in_ritardo`, `in_ritardo_delicate`, `ore_medie_ritardo`), per le domande inviate nel mese, senza la Lista A; dalla v1.4 `moderazione_ia` (`[{"azione":"ia_blocca\|ia_trattieni","motivo","numero"}]`); dalla LUC-197 `bozze_ia` (`decisioni`: righe `{tipo, esito, spunta, n}`; `ia_ferma_risposte`) |
 
 #### Moderazione v1.1 (LUC-29, LUC-31)
 
@@ -307,18 +307,19 @@ Extra di **Lucciola Famiglia**. Domanda breve e non urgente; risponde per iscrit
 | `POST /specialista/domande/:id/risposta` | `{"testo"(1-4000)}` | 204. Risposta a mano: chiude la bozza aperta (`motivo_rifiuto:"superata"`), `bozza_ia:false`. 409 `domanda_chiusa` se ha già una risposta o è rifiutata |
 | `POST /specialista/domande/:id/rifiuta` | `{"motivo":"fuori_ambito\|serve_specialista\|serve_urgenza\|dati_identificativi\|ripetuta"}` | 204. Solo codici: il genitore vede il testo dell'app (`motivo_rifiuto`) |
 
-| `POST /specialista/domande/:id/bozza` | — | 201 `{"bozza":{…}}`: nuova bozza IA. 409 `bozza_aperta` (ce n'è già una), 409 `bozza_non_ammessa` (caso delicato), 503 `ia_non_disponibile` |
+| `POST /specialista/domande/:id/bozza` | — | 201 `{"bozza":{…}}`: nuova bozza IA. 409 `bozza_aperta` (ce n'è già una), 409 `bozza_non_ammessa` (caso delicato), 503 `ia_non_disponibile`, 503 `ia_ferma` |
 
-**Bozze IA** (LUC-197, accesso **specialista**). Adattatore neutro `piazza/src/ia.js`: oggi solo la finta IA locale (`IA=finta`, predefinita) o nessuna (`IA=spenta`); qualsiasi altro valore ferma l'avvio. **Niente esce senza approvazione:** la risposta arriva al genitore solo con `approva`, i contenuti si esportano solo approvati. Firma = nome visibile, professione e albo dell'account, copiati all'approvazione. Regola di Elena: se la domanda ha `tema_emotivo` e chi approva non è psicologo, il server aggiunge `piazza.domande.invito_psicologo` alla risposta (`invito_psicologo:true`). Regole: `docs/domande-psicologo.md` §4.7.
+**Bozze IA** (LUC-197, accesso **specialista**). Adattatore neutro `piazza/src/ia.js`: oggi solo la finta IA locale (`IA=finta`, predefinita) o nessuna (`IA=spenta`); qualsiasi altro valore ferma l'avvio. **Niente esce senza approvazione:** la risposta arriva al genitore solo con `approva`, i contenuti si esportano solo approvati. Firma = nome visibile, professione e albo dell'account, copiati all'approvazione. Regola 2 di Elena: se la domanda ha `tema_emotivo` e risponde un logopedista o un TNPEE, il server aggiunge `genitori.app.domande.competenza` alla risposta (`invito_psicologo:true`). Le bozze delle risposte si **cancellano** alla decisione; resta `bozza_ia_registro` senza testo. Regole: `docs/bozze-ia-specialista.md`, codice: `docs/domande-psicologo.md` §4.7.
 
 | Metodo e percorso | Corpo | Risposta |
 |---|---|---|
-| `GET /specialista/bozze` | — | `{"bozze":[…]}`: guide, articoli e notizie da rivedere, poi le ultime 50 decise. Le bozze delle risposte sono nella coda delle domande |
+| `GET /specialista/bozze` | — | `{"bozze":[…],"ia_ferma_risposte":false}`: guide, articoli e notizie da rivedere, poi le ultime 50 decise. Le bozze delle risposte sono nella coda delle domande |
 | `POST /specialista/bozze` | `{"tipo":"guida\|articolo\|notizia","argomento"(1-300)}` | 201 `{"bozza":{"id","tipo","argomento","titolo","testo","testo_ia","modello","stato":"da_rivedere",…}}`. 503 `ia_non_disponibile` |
 | `GET /specialista/bozze/:id` | — | `{"bozza":{…,"firma_nome","firma_professione","firma_albo","decisa_il","motivo_rifiuto"}}` |
 | `POST /specialista/bozze/:id` | `{"testo","titolo"?}` (risposta: solo `testo`, 1-4000; contenuti: fino a 20000) | 200, bozza corretta, ancora `da_rivedere`. `testo_ia` non cambia. 409 `bozza_chiusa` |
-| `POST /specialista/bozze/:id/approva` | `{}` oppure `{"testo","titolo"?}` (ultime correzioni) | 200, `stato:"approvata"` con la firma. Per una risposta: la domanda passa a `risposta` con `bozza_ia:true`. 409 `bozza_chiusa`, 409 `domanda_chiusa`, 503 `non_disponibile` (domande spente) |
-| `POST /specialista/bozze/:id/rifiuta` | `{"motivo":"sbagliata\|non_adatta\|da_riscrivere\|altro"}` | 200, `stato:"rifiutata"`. Per una risposta la domanda resta in coda |
+| `POST /specialista/bozze/:id/approva` | `{"controlli":["promesse","sicurezza","vero","competenza","tono","privacy","neutralita","firma"],"testo"?,"titolo"?}` (tutte le 8 spunte; testo e titolo = ultime correzioni) | 200 `{"bozza":{…,"stato":"approvata",firma},"esito":"approvata\|corretta\|riscritta"}`. Per una risposta: `{"bozza":null,"esito"}`, la domanda passa a `risposta` con `bozza_ia:true` e la bozza si cancella. 422 `controlli_mancanti`. 409 `bozza_chiusa`, 409 `domanda_chiusa`, 503 `non_disponibile` (domande spente) |
+| `POST /specialista/bozze/:id/rifiuta` | `{"motivo":"<la spunta che non passa>"}` | 200, `esito:"rifiutata"`. Per una risposta la bozza si cancella e la domanda resta in coda. Rifiuti per `promesse` o `sicurezza` oltre 1 su 10 → stop dell'IA per le risposte |
+| `POST /moderazione/ia/riattiva` (admin) | — | 200 `{"ia_ferma_risposte":false}`: riaccende le bozze delle risposte dopo lo stop. Con l'IA ferma, `POST /specialista/domande/:id/bozza` → 503 `ia_ferma` |
 | `GET /specialista/bozze/:id/esporta` | — | `{"file":{…}}`: il JSON di partenza per `dati/guide` o `dati/notizie`, con `"ia":{"bozza":true,"modello","approvata_il","rivista_da":{"nome","professione","albo"}}`. 409 `non_approvata`. Il file si completa (fonti, registro, date) prima di pubblicarlo: `contenuti.js` scarta un contenuto con `ia` senza approvazione |
 
 Account di prova **solo in locale**: `npm run seed` (specialista logopedista, vedi `piazza/README.md`).

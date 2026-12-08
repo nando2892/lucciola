@@ -130,6 +130,8 @@ function rotte(p, c, config, x) {
     ['POST', '/api/specialista/bozze/:id/approva', 'specialista', ({ account, corpo, params }) => bz.approva(account, params.id, corpo)],
     ['POST', '/api/specialista/bozze/:id/rifiuta', 'specialista', ({ account, corpo, params }) => bz.rifiuta(account, params.id, corpo)],
     ['GET', '/api/specialista/bozze/:id/esporta', 'specialista', ({ params }) => bz.esporta(params.id)],
+    // Stop dell'IA per le risposte (docs/bozze-ia-specialista.md §1.6): la riaccende un amministratore.
+    ['POST', '/api/moderazione/ia/riattiva', 'admin', ({ account }) => bz.riattiva(account)],
 
     // Richiesta di colloquio (§7): nessuna sessione, 3 richieste l'ora per IP.
     ['POST', '/api/colloqui', 'pubblico', async ({ corpo, ip }) => { await c.richiedi(corpo, ip); return creata({}); }],
@@ -213,7 +215,7 @@ function rotte(p, c, config, x) {
     ['GET', '/api/moderazione/revisioni', 'staff', () => p.revisioniInAttesa()],
     ['POST', '/api/moderazione/revisioni/:id', 'staff', async ({ account, corpo, params }) => { await p.decidiRevisione(account, params.id, corpo); return vuota(); }],
     ['GET', '/api/moderazione/registro', 'staff', ({ query }) => p.registro({ da: query.get('da'), a: query.get('a') })],
-    ['GET', '/api/moderazione/report', 'staff', async ({ query }) => ({ ...await p.report(query.get('mese')), domande: await dom.report(query.get('mese')) })],
+    ['GET', '/api/moderazione/report', 'staff', async ({ query }) => ({ ...await p.report(query.get('mese')), domande: await dom.report(query.get('mese')), bozze_ia: await bz.report(query.get('mese')) })],
     // App genitori (LUC-119)
     ['POST', '/api/moderazione/ritrovi', 'staff', async ({ account, corpo }) => creata(await p.creaRitrovo(account, corpo))],
     ['DELETE', '/api/moderazione/ritrovi/:id', 'staff', async ({ account, params }) => { await p.annullaRitrovo(account, params.id); return vuota(); }],

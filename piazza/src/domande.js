@@ -6,8 +6,9 @@
 //   Lista B → caso delicato nella coda dello specialista; dati identificativi → si chiede di toglierli.
 // - Bozze IA (LUC-197): per le domande normali l'IA prepara una bozza di risposta (bozze.js). Il genitore non la vede mai:
 //   vede solo la risposta che lo specialista approva, con la sua firma. Per i casi delicati niente bozza: scrive lo specialista.
-// - Emozioni, ansia o rifiuto della scuola (tema_emotivo): se risponde chi non è psicologo, la risposta invita a parlarne
-//   con uno psicologo (regola di Elena). L'invito lo aggiunge il server, non si può dimenticare.
+// - Emozioni, ansia o rifiuto della scuola (tema_emotivo): se risponde un logopedista o un TNPEE, la risposta lo dice e
+//   propone uno psicologo (regola 2 di docs/bozze-ia-specialista.md; psicologo e neuropsichiatra infantile rispondono per
+//   intero). La frase la aggiunge il server, non si può dimenticare.
 // - Al massimo DOMANDE_AL_MESE domande al mese per famiglia (2).
 // - Risposta entro ORE_RISPOSTA_DOMANDE (72) ore, ORE_RISPOSTA_DELICATE (24) per la Lista B (LUC-183). Scaduta senza
 //   risposta, la domanda è in ritardo: non conta più nel limite del mese e lo specialista può comunque rispondere.
@@ -37,15 +38,19 @@ const CAMPI_CODA = `d.id, d.testo, d.stato, d.caso_delicato, d.tema_emotivo, d.c
 const BOZZA_APERTA = `(select json_build_object('id', b.id, 'testo', b.testo, 'testo_ia', b.testo_ia, 'modello', b.modello,
   'modificata_il', b.modificata_il) from bozza_ia b where b.domanda_id = d.id and b.stato = 'da_rivedere') as bozza`;
 
-// Emozioni, ansia, paura, rifiuto della scuola. Elenco PROVVISORIO, da far validare a Elena (LUC-194): meglio un invito in
-// più che uno in meno. Parole intere o inizi di parola, senza accenti obbligatori.
+// Emozioni, ansia, paura, rifiuto della scuola, fatti difficili (docs/bozze-ia-specialista.md §2.2). Elenco PROVVISORIO, da
+// far validare a Elena: "nel dubbio vale la regola", meglio una frase in più che una in meno. Inizi di parola.
 const TEMA_EMOTIVO = new RegExp('\\b(' + [
   'emozion', 'ansi[ao]', 'ansie', 'agitat', 'paur', 'panico', 'angosc', 'tristezz', 'trist[eio]', 'piang', 'pianto', 'rabbi',
   'arrabbi', 'nervos', 'umore', 'autostima', 'si sente stupid', 'incubi', 'non dorme', 'mal di pancia', 'rifiut[ao] (di andare a |la )?scuola',
   'non vuole (piu |più )?andare a scuola', 'non vuole entrare (a|in) (scuola|classe)', 'fobia scolare', 'vergogn', 'bullism', 'preso in giro',
-  'prendono in giro', 'isolat', 'solo a scuola', 'stress',
+  'prendono in giro', 'isolat', 'solo a scuola', 'stress', 'si blocca', 'mal di testa', 'preoccupa', 'diverso', 'crisi',
+  'assenze', 'restare a casa', 'sta male', 'lutto', 'separazion', 'escluso', 'esclusa', 'non ce la faccio', 'senso di colpa', 'litighiamo',
+  'litigi', 'liti\\b',
 ].join('|') + ')', 'i');
 export const temaEmotivo = (testo) => TEMA_EMOTIVO.test(testo);
+// Su emozioni, ansia e rifiuto della scuola rispondono per intero psicologo e neuropsichiatra infantile (regola 2).
+export const FUORI_COMPETENZA_EMOTIVA = ['logopedista', 'tnpee'];
 
 // Firma dello specialista: nome visibile, professione e albo dall'account, copiati quando la risposta o la bozza parte.
 export const firmaDi = (chi) => ({ nome: chi.nome_visibile, professione: chi.professione, albo: chi.albo ?? null });
@@ -254,20 +259,23 @@ export class Domande {
     await this.#domandaInCoda(id);
     await this.db.transazione(async (tx) => {
       await this.registraRisposta(tx, psi, id, dati.testo, false);
-      await tx.query(`update bozza_ia set stato = 'rifiutata', motivo_rifiuto = 'superata', decisa_da = $2, decisa_il = $3
-                      where domanda_id = $1 and stato = 'da_rivedere'`, [id, psi.id, this.adesso()]);
+      // La bozza aperta non serve più: si cancella e nel registro conta come "riscritta" (docs/bozze-ia-specialista.md §1.6).
+      const { rows } = await tx.query(`delete from bozza_ia where domanda_id = $1 and stato = 'da_rivedere' returning id`, [id]);
+      if (rows.length && this.bozze) await this.bozze.registra(tx, 'risposta', 'riscritta', null);
     });
   }
 
   // Unico punto in cui una risposta arriva al genitore: a mano (rispondi) o approvando una bozza IA (bozze.js).
-  // Firma dello specialista copiata qui. Tema emotivo e chi risponde non è psicologo → si aggiunge l'invito (regola di Elena).
+  // Firma dello specialista copiata qui. Tema emotivo e risponde un logopedista o un TNPEE → si aggiunge la frase della
+  // regola 2 (genitori.app.domande.competenza), una volta sola.
   async registraRisposta(tx, chi, id, testoGrezzo, bozzaIa) {
     if (chi.ruolo !== 'specialista' || !chi.professione) throw new ErroreApi(403, 'vietato');
     let testo = pulisci(String(testoGrezzo));
     const d = (await tx.query(`select tema_emotivo from domanda_psicologo where id = $1 and stato in ('in_attesa','presa')`, [id])).rows[0];
     if (!d) throw new ErroreApi(409, 'domanda_chiusa');
-    const invito = d.tema_emotivo && chi.professione !== 'psicologo';
-    if (invito && !testo.includes(t('piazza.domande.invito_psicologo'))) testo = `${testo}\n\n${t('piazza.domande.invito_psicologo')}`;
+    const invito = d.tema_emotivo && FUORI_COMPETENZA_EMOTIVA.includes(chi.professione);
+    const frase = invito ? t('genitori.app.domande.competenza', { professione: t(`piazza.professione.${chi.professione}`) }) : '';
+    if (invito && !testo.includes(frase)) testo = `${testo}\n\n${frase}`;
     if (pulisci(String(testoGrezzo)).length < 1 || testo.length > 4000) throw datiNonValidi();
     const f = firmaDi(chi);
     const { rows } = await tx.query(
@@ -292,8 +300,8 @@ export class Domande {
                 presa_da = coalesce(presa_da, $3), presa_il = coalesce(presa_il, $4)
          where id = $1 and stato in ('in_attesa','presa') returning account_id, creata_il, in_ritardo_il`, [id, dati.motivo, psi.id, this.adesso()]);
       if (!rows.length) throw new ErroreApi(409, 'domanda_chiusa');
-      await tx.query(`update bozza_ia set stato = 'rifiutata', motivo_rifiuto = 'superata', decisa_da = $2, decisa_il = $3
-                      where domanda_id = $1 and stato = 'da_rivedere'`, [id, psi.id, this.adesso()]);
+      // Domanda rifiutata: la bozza non serve più e si cancella (§1.6).
+      await tx.query(`delete from bozza_ia where domanda_id = $1 and stato = 'da_rivedere'`, [id]);
       if (rows[0].in_ritardo_il) return;
       await tx.query('update domanda_mese set numero = greatest(numero - 1, 0) where account_id = $1 and mese = $2', [rows[0].account_id, meseDi(rows[0].creata_il)]);
     });

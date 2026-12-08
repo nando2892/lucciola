@@ -57,6 +57,9 @@ const AMMESSE = {
   // LUC-197: coda delle bozze IA. Nessun dato del genitore oltre al collegamento alla domanda.
   bozza_ia: ['id', 'tipo', 'domanda_id', 'argomento', 'titolo', 'testo_ia', 'testo', 'modello', 'stato', 'modificata_da',
     'modificata_il', 'decisa_da', 'decisa_il', 'firma_nome', 'firma_professione', 'firma_albo', 'motivo_rifiuto', 'creata_il'],
+  // LUC-197: registro delle decisioni sulle bozze, solo numeri (docs/bozze-ia-specialista.md §1.6); stop dell'IA per le risposte.
+  bozza_ia_registro: ['id', 'tipo', 'esito', 'spunta', 'deciso_il'],
+  ia_fermo: ['ambito', 'fermata_il', 'riattivata_il', 'riattivata_da'],
   domanda_mese: ['account_id', 'mese', 'numero'],
 };
 AMMESSE.segnalazione.push('feedback_id');

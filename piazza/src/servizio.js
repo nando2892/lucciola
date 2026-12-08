@@ -386,8 +386,8 @@ export class Piazza {
         ruolo: RUOLO_API[account.ruolo],
         stato: account.stato,
         etichetta: ETICHETTA[account.ruolo],
-        // Solo per lo specialista (LUC-197): la professione della firma "Rivisto da".
-        ...(account.ruolo === 'specialista' ? { professione: account.professione } : {}),
+        // Solo per lo specialista (LUC-197): professione e albo della firma.
+        ...(account.ruolo === 'specialista' ? { professione: account.professione, albo: account.albo ?? null } : {}),
         // Firmare come "Team Lucciola" e aprire discussioni negli Avvisi: solo il team, dopo il secondo fattore.
         firma_team: ruoloTeam(account) && account.secondo_fattore_ok === true,
       },

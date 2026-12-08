@@ -50,7 +50,7 @@ textarea{width:100%;min-height:120px}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .btn.primary{background:var(--glow);border-color:var(--glow);color:#1C2340}
 .btn.danger{border-color:var(--coral-ink);color:var(--coral-ink)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .status:empty{display:none}
 .status{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--glow-soft)}
@@ -140,7 +140,8 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:.9rem;color
   <!-- Bozze IA di guide, articoli e notizie (LUC-197): niente si pubblica senza approvazione -->
   <section class="panel" id="bLavoro" aria-labelledby="hBozze" hidden>
     <h2 id="hBozze" tabindex="-1" data-t="mod.bozze.titolo">Guide, articoli e notizie</h2>
-    <p class="lead" data-t="mod.bozze.intro">L'IA prepara una bozza, voi la correggete e la approvate con la vostra firma. Niente si pubblica senza la vostra approvazione. Dopo l'approvazione scaricate il file e completatelo con fonti e registro editoriale.</p>
+    <p class="status alert" id="bFerma" hidden data-t="mod.bozze.ferma">L'IA è ferma per le risposte: troppe bozze rifiutate per promesse o sicurezza. Scrivete le risposte a mano finché un amministratore non la riaccende.</p>
+    <p class="lead" data-t="mod.bozze.intro">L'IA prepara una bozza, voi la correggete e la approvate con la vostra firma, dopo gli 8 controlli. Niente si pubblica senza la vostra approvazione. Dopo l'approvazione scaricate il file e completatelo con fonti e registro editoriale.</p>
     <form id="bNuova">
       <h3 style="margin-top:16px" data-t="mod.bozze.nuova.titolo">Chiedi una bozza</h3>
       <label for="bTipo" data-t="mod.bozze.tipo">Che cosa</label>

@@ -40,7 +40,7 @@ test('ogni codice di errore dell\'API per i genitori ha un testo nel sito', () =
   const soloStaff = new Set(['secondo_fattore', 'codice_errato', 'stessa_persona', 'revisione_non_ammessa', 'voce_non_valida', 'gia_chiusa', 'non_pubblicato',
     'ritrovo_spento', 'non_del_team', 'verifica_incompleta', 'domanda_chiusa',
     // bozze IA dello specialista (LUC-197)
-    'bozza_chiusa', 'bozza_aperta', 'bozza_non_ammessa', 'ia_non_disponibile', 'non_approvata']);
+    'bozza_chiusa', 'bozza_aperta', 'bozza_non_ammessa', 'ia_non_disponibile', 'non_approvata', 'controlli_mancanti', 'ia_ferma']);
   for (const c of codici) if (!soloStaff.has(c)) assert.equal(typeof TESTI[`piazza.errore.${c}`], 'string', c);
   // Gli errori solo per lo staff hanno il loro testo nella pagina dei moderatori.
   for (const c of soloStaff) assert.equal(typeof TESTI[`mod.errore.${c}`], 'string', c);

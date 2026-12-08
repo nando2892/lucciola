@@ -168,7 +168,9 @@ await ok('lo specialista di prova corregge e approva la bozza IA (secondo fattor
   assert.equal(coda.domande.some(x=>/farla finita/.test(x.testo)),false,'la Lista A non va allo specialista');
   assert.equal((await fetch(SITO+`/api/specialista/domande/${d.id}/prendi`,{method:'POST',headers:H})).status,204);
   assert.equal((await fetch(SITO+`/api/specialista/bozze/${d.bozza.id}/approva`,{method:'POST',headers:H,
-    body:JSON.stringify({testo:'Può sedersi vicino a lui all\'inizio e poi allontanarsi un po\' alla volta. La tavola pitagorica aiuta a non fermarsi sul calcolo.'})})).status,200);
+    body:JSON.stringify({testo:'Può sedersi vicino a lui all\'inizio e poi allontanarsi un po\' alla volta. La tavola pitagorica aiuta a non fermarsi sul calcolo.',
+      /* le 8 spunte di docs/bozze-ia-specialista.md §1.3 */
+      controlli:['promesse','sicurezza','vero','competenza','tono','privacy','neutralita','firma']})})).status,200);
 });
 await ok('il genitore legge la risposta: avviso in Oggi, "nuova", poi letta',async()=>{
   await vai('#oggi');await pausa(400);
@@ -176,7 +178,7 @@ await ok('il genitore legge la risposta: avviso in Oggi, "nuova", poi letta',asy
   await vai('#domande');
   assert.match(await testo('#agDomMie li:first-child'),/● [\s\S]*Risposta arrivata/);
   await tocca('#agDomMie li:first-child a');await pausa(700);
-  assert.match(await testo('#agDomUna'),/Risposta dello specialista[\s\S]*Specialista di prova · logopedista[\s\S]*tavola pitagorica aiuta[\s\S]*Bozza preparata con l'aiuto dell'IA, rivista e approvata da Specialista di prova, logopedista\./);
+  assert.match(await testo('#agDomUna'),/Risposta dello specialista[\s\S]*tavola pitagorica aiuta[\s\S]*Scritto con l'aiuto dell'IA\. Letto, corretto e approvato da Specialista di prova, logopedista\.[\s\S]*Specialista di prova · logopedista/);
   assert.match(await testo('#agDomUna'),/orientamento generale, non una valutazione/);
   await foto('domande-risposta');
   assert.ok(await visibile('#agDomUrgenze'),'urgenze anche nella lettura');

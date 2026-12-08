@@ -10,9 +10,9 @@ const API=(document.querySelector('meta[name="lu-api"]')?.content||'/api').repla
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 const bottone=(testo,cls,fn)=>{const b=el('button','btn'+(cls?' '+cls:''),testo);b.type='button';if(fn)b.addEventListener('click',fn);return b};
-/* stesse liste di piazza/src/domande.js MOTIVI_RIFIUTO e piazza/src/bozze.js MOTIVI_RIFIUTO_BOZZA */
+/* stesse liste di piazza/src/domande.js MOTIVI_RIFIUTO e piazza/src/bozze.js SPUNTE (docs/bozze-ia-specialista.md §1.3) */
 const MOTIVI=['fuori_ambito','serve_specialista','serve_urgenza','dati_identificativi','ripetuta'];
-const MOTIVI_BOZZA=['sbagliata','non_adatta','da_riscrivere','altro'];
+const SPUNTE=['promesse','sicurezza','vero','competenza','tono','privacy','neutralita','firma'];
 
 class ErroreApi extends Error{constructor(stato,codice){super(codice);this.stato=stato;this.codice=codice}}
 async function api(metodo,percorso,corpo){
@@ -40,6 +40,20 @@ function durata(min){
 }
 const ora=iso=>iso?new Date(iso).toLocaleString(document.documentElement.lang||'it',{dateStyle:'short',timeStyle:'short'}):'';
 const professione=p=>p&&LuTesti.ha('piazza.professione.'+p)?t('piazza.professione.'+p):'';
+/* firma per la riga di trasparenza: nome, professione, albo */
+const firma=(nome,prof,albo)=>[nome,professione(prof),albo].filter(Boolean).join(', ');
+
+/* Le 8 spunte: "Approva" si attiva solo con tutte (docs/bozze-ia-specialista.md §1.3). Restituisce [fieldset, spunte scelte] */
+function controlli(n,bottone){
+  const fs=el('fieldset'),caselle=[];fs.appendChild(el('legend',null,t('mod.bozze.controlli.titolo')));
+  for(const c of SPUNTE){const l=el('label','spunta'),i=el('input');i.type='checkbox';i.value=c;i.id=n+'c'+c;l.htmlFor=i.id;
+    l.append(i,document.createTextNode(t('mod.bozze.spunta.'+c)));fs.appendChild(l);caselle.push(i)}
+  const tutte=()=>caselle.every(i=>i.checked);
+  /* aria-disabled invece di disabled: il bottone resta raggiungibile con Tab e dice perché non parte */
+  const aggiorna=()=>bottone.setAttribute('aria-disabled',String(!tutte()));
+  caselle.forEach(i=>i.addEventListener('change',aggiorna));aggiorna();
+  return [fs,()=>tutte()?SPUNTE.slice():null];
+}
 
 function mostraPasso(passo){
   $('dAccesso').hidden=passo!=='accesso';$('dCodice').hidden=passo!=='codice';
@@ -98,17 +112,20 @@ function riquadroBozza(d,li,st,n){
   if(b.modificata_il)box.appendChild(el('p','meta',t('mod.dom.bozza.modificata',{quando:ora(b.modificata_il)})));
   const l=el('label',null,t('mod.dom.bozza.etichetta')),ta=el('textarea');ta.id=l.htmlFor=n+'b';ta.maxLength=4000;ta.value=b.testo;ta.style.minHeight='220px';
   const r=el('div','row');
-  r.appendChild(bottone(t('mod.dom.bozza.approva'),'primary',async()=>{
+  const ok=bottone(t('mod.dom.bozza.approva'),'primary',async()=>{
     const testo=ta.value.trim();if(!testo){stato(st,t('mod.dom.rispondi.vuoto'),true);ta.focus();return}
-    try{await api('POST','/specialista/bozze/'+b.id+'/approva',{testo});chiusa(li,'mod.dom.bozza.approvata')}catch(e){gestisciErrore(e,st)}}));
+    const c=scelte();if(!c){stato(st,t('mod.bozze.controlli.vuoti'),true);return}
+    try{await api('POST','/specialista/bozze/'+b.id+'/approva',{testo,controlli:c});chiusa(li,'mod.dom.bozza.approvata')}catch(e){gestisciErrore(e,st)}});
+  const [fs,scelte]=controlli(n+'b',ok);
+  r.appendChild(ok);
   r.appendChild(bottone(t('mod.dom.bozza.salva'),null,async()=>{
     const testo=ta.value.trim();if(!testo){stato(st,t('mod.dom.rispondi.vuoto'),true);ta.focus();return}
     try{await api('POST','/specialista/bozze/'+b.id,{testo});stato(st,t('mod.dom.bozza.salvata'))}catch(e){gestisciErrore(e,st)}}));
   /* come lo vedrà il genitore: la riga di trasparenza sotto la risposta (AI Act art. 50) */
-  if(io?.professione)box.appendChild(el('p','meta',t('mod.dom.bozza.anteprima',{riga:t('piazza.bozze.trasparenza',{nome:io.nome,professione:professione(io.professione)})})));
-  box.append(l,ta,r);
+  if(io?.professione)box.appendChild(el('p','meta',t('mod.dom.bozza.anteprima',{riga:t('trasparenza.ia.firma',{firma:firma(io.nome,io.professione,io.albo)})})));
+  box.append(l,ta,fs,r);
   const fd=el('details');fd.appendChild(el('summary',null,t('mod.dom.bozza.rifiuta')));
-  const [fl,sel]=sceltaMotivo(n+'bf','mod.bozze.rifiuta.etichetta',MOTIVI_BOZZA,m=>t('mod.bozze.motivo.'+m));
+  const [fl,sel]=sceltaMotivo(n+'bf','mod.bozze.rifiuta.etichetta',SPUNTE,m=>t('mod.bozze.spunta.'+m));
   const fr=el('div','row');
   fr.appendChild(bottone(t('mod.dom.bozza.rifiuta'),'danger',async()=>{
     if(!sel.value){stato(st,t('mod.dom.rifiuta.vuoto'),true);sel.focus();return}
@@ -182,8 +199,9 @@ $('bNuova').addEventListener('submit',async e=>{e.preventDefault();const st=e.ta
 
 async function caricaBozze(){
   try{
-    const {bozze}=await api('GET','/specialista/bozze');
+    const {bozze,ia_ferma_risposte}=await api('GET','/specialista/bozze');
     $('bLavoro').hidden=false;
+    $('bFerma').hidden=!ia_ferma_risposte;
     const aperte=bozze.filter(b=>b.stato==='da_rivedere'),decise=bozze.filter(b=>b.stato!=='da_rivedere');
     aperteEl.textContent='';deciseEl.textContent='';
     if(!aperte.length)aperteEl.appendChild(el('li','empty',t('mod.bozze.vuota')));
@@ -197,22 +215,26 @@ function voceBozza(b){
   const li=el('li','voce R'),n='b'+b.id.slice(0,8),st=el('div','status');st.setAttribute('role','status');
   li.appendChild(el('h4',null,t('mod.bozze.voce',{tipo:t('mod.bozze.tipo.'+b.tipo),quando:ora(b.creata_il)})));
   li.appendChild(el('p','lead',t('mod.bozze.nota')));
+  li.appendChild(el('p','meta',t('mod.dom.bozza.anteprima.contenuto',{riga:t('trasparenza.ia.firma',{firma:firma(io?.nome,io?.professione,io?.albo)})})));
   const lt=el('label',null,t('mod.bozze.campo.titolo')),ti=el('input');ti.id=lt.htmlFor=n+'t';ti.maxLength=200;ti.value=b.titolo||'';ti.style.width='100%';
   const lx=el('label',null,t('mod.bozze.campo.testo')),ta=el('textarea');ta.id=lx.htmlFor=n+'x';ta.maxLength=20000;ta.value=b.testo;ta.style.minHeight='240px';
   const corpo=()=>({titolo:ti.value.trim(),testo:ta.value.trim()});
   const r=el('div','row');
-  r.appendChild(bottone(t('mod.bozze.approva'),'primary',async()=>{
-    try{await api('POST','/specialista/bozze/'+b.id+'/approva',corpo());stato(statoPagina,t('mod.bozze.approvata'));$('hBozze').focus();caricaBozze()}catch(e){gestisciErrore(e,st)}}));
+  const ok=bottone(t('mod.bozze.approva'),'primary',async()=>{
+    const c=scelte();if(!c){stato(st,t('mod.bozze.controlli.vuoti'),true);return}
+    try{await api('POST','/specialista/bozze/'+b.id+'/approva',{...corpo(),controlli:c});stato(statoPagina,t('mod.bozze.approvata'));$('hBozze').focus();caricaBozze()}catch(e){gestisciErrore(e,st)}});
+  const [fs,scelte]=controlli(n,ok);
+  r.appendChild(ok);
   r.appendChild(bottone(t('mod.dom.bozza.salva'),null,async()=>{
     try{await api('POST','/specialista/bozze/'+b.id,corpo());stato(st,t('mod.dom.bozza.salvata'))}catch(e){gestisciErrore(e,st)}}));
   const fd=el('details');fd.appendChild(el('summary',null,t('mod.dom.bozza.rifiuta')));
-  const [fl,sel]=sceltaMotivo(n+'f','mod.bozze.rifiuta.etichetta',MOTIVI_BOZZA,m=>t('mod.bozze.motivo.'+m));
+  const [fl,sel]=sceltaMotivo(n+'f','mod.bozze.rifiuta.etichetta',SPUNTE,m=>t('mod.bozze.spunta.'+m));
   const fr=el('div','row');
   fr.appendChild(bottone(t('mod.dom.bozza.rifiuta'),'danger',async()=>{
     if(!sel.value){stato(st,t('mod.dom.rifiuta.vuoto'),true);sel.focus();return}
     try{await api('POST','/specialista/bozze/'+b.id+'/rifiuta',{motivo:sel.value});caricaBozze()}catch(e){gestisciErrore(e,st)}}));
   fd.append(fl,sel,fr);
-  li.append(lt,ti,lx,ta,r,fd,st);
+  li.append(lt,ti,lx,ta,fs,r,fd,st);
   return li;
 }
 
