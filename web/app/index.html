@@ -343,6 +343,27 @@ textarea{width:100%;min-height:110px;font:inherit;letter-spacing:inherit;word-sp
 .ascoltaBtn svg,.cosaFa svg{width:24px;height:24px}
 .toolRiga{display:flex;flex-wrap:wrap;gap:8px}
 .cosaFa{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-size:1rem;font-family:inherit;font-weight:600;background:var(--card)}
+/* Calcolatrice che parla (§6, disegno calcolatrice.svg di Sofia): tasti da 64 con 8 di spazio, griglia di 280 px; neutra */
+[data-tool="calc"]{--lc-f-letter:"Atkinson Hyperlegible",var(--f-read)}
+.calcStriscia{display:grid;gap:6px}
+.calcStriscia button{min-height:44px;text-align:left;padding:6px 12px;border-radius:12px;background:#F2F6F0;font-family:var(--lc-f-letter,inherit);color:var(--ink)}
+.calcStriscia:empty{display:none}
+.calcSchermo{background:var(--card);border-radius:20px;padding:12px 16px;box-shadow:inset 0 0 0 2px #E3E8E1;text-align:right;width:min(100%,280px);margin:0 auto;box-sizing:border-box}
+.calcSopra{margin:0;min-height:1.4em;color:var(--muted);font-family:var(--lc-f-letter,inherit)}
+.calcNum{margin:0;font-family:var(--lc-f-letter,inherit);font-size:2.4rem;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.calcNum .cifra{display:inline-flex;flex-direction:column;align-items:center;border-radius:8px;padding:0 2px}
+.calcNum .cifra small{font-size:.8rem;font-weight:600;line-height:1}
+.calcNum .u{background:#C9D3FF}.calcNum .da{background:#FFB4A6}.calcNum .h{background:#9FE3CF}
+.calcMsg{margin:0;min-height:1.4em;text-align:center;font-weight:600}
+.calcOpz{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.calcInt{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:14px;background:var(--card);box-shadow:var(--press)}
+.calcInt input{width:22px;height:22px;accent-color:var(--ink)}
+.calcTasti{display:grid;grid-template-columns:repeat(4,64px);gap:8px;justify-content:center}
+.ck{height:64px;border-radius:16px;background:var(--card);box-shadow:var(--press);font-family:var(--lc-f-letter,inherit);font-size:1.7rem;font-weight:700;color:var(--ink)}
+.ck.op{background:#F2F6F0}
+.ck.uguale{background:var(--glow);grid-column:span 3}
+.tile .em svg.ico{width:34px;height:34px;color:var(--ink)}
+@media (max-height:740px){.calcStriscia button:not(:first-child){display:none}}
 .legato-frase{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border-radius:18px;padding:10px 14px;box-shadow:var(--press);font-size:.92em;line-height:1.4}
 .legato-frase>svg{width:28px;height:28px;flex:none}
 div.legato-frase{flex-wrap:wrap}
@@ -420,6 +441,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
   <!-- Tocca e ascolta e pulsante Voce (§14.1): icone a linea di Sofia, design/strumenti-v2/icone.svg -->
   <symbol id="ico-ascolta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></g></symbol>
   <symbol id="ico-voce-no" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></g></symbol>
+  <symbol id="ico-calc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="4" rx="1"/></g><g fill="currentColor"><circle cx="9" cy="13" r="1.1"/><circle cx="12" cy="13" r="1.1"/><circle cx="15" cy="13" r="1.1"/><circle cx="9" cy="16.5" r="1.1"/><circle cx="12" cy="16.5" r="1.1"/><circle cx="15" cy="16.5" r="1.1"/></g></symbol>
   <symbol id="ico-cuffie" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/></g></symbol>
   <!-- G5: un grande e un bambino, l'icona che dice al bambino che il dispositivo è collegato -->
   <symbol id="ico-grandi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="7" r="3"/><path d="M3 20v-2a5 5 0 0 1 10 0v2"/><circle cx="17" cy="10" r="2.2"/><path d="M14 20v-1.5a3 3 0 0 1 6 0V20"/></g></symbol>
@@ -641,7 +663,8 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
         <div class="parere" id="parereStrumento" hidden></div>
         <button class="tile y" type="button" data-open-tool="read"><span class="em" aria-hidden="true">🔊</span><span><b data-t="strumento.read.nome">Leggi per me</b><small data-t="strumento.read.descrizione">Lu legge ad alta voce, piano piano.</small></span></button>
         <button class="tile m" type="button" data-open-tool="ruler"><span class="em" aria-hidden="true">📏</span><span><b data-t="strumento.ruler.nome">Righello di lettura</b><small data-t="strumento.ruler.descrizione">Una riga alla volta, senza perdersi</small></span></button>
-        <button class="tile s" type="button" data-open-tool="pita"><span class="em" aria-hidden="true">▦</span><span><b data-t="strumento.pita.nome">Tavola pitagorica</b><small data-t="strumento.pita.descrizione">Tocca due numeri e trovi il risultato</small></span></button>
+        <button class="tile s" type="button" data-open-tool="pita" data-acc-a><span class="em" aria-hidden="true">▦</span><span><b data-t="strumento.pita.nome">Tavola pitagorica</b><small data-t="strumento.pita.descrizione">Tocca due numeri e trovi il risultato</small></span></button>
+        <button class="tile s" type="button" data-open-tool="calc" data-acc-a><span class="em" aria-hidden="true"><svg class="ico"><use href="#ico-calc"/></svg></span><span><b data-t="strumento.calc.nome">Calcolatrice</b><small data-t="strumento.calc.descrizione">Fa il calcolo e dice i numeri ad alta voce.</small></span></button>
         <button class="tile c" type="button" data-open-tool="font"><span class="em" aria-hidden="true">Aa</span><span><b data-t="strumento.font.nome">Lettere comode</b><small data-t="strumento.font.descrizione">Scegli il carattere che leggi meglio</small></span></button>
         <button class="tile w" type="button" data-open-tool="lista"><span class="em" aria-hidden="true">✅</span><span><b data-t="strumento.lista.nome">Agenda</b><small data-t="strumento.lista.descrizione">Cosa c'è da fare, per quando e cosa va nello zaino.</small></span></button>
       </div>
@@ -679,6 +702,15 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
         <p class="note" id="pTrick" aria-live="polite"></p>
         <div class="pitaComandi"><button class="chip" type="button" id="pNascondi" aria-pressed="false" data-t="strumento.pita.nascondi">Nascondi i risultati</button><button class="chip" type="button" id="pCopri" hidden data-t="strumento.pita.copri">Copri di nuovo</button></div>
         <div class="gridwrap"><div class="grid10" id="grid10" role="group" data-t-attr="aria-label=strumento.pita.nome" aria-label="Tavola pitagorica"></div></div>
+      </div>
+      <div class="subview" data-tool="calc" hidden>
+        <button class="back" type="button" data-backtool data-t="app.indietro.strumenti">← Strumenti</button>
+        <h2 data-t="strumento.calc.nome">Calcolatrice</h2>
+        <div class="calcStriscia" id="cStriscia" role="group" data-t-attr="aria-label=strumento.calc.striscia.aria" aria-label="Ultime operazioni: tocca per riascoltare"></div>
+        <div class="calcSchermo"><p class="calcSopra" id="cSopra"></p><p class="calcNum" id="cNum">0</p></div>
+        <p class="calcMsg" id="cMsg" role="status"></p>
+        <div class="calcOpz"><label class="calcInt"><input type="checkbox" id="cOgni"><span data-t="strumento.calc.ognitasto">Dimmi ogni tasto</span></label><label class="calcInt"><input type="checkbox" id="cColori"><span data-t="strumento.calc.cifrecolorate">Cifre colorate</span></label></div>
+        <div class="calcTasti" id="cTasti"><button type="button" class="ck" data-k="7">7</button><button type="button" class="ck" data-k="8">8</button><button type="button" class="ck" data-k="9">9</button><button type="button" class="ck op" data-k=":" data-t-attr="aria-label=strumento.calc.tasto.diviso.aria" aria-label="diviso">:</button><button type="button" class="ck" data-k="4">4</button><button type="button" class="ck" data-k="5">5</button><button type="button" class="ck" data-k="6">6</button><button type="button" class="ck op" data-k="x" data-t-attr="aria-label=strumento.calc.tasto.per.aria" aria-label="per">×</button><button type="button" class="ck" data-k="1">1</button><button type="button" class="ck" data-k="2">2</button><button type="button" class="ck" data-k="3">3</button><button type="button" class="ck op" data-k="-" data-t-attr="aria-label=strumento.calc.tasto.meno.aria" aria-label="meno">−</button><button type="button" class="ck" data-k="," data-t-attr="aria-label=strumento.calc.tasto.virgola.aria" aria-label="virgola">,</button><button type="button" class="ck" data-k="0">0</button><button type="button" class="ck op" data-k="back" data-t-attr="aria-label=strumento.calc.tasto.indietro.aria" aria-label="Cancella l'ultima cifra">⌫</button><button type="button" class="ck op" data-k="+" data-t-attr="aria-label=strumento.calc.tasto.piu.aria" aria-label="più">+</button><button type="button" class="ck op" data-k="C" data-t-attr="aria-label=strumento.calc.tasto.cancella.aria" aria-label="Cancella tutto">C</button><button type="button" class="ck uguale" data-k="=" data-t-attr="aria-label=strumento.calc.tasto.uguale.aria" aria-label="fa">=</button></div>
       </div>
       <div class="subview" data-tool="font" hidden>
         <button class="back" type="button" data-backtool data-t="app.indietro.strumenti">← Strumenti</button>
@@ -911,6 +943,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 <script src="../js/numeri.js"></script>
 <script src="../js/giochi/motore.js"></script>
 <script src="../js/strumenti/pita.js"></script>
+<script src="../js/strumenti/calc.js"></script>
 <script src="../js/strumenti/tocca.js"></script>
 <script>
 LuTesti.pronto.then(()=>{
@@ -997,7 +1030,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
 
 /* fascia d'età (spec-didattica §3): A 6-7, B 8-9, C 10-11. Si salva solo sul dispositivo */
 let fascia=store.get('fascia',null);
-function setFascia(f){fascia=f;root.dataset.fascia=f;$('[data-open-tool="pita"]').hidden=f==='a'} /* fascia A: tavola nascosta */
+function setFascia(f){fascia=f;root.dataset.fascia=f;$$('[data-acc-a]').forEach(b=>b.hidden=f==='a'&&!store.get('strumenti-accesi',[]).includes(b.dataset.openTool))}
+/* fascia A: Tavola (§14.2) e Calcolatrice (§6.2) nascoste finché l'adulto non le accende (lu-strumenti-accesi, da Per i grandi) */
 setFascia(fascia||'b');
 
 /* stars: la lucciola si accende a fine partita, mai per le emozioni. Missione del giorno: si azzera ogni giorno */

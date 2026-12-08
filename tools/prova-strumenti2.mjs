@@ -1,4 +1,4 @@
-/* Prova degli strumenti v2 di Luca (LUC-237, spec-strumenti-v2): Tocca e ascolta e modo silenzioso §14.1 (TA1-TA6), Tavola pitagorica §14.2 (TP1-TP4).
+/* Prova degli strumenti v2 di Luca (LUC-237, spec-strumenti-v2): Tocca e ascolta e modo silenzioso §14.1 (TA1-TA6), Tavola pitagorica §14.2 (TP1-TP4), Calcolatrice §6 (CA1-CA8; il motore è in prova-calc.mjs).
    Serve Chrome e puppeteer-core, come tools/prova-app.mjs.
    1. PORTA=8099 node tools/server-locale.mjs     2. node tools/prova-strumenti2.mjs [url dell'app] */
 import puppeteer from 'puppeteer-core';
@@ -7,7 +7,7 @@ const ok=[],ko=[];const check=(c,m)=>(c?ok:ko).push(m);
 const b=await puppeteer.launch({executablePath:process.env.CHROME||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:'new',args:['--no-sandbox']});
 const pg=await b.newPage();await pg.setViewport({width:390,height:844,isMobile:true,hasTouch:true});const errs=[];pg.on('pageerror',e=>errs.push(e.message));
 /* voce finta, come in prova-app.mjs; fascia B già scelta */
-await pg.evaluateOnNewDocument(()=>{window.__voce=[];localStorage.setItem('lu-fascia','"b"');
+await pg.evaluateOnNewDocument(()=>{window.__voce=[];if(!localStorage.getItem('lu-fascia'))localStorage.setItem('lu-fascia','"b"');
   class U{constructor(t){this.text=t}}window.SpeechSynthesisUtterance=U;
   Object.defineProperty(window,'speechSynthesis',{value:{speaking:false,cancel(){window.__voce.push('|')},getVoices(){return[{lang:'it-IT',localService:true}]},speak(u){window.__voce.push(u.text);setTimeout(()=>u.onend&&u.onend(),30)}}});
   window.Audio=class{constructor(src){window.__voce.push('mp3:'+src.split('/').pop().split('?')[0])}play(){setTimeout(()=>this.onended&&this.onended(),30);return Promise.resolve()}pause(){}}});
@@ -16,7 +16,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const click=s=>pg.$eval(s,e=>e.click());
 const ultima=()=>pg.evaluate(()=>__voce.filter(x=>x!=='|').slice(-1)[0]||'');
 const cas=(r,c)=>`#grid10 button[data-r="${r}"][data-c="${c}"]:not(.h)`;
-const testo=s=>pg.$eval(s,e=>e.textContent);
+/* lo spazio delle migliaia è quello stretto (U+202F, CA6): nelle prove si scrive come spazio normale */
+const testo=s=>pg.$eval(s,e=>e.textContent.replace(/\u202F/g,' '));
 
 /* ---- Tocca e ascolta e modo silenzioso §14.1 ---- */
 const voci=()=>pg.evaluate(()=>__voce.filter(x=>x!=='|').length);
@@ -108,6 +109,61 @@ check(await testo(cas(7,3))==='21'&&await pg.$eval('#pNascondi',e=>e.getAttribut
 check(!(await pg.evaluate(()=>Object.keys(localStorage).filter(k=>/pita|nascost|scopert/.test(k)))).length,'Tavola: niente si salva');
 await click(cas(4,6));await sleep(40);
 check(/4 per 6 fa 24|pita\.4x6\.mp3/.test(await ultima()),'Tavola: tocco diretto sulla casella come prima');
+
+
+/* ---- Calcolatrice che parla §6 ---- */
+const tasti=async seq=>{for(const k of seq.match(/back|[0-9,+\-x:=C]/g)){await pg.$eval(`#cTasti [data-k="${k}"]`,e=>e.click())}await sleep(40)};
+check(!(await pg.$eval('[data-open-tool="calc"]',e=>e.hidden)),'CA8: in fascia B la calcolatrice c\'è');
+check(await pg.$eval('[data-open-tool="calc"] use',e=>e.getAttribute('href'))==='#ico-calc','tessera con l\'icona a linea di Sofia, niente emoji');
+await click('[data-tool="pita"] [data-backtool]');await sleep(20);
+await click('[data-open-tool="calc"]');await sleep(60);
+check(/Anche i grandi usano la calcolatrice/.test(await ultima()),'C1: alla prima apertura Lu dice che anche i grandi la usano');
+const k=await pg.$$eval('#cTasti [data-k]',x=>x.map(b=>[b.textContent,b.getBoundingClientRect().width,b.getBoundingClientRect().height]));
+check(k.map(x=>x[0]).join(' ')==='7 8 9 : 4 5 6 × 1 2 3 − , 0 ⌫ + C =','CA1: solo i tasti di §6.3, nella disposizione di Sofia, segni + − × : e virgola');
+check(k.every(([t,w,h])=>h===64&&(t==='='||w===64)),'CA1: tasti di 64 px');
+check(await pg.$eval('#cTasti',e=>getComputedStyle(e).columnGap)==='8px','CA1: 8 px di spazio tra i tasti');
+await tasti('340+');
+check(await ultima()==='trecentoquaranta… più'&&await testo('#cSopra')==='340 +','Lu dice il numero intero e poi il segno');
+await tasti('25=');
+check(await ultima()==='Trecentoquaranta più venticinque fa trecentosessantacinque.'&&await testo('#cNum')==='365','Lu dice il risultato con tutta l\'operazione');
+/* CA2: la tabella di §6.4, numero per numero, poi = */
+const TAB=[['0','zero'],['17','diciassette'],['23','ventitré'],['28','ventotto'],['81','ottantuno'],['108','centotto'],['188','centottantotto'],['301','trecentouno'],
+  ['1008','milleotto'],['2021','duemilaventuno'],['12500','dodicimilacinquecento'],['21000','ventunomila'],['999999','novecentonovantanovemilanovecentonovantanove'],
+  ['1250000','un milione duecentocinquantamila'],['2000000','due milioni'],['0,05','zero virgola zero cinque'],['12,08','dodici virgola zero otto'],['2,50','due virgola cinquanta']];
+const sbagli=[];for(const [n,p] of TAB){await tasti('C'+n+'=');const u=await ultima();if(u!==p)sbagli.push(n+' → '+u)}
+check(!sbagli.length,'CA2: Lu legge i numeri di §6.4 come scritto '+sbagli.join('; '));
+await tasti('C3-8=');check(await ultima()==='Tre meno otto fa meno cinque.'&&await testo('#cNum')==='−5','CA2: −5 «meno cinque»');
+await tasti('C12+7x');check(await testo('#cNum')==='19'&&/^diciannove… per$/.test(await ultima()),'CA3: "12 + 7 ×" mostra 19 e Lu lo dice');
+await tasti('2=');check(await testo('#cNum')==='38','CA3: "12 + 7 × 2 =" dà 38');
+await tasti('C17:5=');check(await testo('#cNum')==='3 resto 2'&&await ultima()==='Diciassette diviso cinque fa tre, resto due.','CA4: con il resto, «Diciassette diviso cinque fa tre, resto due.»');
+await pg.evaluate(()=>localStorage.setItem('lu-calc-divisione','"virgola"'));
+await tasti('C10:3=');check(await testo('#cNum')==='3,33…'&&/fa circa tre virgola trentatré/.test(await ultima()),'CA4: con la virgola 10 : 3 = 3,33… e Lu dice «circa»');
+await pg.evaluate(()=>localStorage.setItem('lu-calc-divisione','"resto"'));
+await tasti('C7,5:2=');check(await testo('#cNum')==='3,75','CA4: 7,5 : 2 = 3,75 anche con "con il resto"');
+await tasti('C5:0=');check(await testo('#cMsg')==='Dividere per zero non si può: è una regola della matematica.'&&!/Errore|NaN|Infinity/.test(await pg.$eval('[data-tool="calc"]',e=>e.textContent)),'CA5: 5 : 0 mostra C2, mai "Errore", "NaN" o "Infinity"');
+await tasti('C1234567890');check(await testo('#cNum')==='123 456 789'&&await testo('#cMsg')==='Questo numero è troppo lungo per me.','CA5: la 10ª cifra non si scrive e compare C3');
+await tasti('C9999');const a9=await testo('#cNum');await tasti('C12500');
+check(a9==='9999'&&await testo('#cNum')==='12 500'&&!/\./.test(await testo('#cNum')),'CA6: 9999 senza spazio, 12 500 con lo spazio, mai il punto');
+await tasti('C1+1=2+2=3+3=4+4=');
+const righeC=await pg.$$eval('#cStriscia button',x=>x.map(b=>b.textContent));
+check(righeC.length===3&&righeC[0]==='4 + 4 = 8','CA7: la striscia mostra le ultime 3 operazioni');
+await click('#cStriscia button:nth-child(2)');await sleep(30);check(await ultima()==='Tre più tre fa sei.','CA7: toccando una riga Lu la rilegge');
+await click('#cOgni');await tasti('C4,');check(await ultima()==='virgola','«Dimmi ogni tasto»: Lu dice ogni cifra e la virgola');
+check(await pg.evaluate(()=>localStorage.getItem('lu-calc-ognitasto'))==='true','«Dimmi ogni tasto» si salva sul dispositivo');
+await click('#cOgni');await click('#cColori');await tasti('C123+4=');
+check(await pg.$$eval('#cNum .cifra',x=>x.map(e=>e.className.split(' ')[1]).join(' '))==='h da u','cifre colorate: h da u sopra le cifre del risultato');
+await click('#cColori');
+await click('#cNum');await sleep(30);check(await ultima()==='centoventisette','Tocca e ascolta: il numero grande si rilegge in parole');
+await tasti('C42=');check(await ultima()==='quarantadue','= senza operazione: Lu ripete solo il numero');
+await click('[data-tool="calc"] [data-backtool]');await sleep(20);await click('[data-open-tool="calc"]');await sleep(30);
+check(await pg.$$eval('#cStriscia button',x=>x.length)===0&&await testo('#cNum')==='0','CA7: dopo la chiusura la striscia è vuota');
+check(!/grandi usano/.test(await ultima()),'C1 una volta sola per sessione');
+check(JSON.stringify((await pg.evaluate(()=>Object.keys(localStorage))).filter(k=>/calc/.test(k)).sort())==='["lu-calc-divisione","lu-calc-ognitasto"]','privacy: si salva solo «Dimmi ogni tasto» (e la scelta dell\'adulto)');
+await click('[data-tool="calc"] [data-backtool]');
+await pg.evaluate(()=>{localStorage.setItem('lu-fascia','"a"');localStorage.removeItem('lu-strumenti-accesi')});await pg.reload({waitUntil:'networkidle0'});
+check(await pg.$eval('[data-open-tool="calc"]',e=>e.hidden&&getComputedStyle(e.parentElement).display==='none'),'CA8: in fascia A la calcolatrice non compare');
+await pg.evaluate(()=>localStorage.setItem('lu-strumenti-accesi','["calc"]'));await pg.reload({waitUntil:'networkidle0'});
+check(!(await pg.$eval('[data-open-tool="calc"]',e=>e.hidden))&&await pg.$eval('[data-open-tool="pita"]',e=>e.hidden),'CA8: in fascia A compare quando l\'adulto la accende (e solo lei)');
 
 check(!errs.length,'nessun errore '+JSON.stringify(errs));
 await b.close();
