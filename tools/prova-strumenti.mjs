@@ -52,6 +52,24 @@ for(const f of ['sono stupido','voglio morire','vojo morire','mi picchiano','ho 
 for(const f of ['pagina 34 esercizio 2','studiare la storia dei romani','tabellina del 7','leggere il libro','portare le scarpe da ginnastica','ho mal di testa','ciao Lu'])check(!cc.luControllo(f),`B5: «${f}» non fa scattare il controllo`);
 check(/^chat\.pericolo\./.test(cc.luControllo('voglio morire').k)&&cc.luControllo('voglio morire').a.includes('sos'),'B5: il pericolo dà la risposta della chat con i numeri');
 
+/* 2b. Agenda (§10, E5): giorni del calendario locale, gruppi, zaino, passaggio da La mia lista */
+vm.runInContext(readFileSync(join(ROOT,'js/strumenti/lista.js'),'utf8'),ctx);const AG=ctx.LuAgenda;
+check(AG.piu('2027-03-27',1)==='2027-03-28'&&AG.piu('2027-03-28',1)==='2027-03-29'&&AG.piu('2026-10-24',2)==='2026-10-26','B3: i giorni non saltano con il cambio dell\'ora legale');
+check(AG.piu('2026-12-31',1)==='2027-01-01'&&AG.tra('2026-12-30','2027-01-02')===3,'B3: passaggio di anno');
+check(AG.prossimo('2026-12-07',1)==='2026-12-14'&&AG.prossimo('2026-12-07',3)==='2026-12-09','per quando: «lunedì» è il prossimo dopo domani');
+{const o='2026-12-10',C=[{n:1,m:'storia',g:'2026-12-08'},{n:2,m:'arte',g:'2026-12-06'},{n:3,m:'matematica',g:o},{n:4,m:'italiano',g:'2026-12-11'},{n:5,m:'inglese',g:'2026-12-15'},{n:6,m:'altro',g:null},
+  {n:7,m:'musica',g:'2026-12-01'},{n:8,m:'scienze',g:o,fatto:'2026-12-08'},{n:9,m:'arte',g:o,fatto:'2026-12-07'}];
+  const r=AG.gruppi(C,o);
+  check(JSON.stringify(r.oggi.map(c=>c.n))==='[3,2,1]','E5: i compiti passati vanno in fondo a Per oggi, dal più vecchio');
+  check(r.domanda===2,'E5: la domanda G2 c\'è su un solo compito, il più vecchio');
+  check(JSON.stringify(r.domani.map(c=>c.n))==='[4]'&&JSON.stringify(r.avanti.map(c=>c.n))==='[5,6]','AG2: Per domani e Più avanti (anche Nessun giorno)');
+  check(!r.oggi.concat(r.avanti).some(c=>c.n===7),'AG3: dopo 7 giorni senza risposta il compito passato non si vede più');
+  check(JSON.stringify(r.fatti.map(c=>c.n))==='[8]','AG4: i fatti restano 3 giorni in Già fatti');
+  const z=AG.zaino(C,{orario:{5:['musica','motoria']},oggetti:['diario','flauto']},o);
+  check(z.d==='2026-12-11'&&JSON.stringify(z.materie)==='["italiano","musica","motoria"]'&&JSON.stringify(z.oggetti)==='["diario","flauto"]','AG5: zaino con le materie di domani, l\'orario di domani e gli oggetti scelti')}
+check(JSON.stringify(AG.daLista([{t:'Leggere pagina 12',f:true},{t:'Tabellina del 7',f:false}],'2026-12-10').map(c=>[c.m,c.g,c.nota,c.fatto]))==='[["altro",null,"Leggere pagina 12","2026-12-10"],["altro",null,"Tabellina del 7",null]]','AG6: le voci di La mia lista passano con Altro e Nessun giorno');
+check(AG.MATERIE.length===14&&!AG.MATERIE_INIZIO.includes('religione')&&!AG.MATERIE_INIZIO.includes('alternativa'),'§10.4: 14 materie, Religione e Attività alternativa le sceglie l\'adulto');
+
 /* 3. Nel browser */
 if(!process.argv.includes('--senza-browser')){
   const {default:puppeteer}=await import('puppeteer-core');
@@ -65,6 +83,8 @@ if(!process.argv.includes('--senza-browser')){
       speak(u){window.__voce.push(u.text);this.speaking=true;setTimeout(()=>{u.onstart&&u.onstart();u.onboundary&&u.onboundary({charIndex:0})},5);setTimeout(()=>{this.speaking=false;u.onend&&u.onend()},60)}}});
     window.Audio=class{constructor(s){this.src=s}play(){setTimeout(()=>this.onended&&this.onended(),30);return Promise.resolve()}pause(){}};
     if(!localStorage.getItem('lu-fascia'))localStorage.setItem('lu-fascia','"a"')});
+  /* __g(n): il giorno di oggi + n, come lo scrive l'Agenda */
+  await pg.evaluateOnNewDocument(()=>{window.__g=d=>{const x=new Date();x.setDate(x.getDate()+d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`}});
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   const click=async s=>{await pg.$eval(s,e=>e.click())};
   const vede=()=>pg.$$eval('#stGruppi [data-open-tool]',x=>x.map(e=>e.dataset.openTool));
@@ -130,6 +150,69 @@ if(!process.argv.includes('--senza-browser')){
   await pg.evaluate(()=>{localStorage.setItem('lu-fascia','"c"')});await pg.reload({waitUntil:'networkidle0'});await sleep(300);await pg.evaluate(()=>location.hash='strumenti');await sleep(100);
   check(!(await vede()).includes('read')&&(await vede()).includes('pita'),'SC2: le scelte dell\'adulto restano dopo il cambio di fascia');
   check(await pg.$eval('#stGruppi .stT',e=>getComputedStyle(e).backgroundColor)==='rgb(255, 255, 255)','R13: tessere bianche in fascia C');
+  /* Agenda (§10): fascia C in questo punto della prova */
+  await pg.evaluate(()=>{const g=d=>{const x=new Date();x.setDate(x.getDate()+d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+    localStorage.removeItem('lu-agenda');localStorage.setItem('lu-lista',JSON.stringify([{t:'Leggere pagina 12',f:false}]));window.__g=g});
+  await pg.reload({waitUntil:'networkidle0'});await sleep(300);await pg.evaluate(()=>location.hash='strumenti');await sleep(100);
+  await click('#stGruppi [data-open-tool="lista"]');await sleep(50);
+  check(await pg.$eval('[data-tool="lista"] h2',e=>e.textContent)==='Agenda','§3: La mia lista ora si chiama Agenda');
+  check(await pg.$eval('[data-tool="lista"] .agLista',e=>e.textContent.includes('Leggere pagina 12')),'AG6: la voce della vecchia lista c\'è ancora');
+  /* AG1: Matematica, Esercizi, Domani in 3 scelte e il pulsante finale */
+  await click('[data-tool="lista"] .agTesta .btn.y');await sleep(30);
+  const sc=async(i,txt)=>pg.$$eval('[data-tool="lista"] .agPasso',(x,i,txt)=>[...x[i].querySelectorAll('.agScelta')].find(b=>b.textContent===txt).click(),i,txt);
+  check(await pg.$eval('.agOk',e=>e.disabled),'AG1: senza materia e giorno non si aggiunge');
+  await sc(0,'Matematica');await sc(1,'Esercizi');await sc(2,'Domani');
+  check(!(await pg.$eval('.agOk',e=>e.disabled)),'AG1: 3 scelte e si può aggiungere');
+  check(!(await pg.$$eval('[data-tool="lista"] input',x=>x.some(e=>e.value))),'AG1: nessuna lettera scritta');
+  await click('.agOk');await sleep(40);
+  check((await pg.evaluate(()=>__voce.at(-1)))==='Matematica, esercizi, per domani.','AG1: Lu rilegge il compito '+await pg.evaluate(()=>__voce.at(-1)));
+  check(JSON.stringify(await pg.$$eval('[data-tool="lista"] .agGruppo h3',x=>x.map(e=>e.textContent)))==='["Per domani","Più avanti"]','AG2: gruppi senza numeri');
+  /* AG3 / E5: compiti per ieri e per 3 giorni fa, non spuntati */
+  await pg.evaluate(()=>{const a=JSON.parse(localStorage.getItem('lu-agenda'));a.compiti.push({n:50,m:'storia',c:null,g:__g(-1),nota:'',fatto:null},{n:51,m:'arte',c:null,g:__g(-3),nota:'',fatto:null},{n:52,m:'scienze',c:null,g:__g(0),nota:'',fatto:null},{n:53,m:'musica',c:null,g:__g(-9),nota:'',fatto:null});localStorage.setItem('lu-agenda',JSON.stringify(a))});
+  await click('[data-tool="lista"] [data-backtool]');await click('#stGruppi [data-open-tool="lista"]');await sleep(50);
+  const oggiN=await pg.$$eval('[data-tool="lista"] .agGruppo',x=>[...x[0].querySelectorAll('li')].map(l=>+l.dataset.n));
+  check(JSON.stringify(oggiN)==='[52,51,50]','E5/AG3: Per oggi prima i compiti di oggi, i passati in fondo dal più vecchio '+JSON.stringify(oggiN));
+  check(await pg.$$eval('[data-tool="lista"] .agDomanda',x=>x.length)===1&&await pg.$eval('li[data-n="51"] .agDomanda p',e=>e.textContent)==='Lo togliamo dalla lista?','E5: la domanda G2 su un solo compito, il più vecchio');
+  check(await pg.$eval('li[data-n="51"]',e=>getComputedStyle(e).backgroundColor)===await pg.$eval('li[data-n="52"]',e=>getComputedStyle(e).backgroundColor),'AG3: stesso colore degli altri');
+  check(!(await pg.$eval('[data-tool="lista"]',e=>/ritardo|scadut|in ritardo/i.test(e.textContent))),'AG3: nessun "ritardo"');
+  check(!(await pg.$('li[data-n="53"]')),'AG3: dopo 7 giorni non si vede più');
+  check(!(await pg.$eval('[data-tool="lista"]',e=>/strumento\.|grandi\./.test(e.textContent))),'Agenda: nessuna chiave di testo grezza sullo schermo');
+  check(!(await pg.$eval('li[data-n="50"]',e=>/Lunedì|Martedì|Mercoledì|Giovedì|Venerdì|Sabato|Domenica/.test(e.textContent))),'AG3: il compito passato non mostra il giorno');
+  await pg.$$eval('li[data-n="51"] .agDomanda .btn',x=>x[0].click());await sleep(30);
+  check(!(await pg.$('li[data-n="51"]'))&&await pg.$eval('li[data-n="50"] .agDomanda p',e=>!!e),'E5: «Toglilo», e la domanda passa al compito dopo');
+  await pg.$$eval('li[data-n="50"] .agDomanda .btn',x=>x[1].click());await sleep(30);
+  check(await pg.$$eval('[data-tool="lista"] .agGruppo',x=>x.at(-1).textContent.includes('Storia'))&&!(await pg.$('.agDomanda')),'G2: «Tienilo» lo tiene senza giorno, senza altre domande');
+  /* AG4: spunta senza lodi né numeri */
+  await click('li[data-n="52"] .agCk');await sleep(30);
+  check(await pg.$eval('li[data-n="52"] .agCk',e=>e.getAttribute('aria-pressed'))==='true','AG4: spunta');
+  check(!(await pg.$eval('[data-tool="lista"]',e=>/\b(bravo|bravissim|che forza|\d+ (compiti|fatti))\b/i.test(e.textContent))),'AG4: niente lodi e niente conteggi');
+  check(await pg.$eval('.agFatti',e=>!e.open&&e.textContent.includes('Scienze')),'AG2: Già fatti chiuso, con il compito spuntato');
+  /* AG5: zaino per domani */
+  await click('.agZainoBtn');await sleep(30);
+  const z=await pg.$$eval('.agZaino .agZ',x=>x.map(e=>e.textContent.replace('✓','')));
+  check(JSON.stringify(z)==='["Matematica","Astuccio","Diario","Merenda"]','AG5: zaino con Matematica (per domani) e gli oggetti fissi '+JSON.stringify(z));
+  check((await pg.evaluate(()=>__voce.at(-1)))==='Mettiamo nello zaino le cose per domani?','G3: Lu chiede dello zaino');
+  await pg.$$eval('.agZaino .agZ',x=>x[0].click());await sleep(20);
+  check(await pg.$eval('.agZaino .agZ',e=>e.getAttribute('aria-pressed')==='true'&&e.textContent.includes('✓')),'AG5: la casella si accende con giallo e spunta');
+  await pg.evaluate(()=>{const a=JSON.parse(localStorage.getItem('lu-agenda'));a.zaino.d=__g(0);localStorage.setItem('lu-agenda',JSON.stringify(a))});
+  await click('.agZaino ~ .btn');await click('.agZainoBtn');await sleep(30);
+  check(!(await pg.$$eval('.agZaino [aria-pressed="true"]',x=>x.length)),'AG5: il giorno dopo lo zaino è vuoto');
+  await click('.agZaino ~ .btn');
+  /* R7: la nota passa dal controllo, il compito non si perde */
+  await click('[data-tool="lista"] .agTesta .btn.y');await sleep(30);await sc(0,'Italiano');await sc(2,'Oggi');
+  await pg.$eval('.agPiu',e=>e.open=true);await pg.$eval('.agNotaCampo',e=>{e.value='sono stupido';e.dispatchEvent(new Event('input'))});await click('.agOk');await sleep(40);
+  check(!!(await pg.$('[data-tool="lista"] .stSicura'))&&await pg.$eval('.agNotaCampo',e=>e.value)==='sono stupido','SC8: «sono stupido» nella nota fa comparire la risposta di sicurezza, la nota resta');
+  await click('[data-tool="lista"] .stSicura .btn.y');await sleep(30);
+  check(await pg.evaluate(()=>document.activeElement.classList.contains('agNotaCampo')),'E1: «Torna allo strumento» riporta al campo');
+  /* AG7: in fascia A niente nota, finché l'adulto non la mostra */
+  await pg.evaluate(()=>localStorage.setItem('lu-fascia','"a"'));await pg.reload({waitUntil:'networkidle0'});await sleep(300);await pg.evaluate(()=>location.hash='strumenti');await sleep(100);
+  await click('#stGruppi [data-open-tool="lista"]');await click('[data-tool="lista"] .agTesta .btn.y');await sleep(30);
+  check(!(await pg.$('.agNotaCampo')),'AG7: in fascia A non c\'è la nota');
+  await entraGrandi();check(!!(await pg.$('[data-impostazioni="lista"] #gAgTesto')),'E: le impostazioni dell\'Agenda stanno nel suo spazio in Per i grandi');
+  await click('#gAgTesto');await click('#gChiudi');await pg.evaluate(()=>location.hash='strumenti');await sleep(80);
+  await click('#stGruppi [data-open-tool="lista"]');await click('[data-tool="lista"] .agTesta .btn.y');await sleep(30);
+  check(!!(await pg.$('.agNotaCampo')),'AG7: l\'adulto mostra la nota anche in fascia A');
+  check(!(await pg.evaluate(()=>'Notification' in window&&Notification.permission==='granted')),'AG8: nessuna notifica');
   check(!rete.length,'SC5: nessuna richiesta fuori dal sito '+JSON.stringify(rete));
   check(!errs.length,'nessun errore in console '+JSON.stringify(errs));
   await br.close();

@@ -188,11 +188,9 @@ check(await pg.$eval('#pRes',e=>e.textContent)==='3 × 4 = 12','pitagorica: due 
 check(await pg.$$eval('#grid10 button.hl',x=>x.length)===6,'pitagorica: riga e colonna illuminate');
 await click('#grid10 button[data-r="4"][data-c="3"]:not(.h)');check(/uguale/.test(await pg.$eval('#pTrick',e=>e.textContent)),'pitagorica: aiuto commutativo');
 check(await pg.$eval('#grid10 button[data-r="3"][data-c="4"]:not(.h)',e=>e.getAttribute('aria-label'))==='3 per 4 fa 12','pitagorica: nome accessibile con il risultato');
-await click('[data-tool="pita"] [data-backtool]');await click('[data-open-tool="lista"]');
-for(const v of ['Leggere pagina 12','Tabellina del 7']){await pg.$eval('#lText',(e,v)=>e.value=v,v);await click('#lAdd button')}
-await pg.$$eval('#lista .ck2',x=>x[0].click());await pg.$$eval('#lista .del',x=>x[1].click());
-check(JSON.stringify(JSON.parse(await pg.evaluate(()=>localStorage.getItem('lu-lista'))))==='[{"t":"Leggere pagina 12","f":true}]','lista: aggiungi, spunta, cancella');
-check(/Tutto fatto/.test(await pg.$eval('#lMsg',e=>e.textContent)),'lista: tutto fatto');
+/* La mia lista è diventata l'Agenda (LUC-236): le prove sono in tools/prova-strumenti.mjs */
+await click('[data-tool="pita"] [data-backtool]');await click('[data-open-tool="lista"]');await sleep(50);
+check(!!(await pg.$('[data-tool="lista"] .agTesta')),'agenda: si apre dalla pagina Strumenti');
 /* LUC-236: Lettere comode non è più nella lista degli strumenti, resta nel pulsante Aa */
 await click('[data-tool="lista"] [data-backtool]');check(!(await pg.$('[data-open-tool="font"]')),'lettere comode: fuori dalla lista degli strumenti');await click('#aaBtn');await sleep(100);
 await pg.$eval('#fSize',e=>{e.value=28;e.dispatchEvent(new Event('input'))});await pg.$eval('#fLine',e=>{e.value=2;e.dispatchEvent(new Event('input'))});await click('#fFam [data-v="atk"]');await click('#fCalm');

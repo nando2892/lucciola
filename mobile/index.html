@@ -131,7 +131,7 @@ p{margin:0}
 /* fascia A (6-7 anni): STAMPATO MAIUSCOLO dallo stile, non da chiavi diverse (copy-app §14.2). Anche i pulsanti (il browser mette none sui button).
    Le lettere di Specchio restano minuscole: tasti, lettera grande, indizi (#bHint parla di b/d minuscole) e riquadro nella lista giochi */
 html[data-fascia="a"] .phone,html[data-fascia="a"] .phone button{text-transform:uppercase}
-html[data-fascia="a"] .phone :is(textarea,input,.bigletter,.key,.lista span,#bHint,[data-game="bdpq"]){text-transform:none}
+html[data-fascia="a"] .phone :is(textarea,input,.bigletter,.key,#bHint,[data-game="bdpq"]){text-transform:none}
 html[data-fascia="a"] #tKeys .key{text-transform:none}
 
 /* tools */
@@ -171,16 +171,6 @@ textarea{width:100%;min-height:110px;font:inherit;letter-spacing:inherit;word-sp
 .toggle[aria-pressed="true"]::after{background-color:var(--glow);background-image:radial-gradient(circle at 31px 13px,var(--ink) 0 8px,transparent 9px)}
 .link{min-height:48px;text-decoration:underline;font-weight:600;color:var(--muted)}
 .link.light{color:#fff}
-.lista{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.lista li{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:6px 6px 6px 8px;box-shadow:var(--press)}
-.lista li span{flex:1;overflow-wrap:anywhere}
-.lista li.fatto span{text-decoration:line-through;opacity:.65}
-.lista .ck2{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);flex:none;font-weight:800}
-.lista li.fatto .ck2{background:var(--glow)}
-.lista .del{width:44px;height:44px;border-radius:12px;flex:none;font-size:1.2rem}
-.lista-add{display:flex;gap:8px}
-.lista-add input{flex:1;min-width:0;min-height:48px;font:inherit;letter-spacing:inherit;padding:12px 16px;border-radius:18px;border:2.5px solid var(--ink);background:var(--card)}
-.lista-add .btn{font-size:1rem}
 /* GI6: animazioni ferme anche senza prefers-reduced-motion (Lettere comode → Ferma le animazioni) */
 .calmo *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 .banner{margin:0 max(18px,env(safe-area-inset-left,0px)) 8px;padding:10px 14px;border-radius:16px;background:var(--card);border:2px solid var(--ink);font-size:.9em}
@@ -420,6 +410,38 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 .gSez[open] summary::after{transform:rotate(-135deg)}
 .gSt{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px solid #E2E6EF}
 .gStImp:empty{display:none}
+/* LUC-236 (B): Agenda dei compiti. Spunta = alone giallo fermo (non una lucciola, R3); nessun colore diverso per i compiti passati (AG3) */
+.agTesta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.agTesta .btn{min-height:48px;padding:8px 10px}
+.agGruppo h3,.agFatti summary,.agPasso h3{font-family:var(--f-display);font-size:1.1em;margin:14px 0 8px}
+.agFatti summary{min-height:48px;display:flex;align-items:center;cursor:pointer}
+.agLista,.agZaino{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.agLista li{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:8px;box-shadow:var(--press)}
+.agTesto{flex:1;min-width:0;display:flex;flex-direction:column;overflow-wrap:break-word}
+.agTesto span{font-size:.9em}
+.agNota{font-style:normal;opacity:.85}
+.agCk{width:44px;height:44px;border-radius:12px;border:3px solid var(--ink);flex:none;display:grid;place-items:center;background:var(--card)}
+.agCk[aria-pressed="true"]{background:var(--glow);box-shadow:0 0 0 6px rgba(255,200,61,.45)}
+.agLista li.fatto .agTesto{opacity:.7}
+.agLista .spk{width:44px;height:44px}
+.agLista .spk svg{width:24px;height:24px}
+.agDomanda{flex-basis:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.agDomanda p{grid-column:1/-1;margin:0;font-weight:600}
+.agDomanda .btn{min-height:48px}
+.agScelte{display:flex;flex-wrap:wrap;gap:8px}
+.agScelta{min-height:48px;min-width:44px;padding:8px 14px;border-radius:14px;background:var(--card);box-shadow:var(--press);font-weight:600;color:var(--ink)}
+.agScelta[aria-pressed="true"]{background:var(--glow);box-shadow:inset 0 0 0 3px var(--ink)}
+.agPiu,.agImp{margin-top:12px}
+.agPiu summary,.agImp summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.agNum{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.agOk:disabled{opacity:.55}
+.agZaino .agZ{width:100%;height:auto;min-height:56px;display:flex;gap:10px;justify-content:flex-start;padding:8px 12px;font-weight:600}
+.agSegno{font-weight:800;font-size:1.3em;line-height:1}
+.agZaino .agZ .agSegno{width:36px;height:36px;flex:none;display:grid;place-items:center;border:3px solid var(--ink);border-radius:10px;background:var(--card)}
+.agZaino .agZ[aria-pressed="true"] .agSegno{background:var(--glow)}
+.agZaino .agZ{border:0;background:var(--card);box-shadow:var(--press)}
+.agZaino .agZ[aria-pressed="true"]{box-shadow:0 0 0 4px rgba(255,200,61,.6)}
+.agVuoto{font-weight:600}
 </style>
 </head>
 <body>
@@ -713,14 +735,6 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
         <p class="note" id="pTrick" aria-live="polite"></p>
         <div class="gridwrap"><div class="grid10" id="grid10" role="group" data-t-attr="aria-label=strumento.pita.nome" aria-label="Tavola pitagorica"></div></div>
       </div>
-      <div class="subview" data-tool="lista" hidden>
-        <button class="back" type="button" data-backtool data-t="app.indietro.strumenti">← Strumenti</button>
-        <h2 data-t="strumento.lista.nome">La mia lista</h2>
-        <form class="lista-add" id="lAdd"><input id="lText" autocomplete="off" maxlength="80" data-t-attr="placeholder=strumento.lista.campo,aria-label=strumento.lista.campo" placeholder="Scrivi una cosa da fare…" aria-label="Scrivi una cosa da fare…"><button type="submit" class="btn y" data-t="strumento.lista.aggiungi">Aggiungi</button></form>
-        <p class="note" id="lMsg" role="status" aria-live="polite"></p>
-        <ul class="lista" id="lista"></ul>
-        <p class="muted" data-t="strumento.lista.dispositivo">La lista resta solo su questo dispositivo.</p>
-      </div>
     </section>
 
     <!-- SQUADRA SCINTILLA (LUC-231): prototipo, solo da #avventura-prova, non sta nel menu. Regole: docs/avventure/squadra-scintilla-regole.md -->
@@ -957,6 +971,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 <script src="js/legame.js"></script>
 <!-- LUC-236: elenco unico degli strumenti; gli strumenti nuovi stanno in js/strumenti/<id>.js e si caricano qui sotto -->
 <script src="js/strumenti/elenco.js"></script>
+<script src="js/strumenti/lista.js"></script>
 <script>
 LuTesti.pronto.then(()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1371,7 +1386,7 @@ function tool(n){if(n!=='list'&&!stAcceso(n))n='list';
   if(n==='list'){attStop();const s=strumentoAperto;strumentoAperto=null;$$('.stM8').forEach(m=>m.innerHTML='');
     if(s&&Date.now()-s.t0>=15000&&parereChiedibile('tool:'+s.n))mostraParere(box,'tool:'+s.n,false,()=>$('#strumentiTit'))}
   else{strumentoAperto={n,t0:Date.now()};attVia(ST.codice(n));stBarra(n);stTieniPaint(n);const r=ST.registrati[n];if(r&&r.apri)r.apri()}
-  if(n==='read')rPassiPaint();else rFotoVia();if(n==='ruler')ruleText();if(n==='lista')paintLista()}
+  if(n==='read')rPassiPaint();else rFotoVia();if(n==='ruler')ruleText()}
 $$('[data-backtool]').forEach(b=>b.onclick=()=>{zitto();tool('list');if($('#parereStrumento').hidden)$('#strumentiTit').focus()});
 document.addEventListener('lu:fascia',paintStrumenti);
 /* Leggi per me (ST1): 3 velocità con un nome, parola colorata se la voce lo permette, altrimenti lo dice */
@@ -1460,18 +1475,6 @@ const gb=[...g.querySelectorAll('button')];gb.forEach((b,i)=>b.tabIndex=i===0?0:
 g.addEventListener('keydown',e=>{const i=gb.indexOf(document.activeElement);if(i<0)return;const d={ArrowRight:1,ArrowLeft:-1,ArrowDown:11,ArrowUp:-11}[e.key];if(!d)return;
   e.preventDefault();const j=i+d;
   if(j<0||j>=gb.length)return;gb[i].tabIndex=-1;gb[j].tabIndex=0;gb[j].focus();gb[j].scrollIntoView({block:'nearest',inline:'nearest'})});
-/* La mia lista (ST5): aggiungi, spunta, cancella. Resta solo sul dispositivo (lu-lista) */
-let lista=store.get('lista',[]);
-function paintLista(){const ul=$('#lista');ul.innerHTML='';
-  lista.forEach((v,i)=>{const li=document.createElement('li');li.className=v.f?'fatto':'';
-    const ck=document.createElement('button');ck.type='button';ck.className='ck2';ck.textContent=v.f?'✓':'';ck.setAttribute('aria-pressed',!!v.f);ck.setAttribute('aria-label',t('strumento.lista.spunta.aria',{voce:v.t}));
-    ck.onclick=()=>{v.f=!v.f;store.set('lista',lista);paintLista();$$('#lista .ck2')[i].focus()};
-    const s=document.createElement('span');s.textContent=v.t;
-    const del=document.createElement('button');del.type='button';del.className='del';del.textContent='✕';del.setAttribute('aria-label',t('strumento.lista.cancella.aria',{voce:v.t}));
-    del.onclick=()=>{lista.splice(i,1);store.set('lista',lista);paintLista();($$('#lista .ck2')[Math.min(i,lista.length-1)]||$('#lText')).focus()};
-    li.append(ck,s,del);ul.appendChild(li)});
-  $('#lMsg').textContent=!lista.length?t('strumento.lista.vuota'):lista.every(x=>x.f)?t('strumento.lista.tutto'):''}
-$('#lAdd').onsubmit=e=>{e.preventDefault();const v=$('#lText').value.trim();if(!v)return;lista.push({t:v.slice(0,80),f:false});store.set('lista',lista);$('#lText').value='';paintLista()};
 // font settings (ST4): carattere, grandezza 16-28, spazio tra lettere, righe e parole, sfondo. Vale per tutta l'app
 const fam={lexend:'"Lexend","Verdana",sans-serif',atk:'"Atkinson Hyperlegible","Verdana",sans-serif',std:'Georgia,"Times New Roman",serif'};
 let pref=Object.assign({f:'lexend',s:18,l:.02,h:1.6,w:0,bg:'crema',calmo:false},store.get('font',{}));
