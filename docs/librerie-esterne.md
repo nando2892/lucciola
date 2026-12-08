@@ -25,6 +25,12 @@ Regola: nessuna libreria caricata da altri domini (niente CDN). Ogni file sta ne
 - **Rete:** nessuna chiamata. Nel file non ci sono `fetch`, `XMLHttpRequest`, `sendBeacon`, `WebSocket` né `import()` (controllo in `tools/prova-report.mjs`). Le uniche URL sono nei commenti e negli spazi dei nomi XMP. Nella prova nel browser (`tools/prova-domande-report.mjs`) durante il report non parte nessuna richiesta a `/api` né ad altri domini.
 - **Aggiornare:** come per jsQR: nuovo file con il nuovo numero, nuova riga qui, di nuovo la verifica di Davide.
 
+## Corsivo dell'Alfabetiere: niente font esterno (LUC-238)
+
+- Le 52 carte del corsivo (`img/corsivo/`, `dati/corsivo-frecce.json`) sono **disegnate da noi** con `design/strumenti-v2/corsivo.py`: nessun font, nessuna licenza da aggiungere.
+- **Playwrite IT Moderna** (OFL-1.1, Google Fonts) l'abbiamo solo guardato come confronto e **non è nel progetto**. Motivi: a lettere staccate non ha occhielli e le sue maiuscole sono uguali allo stampato (la carta deve mostrare 4 caratteri diversi); per le frecce e l'animazione servono tratti "a linea centrale", che un font non dà.
+- Se un giorno lo si vuole usare (per esempio per scrivere parole intere in corsivo): file in `fonts/` con la versione nel nome, `OFL.txt` accanto, riga nella tabella qui sopra.
+
 # Crediti
 
 Servizi e materiali di altri che usiamo nel prodotto, anche se non sono codice.
