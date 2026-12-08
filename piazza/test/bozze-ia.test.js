@@ -323,13 +323,13 @@ test('guide, articoli e notizie: bozza IA → modifica → approvazione con firm
   }
 });
 
-test('migrazione 009: lo psicologo diventa specialista (professione psicologo) senza perdere domande e risposte', async () => {
+test('migrazione 010: lo psicologo diventa specialista (professione psicologo) senza perdere domande e risposte', async () => {
   const db = await apriDatabase('pglite://memoria');
   try {
-    // Applica le migrazioni fino alla 008, come un server di prima di LUC-197.
+    // Applica le migrazioni fino alla 009, come un server di prima di LUC-197.
     await db.esegui('create table schema_versione (nome text primary key, applicata_il timestamptz not null default now())');
     const cartella = new URL('../db/', import.meta.url);
-    for (const nome of readdirSync(cartella).filter((f) => f.endsWith('.sql') && f < '009').sort()) {
+    for (const nome of readdirSync(cartella).filter((f) => f.endsWith('.sql') && f < '010').sort()) {
       await db.esegui(readFileSync(new URL(nome, cartella), 'utf8'));
       await db.query('insert into schema_versione (nome) values ($1)', [nome]);
     }
@@ -365,7 +365,7 @@ test('report per la scuola e il terapista senza firma; nessun pagamento; nessuna
   assert.doesNotMatch(report, /risposta_firma|bozza|piazza\.bozze|Rivisto da|specialista\/|firma_nome/i);
   // Niente pagamenti né contratti economici nelle parti nuove.
   const nuovi = ['piazza/src/bozze.js', 'piazza/src/ia.js', 'piazza/src/domande.js', 'js/specialista.js', 'specialista/index.html',
-    'piazza/db/009_specialista_bozze_ia.sql'].map(leggi).join('\n');
+    'piazza/db/010_specialista_bozze_ia.sql'].map(leggi).join('\n');
   assert.doesNotMatch(nuovi, /pagament|prezz|tariff|fattur|stripe|paypal|abbonament|€/i);
   // Nessuna chiave e nessuna chiamata di rete nell'adattatore IA.
   const ia = leggi('piazza/src/ia.js');

@@ -238,7 +238,7 @@ Si rifiuta quando la domanda è tutta in §1.2 e non resta niente da dire in gen
 
 ### 4.7 Bozze IA e firma dello specialista (LUC-197)
 
-**Chi.** Il ruolo dello staff si chiama `specialista` (prima `psicologo`; la migrazione `009_specialista_bozze_ia.sql` cambia gli account esistenti e dà loro la professione `psicologo`, senza perdere domande e risposte). Ogni specialista ha una **professione** (`psicologo`, `logopedista`, `tnpee`, `npi`) e, se vuole, l'**albo** per la firma: `npm run staff -- --ruolo specialista --professione logopedista --albo "…"`.
+**Chi.** Il ruolo dello staff si chiama `specialista` (prima `psicologo`; la migrazione `010_specialista_bozze_ia.sql` cambia gli account esistenti e dà loro la professione `psicologo`, senza perdere domande e risposte). Ogni specialista ha una **professione** (`psicologo`, `logopedista`, `tnpee`, `npi`) e, se vuole, l'**albo** per la firma: `npm run staff -- --ruolo specialista --professione logopedista --albo "…"`.
 
 **Coda.** La pagina è `/specialista/` (il vecchio `/psicologo/` rimanda lì).
 
