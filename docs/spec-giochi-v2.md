@@ -28,7 +28,7 @@
 - **Si possono suonare in fila** una frase fissa e una parola solo quando la parola sta **alla fine, dopo i due punti** ("Lo metto io. Ascolta con me:" + "gatto"). Per questo nelle consegne di questo documento il segnaposto è sempre in fondo, salvo quelle registrate per item.
 - Nomi dei file: `gioco.<id>.<chiave>.mp3`, con le stesse chiavi di `testi/app.it.json` e dei dati in `testi/giochi.it.json`. Le chiavi sono indicate in ogni scheda.
 - **Se un file manca**, l'app usa la voce del dispositivo come oggi. **Eccezione:** i suoni isolati di "Pesca il suono" (§2) non hanno ripiego; se il file manca, l'item non si usa.
-- **Ascolto di controllo:** prima di entrare nell'app ascolto io tutti i file di parole, suoni e numeri. Parole con l'accento sbagliato, doppie che non si sentono o suoni isolati poco chiari si rifanno o si tolgono.
+- **Ascolto di controllo:** prima di entrare nell'app si ascoltano tutti i file di parole, suoni e numeri (chi ascolta e come: "Decisioni di Paolo dopo le revisioni", in fondo). Parole con l'accento sbagliato, doppie che non si sentono o suoni isolati poco chiari si rifanno o si tolgono.
 - I testi in `testi/app.it.json` già presenti per i vecchi giochi proposti in LUC-5 (`gioco.orecchio.*`, `gioco.pezzetti.*`, `gioco.rana.*`) **non si usano più**: quei giochi sono sostituiti da quelli di questo documento (Orecchio fino → §1, Parole a pezzetti → §2, Salta la rana → §3). Si tolgono quando si aggiungono le chiavi nuove.
 
 ### 0.2 Id dei giochi
@@ -1005,7 +1005,9 @@ Gli audio dei 4 giochi **non sono ancora generati** (8 dicembre): Luca prima scr
 
 **Cosa mi manda Luca:** i file in `mobile/voce/` con le chiavi di questa spec e un elenco (`gioco.<id>` · chiave · testo mandato a ElevenLabs). Prima i lotti nell'ordine di costruzione: Completa la parola, Salta sulla linea, Calcolo con i trucchi, Pesca il suono.
 
-**Cosa ascolto io, uno per uno, in cuffia e dal telefono:**
+**Chi ascolta:** serve un **orecchio umano**. Io (agente) non posso sentire gli mp3: l'ascolto lo fa il Titolare o una persona che indica, in cuffia e dal telefono, uno per uno, segnando per ogni file ok / non ok e cosa non va con questa tabella. Io decido ok / rifare / togliere sugli esiti e aggiorno i dati. Nessun file di parole, suoni o numeri entra senza questo passaggio.
+
+**Cosa si controlla:**
 
 | Tipo | Va bene se | Se no |
 |---|---|---|
@@ -1016,4 +1018,6 @@ Gli audio dei 4 giochi **non sono ancora generati** (8 dicembre): Luca prima scr
 | Numeri (Linea, Trucchi) | articolo giusto ("l'8", "l'11", "l'80", "l'800"), decimali e negativi letti come in §3.6 | si rifà |
 | Frasi di Lu | parole identiche al testo approvato, voce calma, niente cantilena in B e C | si rifà |
 
-**Esito:** scrivo nel task di Luca l'elenco dei file con **ok / rifare / togliere** e il motivo. Un file "togliere" toglie l'item dai dati; un suono isolato senza ok non entra nell'app (SU3).
+**Esito:** scrivo nel task di Luca l'elenco dei file con **ok / rifare / togliere** e il motivo.
+
+**Audio del prototipo (LUC-231):** i 18 `ortografia.aiuto1.<id>.mp3` e le parole `parola.torre`, `parola.piazza` ecc. del commit 0cc00ec vengono dalla lista tolta e **non si usano più**. Con la lista di §1.11 l'aiuto 1 è quello per famiglia di §1.5; le parole nuove (palla, mela, tazza, luna, cavallo, ragno, foglia, funghi, cipolla e le 5 frasi di C) passano dallo stesso ascolto. Un file "togliere" toglie l'item dai dati; un suono isolato senza ok non entra nell'app (SU3).
