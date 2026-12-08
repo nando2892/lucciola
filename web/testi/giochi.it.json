@@ -18,5 +18,32 @@
     "b": [["🍕","piz","za"],["🐱","gat","to"],["🦋","far","fal","la"],["🍌","ba","na","na"],["🌻","gi","ra","so","le"],["🕷️","ra","gno"],["🐰","co","ni","glio"],["🐒","scim","mia"],["🐟","pe","sce"],["🐴","ca","val","lo"],["☂️","om","brel","lo"]],
     "c": [["📓","qua","der","no"],["🧣","sciar","pa"],["🍀","qua","dri","fo","glio"],["🐿️","sco","iat","to","lo"],["🪁","a","qui","lo","ne"],["🍫","cioc","co","la","to"],["🐊","coc","co","dril","lo"],["🐧","pin","gui","no"],["🚁","e","li","cot","te","ro"]],
     "frasi": [["La","lucciola","vola","nel","bosco."],["Il","gatto","dorme","sul","letto."],["Il","cane","mangia","la","pappa."],["La","maestra","legge","un","libro."],["Lu","accende","la","sua","luce."]]
+  },
+  "ortografia": {
+    "_nota": "Squadra Scintilla, tappa 3 (LUC-231): item PROVVISORI di Matteo, da sostituire con quelli di Paolo (LUC-221, GI4). p + b + d = parola giusta; b è il pezzo giusto, s i pezzi tra cui scegliere. Mai parole scritte male intere.",
+    "a": [
+      {"f": "🐱", "p": "ga", "b": "tt", "d": "o", "s": ["t", "tt"]},
+      {"f": "🍎", "p": "me", "b": "l", "d": "a", "s": ["l", "ll"]},
+      {"f": "⚽", "p": "pa", "b": "ll", "d": "a", "s": ["l", "ll"]},
+      {"f": "🌙", "p": "lu", "b": "n", "d": "a", "s": ["n", "nn"]},
+      {"f": "☕", "p": "ta", "b": "zz", "d": "a", "s": ["z", "zz"]},
+      {"f": "🐄", "p": "mu", "b": "cc", "d": "a", "s": ["c", "cc"]}
+    ],
+    "b": [
+      {"f": "🛁", "p": "ba", "b": "gn", "d": "o", "s": ["gn", "ni"]},
+      {"f": "🍃", "p": "fo", "b": "gl", "d": "ia", "s": ["gl", "l"]},
+      {"f": "🧙", "p": "ma", "b": "g", "d": "o", "s": ["g", "gh"]},
+      {"f": "🔑", "p": "", "b": "ch", "d": "iave", "s": ["c", "ch"]},
+      {"f": "🍄", "p": "fun", "b": "gh", "d": "i", "s": ["g", "gh"]},
+      {"f": "🐒", "p": "", "b": "sc", "d": "immia", "s": ["s", "sc"]}
+    ],
+    "c": [
+      {"f": "📰", "p": "Tartaruga ", "b": "ha", "d": " un giornale", "s": ["a", "ha"]},
+      {"f": "🐶", "p": "Io ", "b": "ho", "d": " un cane", "s": ["o", "ho"]},
+      {"f": "🏠", "p": "Vado ", "b": "a", "d": " casa", "s": ["a", "ha"]},
+      {"f": "🐝", "p": "", "b": "l'", "d": "ape", "s": ["l'", "la "]},
+      {"f": "🏙️", "p": "citt", "b": "à", "d": "", "s": ["a", "à"]},
+      {"f": "☕", "p": "caff", "b": "è", "d": "", "s": ["e", "è"]}
+    ]
   }
 }
