@@ -1,0 +1,8 @@
+/* Squadra Scintilla (LUC-231): movimento minimo, come Lu. Un respiro lento e basta.
+   Niente lampeggi, niente scosse. Con prefers-reduced-motion o .calmo i personaggi stanno fermi. */
+.sc .sc-figura{transform-box:fill-box;transform-origin:50% 100%;animation:sc-respiro 4.8s ease-in-out infinite}
+.sc--pasticcio .sc-sbuffi{transform-box:fill-box;transform-origin:0 100%;animation:sc-sbuffo 3.2s ease-in-out infinite}
+@keyframes sc-respiro{50%{transform:scale(1.015,.99)}}
+@keyframes sc-sbuffo{0%,100%{opacity:.5;transform:translateY(2px)}50%{opacity:1;transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){.sc .sc-figura,.sc .sc-sbuffi{animation:none!important}}
+.calmo .sc .sc-figura,.calmo .sc .sc-sbuffi{animation:none!important}
