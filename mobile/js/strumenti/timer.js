@@ -42,7 +42,8 @@
     o.connect(v);v.connect(c.destination);o.start(t0);o.stop(t0+1.3)}catch(e){}}
 
   /* schermo acceso mentre il timer va, dove il dispositivo lo permette (§11.3). Su Android lo fa anche il plugin nativo (voce G) */
-  async function tieniAcceso(si){try{if(si&&!lock&&navigator.wakeLock&&!document.hidden){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}
+  async function tieniAcceso(si){if(A.nativo){try{await A.nativo.tieniAcceso({si})}catch(e){}return}
+    try{if(si&&!lock&&navigator.wakeLock&&!document.hidden){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}
     else if(!si&&lock){const l=lock;lock=null;await l.release()}}catch(e){lock=null}}
 
   function parti(s){scrivi(s);tieniAcceso(true);giri();vista()}

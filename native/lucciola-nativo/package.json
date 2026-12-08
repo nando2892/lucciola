@@ -1,0 +1,4 @@
+{"name":"lucciola-nativo","version":"0.1.0","private":true,
+"description":"Plugin Capacitor di Lucciola per Android: solo schermo acceso e cuffie (LUC-236, voce G). Nessuna rete, nessun dato salvato.",
+"main":"index.js","license":"UNLICENSED",
+"capacitor":{"android":{"src":"android"}}}

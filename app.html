@@ -1882,7 +1882,11 @@ function sicurezza(id,r,rientro){const v=$(`[data-tool="${id}"]`);if(!v)return;c
   box.append(w,torna);(v.querySelector('.stM8')||v.querySelector('[data-backtool]')).after(box);p.focus();speak(luVoce(t(r.k)),{tocco:true})}
 /* LUC-236: quello che serve agli strumenti nei loro file (js/strumenti/<id>.js). Solo funzioni dell'app, niente dati del bambino */
 const LuApp={t,store,speak,ascolta,zitto,di,tool,leggiPerMe,sicurezza,controllo:luControllo,calmo,openDlg,closeDlg,
-  fascia:()=>fascia,acceso:stAcceso,ridisegna:paintStrumenti,respira:()=>breathe()};
+  fascia:()=>fascia,acceso:stAcceso,ridisegna:paintStrumenti,respira:()=>breathe(),
+  /* LUC-236 (G): plugin Android in native/lucciola-nativo, solo schermo acceso e cuffie. Sul web e su iPhone non c'è (null) */
+  nativo:(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LucciolaNativo)||null,
+  /* ci sono le cuffie? true/false nell'app Android; null dove non si può sapere (web): lo stato "solo con le cuffie" non compare (§14.1) */
+  cuffie:()=>LuApp.nativo?LuApp.nativo.cuffie().then(r=>!!r.cuffie).catch(()=>null):Promise.resolve(null)};
 window.LuApp=LuApp;
 /* gli strumenti registrati hanno la schermata creata qui, con «← Strumenti», poi init(LuApp, schermata) */
 for(const [id,def] of Object.entries(ST.registrati)){if($(`[data-tool="${id}"]`))continue;

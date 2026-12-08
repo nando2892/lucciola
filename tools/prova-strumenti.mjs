@@ -112,6 +112,15 @@ check(FO.TENTATIVI===2,'§5.4: dopo 2 tentativi non riusciti, F14');
   for(const sw of ['web/app/sw.js','mobile/sw.js']){const t=readFileSync(join(ROOT,sw),'utf8');check(/O='lucciola-ocr-1'/.test(t)&&!/F=\[[^\]]*tesseract/.test(t),sw+': Tesseract in una cache a parte, non nella cache iniziale (condizione 4)')}
   check(['mobile','web'].every(d=>sha('lang/ita.traineddata.gz')===createHash('sha256').update(readFileSync(join(ROOT,d,'js/vendor/tesseract-7.0.0/lang/ita.traineddata.gz'))).digest('hex')),'A2: i file di Tesseract sono anche in mobile/ e web/')}
 
+/* 2e. Android (G): plugin in native/, solo schermo acceso e cuffie (decisione di Chiara) */
+{const pk=JSON.parse(readFileSync(join(ROOT,'native/lucciola-nativo/package.json'),'utf8')),app=JSON.parse(readFileSync(join(ROOT,'package.json'),'utf8'));
+  check(pk.capacitor&&pk.capacitor.android&&pk.capacitor.android.src==='android'&&app.dependencies['lucciola-nativo']==='file:native/lucciola-nativo','G: il plugin sta in native/ ed è una dipendenza dell\'app (npx cap add android lo trova)');
+  const java=readFileSync(join(ROOT,'native/lucciola-nativo/android/src/main/java/it/lucciola/nativo/LucciolaNativoPlugin.java'),'utf8');
+  check(JSON.stringify([...java.matchAll(/@PluginMethod\s+public void (\w+)/g)].map(m=>m[1]))==='["tieniAcceso","cuffie"]','G: il plugin fa solo due cose: schermo acceso e cuffie');
+  check(!/java\.net|okhttp|HttpURLConnection|SharedPreferences|openFileOutput|getExternal/.test(java),'G: nel plugin niente rete e niente dati salvati');
+  const man=readFileSync(join(ROOT,'native/lucciola-nativo/android/src/main/AndroidManifest.xml'),'utf8');
+  check(JSON.stringify([...man.matchAll(/uses-permission android:name="([^"]+)"/g)].map(m=>m[1]))==='["android.permission.CAMERA"]','G: un solo permesso, la fotocamera per la Foto che parla')}
+
 /* 3. Nel browser */
 if(!process.argv.includes('--senza-browser')){
   const {default:puppeteer}=await import('puppeteer-core');
@@ -382,6 +391,15 @@ if(!process.argv.includes('--senza-browser')){
     await p2.waitForFunction(()=>!document.querySelector('[data-tool="foto"] .fLegge'),{timeout:30000});
     check(await p2.$eval('[data-tool="foto"] .fFrase p',e=>e.textContent)==='La prima volta mi serve internet per prepararmi. Chiedi a un grande.'&&!!(await p2.$('[data-tool="foto"] .fScrivi')),'F13: prima volta senza rete');
     await p2.close();rmSync(dir,{recursive:true,force:true})}
+
+  /* G: sul web niente plugin, «cuffie» non si sa; nell'app Android il Timer tiene acceso lo schermo con il plugin */
+  check(await pg.evaluate(async()=>LuApp.nativo===null&&(await LuApp.cuffie())===null),'§14.1/G: sul web le cuffie non si sanno (null)');
+  {const p3=await br.newPage();await p3.evaluateOnNewDocument(()=>{localStorage.setItem('lu-fascia','"b"');window.__acceso=[];
+      window.Capacitor={Plugins:{LucciolaNativo:{tieniAcceso:o=>{window.__acceso.push(o.si);return Promise.resolve()},cuffie:()=>Promise.resolve({cuffie:true})}}}});
+    await p3.goto(URL_APP,{waitUntil:'networkidle0'});await p3.evaluate(()=>location.hash='strumenti');await sleep(80);
+    check(await p3.evaluate(async()=>(await LuApp.cuffie())===true),'G: nell\'app Android LuApp.cuffie() dice se ci sono le cuffie');
+    await p3.$eval('#stGruppi [data-open-tool="timer"]',e=>e.click());await sleep(30);await p3.$eval('.tmTempo',e=>e.click());await sleep(60);await p3.$eval('.tmFerma',e=>e.click());await sleep(60);
+    check(JSON.stringify(await p3.evaluate(()=>__acceso))==='[true,false]','G: il Timer accende e poi lascia lo schermo con il plugin');await p3.close()}
   check(!(await pg.evaluate(()=>'Notification' in window&&Notification.permission==='granted')),'AG8: nessuna notifica');
   check(!rete.length,'SC5: nessuna richiesta fuori dal sito '+JSON.stringify(rete));
   check(!errs.length,'nessun errore in console '+JSON.stringify(errs));
