@@ -35,6 +35,17 @@
   --lc-periwinkle:#C9D3FF;
   --lc-peach:#FFB4A6;
 
+  /* figure di giochi e Alfabetiere (LUC-238): solo riempimenti dentro il filo navy 3px,
+     mai testo. Con i colori qui sopra (glow, glow-soft, mint, periwinkle, peach, coral,
+     leaf, sky, cream, white, sage-line, muted, navy-body) sono gli unici ammessi in img/fig/ */
+  --lc-fig-legno:#D49A6A;     /* legno, pane, animali marroni chiari */
+  --lc-fig-legno-scuro:#9C6640; /* castagna, tronchi, cavallo */
+  --lc-fig-grigio:#C3C9D6;    /* sassi, metallo, topo, elefante */
+  --lc-fig-acqua:#A8DBF5;     /* acqua, cielo, vetro */
+  --lc-fig-pelle:#F7CDAE;     /* pelle chiara */
+  --lc-fig-pelle-scura:#B97A55; /* pelle scura (si alternano nelle persone) */
+  --lc-fig-rosso:#E2483B;     /* mela, ciliegia, fragola (decorativo, mai testo) */
+
   /* ---------- tipografia ---------- */
   --lc-f-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
   --lc-f-read:"Lexend","Verdana",system-ui,sans-serif;

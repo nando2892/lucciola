@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>funghi</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M38 60H58V98C58 101 56 103 53 103H43C40 103 38 101 38 98Z" fill="#FFF4D6"/>
+<path d="M14 62C14 34 34 22 48 22C62 22 82 34 82 62C70 66 26 66 14 62Z" fill="#9C6640"/>
+<path d="M30 40C34 34 40 30 46 29" stroke="#FFFFFF" stroke-width="3"/>
+<path d="M80 82H94V100C94 102 92 104 90 104H84C82 104 80 102 80 100Z" fill="#FFF4D6"/>
+<path d="M66 84C66 68 78 60 87 60C96 60 108 68 108 84C100 87 74 87 66 84Z" fill="#D49A6A"/>
+<path d="M8 104H112" stroke-width="2"/>
+</g></svg>

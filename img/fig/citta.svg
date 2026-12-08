@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>città</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 106H110" stroke-width="2"/>
+<rect x="12" y="50" width="26" height="56" fill="#C9D3FF"/>
+<rect x="38" y="22" width="26" height="84" fill="#9FE3CF"/>
+<rect x="64" y="40" width="22" height="66" fill="#FFB4A6"/>
+<rect x="86" y="62" width="22" height="44" fill="#FFC83D"/>
+<path d="M18 60H24M28 60H32M18 72H24M28 72H32M18 84H24M28 84H32M44 32H50M54 32H58M44 44H50M54 44H58M44 56H50M54 56H58M44 68H50M54 68H58M44 80H50M54 80H58M70 50H80M70 62H80M70 74H80M70 86H80M92 72H102M92 84H102" stroke-width="3"/>
+<path d="M45 106V94H57V106" fill="#FFFFFF" stroke-width="2"/>
+</g></svg>

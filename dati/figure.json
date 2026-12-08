@@ -1,0 +1,1928 @@
+{
+ "versione": 1,
+ "fonte": "design/figure/elenco.py (LUC-238)",
+ "regole": "SVG 120 x 120, nessun testo dentro; testo alternativo = alt",
+ "senza_figura": [
+  "ognuno",
+  "moglie",
+  "figli",
+  "questo",
+  "quota",
+  "nono",
+  "caro",
+  "sete",
+  "sette",
+  "pena",
+  "copia",
+  "quindici"
+ ],
+ "figure": {
+  "accappatoio": {
+   "alt": "accappatoio",
+   "cosa": "accappatoio appeso",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/accappatoio.svg",
+   "pronta": false
+  },
+  "acqua": {
+   "alt": "acqua",
+   "cosa": "bicchiere d'acqua",
+   "usi": [
+    "completa",
+    "suoni"
+   ],
+   "file": "img/fig/acqua.svg",
+   "pronta": false
+  },
+  "acquario": {
+   "alt": "acquario",
+   "cosa": "acquario con i pesci",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/acquario.svg",
+   "pronta": false
+  },
+  "aereo": {
+   "alt": "aereo",
+   "cosa": "aereo",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/aereo.svg",
+   "pronta": false
+  },
+  "aglio": {
+   "alt": "aglio",
+   "cosa": "testa d'aglio",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/aglio.svg",
+   "pronta": false
+  },
+  "ago": {
+   "alt": "ago",
+   "cosa": "ago e filo",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/ago.svg",
+   "pronta": false
+  },
+  "albero": {
+   "alt": "albero",
+   "cosa": "albero",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/albero.svg",
+   "pronta": false
+  },
+  "amica": {
+   "alt": "amica",
+   "cosa": "due bambine che si salutano",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/amica.svg",
+   "pronta": false
+  },
+  "ape": {
+   "alt": "ape",
+   "cosa": "ape",
+   "usi": [
+    "prototipo",
+    "completa",
+    "pesca",
+    "alfabetiere"
+   ],
+   "file": "img/fig/ape.svg",
+   "pronta": true
+  },
+  "aquila": {
+   "alt": "aquila",
+   "cosa": "aquila",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/aquila.svg",
+   "pronta": false
+  },
+  "aquilone": {
+   "alt": "aquilone",
+   "cosa": "aquilone",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/aquilone.svg",
+   "pronta": false
+  },
+  "arancia": {
+   "alt": "arancia",
+   "cosa": "arancia",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/arancia.svg",
+   "pronta": false
+  },
+  "ascensore": {
+   "alt": "ascensore",
+   "cosa": "ascensore con le porte aperte",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/ascensore.svg",
+   "pronta": false
+  },
+  "asciugamano": {
+   "alt": "asciugamano",
+   "cosa": "asciugamano piegato",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/asciugamano.svg",
+   "pronta": false
+  },
+  "bambino": {
+   "alt": "bambino",
+   "cosa": "bambino",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/bambino.svg",
+   "pronta": false
+  },
+  "bambino-cane": {
+   "alt": "io ho un cane",
+   "cosa": "bambino con un cane",
+   "usi": [
+    "prototipo"
+   ],
+   "file": "img/fig/bambino-cane.svg",
+   "pronta": true
+  },
+  "barca": {
+   "alt": "barca",
+   "cosa": "barca a remi",
+   "usi": [
+    "pesca",
+    "alfabetiere"
+   ],
+   "file": "img/fig/barca.svg",
+   "pronta": false
+  },
+  "bocca": {
+   "alt": "bocca",
+   "cosa": "bocca che sorride",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/bocca.svg",
+   "pronta": false
+  },
+  "bosco": {
+   "alt": "bosco",
+   "cosa": "bosco: tre alberi insieme",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/bosco.svg",
+   "pronta": false,
+   "da_provare": true
+  },
+  "botte": {
+   "alt": "botte",
+   "cosa": "botte di legno",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/botte.svg",
+   "pronta": false
+  },
+  "bottiglia": {
+   "alt": "bottiglia",
+   "cosa": "bottiglia d'acqua",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/bottiglia.svg",
+   "pronta": false
+  },
+  "bottone": {
+   "alt": "bottone",
+   "cosa": "bottone con 4 buchi",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/bottone.svg",
+   "pronta": false
+  },
+  "bruco": {
+   "alt": "bruco",
+   "cosa": "bruco",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/bruco.svg",
+   "pronta": false
+  },
+  "caffe": {
+   "alt": "caffè",
+   "cosa": "tazzina di caffè",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/caffe.svg",
+   "pronta": false
+  },
+  "cammello": {
+   "alt": "cammello",
+   "cosa": "cammello con due gobbe",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/cammello.svg",
+   "pronta": false
+  },
+  "campo": {
+   "alt": "campo",
+   "cosa": "campo coltivato a righe",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/campo.svg",
+   "pronta": false
+  },
+  "cane": {
+   "alt": "cane",
+   "cosa": "cane seduto",
+   "usi": [
+    "completa",
+    "pesca"
+   ],
+   "file": "img/fig/cane.svg",
+   "pronta": false
+  },
+  "capello": {
+   "alt": "capello",
+   "cosa": "un capello lungo su un pettine",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/capello.svg",
+   "pronta": false
+  },
+  "cappello": {
+   "alt": "cappello",
+   "cosa": "cappello",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/cappello.svg",
+   "pronta": false
+  },
+  "carota": {
+   "alt": "carota",
+   "cosa": "carota",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/carota.svg",
+   "pronta": false
+  },
+  "carro": {
+   "alt": "carro",
+   "cosa": "carro di legno",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/carro.svg",
+   "pronta": false
+  },
+  "casa": {
+   "alt": "casa",
+   "cosa": "casa",
+   "usi": [
+    "pesca",
+    "alfabetiere",
+    "suoni"
+   ],
+   "file": "img/fig/casa.svg",
+   "pronta": false
+  },
+  "casco": {
+   "alt": "casco",
+   "cosa": "casco da bici",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/casco.svg",
+   "pronta": false
+  },
+  "castagna": {
+   "alt": "castagna",
+   "cosa": "castagna",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/castagna.svg",
+   "pronta": false
+  },
+  "castagne": {
+   "alt": "castagne",
+   "cosa": "castagne nel riccio",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/castagne.svg",
+   "pronta": false
+  },
+  "cavallo": {
+   "alt": "cavallo",
+   "cosa": "cavallo",
+   "usi": [
+    "prototipo",
+    "completa"
+   ],
+   "file": "img/fig/cavallo.svg",
+   "pronta": true
+  },
+  "cena": {
+   "alt": "cena",
+   "cosa": "tavola apparecchiata la sera",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/cena.svg",
+   "pronta": false
+  },
+  "cesto": {
+   "alt": "cesto",
+   "cosa": "cesto",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/cesto.svg",
+   "pronta": false
+  },
+  "chiave": {
+   "alt": "chiave",
+   "cosa": "chiave",
+   "usi": [
+    "prototipo",
+    "completa"
+   ],
+   "file": "img/fig/chiave.svg",
+   "pronta": true
+  },
+  "chiodo": {
+   "alt": "chiodo",
+   "cosa": "chiodo",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/chiodo.svg",
+   "pronta": false
+  },
+  "chitarra": {
+   "alt": "chitarra",
+   "cosa": "chitarra",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/chitarra.svg",
+   "pronta": false
+  },
+  "ciabatta": {
+   "alt": "ciabatta",
+   "cosa": "ciabatta",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/ciabatta.svg",
+   "pronta": false
+  },
+  "cigno": {
+   "alt": "cigno",
+   "cosa": "cigno sull'acqua",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/cigno.svg",
+   "pronta": false
+  },
+  "ciliegia": {
+   "alt": "ciliegia",
+   "cosa": "ciliegia",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/ciliegia.svg",
+   "pronta": false
+  },
+  "ciondolo": {
+   "alt": "ciondolo",
+   "cosa": "collana con il ciondolo",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/ciondolo.svg",
+   "pronta": false
+  },
+  "cipolla": {
+   "alt": "cipolla",
+   "cosa": "cipolla",
+   "usi": [
+    "prototipo",
+    "completa",
+    "suoni"
+   ],
+   "file": "img/fig/cipolla.svg",
+   "pronta": true
+  },
+  "citta": {
+   "alt": "città",
+   "cosa": "città con i palazzi",
+   "usi": [
+    "prototipo",
+    "completa"
+   ],
+   "file": "img/fig/citta.svg",
+   "pronta": true
+  },
+  "ciuffo": {
+   "alt": "ciuffo",
+   "cosa": "bambino con il ciuffo",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/ciuffo.svg",
+   "pronta": false
+  },
+  "coccodrillo": {
+   "alt": "coccodrillo",
+   "cosa": "coccodrillo",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/coccodrillo.svg",
+   "pronta": false
+  },
+  "colibri": {
+   "alt": "colibrì",
+   "cosa": "colibrì",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/colibri.svg",
+   "pronta": false
+  },
+  "conchiglia": {
+   "alt": "conchiglia",
+   "cosa": "conchiglia",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/conchiglia.svg",
+   "pronta": false
+  },
+  "coniglio": {
+   "alt": "coniglio",
+   "cosa": "coniglio",
+   "usi": [
+    "completa",
+    "suoni"
+   ],
+   "file": "img/fig/coniglio.svg",
+   "pronta": false
+  },
+  "cono": {
+   "alt": "cono",
+   "cosa": "cono stradale",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/cono.svg",
+   "pronta": false
+  },
+  "coppia": {
+   "alt": "coppia",
+   "cosa": "due bambini che si tengono per mano",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/coppia.svg",
+   "pronta": false
+  },
+  "cubo": {
+   "alt": "cubo",
+   "cosa": "cubo",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/cubo.svg",
+   "pronta": false
+  },
+  "cuoco": {
+   "alt": "cuoco",
+   "cosa": "cuoco con il cappello",
+   "usi": [
+    "completa",
+    "suoni"
+   ],
+   "file": "img/fig/cuoco.svg",
+   "pronta": false
+  },
+  "cuoio": {
+   "alt": "cuoio",
+   "cosa": "borsa di cuoio",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/cuoio.svg",
+   "pronta": false
+  },
+  "cuore": {
+   "alt": "cuore",
+   "cosa": "cuore",
+   "usi": [
+    "completa",
+    "suoni"
+   ],
+   "file": "img/fig/cuore.svg",
+   "pronta": false
+  },
+  "cuscino": {
+   "alt": "cuscino",
+   "cosa": "cuscino",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/cuscino.svg",
+   "pronta": false
+  },
+  "dado": {
+   "alt": "dado",
+   "cosa": "dado",
+   "usi": [
+    "alfabetiere"
+   ],
+   "file": "img/fig/dado.svg",
+   "pronta": false
+  },
+  "drago": {
+   "alt": "drago",
+   "cosa": "drago simpatico",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/drago.svg",
+   "pronta": false
+  },
+  "elefante": {
+   "alt": "elefante",
+   "cosa": "elefante",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/elefante.svg",
+   "pronta": false
+  },
+  "erba": {
+   "alt": "erba",
+   "cosa": "ciuffo d'erba",
+   "usi": [
+    "alfabetiere"
+   ],
+   "file": "img/fig/erba.svg",
+   "pronta": false
+  },
+  "farfalla": {
+   "alt": "farfalla",
+   "cosa": "farfalla",
+   "usi": [
+    "completa",
+    "pesca"
+   ],
+   "file": "img/fig/farfalla.svg",
+   "pronta": false
+  },
+  "fata": {
+   "alt": "fata",
+   "cosa": "fata con la bacchetta",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/fata.svg",
+   "pronta": false
+  },
+  "fieno": {
+   "alt": "fieno",
+   "cosa": "balla di fieno",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/fieno.svg",
+   "pronta": false,
+   "da_provare": true
+  },
+  "finestra": {
+   "alt": "finestra",
+   "cosa": "finestra con le tende",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/finestra.svg",
+   "pronta": false
+  },
+  "fiore": {
+   "alt": "fiore",
+   "cosa": "fiore",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/fiore.svg",
+   "pronta": false
+  },
+  "fischio": {
+   "alt": "fischio",
+   "cosa": "fischietto",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/fischio.svg",
+   "pronta": false
+  },
+  "fiume": {
+   "alt": "fiume",
+   "cosa": "fiume tra due rive",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/fiume.svg",
+   "pronta": false,
+   "da_provare": true
+  },
+  "foca": {
+   "alt": "foca",
+   "cosa": "foca",
+   "usi": [
+    "pesca",
+    "alfabetiere"
+   ],
+   "file": "img/fig/foca.svg",
+   "pronta": false
+  },
+  "foglia": {
+   "alt": "foglia",
+   "cosa": "foglia",
+   "usi": [
+    "prototipo",
+    "completa",
+    "suoni"
+   ],
+   "file": "img/fig/foglia.svg",
+   "pronta": true
+  },
+  "forchetta": {
+   "alt": "forchetta",
+   "cosa": "forchetta",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/forchetta.svg",
+   "pronta": false
+  },
+  "formica": {
+   "alt": "formica",
+   "cosa": "formica",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/formica.svg",
+   "pronta": false
+  },
+  "foto": {
+   "alt": "foto",
+   "cosa": "fotografia con la cornice bianca",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/foto.svg",
+   "pronta": false
+  },
+  "freno": {
+   "alt": "freno",
+   "cosa": "manubrio della bici con il freno in evidenza",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/freno.svg",
+   "pronta": false,
+   "da_provare": true
+  },
+  "funghi": {
+   "alt": "funghi",
+   "cosa": "funghi",
+   "usi": [
+    "prototipo",
+    "completa"
+   ],
+   "file": "img/fig/funghi.svg",
+   "pronta": true
+  },
+  "galassia": {
+   "alt": "galassia",
+   "cosa": "galassia a spirale con le stelle",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/galassia.svg",
+   "pronta": false
+  },
+  "gallina": {
+   "alt": "gallina",
+   "cosa": "gallina",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/gallina.svg",
+   "pronta": false
+  },
+  "gallo": {
+   "alt": "gallo",
+   "cosa": "gallo",
+   "usi": [
+    "completa",
+    "pesca"
+   ],
+   "file": "img/fig/gallo.svg",
+   "pronta": false
+  },
+  "gatti-ciotole": {
+   "alt": "i gatti hanno fame",
+   "cosa": "due gatti con le ciotole",
+   "usi": [
+    "prototipo"
+   ],
+   "file": "img/fig/gatti-ciotole.svg",
+   "pronta": true
+  },
+  "gatto": {
+   "alt": "gatto",
+   "cosa": "gatto seduto",
+   "usi": [
+    "prototipo",
+    "completa",
+    "pesca",
+    "suoni"
+   ],
+   "file": "img/fig/gatto.svg",
+   "pronta": true
+  },
+  "gelato": {
+   "alt": "gelato",
+   "cosa": "cono gelato",
+   "usi": [
+    "completa",
+    "suoni"
+   ],
+   "file": "img/fig/gelato.svg",
+   "pronta": false
+  },
+  "geranio": {
+   "alt": "geranio",
+   "cosa": "vaso di gerani",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/geranio.svg",
+   "pronta": false
+  },
+  "ghepardo": {
+   "alt": "ghepardo",
+   "cosa": "ghepardo",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/ghepardo.svg",
+   "pronta": false
+  },
+  "ghianda": {
+   "alt": "ghianda",
+   "cosa": "ghianda",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/ghianda.svg",
+   "pronta": false
+  },
+  "ghiro": {
+   "alt": "ghiro",
+   "cosa": "ghiro che dorme",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/ghiro.svg",
+   "pronta": false
+  },
+  "giacca": {
+   "alt": "giacca",
+   "cosa": "giacca",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/giacca.svg",
+   "pronta": false
+  },
+  "giostra": {
+   "alt": "giostra",
+   "cosa": "giostra con i cavalli",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/giostra.svg",
+   "pronta": false
+  },
+  "giraffa": {
+   "alt": "giraffa",
+   "cosa": "giraffa",
+   "usi": [
+    "completa",
+    "suoni"
+   ],
+   "file": "img/fig/giraffa.svg",
+   "pronta": false
+  },
+  "giubbotto": {
+   "alt": "giubbotto",
+   "cosa": "giubbotto imbottito",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/giubbotto.svg",
+   "pronta": false
+  },
+  "gnomo": {
+   "alt": "gnomo",
+   "cosa": "gnomo con il cappello a punta",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/gnomo.svg",
+   "pronta": false
+  },
+  "gomma": {
+   "alt": "gomma",
+   "cosa": "gomma per cancellare",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/gomma.svg",
+   "pronta": false
+  },
+  "gufo": {
+   "alt": "gufo",
+   "cosa": "gufo",
+   "usi": [
+    "alfabetiere",
+    "suoni"
+   ],
+   "file": "img/fig/gufo.svg",
+   "pronta": false
+  },
+  "hotel": {
+   "alt": "hotel",
+   "cosa": "albergo con l'insegna senza lettere",
+   "usi": [
+    "alfabetiere"
+   ],
+   "file": "img/fig/hotel.svg",
+   "pronta": false
+  },
+  "ingegnere": {
+   "alt": "ingegnere",
+   "cosa": "ingegnere con il casco",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/ingegnere.svg",
+   "pronta": false
+  },
+  "ippopotamo": {
+   "alt": "ippopotamo",
+   "cosa": "ippopotamo",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/ippopotamo.svg",
+   "pronta": false
+  },
+  "isola": {
+   "alt": "isola",
+   "cosa": "isola con la palma",
+   "usi": [
+    "alfabetiere"
+   ],
+   "file": "img/fig/isola.svg",
+   "pronta": false
+  },
+  "italia": {
+   "alt": "Italia",
+   "cosa": "cartina dell'Italia",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/italia.svg",
+   "pronta": false
+  },
+  "jeans": {
+   "alt": "jeans",
+   "cosa": "jeans",
+   "usi": [
+    "alfabetiere"
+   ],
+   "file": "img/fig/jeans.svg",
+   "pronta": false
+  },
+  "koala": {
+   "alt": "koala",
+   "cosa": "koala",
+   "usi": [
+    "alfabetiere"
+   ],
+   "file": "img/fig/koala.svg",
+   "pronta": false
+  },
+  "lago": {
+   "alt": "lago",
+   "cosa": "lago",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/lago.svg",
+   "pronta": false
+  },
+  "lama": {
+   "alt": "lama",
+   "cosa": "lama, l'animale",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/lama.svg",
+   "pronta": false,
+   "da_provare": true
+  },
+  "lampada": {
+   "alt": "lampada",
+   "cosa": "lampada da scrivania",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/lampada.svg",
+   "pronta": false
+  },
+  "lana": {
+   "alt": "lana",
+   "cosa": "gomitolo di lana",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/lana.svg",
+   "pronta": false
+  },
+  "latte": {
+   "alt": "latte",
+   "cosa": "bicchiere di latte",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/latte.svg",
+   "pronta": false
+  },
+  "lavagna": {
+   "alt": "lavagna",
+   "cosa": "lavagna di scuola",
+   "usi": [
+    "completa",
+    "suoni"
+   ],
+   "file": "img/fig/lavagna.svg",
+   "pronta": false
+  },
+  "legno": {
+   "alt": "legno",
+   "cosa": "ceppo di legno",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/legno.svg",
+   "pronta": false
+  },
+  "letto": {
+   "alt": "letto",
+   "cosa": "letto",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/letto.svg",
+   "pronta": false
+  },
+  "lezione": {
+   "alt": "lezione",
+   "cosa": "lavagna con i banchi di un'aula",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/lezione.svg",
+   "pronta": false
+  },
+  "limone": {
+   "alt": "limone",
+   "cosa": "limone",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/limone.svg",
+   "pronta": false
+  },
+  "lumache": {
+   "alt": "lumache",
+   "cosa": "due lumache",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/lumache.svg",
+   "pronta": false
+  },
+  "luna": {
+   "alt": "luna",
+   "cosa": "luna a falce",
+   "usi": [
+    "prototipo",
+    "completa",
+    "pesca",
+    "alfabetiere"
+   ],
+   "file": "img/fig/luna.svg",
+   "pronta": true
+  },
+  "lupo": {
+   "alt": "lupo",
+   "cosa": "lupo",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/lupo.svg",
+   "pronta": false
+  },
+  "mano": {
+   "alt": "mano",
+   "cosa": "mano aperta",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/mano.svg",
+   "pronta": false
+  },
+  "mare": {
+   "alt": "mare",
+   "cosa": "mare con le onde",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/mare.svg",
+   "pronta": false
+  },
+  "maschera": {
+   "alt": "maschera",
+   "cosa": "maschera di carnevale",
+   "usi": [
+    "completa",
+    "suoni"
+   ],
+   "file": "img/fig/maschera.svg",
+   "pronta": false
+  },
+  "matita": {
+   "alt": "matita",
+   "cosa": "matita",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/matita.svg",
+   "pronta": false
+  },
+  "medaglia": {
+   "alt": "medaglia",
+   "cosa": "medaglia",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/medaglia.svg",
+   "pronta": false
+  },
+  "mela": {
+   "alt": "mela",
+   "cosa": "mela rossa con la foglia",
+   "usi": [
+    "prototipo",
+    "completa",
+    "pesca",
+    "alfabetiere"
+   ],
+   "file": "img/fig/mela.svg",
+   "pronta": true
+  },
+  "montagna": {
+   "alt": "montagna",
+   "cosa": "montagna con la neve",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/montagna.svg",
+   "pronta": false
+  },
+  "moto": {
+   "alt": "moto",
+   "cosa": "moto",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/moto.svg",
+   "pronta": false
+  },
+  "mozzarella": {
+   "alt": "mozzarella",
+   "cosa": "mozzarella in un piatto",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/mozzarella.svg",
+   "pronta": false
+  },
+  "mucca": {
+   "alt": "mucca",
+   "cosa": "mucca",
+   "usi": [
+    "completa",
+    "pesca"
+   ],
+   "file": "img/fig/mucca.svg",
+   "pronta": false
+  },
+  "naso": {
+   "alt": "naso",
+   "cosa": "naso, di profilo",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/naso.svg",
+   "pronta": false
+  },
+  "nave": {
+   "alt": "nave",
+   "cosa": "nave",
+   "usi": [
+    "pesca",
+    "alfabetiere"
+   ],
+   "file": "img/fig/nave.svg",
+   "pronta": false
+  },
+  "nonno": {
+   "alt": "nonno",
+   "cosa": "nonno con gli occhiali",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/nonno.svg",
+   "pronta": false
+  },
+  "note": {
+   "alt": "note",
+   "cosa": "due note musicali",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/note.svg",
+   "pronta": false
+  },
+  "notte": {
+   "alt": "notte",
+   "cosa": "luna e stelle sopra una casa",
+   "usi": [
+    "completa",
+    "pesca"
+   ],
+   "file": "img/fig/notte.svg",
+   "pronta": false
+  },
+  "oca": {
+   "alt": "oca",
+   "cosa": "oca",
+   "usi": [
+    "pesca",
+    "alfabetiere"
+   ],
+   "file": "img/fig/oca.svg",
+   "pronta": false
+  },
+  "occhiali": {
+   "alt": "occhiali",
+   "cosa": "occhiali",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/occhiali.svg",
+   "pronta": false
+  },
+  "oche": {
+   "alt": "oche",
+   "cosa": "due oche",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/oche.svg",
+   "pronta": false
+  },
+  "olio": {
+   "alt": "olio",
+   "cosa": "bottiglia d'olio",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/olio.svg",
+   "pronta": false
+  },
+  "ombrello": {
+   "alt": "ombrello",
+   "cosa": "ombrello aperto",
+   "usi": [
+    "completa",
+    "suoni"
+   ],
+   "file": "img/fig/ombrello.svg",
+   "pronta": false
+  },
+  "orso": {
+   "alt": "orso",
+   "cosa": "orso",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/orso.svg",
+   "pronta": false
+  },
+  "pala": {
+   "alt": "pala",
+   "cosa": "pala da giardino con il manico",
+   "usi": [
+    "completa",
+    "pesca",
+    "suoni"
+   ],
+   "file": "img/fig/pala.svg",
+   "pronta": false
+  },
+  "palla": {
+   "alt": "palla",
+   "cosa": "palla da gioco a spicchi",
+   "usi": [
+    "prototipo",
+    "completa",
+    "pesca",
+    "suoni"
+   ],
+   "file": "img/fig/palla.svg",
+   "pronta": true
+  },
+  "pallone": {
+   "alt": "pallone",
+   "cosa": "pallone da calcio, più grande della palla",
+   "usi": [
+    "completa",
+    "pesca"
+   ],
+   "file": "img/fig/pallone.svg",
+   "pronta": false
+  },
+  "palma": {
+   "alt": "palma",
+   "cosa": "palma su un'isoletta",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/palma.svg",
+   "pronta": false,
+   "da_provare": true
+  },
+  "pane": {
+   "alt": "pane",
+   "cosa": "pagnotta di pane",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/pane.svg",
+   "pronta": false
+  },
+  "pappagallo": {
+   "alt": "pappagallo",
+   "cosa": "pappagallo",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/pappagallo.svg",
+   "pronta": false
+  },
+  "patata": {
+   "alt": "patata",
+   "cosa": "patata",
+   "usi": [
+    "completa",
+    "pesca"
+   ],
+   "file": "img/fig/patata.svg",
+   "pronta": false
+  },
+  "pattini": {
+   "alt": "pattini",
+   "cosa": "pattini a rotelle",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/pattini.svg",
+   "pronta": false
+  },
+  "penna": {
+   "alt": "penna",
+   "cosa": "penna",
+   "usi": [
+    "completa",
+    "suoni"
+   ],
+   "file": "img/fig/penna.svg",
+   "pronta": false
+  },
+  "pera": {
+   "alt": "pera",
+   "cosa": "pera",
+   "usi": [
+    "pesca",
+    "alfabetiere"
+   ],
+   "file": "img/fig/pera.svg",
+   "pronta": false
+  },
+  "pesce": {
+   "alt": "pesce",
+   "cosa": "pesce",
+   "usi": [
+    "prototipo",
+    "completa",
+    "suoni"
+   ],
+   "file": "img/fig/pesce.svg",
+   "pronta": true
+  },
+  "pesche": {
+   "alt": "pesche",
+   "cosa": "due pesche",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/pesche.svg",
+   "pronta": false
+  },
+  "piatto": {
+   "alt": "piatto",
+   "cosa": "piatto vuoto",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/piatto.svg",
+   "pronta": false
+  },
+  "piramide": {
+   "alt": "piramide",
+   "cosa": "piramide nel deserto",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/piramide.svg",
+   "pronta": false
+  },
+  "piscina": {
+   "alt": "piscina",
+   "cosa": "piscina con la scaletta",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/piscina.svg",
+   "pronta": false
+  },
+  "pollo": {
+   "alt": "pollo",
+   "cosa": "pollo, il pulcino grande",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/pollo.svg",
+   "pronta": false
+  },
+  "polpo": {
+   "alt": "polpo",
+   "cosa": "polpo",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/polpo.svg",
+   "pronta": false
+  },
+  "porta": {
+   "alt": "porta",
+   "cosa": "porta",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/porta.svg",
+   "pronta": false
+  },
+  "pozione": {
+   "alt": "pozione",
+   "cosa": "ampolla con liquido colorato",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/pozione.svg",
+   "pronta": false
+  },
+  "prato": {
+   "alt": "prato",
+   "cosa": "prato con i fiori",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/prato.svg",
+   "pronta": false,
+   "da_provare": true
+  },
+  "quaderno": {
+   "alt": "quaderno",
+   "cosa": "quaderno a righe",
+   "usi": [
+    "completa",
+    "suoni"
+   ],
+   "file": "img/fig/quaderno.svg",
+   "pronta": false
+  },
+  "quadro": {
+   "alt": "quadro",
+   "cosa": "quadro con la cornice",
+   "usi": [
+    "completa",
+    "alfabetiere"
+   ],
+   "file": "img/fig/quadro.svg",
+   "pronta": false
+  },
+  "ragni": {
+   "alt": "ragni",
+   "cosa": "due ragni simpatici",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/ragni.svg",
+   "pronta": false
+  },
+  "ragno": {
+   "alt": "ragno",
+   "cosa": "ragno simpatico, tondo, appeso al suo filo",
+   "usi": [
+    "prototipo",
+    "completa",
+    "pesca"
+   ],
+   "file": "img/fig/ragno.svg",
+   "pronta": true
+  },
+  "rana": {
+   "alt": "rana",
+   "cosa": "rana",
+   "usi": [
+    "pesca",
+    "alfabetiere"
+   ],
+   "file": "img/fig/rana.svg",
+   "pronta": false
+  },
+  "rosa": {
+   "alt": "rosa",
+   "cosa": "rosa, il fiore",
+   "usi": [
+    "completa",
+    "pesca"
+   ],
+   "file": "img/fig/rosa.svg",
+   "pronta": false
+  },
+  "sale": {
+   "alt": "sale",
+   "cosa": "saliera",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/sale.svg",
+   "pronta": false,
+   "da_provare": true
+  },
+  "salita": {
+   "alt": "ce l'ho fatta",
+   "cosa": "bambino in cima a una salita",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/salita.svg",
+   "pronta": false
+  },
+  "sasso": {
+   "alt": "sasso",
+   "cosa": "sasso",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/sasso.svg",
+   "pronta": false
+  },
+  "scala": {
+   "alt": "scala",
+   "cosa": "scala a pioli",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/scala.svg",
+   "pronta": false
+  },
+  "sci": {
+   "alt": "sci",
+   "cosa": "un paio di sci",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/sci.svg",
+   "pronta": false
+  },
+  "sciarpa": {
+   "alt": "sciarpa",
+   "cosa": "sciarpa a righe",
+   "usi": [
+    "completa",
+    "suoni"
+   ],
+   "file": "img/fig/sciarpa.svg",
+   "pronta": false
+  },
+  "scienziata": {
+   "alt": "scienziata",
+   "cosa": "scienziata al microscopio",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/scienziata.svg",
+   "pronta": false
+  },
+  "scoiattolo": {
+   "alt": "scoiattolo",
+   "cosa": "scoiattolo",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/scoiattolo.svg",
+   "pronta": false
+  },
+  "scopa": {
+   "alt": "scopa",
+   "cosa": "scopa",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/scopa.svg",
+   "pronta": false
+  },
+  "scudo": {
+   "alt": "scudo",
+   "cosa": "scudo",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/scudo.svg",
+   "pronta": false
+  },
+  "scuola": {
+   "alt": "scuola",
+   "cosa": "edificio della scuola",
+   "usi": [
+    "completa",
+    "suoni"
+   ],
+   "file": "img/fig/scuola.svg",
+   "pronta": false
+  },
+  "sedia": {
+   "alt": "sedia",
+   "cosa": "sedia",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/sedia.svg",
+   "pronta": false
+  },
+  "sole": {
+   "alt": "sole",
+   "cosa": "sole",
+   "usi": [
+    "prototipo",
+    "completa",
+    "pesca",
+    "alfabetiere"
+   ],
+   "file": "img/fig/sole.svg",
+   "pronta": true
+  },
+  "spada": {
+   "alt": "spada",
+   "cosa": "spada",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/spada.svg",
+   "pronta": false
+  },
+  "spaghetti": {
+   "alt": "spaghetti",
+   "cosa": "piatto di spaghetti",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/spaghetti.svg",
+   "pronta": false
+  },
+  "spago": {
+   "alt": "spago",
+   "cosa": "gomitolo di spago",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/spago.svg",
+   "pronta": false,
+   "da_provare": true
+  },
+  "spazzolino": {
+   "alt": "spazzolino",
+   "cosa": "spazzolino da denti con il dentifricio",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/spazzolino.svg",
+   "pronta": false
+  },
+  "squadra": {
+   "alt": "squadra",
+   "cosa": "squadra con le maglie uguali",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/squadra.svg",
+   "pronta": false
+  },
+  "squalo": {
+   "alt": "squalo",
+   "cosa": "squalo, non cattivo",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/squalo.svg",
+   "pronta": false
+  },
+  "stazione": {
+   "alt": "stazione",
+   "cosa": "stazione dei treni con il treno e l'orologio",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/stazione.svg",
+   "pronta": false
+  },
+  "stella": {
+   "alt": "stella",
+   "cosa": "stella",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/stella.svg",
+   "pronta": false
+  },
+  "strada": {
+   "alt": "strada",
+   "cosa": "strada con le strisce",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/strada.svg",
+   "pronta": false,
+   "da_provare": true
+  },
+  "subacqueo": {
+   "alt": "subacqueo",
+   "cosa": "subacqueo con la maschera e le pinne",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/subacqueo.svg",
+   "pronta": false
+  },
+  "tasca": {
+   "alt": "tasca",
+   "cosa": "pantaloni con la tasca in evidenza",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/tasca.svg",
+   "pronta": false,
+   "da_provare": true
+  },
+  "tazza": {
+   "alt": "tazza",
+   "cosa": "tazza",
+   "usi": [
+    "prototipo",
+    "completa"
+   ],
+   "file": "img/fig/tazza.svg",
+   "pronta": true
+  },
+  "te": {
+   "alt": "tè",
+   "cosa": "tazza di tè con la bustina",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/te.svg",
+   "pronta": false
+  },
+  "tetto": {
+   "alt": "tetto",
+   "cosa": "tetto di una casa con il camino",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/tetto.svg",
+   "pronta": false
+  },
+  "topo": {
+   "alt": "topo",
+   "cosa": "topo",
+   "usi": [
+    "completa",
+    "pesca",
+    "alfabetiere"
+   ],
+   "file": "img/fig/topo.svg",
+   "pronta": false
+  },
+  "tori": {
+   "alt": "tori",
+   "cosa": "due tori in un prato",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/tori.svg",
+   "pronta": false
+  },
+  "torri": {
+   "alt": "torri",
+   "cosa": "due torri di un castello",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/torri.svg",
+   "pronta": false
+  },
+  "torta": {
+   "alt": "torta",
+   "cosa": "torta",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/torta.svg",
+   "pronta": false
+  },
+  "treno": {
+   "alt": "treno",
+   "cosa": "treno",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/treno.svg",
+   "pronta": false
+  },
+  "trono": {
+   "alt": "trono",
+   "cosa": "trono del re",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/trono.svg",
+   "pronta": false
+  },
+  "uva": {
+   "alt": "uva",
+   "cosa": "grappolo d'uva",
+   "usi": [
+    "pesca",
+    "alfabetiere"
+   ],
+   "file": "img/fig/uva.svg",
+   "pronta": false
+  },
+  "vaso": {
+   "alt": "vaso",
+   "cosa": "vaso di fiori",
+   "usi": [
+    "pesca",
+    "alfabetiere"
+   ],
+   "file": "img/fig/vaso.svg",
+   "pronta": false
+  },
+  "vela": {
+   "alt": "vela",
+   "cosa": "barca a vela",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/vela.svg",
+   "pronta": false
+  },
+  "venerdi": {
+   "alt": "venerdì",
+   "cosa": "calendario della settimana con un giorno segnato",
+   "usi": [
+    "completa"
+   ],
+   "file": "img/fig/venerdi.svg",
+   "pronta": false
+  },
+  "volpe": {
+   "alt": "volpe",
+   "cosa": "volpe",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/volpe.svg",
+   "pronta": false
+  },
+  "wafer": {
+   "alt": "wafer",
+   "cosa": "wafer",
+   "usi": [
+    "alfabetiere"
+   ],
+   "file": "img/fig/wafer.svg",
+   "pronta": false
+  },
+  "xilofono": {
+   "alt": "xilofono",
+   "cosa": "xilofono",
+   "usi": [
+    "alfabetiere"
+   ],
+   "file": "img/fig/xilofono.svg",
+   "pronta": false
+  },
+  "yogurt": {
+   "alt": "yogurt",
+   "cosa": "vasetto di yogurt",
+   "usi": [
+    "alfabetiere"
+   ],
+   "file": "img/fig/yogurt.svg",
+   "pronta": false
+  },
+  "zaino": {
+   "alt": "zaino",
+   "cosa": "zaino di scuola",
+   "usi": [
+    "prototipo",
+    "alfabetiere"
+   ],
+   "file": "img/fig/zaino.svg",
+   "pronta": true
+  }
+ }
+}
