@@ -70,8 +70,8 @@ await ok('versione scuola, 8 settimane: le frasi dell\'esempio §6.1',()=>{
     'I giochi usati più spesso: Specchio e Treno delle sillabe. In 6 settimane su 8.','In tutto: circa 35 minuti.',
     'I giochi non sono strumenti compensativi','Note della famiglia',NOTE,'Il numero di settimane non dice se uno strumento serve a scuola.'])
     assert.ok(txtS.includes(f),'manca: '+f);
-  /* La mia lista non è tra gli strumenti compensativi (§2) */
-  const s3=scuola8.blocchi.find(b=>b.t==='ul');assert.equal(s3.voci.some(v=>v[0].x.startsWith('La mia lista')),false);
+  /* l'Agenda (tool:lista, prima La mia lista) non è tra gli strumenti compensativi (§2) */
+  const s3=scuola8.blocchi.find(b=>b.t==='ul');assert.equal(s3.voci.some(v=>v[0].x.startsWith('Agenda')),false);
   assert.equal(txtS.includes('Minuti per settimana'),false,'niente tabella per settimana nella versione scuola');
   assert.equal(scuola8.blocchi[3].cl,'apertura','l\'apertura viene prima di ogni dato');
 });
@@ -80,7 +80,7 @@ await ok('versione per lo specialista, 4 settimane: le frasi dell\'esempio §6.2
     'Cosa non c\'è in questo report.','Ha usato giochi o strumenti in 3 settimane su 4.','Lo strumento usato più spesso: Leggi per me. In 3 settimane su 4.',
     'Il gioco usato più spesso: Treno delle sillabe. In 3 settimane su 4.','Specchio: 4 partite finite.','Treno delle sillabe: 9 partite finite.',
     'Cornice del 10: 2 partite finite.','una partita non finita non dice niente','Leggi per me: legge il testo ad alta voce (sintesi vocale).',
-    'La mia lista: mette in ordine i compiti. È un aiuto per organizzarsi.',
+    'Agenda: ricorda compiti e zaino. È un aiuto per organizzarsi.',
     'Per domande, chiedete alla famiglia.'])
     assert.ok(txtT.includes(f),'manca: '+f);
   const tab=spec4.blocchi.filter(b=>b.t==='tabella');assert.equal(tab.length,1);
@@ -88,7 +88,7 @@ await ok('versione per lo specialista, 4 settimane: le frasi dell\'esempio §6.2
   const read=tab[0].righe.find(r=>r.th.startsWith('Leggi per me'));
   assert.deepEqual(read.celle.map(c=>c.x),['pausa','40','55','60','circa 2,5 ore']);
   const ruler=tab[0].righe.find(r=>r.th.startsWith('Righello'));assert.deepEqual(ruler.celle[3],{x:'—',alt:'non usato'});
-  assert.deepEqual(tab[0].righe.map(r=>r.th.split(' (')[0]),['Specchio','Treno delle sillabe','Cornice del 10','Leggi per me','Righello di lettura','Tavola pitagorica','Lettere comode','La mia lista'],'ordine fisso dei codici, mai per minuti');
+  assert.deepEqual(tab[0].righe.map(r=>r.th.split(' (')[0]),['Specchio','Treno delle sillabe','Cornice del 10','Leggi per me','Righello di lettura','Tavola pitagorica','Lettere comode','Agenda'],'ordine fisso dei codici, mai per minuti');
 });
 await ok('8 settimane per lo specialista: due tabelle di 4 settimane, totale nell\'ultima',()=>{
   const m=R.modello(r8,{versione:'terapista',oggi:OGGI},dip),tab=m.blocchi.filter(b=>b.t==='tabella');
@@ -101,9 +101,10 @@ await ok('"A cosa serve ogni attività" per lo specialista: una riga per attivit
   /* larghezza vera nel PDF: Lexend 12 pt, nome in grassetto, elenco largo 170 mm meno il pallino */
   const d=new PDFDocument({autoFirstPage:false}),o={characterSpacing:.24},largo=(595.28-44*72/25.4)-16;
   d.registerFont('L',font.normale);d.registerFont('LB',font.grassetto);
-  for(const c of ['game:bdpq','game:syl','game:ten','game:orecchio','game:pezzetti','game:rana','tool:read','tool:ruler','tool:pita','tool:font','tool:lista']){
+  for(const c of ['game:bdpq','game:syl','game:ten','game:orecchio','game:pezzetti','game:rana','tool:read','tool:ruler','tool:pita','tool:font','tool:lista',
+    'tool:foto','tool:calc','tool:linea','tool:alfa','tool:colonna','tool:timer','tool:misure','tool:problema','game:parola','game:suono','game:linea','game:trucchi']){
     const w=d.font('LB').fontSize(12).widthOfString(t('genitori.attivita.'+c+'.nome')+':',o)+d.font('L').fontSize(12).widthOfString(' '+t('genitori.app.report.serve.breve.'+c),o);
-    assert.ok(w<=largo,c+': '+Math.round(w)+' pt');
+    assert.ok(w<=largo,c+': '+Math.round(w)+' pt su '+Math.round(largo));
   }
   const ul=spec4.blocchi.filter(b=>b.t==='ul').at(-1);assert.equal(ul.voci.length,8);
   assert.equal(R.testoDi(spec4).includes('Nel PDP'),false,'le voci per il PDP sono nella versione scuola');

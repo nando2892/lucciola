@@ -615,7 +615,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
         <button class="tile m" type="button" data-open-tool="ruler"><span class="em" aria-hidden="true">📏</span><span><b data-t="strumento.ruler.nome">Righello di lettura</b><small data-t="strumento.ruler.descrizione">Una riga alla volta, senza perdersi</small></span></button>
         <button class="tile s" type="button" data-open-tool="pita"><span class="em" aria-hidden="true">▦</span><span><b data-t="strumento.pita.nome">Tavola pitagorica</b><small data-t="strumento.pita.descrizione">Tocca due numeri e trovi il risultato</small></span></button>
         <button class="tile c" type="button" data-open-tool="font"><span class="em" aria-hidden="true">Aa</span><span><b data-t="strumento.font.nome">Lettere comode</b><small data-t="strumento.font.descrizione">Scegli il carattere che leggi meglio</small></span></button>
-        <button class="tile w" type="button" data-open-tool="lista"><span class="em" aria-hidden="true">✅</span><span><b data-t="strumento.lista.nome">La mia lista</b><small data-t="strumento.lista.descrizione">Scrivi i compiti e spunta quelli fatti</small></span></button>
+        <button class="tile w" type="button" data-open-tool="lista"><span class="em" aria-hidden="true">✅</span><span><b data-t="strumento.lista.nome">Agenda</b><small data-t="strumento.lista.descrizione">Cosa c'è da fare, per quando e cosa va nello zaino.</small></span></button>
       </div>
       <div class="subview" data-tool="read" hidden>
         <button class="back" type="button" data-backtool data-t="app.indietro.strumenti">← Strumenti</button>
@@ -623,12 +623,12 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
           <h2 data-t="strumento.read.nome">Leggi per me</h2>
           <label for="rText" class="muted" data-t="strumento.read.etichetta">Scrivi o incolla qui il testo</label>
           <textarea id="rText"></textarea>
-          <div class="seg" id="rRate" role="group" data-t-attr="aria-label=strumento.read.velocita.aria" aria-label="Velocità di lettura"><button type="button" data-v="0.7" data-t="strumento.read.velocita.piano">Piano</button><button type="button" data-v="0.85" data-t="strumento.read.velocita.normale">Normale</button><button type="button" data-v="1.05" data-t="strumento.read.velocita.veloce">Veloce</button></div>
-          <button class="btn y" type="button" id="rGo" data-t="strumento.read.vai">🔊 Leggi ad alta voce</button>
-          <button class="btn y" type="button" id="rStop" hidden data-t="strumento.read.ferma">⏹ Ferma</button>
+          <div class="seg" id="rRate" role="group" data-t-attr="aria-label=strumento.read.velocita.aria" aria-label="Velocità di lettura"><button type="button" data-v="0.7" data-t="strumento.read.velocita.piano">Piano</button><button type="button" data-v="0.85" data-t="strumento.read.velocita.normale">Normale</button><button type="button" data-v="1.05" data-t="strumento.read.velocita.veloce">Svelta</button></div>
+          <button class="btn y" type="button" id="rGo" data-t="strumento.read.vai">Leggi ad alta voce</button>
+          <button class="btn y" type="button" id="rStop" hidden data-t="strumento.read.ferma">Ferma</button>
           <p class="note" id="rMsg" role="status" aria-live="polite"></p>
           <div class="spoken" id="rOut"></div>
-          <button class="btn w" type="button" id="rRuler" data-t="strumento.read.righello">📏 Leggi con il righello</button>
+          <button class="btn w" type="button" id="rRuler" data-t="strumento.read.righello">Leggi con il righello</button>
         </div>
       </div>
       <div class="subview" data-tool="ruler" hidden>
@@ -636,7 +636,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
         <h2 data-t="strumento.ruler.nome">Righello di lettura</h2>
         <p class="muted" id="ruleHelp" data-t="strumento.ruler.istruzioni">Trascina il dito sul testo, o usa le frecce.</p>
         <div class="ruler" id="ruler" tabindex="0" aria-describedby="ruleHelp"><div class="shade" id="shadeT"></div><div class="band" id="band"></div><div class="shade" id="shadeB"></div><p id="ruleTxt"></p></div>
-        <div class="row2"><button class="btn w" id="rUp" type="button" data-t="strumento.ruler.su">↑ Su</button><button class="btn y" id="rDown" type="button" data-t="strumento.ruler.giu">↓ Giù</button></div>
+        <div class="row2"><button class="btn w" id="rUp" type="button" data-t="strumento.ruler.su">Su</button><button class="btn y" id="rDown" type="button" data-t="strumento.ruler.giu">Giù</button></div>
         <div class="opts card">
           <label class="range"><span data-t="strumento.ruler.altezza">Altezza della fascia</span><input type="range" id="rHeight" min="1" max="3" step="1" value="1"></label>
           <button class="toggle" type="button" id="rShade" aria-pressed="false" data-t="strumento.ruler.scurisci">Scurisci le altre righe</button>
@@ -657,11 +657,11 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
       </div>
       <div class="subview" data-tool="lista" hidden>
         <button class="back" type="button" data-backtool data-t="app.indietro.strumenti">← Strumenti</button>
-        <h2 data-t="strumento.lista.nome">La mia lista</h2>
+        <h2 data-t="strumento.lista.nome">Agenda</h2>
         <form class="lista-add" id="lAdd"><input id="lText" autocomplete="off" maxlength="80" data-t-attr="placeholder=strumento.lista.campo,aria-label=strumento.lista.campo" placeholder="Scrivi una cosa da fare…" aria-label="Scrivi una cosa da fare…"><button type="submit" class="btn y" data-t="strumento.lista.aggiungi">Aggiungi</button></form>
         <p class="note" id="lMsg" role="status" aria-live="polite"></p>
         <ul class="lista" id="lista"></ul>
-        <p class="muted" data-t="strumento.lista.dispositivo">La lista resta solo su questo dispositivo.</p>
+        <p class="muted" data-t="strumento.lista.dispositivo">L'agenda resta solo su questo dispositivo.</p>
       </div>
     </section>
 
