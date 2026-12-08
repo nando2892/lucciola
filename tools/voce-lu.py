@@ -116,11 +116,17 @@ def frasi():
             for s in it[1:]:
                 add('sillaba.' + s, s)
     # Squadra Scintilla, prototipo (LUC-231), dopo le parole dei giochi così gli mp3 che già c'erano tengono il loro nome.
-    # Tetto del task: 3.000 caratteri nuovi. Hanno l'mp3 le parole e le frasi degli item e i pezzi che Lu dice a ogni parola;
-    # apertura di Giorgio, arrivo e Tartaruga Torchio, consegne, trucchi di h/apostrofo/accenti e i nomi nuovi restano alla voce del telefono
+    # LUC-245: nell'avventura parla solo Carlotta, quindi tutto quello che Lu dice ha l'mp3 (la voce del telefono resta a "Leggi per me")
     for k in ['avv.crea.nome', 'avv.mappa.voce', 'avv.t3.offerta', 'avv.aiuto2', 'avv.nome.1',
-              'avv.mantello.menta', 'avv.simbolo.stella', 'avv.simbolo.cuore', 'avv.simbolo.foglia', 'avv.simbolo.goccia']:
+              'avv.mantello.menta', 'avv.simbolo.stella', 'avv.simbolo.cuore', 'avv.simbolo.foglia', 'avv.simbolo.goccia',
+              'avv.apertura.1', 'avv.apertura.2', 'avv.nonora.risposta', 'avv.t3.arrivo', 'avv.t3.torchio',
+              'avv.t3.consegna', 'avv.t3.consegna.frase', 'avv.t3.fine', 'avv.t3.fine.scintilla']:
         add(k, T[k])
+    for k in sorted((k for k in T if re.match(r'avv\.(nome|mantello|simbolo)\.', k)), key=lambda k: (k.rsplit('.', 1)[0], int(k.rsplit('.', 1)[1]) if k[-1].isdigit() else k)):
+        add(k, T[k])
+    # aiuto 1 per famiglia (spec giochi §1.5): D e S finiscono con "Ascolta piano:" e poi l'app dice la parola
+    for k in sorted(k for k in T if k.startswith('gioco.parola.aiuto1.') and k != 'gioco.parola.aiuto1.D'):
+        add(k, T[k].rstrip(':'))
     # "Che forza, {nome}! Adesso fai parte…", "Sì! Ascolta: {parola}.", "Ci sei: {parola}.", "Lo metto io. Ascolta con me: {parola}.",
     # "C'è un suono lungo? Ascolta piano:" + parola: pezzo fisso + nome o parola
     for k, id in [('avv.crea.benvenuto', 'avv.crea.benvenuto'), ('gioco.parola.giusto.1', 'avv.giusto'),

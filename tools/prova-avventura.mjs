@@ -16,7 +16,7 @@ pg.on('pageerror',e=>errs.push(e.message));pg.on('console',m=>{if(m.type()==='er
 pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))errs.push('HTTP '+r.status()+' '+r.url())});
 await pg.evaluateOnNewDocument(()=>{window.__voce=[];
   class U{constructor(t){this.text=t}}window.SpeechSynthesisUtterance=U;
-  Object.defineProperty(window,'speechSynthesis',{value:{speaking:false,cancel(){this.speaking=false;window.__voce.push('|')},getVoices(){return[{lang:'it-IT',localService:true,name:'Alice'}]},speak(u){window.__voce.push(u.text);this.speaking=true;setTimeout(()=>{u.onstart&&u.onstart();setTimeout(()=>{this.speaking=false;u.onend&&u.onend()},100)},10)}}});
+  Object.defineProperty(window,'speechSynthesis',{value:{speaking:false,cancel(){this.speaking=false;window.__voce.push('|')},getVoices(){return[{lang:'it-IT',localService:true,name:'Alice'}]},speak(u){window.__voce.push(u.text);sessionStorage.setItem('__tel',JSON.stringify([...JSON.parse(sessionStorage.getItem('__tel')||'[]'),u.text]));this.speaking=true;setTimeout(()=>{u.onstart&&u.onstart();setTimeout(()=>{this.speaking=false;u.onend&&u.onend()},100)},10)}}});
   window.Audio=class{constructor(src){this.src=src;window.__voce.push('mp3:'+src.split('/').pop())}
     play(){this.t=setTimeout(()=>{this.onended&&this.onended()},120);return Promise.resolve()}pause(){clearTimeout(this.t)}}});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -40,7 +40,7 @@ const APERTURA=T['avv.apertura.1']+' '+T['avv.apertura.2'];
 check(await pg.$eval('#avvApertura',e=>e.textContent)===APERTURA,'avvio: l\'apertura di Lu (testi di Giorgio)');
 check(!(await pg.evaluate(()=>__voce.filter(x=>x!=='|').length)),'niente voce prima di un tocco');
 await pg.click('[data-say="#avvApertura"]');await sleep(60);
-check(await voce()===norm(APERTURA),'🔊 Lu legge l\'apertura (voce del telefono finché non c\'è l\'mp3)');
+check(await voce()===norm(APERTURA),'🔊 Lu legge l\'apertura con la voce di Carlotta');
 await pg.click('#avvNonOra');await sleep(60);
 check(await pg.$eval('#avvNonOraTxt',e=>!e.hidden)&&await voce()===norm(T['avv.nonora.risposta']),'"Non ora": "La squadra è qui quando vuoi."');
 check(await pg.evaluate(()=>[...document.querySelectorAll('[data-s="avventura-prova"] .avvPers svg')].length>=1),'avvio: c\'è il Professor Pasticcio');
@@ -135,9 +135,24 @@ check(await voce()===norm(T['chat.paura'])&&await daMp3(),'Mi fa paura: Lu dice 
 check(await pg.$eval('#avvPauraBox',e=>!!e.querySelector('[data-breathe]')&&!!e.querySelector('#avvPausa')),'Mi fa paura: "Respira con me" e "Facciamo una pausa"');
 await sleep(800);
 check(await pg.$eval('#avvPauraBox',e=>!e.hidden),'l\'avventura non riparte da sola');
+await pg.click('#avvPauraBox [data-breathe]');await sleep(80);
+check(await daMp3(),'Respira con me: Lu spiega con la voce di Carlotta');
+await pg.click('#bClose');await sleep(60);
 await pg.click('#avvContinua');await sleep(60);
 check(await pg.$eval('#avvGioco',e=>getComputedStyle(e.closest('[data-avv]')).display!=='none'),'Continua: si torna alla tappa');
 check(await pg.$$eval('.avvFerma button',l=>l.length===3),'in ogni schermata: pausa, Lu e "Mi fa paura" (SC28)');
+
+/* tutti i nomi, mantelli e simboli, e "Ascolta i nomi" */
+await pg.click('#avvMappa [data-avv-mappa], [data-avv="tappa"] [data-avv-mappa]').catch(()=>{});await sleep(100);
+await pg.evaluate(()=>{location.hash='casa'});await sleep(100);await pg.evaluate(()=>{location.hash='avventura-prova'});await sleep(150);
+await pg.click('#avvCambia');await sleep(150);
+await pg.click('#avvNomiAscolta');await sleep(60);
+check(await daMp3(),'"Ascolta i nomi": i 30 nomi con la voce di Carlotta');
+for(const sel of ['#avvNomi button','#avvMantelli button','#avvSimboli button'])
+  for(const h of await pg.$$(sel)){await h.click();await sleep(30)}
+/* LUC-245: nell'avventura parla solo Carlotta, la voce del telefono non parte mai */
+const tel=await pg.evaluate(()=>[...new Set(JSON.parse(sessionStorage.getItem('__tel')||'[]'))]); /* anche prima dei reload */
+check(!tel.length,'avventura: la voce del telefono non parte mai (LUC-245) '+JSON.stringify(tel));
 
 check(!errs.length,'nessun errore in console '+JSON.stringify(errs));
 await b.close();
