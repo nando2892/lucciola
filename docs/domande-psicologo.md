@@ -60,8 +60,8 @@ Testi proposti per Giorgio (chiavi in `testi/genitori-app.it.json`, G8). Giorgio
 > Non sostituisce il pediatra, il terapista o lo specialista che segue tuo figlio.
 > Non chiedere di farmaci: per quelli parla con il medico.
 
-**`genitori.app.domande.tempo`** (unica chiave per il tempo di risposta, piano LUC-159)
-> Di solito rispondiamo entro qualche giorno.
+**`genitori.app.domande.tempo`** (unica chiave per il tempo di risposta, piano LUC-159; decisione del Titolare dell'8 dicembre 2026)
+> Rispondiamo entro 3 giorni.
 
 **`genitori.app.domande.urgenza`** (sempre visibile, sotto i limiti; numeri dalla costante, §3.1)
 > **Se è urgente, non scrivere qui: chiama.**
@@ -73,11 +73,13 @@ Testi proposti per Giorgio (chiavi in `testi/genitori-app.it.json`, G8). Giorgio
 **`genitori.app.domande.ok`** (pulsante): "Ho capito"
 
 **Dopo l'invio** (`genitori.app.domande.inviata`):
-> Abbiamo ricevuto la tua domanda. Di solito rispondiamo entro qualche giorno. Ti avvisiamo qui nell'app.
+> Abbiamo ricevuto la tua domanda. Rispondiamo entro 3 giorni. Ti avvisiamo qui nell'app.
 
 Nessun "Grazie per la tua domanda, ti aiuteremo!": niente promesse di risultato.
 
-**Regola sul tempo.** "Di solito entro qualche giorno" resta finché il Titolare non decide un tempo diverso. Obiettivo interno, non scritto al genitore: risposta entro **5 giorni lavorativi**. Se dopo **10 giorni** la domanda è ancora senza risposta, il genitore riceve un messaggio onesto ("Ci scusiamo: la risposta sta tardando. La domanda non conta nel tuo limite del mese.") e la domanda non conta nel limite mensile. Ogni ritardo va nel report mensile.
+**Regola sul tempo** (Titolare, 8 dicembre 2026). Il genitore legge "3 giorni" come giorni di calendario, quindi è così che li contiamo: **72 ore dall'invio**, compresi sabato, domenica e festivi. Una domanda tornata dalla coda P0 per falso allarme (§3.3 punto 5) le conta dalla data di invio originale. Anche il rifiuto (§4.5) arriva entro 3 giorni: è una risposta. Se dopo **3 giorni** la domanda è ancora senza risposta, il genitore riceve subito un messaggio onesto (`genitori.app.domande.ritardo`: "Ci scusiamo: la risposta sta tardando. La domanda non conta nel tuo limite del mese.") e la domanda non conta nel limite mensile. La risposta arriva comunque, il prima possibile. Ogni ritardo va nel report mensile.
+
+Il tempo vale solo per le domande normali. Per un'urgenza 3 giorni sono troppi: per questo il riquadro `genitori.app.domande.urgenza` sta **subito sotto** la frase sul tempo, e la Lista A ha i suoi tempi (§3.3).
 
 ---
 
@@ -145,7 +147,8 @@ Rischio **D** (non immediato: crisi prima dei compiti, rifiuto della scuola, gen
 - **Accordo scritto** con Lucciola (Y6): ruoli privacy, tempi, queste regole, riservatezza, nessun compenso legato al numero di risposte.
 - **D3 (a) non è ancora nominato.** Fino ad allora l'interruttore `domandePsicologo` resta **spento in produzione**. In locale si prova con l'account psicologo di test, che **non** risponde a domande vere.
 - **Nessun agente AI scrive, suggerisce o completa le risposte.** Gli agenti possono ordinare la coda e far girare il filtro; la risposta la scrive e la firma una persona. Il testo delle domande non va a nessun servizio di IA, interno o esterno.
-- Senza psicologo o sostituto disponibile per più di 7 giorni: le nuove domande si chiudono con un messaggio onesto ("In questo periodo non possiamo ricevere domande. Se è urgente: [numeri]."), le domande in attesa ricevono un avviso e non contano nel limite.
+- **Copertura dei 3 giorni.** Psicologo e sostituto si dividono i giorni in modo che ogni domanda abbia una risposta entro 72 ore, anche nei fine settimana, nei festivi e in agosto. Il turno è scritto nell'accordo (Y6).
+- Se né lo psicologo né il sostituto possono rispettare i 3 giorni (ferie insieme, malattia): **prima** che succeda, le nuove domande si chiudono con un messaggio onesto ("In questo periodo non possiamo ricevere domande. Se è urgente: [numeri]."). Le domande in attesa ricevono l'avviso di ritardo di §2 e non contano nel limite. Meglio chiudere che promettere 3 giorni e non mantenerli.
 
 ### 4.2 Tono della risposta
 
@@ -215,10 +218,10 @@ Si rifiuta quando la domanda è tutta in §1.2 e non resta niente da dire in gen
 |---|---|---|---|
 | **P0** (dei moderatori) | Lista A; "È un rischio" premuto dallo psicologo | moderatori di turno, reperibile, responsabile, psicologo e sostituto | Reg. §4.2 e §5.2: persona entro 1 ora 8-22, controllo dei 30 minuti |
 | **Delicata** (dello psicologo, in testa) | Lista B | psicologo e sostituto | presa in carico entro 24 ore |
-| **Normale** (dello psicologo) | il resto, in ordine di arrivo | psicologo e sostituto | obiettivo 5 giorni lavorativi; avviso al genitore a 10 giorni (§2) |
+| **Normale** (dello psicologo) | il resto, in ordine di arrivo | psicologo e sostituto | risposta entro 3 giorni (72 ore di calendario); a 72 ore senza risposta, avviso di ritardo al genitore (§2) |
 
 - Stati di una domanda: `in_attesa` → `p0` / `delicata` / `normale` → `risposta` / `rifiutata`. Più `cancellata` (dal genitore) e `chiusa` (account chiuso).
-- Il limite mensile conta solo le domande `risposta`. Non contano `p0`, `rifiutata`, quelle in ritardo oltre 10 giorni, quelle cancellate dal genitore prima della risposta.
+- Il limite mensile conta solo le domande `risposta`. Non contano `p0`, `rifiutata`, quelle in ritardo oltre 3 giorni, quelle cancellate dal genitore prima della risposta.
 - Lo psicologo vede il testo **con i dati coperti** (§5.2) e **nessun** dato dell'account oltre a un identificativo interno: niente email, niente nickname della Piazza. Il collegamento all'account serve solo per consegnare la risposta, per "I miei dati" e per raggiungere il genitore in un P0.
 - Nessun legame con i dati d'uso dell'app del bambino né con il riepilogo (§0.1): lo psicologo **non vede** quali giochi usa il bambino.
 - Lo psicologo non può esportare le domande fuori dal backend; nessuna copia per email.
@@ -324,6 +327,7 @@ Il segnaposto è il nome che il genitore dà al profilo (§0.1, inventario §9.5
 - [ ] DP11. Nessuna chiamata a servizi esterni con il testo delle domande (nessuna IA, nessuna email con il testo: l'avviso email dice solo "C'è una risposta per te nell'app").
 - [ ] DP12. Report: nessuna parola di §6.1 nei testi fissi (ricerca testuale); frase di apertura in entrambe le versioni.
 - [ ] DP13. Testi validati da Elena (tono e sicurezza) e Giorgio (leggibilità).
+- [ ] DP14. Una domanda normale senza risposta dopo 72 ore dall'invio (calendario, weekend compresi) mostra `genitori.app.domande.ritardo` e non conta nel limite del mese; le domande P0 non generano questo avviso.
 
 ## 8. Aperto
 
@@ -331,6 +335,6 @@ Il segnaposto è il nome che il genitore dà al profilo (§0.1, inventario §9.5
 |---|---|---|
 | A1 | Nomina dello psicologo e del sostituto, accordo scritto | Titolare, D3 (a) |
 | A2 | Base giuridica, ruolo dello psicologo, consenso di uno o due genitori, conservazione e obblighi deontologici, obblighi di referto | legale, D3 (c) |
-| A3 | Tempo di risposta diverso da "qualche giorno" | Titolare (oggi non serve: resta la frase) |
+| A3 | ~~Tempo di risposta~~ **Deciso** l'8 dicembre 2026: "entro 3 giorni" (commit 7e2b391). Resta da scrivere il turno nell'accordo (A1) | Titolare; turno: D3 (a) |
 | A4 | Costante unica dei numeri nell'app genitori con il 1522 | Luca, Matteo |
 | A5 | Conferma delle parole di §6 e mappa PDP | Paolo, LUC-161 |
