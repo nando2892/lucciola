@@ -338,7 +338,7 @@ Fonte: `piazza-regolamento` (LUC-8), approvato da Psicologo (LUC-18) ed Esperto 
   Per chi ha appena saputo della diagnosi e per chi ha già fatto tanta strada.
   Con regole chiare e senza giudizi.
 - **Riga sotto il lead:**
-  Moderata dal team di Lucciola, con uno psicologo di riferimento. Ogni giorno dalle 8 alle 22.
+  Un'intelligenza artificiale (IA) controlla ogni messaggio prima che esca, giorno e notte. I casi gravi li decide sempre una persona del team. *(LUC-198: sostituisce "Moderata dal team… dalle 8 alle 22")*
 
 Nota: "Moderato da educatori" si può usare solo quando i moderatori saranno davvero educatori formati (piazza-regolamento §3.1 e note per il Copywriter). Fino ad allora vale la frase sopra.
 
@@ -380,7 +380,7 @@ Il sito di oggi non salva le discussioni (roadmap R-1). Finché manca il backend
   - Bottone: Avvisatemi
 - Messaggio fisso (P4): Qui non si danno consigli medici né sui farmaci. Per questo c'è lo Spazio psicologia, o il vostro pediatra.
 - Il riquadro delle regole e il link al regolamento restano visibili anche in versione lista d'attesa.
-- La riga "Moderata dal team… dalle 8 alle 22" si mostra solo quando la Piazza è aperta.
+- La riga sulla moderazione (IA giorno e notte, LUC-198) si mostra solo quando la Piazza è aperta.
 
 La roadmap (§4, R-1) raccomanda questa versione per la v1. Quando arriva il backend, si usa il modulo del 5.2.
 
