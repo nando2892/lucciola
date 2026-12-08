@@ -1,6 +1,6 @@
 # Piazza genitori e richiesta di colloquio: contratto dell'API v1
 
-Owner: Luca (Frontend) · Task: LUC-11 (front-end), LUC-28 (backend v1.0), LUC-31 (backend v1.1), LUC-119 (app genitori, v1.2), LUC-163 (Domande allo psicologo) · Aggiornato: 2026-12-07 (v1.3)
+Owner: Luca (Frontend) · Task: LUC-11 (front-end), LUC-28 (backend v1.0), LUC-31 (backend v1.1), LUC-119 (app genitori, v1.2), LUC-163 e LUC-183 (Domande allo psicologo) · Aggiornato: 2026-12-08 (v1.3)
 Riferimenti: `docs/piazza-backend.md` (perimetro, dati, GDPR), `docs/legame-api.md` (passaggio cifrato del riepilogo), `docs/app-genitori-community.md` (CO, FB, BL, NL), `docs/piazza-regolamento.md` (LUC-8), `docs/roadmap-v1.md` (S3 P1-P12, S4 Y4).
 
 Questo documento è il **patto tra il sito e il backend**. Il front-end in `js/piazza.js` e `js/psicologia.js` usa solo queste chiamate. Se il backend cambia, cambia prima questo file.
@@ -125,7 +125,7 @@ Tutte le chiamate richiedono la sessione di un membro del team e, dopo l'accesso
 | `GET /moderazione/revisioni` | — | `{"revisioni":[…]}` |
 | `POST /moderazione/revisioni/:id` | `{"esito":"confermato\|annullato"}` | 204; 403 `stessa_persona` se decide chi aveva deciso |
 | `GET /moderazione/registro?da=&a=` | — | `{"registro":[…]}` |
-| `GET /moderazione/report?mese=AAAA-MM` | — | solo numeri; dalla v1.1 anche `p0_non_presi_30_minuti`, `modalita_protetta_attivata` e `colloqui` (`ricevuti`, `con_risposta`, `minuti_medi_risposta`) |
+| `GET /moderazione/report?mese=AAAA-MM` | — | solo numeri; dalla v1.1 anche `p0_non_presi_30_minuti`, `modalita_protetta_attivata` e `colloqui` (`ricevuti`, `con_risposta`, `minuti_medi_risposta`); dalla v1.3 `domande` (`ricevute`, `con_risposta`, `ore_medie_risposta`, `in_ritardo`, `in_ritardo_delicate`, `ore_medie_ritardo`), per le domande inviate nel mese, senza la Lista A |
 
 #### Moderazione v1.1 (LUC-29, LUC-31)
 
@@ -258,20 +258,21 @@ Extra di **Lucciola Famiglia**. Domanda breve e non urgente; risponde per iscrit
 |---|---|---|
 | `GET /domande/stato` | — | `{"disponibile":true,"famiglia_plus":true,"limite":2,"usate":0,"rimaste":2,"rinnovo":"2027-01-01"}`. Con `disponibile:false` l'app nasconde la funzione (`usate`, `rimaste` a 0, `rinnovo` `null`) |
 | `POST /domande` | `{"testo"(1-1000),"consenso_faq"?:false}` | 201 `{"id","stato":"in_attesa\|urgente","rischio":false}`. Con `rischio:true` (Lista A) l'app mostra **subito** il riquadro di urgenza con i numeri della costante unica (G8): la domanda va ai moderatori (via P0), **non** allo psicologo. Errori: 422 `domanda_con_dati` con `"dati":["nome","email","telefono","link"]` (togliere i dati che identificano il figlio); 429 `limite_domande` con `"limite":2,"rinnovo":"AAAA-MM-01"`; 503 `non_disponibile` |
-| `GET /domande` | — | `{"domande":[{"id","testo","stato":"in_attesa\|presa\|risposta\|rifiutata\|urgente","risposta","risposta_il","risposta_da":"<nome visibile dello psicologo>","motivo_rifiuto","consenso_faq","creata_il","letta_il"}]}`, dalla più recente |
+| `GET /domande` | — | `{"domande":[{"id","testo","stato":"in_attesa\|presa\|risposta\|rifiutata\|urgente","risposta","risposta_il","risposta_da":"<nome visibile dello psicologo>","motivo_rifiuto","consenso_faq","creata_il","letta_il","scade_il","in_ritardo"}]}`, dalla più recente. `in_ritardo:true` → l'app mostra `genitori.app.domande.ritardo` finché la risposta non arriva |
 | `GET /domande/:id` | — | `{"domanda":{…}}`. Se c'è una risposta (o un rifiuto) la segna come letta. 404 se non è del genitore |
 | `DELETE /domande/:id` | — | 204. Cancella domanda **e** risposta. Il posto del mese non torna |
 | `POST /domande/:id/consenso` | `{"consenso_faq":true\|false}` | 200 `{"consenso_faq","consenso_faq_il"}`. Consenso **separato** al riuso come domanda frequente anonima: spento di default, revocabile |
 
 - **Limite:** `DOMANDE_AL_MESE` (2) per account e per mese di calendario (ora italiana), si rinnova il 1° del mese. Una domanda **rifiutata** non conta. Una domanda della **Lista A** passa sempre, anche oltre il limite o con dati identificativi: la sicurezza viene prima.
 - **Filtro:** lo stesso della Piazza. Dati identificativi → 422; **Lista A** → `stato:"urgente"`, P0 nella coda dei moderatori con allerta al reperibile e controllo dei 30 minuti (come i feedback: in coda `"domanda_id"` e `"domanda":{"creato_il","autore":{"id","nome"},"contenuto_forte","testo":null}`; "Prendo io", "Passa allo Psicologo", "Chiudi" e `GET /moderazione/messaggi/:id` accettano l'id della domanda; la risposta al genitore va in privato con `POST /moderazione/account/:id/scrivi`); **Lista B** → `caso_delicato:true` nella coda dello psicologo.
+- **Tempo di risposta** (Titolare, 8 dic; `docs/domande-psicologo.md` §2): `scade_il` = invio + 72 ore di calendario (`ORE_RISPOSTA_DOMANDE`), + 24 ore per la Lista B (`ORE_RISPOSTA_DELICATE`); si fissa all'invio. Nessuna scadenza per la Lista A. Alla scadenza senza risposta (o rifiuto) la domanda è **in ritardo**: non conta più nel limite del mese (il posto torna una volta sola, alla prima lettura dopo la scadenza) e lo psicologo può comunque rispondere; resta `in_ritardo:true` anche dopo la risposta.
 - **Conservazione:** 12 mesi (`CONSERVAZIONE_DOMANDE_MESI`), **provvisorio** finché Elena non dà le regole definitive (LUC-160). Le domande sono nell'export (`domande_psicologo`) e si cancellano con l'account.
 
 **Coda dello psicologo** (accesso **psicologo**: solo il ruolo `psicologo`, con secondo fattore; moderatori e amministratori → 403). Pagina `/psicologo/`. Lo psicologo **non vede chi ha scritto**.
 
 | Metodo e percorso | Corpo | Risposta |
 |---|---|---|
-| `GET /psicologo/domande` | — | `{"domande":[{"id","testo","stato":"in_attesa\|presa","caso_delicato","consenso_faq","creata_il","presa_il","presa_da","ore_attesa"}]}` dalla più vecchia. Le domande della Lista A non ci sono |
+| `GET /psicologo/domande` | — | `{"domande":[{"id","testo","stato":"in_attesa\|presa","caso_delicato","consenso_faq","creata_il","presa_il","presa_da","ore_attesa","scade_il","in_ritardo","minuti_alla_scadenza"}]}`: prima i casi delicati, poi per scadenza. `minuti_alla_scadenza` ≤ 0 = in ritardo. Le domande della Lista A non ci sono |
 | `GET /psicologo/domande/:id` | — | `{"domanda":{…,"risposta","risposta_il","motivo_rifiuto"}}` |
 | `POST /psicologo/domande/:id/prendi` | — | 204, "La prendo io" |
 | `POST /psicologo/domande/:id/risposta` | `{"testo"(1-4000)}` | 204. 409 `domanda_chiusa` se ha già una risposta o è rifiutata |

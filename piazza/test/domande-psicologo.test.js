@@ -72,7 +72,7 @@ test('limite: 2 domande al mese per famiglia (configurabile), errore chiaro; una
     assert.equal((await altra.post('/api/domande', { testo: 'Domanda sulla scrittura.' })).status, 201);
     // Rifiutata dallo psicologo → il posto torna.
     const p = await psicologo(amb);
-    const seconda = (await g.get('/api/domande')).body.domande[0];
+    const seconda = (await g.get('/api/domande')).body.domande.find((d) => d.testo === 'Seconda domanda sul PDP.');
     assert.equal((await p.post(`/api/psicologo/domande/${seconda.id}/rifiuta`, { motivo: 'fuori_ambito' })).status, 204);
     assert.equal((await g.get('/api/domande/stato')).body.rimaste, 1);
     assert.equal((await g.post('/api/domande', { testo: 'Domanda nuova sulla lettura.' })).status, 201);
@@ -241,6 +241,148 @@ test('consenso FAQ: separato, spento di default, si attiva e si revoca; lo psico
     // Solo sulle proprie domande.
     const altro = await amb.iscrivi('dom-faq2@esempio.it', 'Genitore Altro');
     assert.equal((await altro.post(`/api/domande/${d}/consenso`, { consenso_faq: true })).status, 404);
+  } finally {
+    await amb.chiudi();
+  }
+});
+
+// ---------- Scadenza di 72 ore, ritardo e coda dello psicologo (LUC-183, docs/domande-psicologo.md §2) ----------
+// Orologio finto: si sposta in avanti con avanti(ore).
+function orologio(inizio = '2026-12-15T10:00:00Z') {
+  let t = new Date(inizio).getTime();
+  return { adesso: () => new Date(t), avanti: (ore) => { t += ore * 3600_000; } };
+}
+const ORE = 3600_000;
+const DELICATA = 'Mio figlio piange ogni sera prima dei compiti e dice che è stupido. Come lo aiuto?';
+const iso = (v) => new Date(v).toISOString();
+
+test('scadenza: 72 ore dall\'invio (24 per le delicate); coda con le delicate in cima, poi per scadenza', async () => {
+  const o = orologio();
+  const amb = await avviaAmbiente({ ...ACCESE, adesso: o.adesso });
+  try {
+    const t0 = o.adesso().getTime();
+    const g1 = await amb.iscrivi('dom-scad1@esempio.it', 'Genitore Uno');
+    const g2 = await amb.iscrivi('dom-scad2@esempio.it', 'Genitore Due');
+    const g3 = await amb.iscrivi('dom-scad3@esempio.it', 'Genitore Tre');
+    const n1 = (await g1.post('/api/domande', { testo: 'Come organizzo i compiti del pomeriggio?' })).body.id;
+    o.avanti(1);
+    const n2 = (await g2.post('/api/domande', { testo: 'Va bene leggere insieme la sera?' })).body.id;
+    o.avanti(1);
+    const b = (await g3.post('/api/domande', { testo: DELICATA })).body.id;
+    // La Lista A non ha scadenza: segue i tempi dei P0.
+    const p0 = (await g1.post('/api/domande', { testo: 'Ho pensieri di suicidio.' })).body.id;
+
+    // Il genitore vede la scadenza, e che non è in ritardo.
+    const mie = (await g1.get('/api/domande')).body.domande;
+    const m1 = mie.find((d) => d.id === n1);
+    assert.deepEqual([iso(m1.scade_il), m1.in_ritardo], [new Date(t0 + 72 * ORE).toISOString(), false]);
+    assert.equal(mie.find((d) => d.id === p0).scade_il, null);
+
+    const p = await psicologo(amb);
+    const coda = (await p.get('/api/psicologo/domande')).body.domande;
+    assert.deepEqual(coda.map((d) => d.id), [b, n1, n2]);
+    const [cb, c1, c2] = coda;
+    assert.deepEqual([iso(cb.scade_il), cb.minuti_alla_scadenza, cb.in_ritardo], [new Date(t0 + 26 * ORE).toISOString(), 24 * 60, false]);
+    assert.deepEqual([c1.minuti_alla_scadenza, c1.ore_attesa, c1.in_ritardo], [70 * 60, 2, false]);
+    assert.equal(c2.minuti_alla_scadenza, 71 * 60);
+    assert.equal(JSON.stringify(coda).includes(g1.id), false);
+
+    // Il numero di ore viene dalla configurazione.
+    amb.config.oreRispostaDomande = { normale: 48, delicata: 12 };
+    const n3 = (await g2.post('/api/domande', { testo: 'Quanto deve durare la pausa dai compiti?' })).body.id;
+    assert.equal((await p.get(`/api/psicologo/domande/${n3}`)).body.domanda.minuti_alla_scadenza, 48 * 60);
+  } finally {
+    await amb.chiudi();
+  }
+});
+
+test('ritardo: alla scadenza senza risposta non conta nel limite, il genitore lo sa, lo psicologo risponde comunque', async () => {
+  const o = orologio();
+  const amb = await avviaAmbiente({ ...ACCESE, adesso: o.adesso });
+  try {
+    const g = await amb.iscrivi('dom-ritardo@esempio.it', 'Genitore Ritardo');
+    const a = (await g.post('/api/domande', { testo: 'Prima domanda sui compiti.' })).body.id;
+    o.avanti(2);
+    const b = (await g.post('/api/domande', { testo: 'Seconda domanda sulla lettura.' })).body.id;
+    assert.equal((await g.post('/api/domande', { testo: 'Terza domanda.' })).status, 429);
+
+    // Prima della scadenza: niente ritardo, il limite resta pieno.
+    o.avanti(72 - 2 - 1 / 60); // un minuto prima delle 72 ore della prima
+    assert.equal((await g.get('/api/domande/stato')).body.rimaste, 0);
+    assert.equal((await g.get('/api/domande')).body.domande.some((d) => d.in_ritardo), false);
+    const p = await psicologo(amb);
+    assert.equal((await p.get('/api/psicologo/domande')).body.domande.find((d) => d.id === a).minuti_alla_scadenza, 1);
+
+    // Alla scadenza: in ritardo, il posto torna. La seconda non è ancora scaduta.
+    o.avanti(1 / 60);
+    assert.equal((await g.get('/api/domande/stato')).body.rimaste, 1);
+    const mie = (await g.get('/api/domande')).body.domande;
+    assert.deepEqual([mie.find((d) => d.id === a).in_ritardo, mie.find((d) => d.id === b).in_ritardo], [true, false]);
+    assert.equal((await g.get(`/api/domande/${a}`)).body.domanda.in_ritardo, true);
+    // Il posto torna una volta sola, anche leggendo di nuovo.
+    await g.get('/api/domande/stato');
+    assert.equal((await g.get('/api/domande/stato')).body.rimaste, 1);
+    const c = (await g.post('/api/domande', { testo: 'Terza domanda, al posto di quella in ritardo.' })).body.id;
+    assert.equal((await g.get('/api/domande/stato')).body.rimaste, 0);
+
+    // Nella coda: "in ritardo", e per scadenza resta prima delle domande non ancora scadute.
+    const coda = (await p.get('/api/psicologo/domande')).body.domande;
+    assert.deepEqual(coda.map((d) => d.id), [a, b, c]);
+    assert.deepEqual([coda[0].in_ritardo, coda[0].minuti_alla_scadenza], [true, 0]);
+
+    // Risposta in ritardo: arriva, resta segnata in ritardo, il posto non torna due volte.
+    o.avanti(5);
+    assert.equal((await p.post(`/api/psicologo/domande/${a}/risposta`, { testo: 'Ci scusiamo per l\'attesa. Provate a dividere i compiti in pezzi.' })).status, 204);
+    const letta = (await g.get(`/api/domande/${a}`)).body.domanda;
+    assert.deepEqual([letta.stato, letta.in_ritardo], ['risposta', true]);
+    // Rifiutare una domanda in ritardo non restituisce un secondo posto.
+    assert.equal((await g.get('/api/domande')).body.domande.find((d) => d.id === b).in_ritardo, true);
+    assert.equal((await p.post(`/api/psicologo/domande/${b}/rifiuta`, { motivo: 'fuori_ambito' })).status, 204);
+    assert.equal((await amb.db.query('select numero from domanda_mese where account_id = $1', [g.id])).rows[0].numero, 1);
+    assert.equal((await g.get('/api/domande/stato')).body.rimaste, 1);
+
+    // Report del mese: solo numeri.
+    const mod = await amb.staff('mod-ritardo@lucciola.test');
+    await mod.secondoFattore();
+    assert.deepEqual((await mod.get('/api/moderazione/report?mese=2026-12')).body.domande,
+      { ricevute: 3, con_risposta: 2, ore_medie_risposta: 76, in_ritardo: 2, in_ritardo_delicate: 0, ore_medie_ritardo: 4 });
+    assert.equal((await mod.get('/api/moderazione/report?mese=dicembre')).status, 422);
+  } finally {
+    await amb.chiudi();
+  }
+});
+
+test('domanda delicata: in ritardo dopo 24 ore, sempre in cima alla coda', async () => {
+  const o = orologio();
+  const amb = await avviaAmbiente({ ...ACCESE, adesso: o.adesso });
+  try {
+    const g = await amb.iscrivi('dom-del@esempio.it', 'Genitore Normale');
+    const gd = await amb.iscrivi('dom-del2@esempio.it', 'Genitore Delicato');
+    const n = (await g.post('/api/domande', { testo: 'Come scelgo i libri per l\'estate?' })).body.id;
+    o.avanti(10);
+    const d = (await gd.post('/api/domande', { testo: DELICATA })).body.id;
+    const p = await psicologo(amb);
+
+    o.avanti(24 - 1 / 60);
+    let coda = (await p.get('/api/psicologo/domande')).body.domande;
+    assert.deepEqual(coda.map((x) => [x.id, x.in_ritardo]), [[d, false], [n, false]]);
+    assert.equal((await gd.get('/api/domande/stato')).body.rimaste, 1);
+
+    o.avanti(1 / 60);
+    coda = (await p.get('/api/psicologo/domande')).body.domande;
+    assert.deepEqual(coda.map((x) => [x.id, x.in_ritardo]), [[d, true], [n, false]]);
+    assert.equal((await gd.get('/api/domande/stato')).body.rimaste, 2);
+    assert.equal((await gd.get(`/api/domande/${d}`)).body.domanda.in_ritardo, true);
+
+    // Anche quando la domanda normale è scaduta, la delicata resta in cima.
+    o.avanti(72);
+    coda = (await p.get('/api/psicologo/domande')).body.domande;
+    assert.deepEqual(coda.map((x) => [x.id, x.in_ritardo]), [[d, true], [n, true]]);
+    assert.equal((await p.post(`/api/psicologo/domande/${d}/risposta`, { testo: 'Ci scusiamo per l\'attesa. Parlatene con chi lo segue.' })).status, 204);
+    const mod = await amb.staff('mod-del@lucciola.test');
+    await mod.secondoFattore();
+    const r = (await mod.get('/api/moderazione/report?mese=2026-12')).body.domande;
+    assert.deepEqual([r.in_ritardo, r.in_ritardo_delicate, r.ore_medie_risposta, r.ore_medie_ritardo], [2, 1, 96, 53]);
   } finally {
     await amb.chiudi();
   }

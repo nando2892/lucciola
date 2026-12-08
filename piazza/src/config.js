@@ -61,6 +61,8 @@ export function leggiConfig(env = process.env) {
     // Domande allo psicologo: SPENTE finché lo psicologo D3(a) non è nominato. `npm run dev` le accende in locale.
     domandePsicologo: env.DOMANDE_PSICOLOGO === '1',
     domandeAlMese: Number(env.DOMANDE_AL_MESE || 2),
+    // Tempo di risposta (decisione del Titolare, 8 dic: entro 3 giorni). Ore dall'invio; la Lista B (caso delicato) prima.
+    oreRispostaDomande: { normale: Number(env.ORE_RISPOSTA_DOMANDE || 72), delicata: Number(env.ORE_RISPOSTA_DELICATE || 24) },
     // Provvisorio: le regole definitive di conservazione arrivano da Elena (LUC-160).
     conservazioneDomandeMesi: Number(env.CONSERVAZIONE_DOMANDE_MESI || 12),
   };

@@ -443,6 +443,8 @@ $('mReportForm').addEventListener('submit',async e=>{e.preventDefault();const bo
       for(const [k,v] of righe){const tr=el('tr'),th=el('th',null,k);th.scope='row';tr.append(th,el('td',null,String(v)));tb.appendChild(tr)}
       s.appendChild(tb);return s};
     const col=r.colloqui||{ricevuti:0,con_risposta:0,minuti_medi_risposta:null};
+    const dom=r.domande||{ricevute:0,con_risposta:0,ore_medie_risposta:null,in_ritardo:0,in_ritardo_delicate:0,ore_medie_ritardo:null};
+    const ore=n=>n==null?'—':t('mod.report.ore',{n});
     box.append(
       tabella(t('mod.report.totali'),[[t('mod.report.p0'),r.casi_p0],[t('mod.report.delicati'),r.casi_delicati],[t('mod.report.nuovi'),r.nuovi_account],
         [t('mod.report.p0nonpresi'),r.p0_non_presi_30_minuti??0],[t('mod.report.protetta'),r.modalita_protetta_attivata??0]]),
@@ -452,7 +454,10 @@ $('mReportForm').addEventListener('submit',async e=>{e.preventDefault();const bo
       tabella(t('mod.report.tempi'),r.minuti_medi_presa_in_carico.map(x=>[x.priorita,t('mod.report.minuti',{n:x.minuti})])),
       tabella(t('mod.report.azioni'),r.azioni.map(x=>[t('mod.azione.nome.'+x.azione),x.numero])),
       tabella(t('mod.report.colloqui'),[[t('mod.report.colloqui.ricevuti'),col.ricevuti],[t('mod.report.colloqui.risposta'),col.con_risposta],
-        [t('mod.report.colloqui.minuti'),col.minuti_medi_risposta==null?'—':t('mod.report.minuti',{n:col.minuti_medi_risposta})]]));
+        [t('mod.report.colloqui.minuti'),col.minuti_medi_risposta==null?'—':t('mod.report.minuti',{n:col.minuti_medi_risposta})]]),
+      tabella(t('mod.report.domande'),[[t('mod.report.domande.ricevute'),dom.ricevute],[t('mod.report.domande.risposta'),dom.con_risposta],
+        [t('mod.report.domande.tempo'),ore(dom.ore_medie_risposta)],[t('mod.report.domande.ritardo'),dom.in_ritardo],
+        [t('mod.report.domande.ritardo.delicate'),dom.in_ritardo_delicate],[t('mod.report.domande.ritardo.ore'),ore(dom.ore_medie_ritardo)]]));
   }catch(err){gestisciErrore(err)}});
 
 /* ---------- stato della Piazza: modalità protetta e sola lettura (§2 5d), inviti (§2 5e) ---------- */

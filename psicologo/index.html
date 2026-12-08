@@ -64,6 +64,9 @@ nav.schede button[aria-current="page"]{background:var(--ink);color:var(--bg)}
 .voce.D{border-left-color:var(--sky)}
 .voce.P1{border-left-color:var(--glow)}
 .voce.R{border-left-color:var(--sage-ink)}
+.voce.tardi{border-left-style:double}
+.meta .ritardo{color:var(--coral-ink)}
+.meta strong{color:var(--ink)}
 .allerte-box{margin-top:16px}
 .allerte-box .row{margin-top:6px}
 .prio{display:inline-block;font-weight:800;font-family:var(--f-display);padding:2px 10px;border-radius:999px;background:var(--glow-soft);margin-right:8px}
@@ -127,7 +130,7 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:.9rem;color
       <h2 id="hDomande" tabindex="-1" style="margin:0" data-t="mod.dom.coda.titolo">Da rispondere</h2>
       <button class="btn" type="button" id="dAggiorna" data-t="mod.aggiorna">Aggiorna</button>
     </div>
-    <p class="lead" data-t="mod.dom.coda.ordine">Prima chi aspetta da più tempo. Le domande con parole di rischio non arrivano qui: le gestiscono i moderatori come P0.</p>
+    <p class="lead" data-t="mod.dom.coda.ordine">Prima i casi delicati (risposta entro 24 ore), poi le altre domande in ordine di scadenza (risposta entro 3 giorni). Le domande con parole di rischio non arrivano qui: le gestiscono i moderatori come P0.</p>
     <ul class="coda" id="dCoda" aria-live="off"></ul>
   </section>
 </div></main>

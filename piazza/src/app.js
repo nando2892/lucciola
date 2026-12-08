@@ -200,7 +200,7 @@ function rotte(p, c, config, x) {
     ['GET', '/api/moderazione/revisioni', 'staff', () => p.revisioniInAttesa()],
     ['POST', '/api/moderazione/revisioni/:id', 'staff', async ({ account, corpo, params }) => { await p.decidiRevisione(account, params.id, corpo); return vuota(); }],
     ['GET', '/api/moderazione/registro', 'staff', ({ query }) => p.registro({ da: query.get('da'), a: query.get('a') })],
-    ['GET', '/api/moderazione/report', 'staff', ({ query }) => p.report(query.get('mese'))],
+    ['GET', '/api/moderazione/report', 'staff', async ({ query }) => ({ ...await p.report(query.get('mese')), domande: await dom.report(query.get('mese')) })],
     // App genitori (LUC-119)
     ['POST', '/api/moderazione/ritrovi', 'staff', async ({ account, corpo }) => creata(await p.creaRitrovo(account, corpo))],
     ['DELETE', '/api/moderazione/ritrovi/:id', 'staff', async ({ account, params }) => { await p.annullaRitrovo(account, params.id); return vuota(); }],

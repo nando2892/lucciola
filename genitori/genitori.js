@@ -614,6 +614,8 @@ async function elencoDomande(){
     p.append(el('span',null,(k==='risposta'?(nuova?'● ':'✓ '):'○ ')),t('genitori.app.domande.mie.voce',{data:dataDi(x.creata_il),stato:t('genitori.app.domande.stato.'+k)}));
     p.firstChild.setAttribute('aria-hidden','true');
     a.append(p,el('p',null,x.testo.length>80?x.testo.slice(0,78)+'…':x.testo));
+    /* oltre i 3 giorni (24 ore le delicate) senza risposta: lo diciamo subito, già nell'elenco (LUC-183) */
+    if(k==='attesa'&&x.in_ritardo)a.appendChild(el('p','note',t('genitori.app.domande.ritardo')));
     li.appendChild(a);ul.appendChild(li);
   }
 }
@@ -687,7 +689,7 @@ async function apriUna(id){
   }else if(k==='rifiutata'){
     const m=RIFIUTO[d.motivo_rifiuto];
     art.appendChild(el('p','panel',m?t('genitori.app.domande.rifiuto',{motivo:t('genitori.app.domande.rifiuto.motivo.'+m[0]),chi:t('genitori.app.domande.rifiuto.chi.'+m[1])}):t('genitori.app.domande.stato.rifiutata')));
-  }else if(k==='attesa')art.appendChild(el('p',null,t('genitori.app.domande.tempo')));
+  }else if(k==='attesa')art.appendChild(d.in_ritardo?el('p','panel',t('genitori.app.domande.ritardo')):el('p',null,t('genitori.app.domande.tempo')));
   /* consenso separato alle domande frequenti: si vede e si ritira qui */
   const faq=art.appendChild(el('p','note',d.consenso_faq?t('genitori.app.domande.faq.si'):t('genitori.app.domande.faq.no')));
   const st=el('div','status');st.setAttribute('role','status');

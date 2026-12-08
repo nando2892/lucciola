@@ -27,6 +27,14 @@ const testoErrore=e=>e.codice==='rete'?t('mod.errore.rete'):LuTesti.ha('mod.erro
   :LuTesti.ha('piazza.errore.'+e.codice)?t('piazza.errore.'+e.codice):t('piazza.errore.generico');
 function stato(box,testo,allarme=false){box.classList.toggle('alert',allarme);box.textContent='';if(testo)box.appendChild(el('p',null,testo))}
 const statoPagina=$('dStato');
+/* minuti → "5 ore e 20 minuti", "2 giorni e 3 ore": sempre parole intere, niente abbreviazioni */
+function durata(min){
+  const g=Math.floor(min/1440),o=Math.floor(min%1440/60),m=min%60;
+  const p=(n,uno,tanti)=>n===1?t(uno):t(tanti,{n});
+  if(g)return o?t('mod.dom.durata.e',{a:p(g,'mod.dom.giorno','mod.dom.giorni'),b:p(o,'mod.dom.ora','mod.dom.ore')}):p(g,'mod.dom.giorno','mod.dom.giorni');
+  if(o)return m?t('mod.dom.durata.e',{a:p(o,'mod.dom.ora','mod.dom.ore'),b:p(m,'mod.dom.minuto','mod.dom.minuti')}):p(o,'mod.dom.ora','mod.dom.ore');
+  return p(m,'mod.dom.minuto','mod.dom.minuti');
+}
 const ora=iso=>iso?new Date(iso).toLocaleString(document.documentElement.lang||'it',{dateStyle:'short',timeStyle:'short'}):'';
 
 function mostraPasso(passo){
@@ -66,9 +74,13 @@ async function carica(){
 }
 
 function voce(d){
-  const li=el('li','voce'+(d.caso_delicato?' D':'')),n='d'+d.id.slice(0,8);
+  const li=el('li','voce'+(d.caso_delicato?' D':'')+(d.in_ritardo?' tardi':'')),n='d'+d.id.slice(0,8);
   const testa=el('h3',null,t('mod.dom.voce.titolo',{quando:ora(d.creata_il)}));li.appendChild(testa);
   const meta=el('div','meta');
+  /* scadenza in parole (non solo colore): "Scade tra…" oppure "In ritardo da…" in grassetto */
+  const sc=d.minuti_alla_scadenza;
+  if(sc!=null){const s=el('strong',null,sc>0?t('mod.dom.scade',{tempo:durata(sc)}):t('mod.dom.ritardo',{tempo:durata(-sc)}));
+    if(sc<=0)s.className='ritardo';meta.appendChild(s)}
   meta.appendChild(el('span',null,t('mod.dom.attesa',{ore:d.ore_attesa})));
   if(d.caso_delicato)meta.appendChild(el('span',null,t('mod.dom.delicata')));
   meta.appendChild(el('span',null,d.presa_da?t('mod.coda.presada',{nome:d.presa_da}):t('mod.coda.libera')));

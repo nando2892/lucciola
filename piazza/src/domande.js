@@ -4,6 +4,9 @@
 // - Stesso filtro della Piazza: Lista A → via P0 dei moderatori (come i feedback), non la coda dello psicologo;
 //   Lista B → caso delicato nella coda dello psicologo; dati identificativi → si chiede di toglierli.
 // - Al massimo DOMANDE_AL_MESE domande al mese per famiglia (2).
+// - Risposta entro ORE_RISPOSTA_DOMANDE (72) ore, ORE_RISPOSTA_DELICATE (24) per la Lista B (LUC-183). Scaduta senza
+//   risposta, la domanda è in ritardo: non conta più nel limite del mese e lo psicologo può comunque rispondere.
+//   Il ritardo si registra alla prima lettura dopo la scadenza (stato, elenco, coda, report): nessun processo a parte.
 // - Interruttori: DOMANDE_PSICOLOGO (spento in produzione) e FAMIGLIA_PLUS (attivo per tutti nella prova).
 //   Da spenti non si inviano domande e la coda dello psicologo è chiusa; leggere, cancellare e revocare il consenso
 //   restano sempre possibili (diritti del genitore sui suoi dati).
@@ -15,7 +18,11 @@ export const MOTIVI_RIFIUTO = ['fuori_ambito', 'serve_specialista', 'serve_urgen
 const datiNonValidi = () => new ErroreApi(422, 'dati_non_validi');
 const pulisci = (v) => v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim();
 const CAMPI_GENITORE = `d.id, d.testo, d.stato, d.risposta, d.risposta_il, p.nome_visibile as risposta_da, d.motivo_rifiuto,
-  d.consenso_faq, d.creata_il, d.letta_il`;
+  d.consenso_faq, d.creata_il, d.letta_il, d.scade_il, d.in_ritardo_il is not null as in_ritardo`;
+const CAMPI_CODA = `d.id, d.testo, d.stato, d.caso_delicato, d.consenso_faq, d.creata_il, d.presa_il, p.nome_visibile as presa_da,
+  d.scade_il, d.in_ritardo_il is not null as in_ritardo`;
+// Il mese del limite è quello dell'invio, in Italia.
+const meseDi = (quando) => `${orarioItalia(new Date(quando)).giorno.slice(0, 7)}-01`;
 
 export class Domande {
   constructor({ db, config, piazza }) {
@@ -48,12 +55,25 @@ export class Domande {
     return rows[0]?.numero ?? 0;
   }
 
+  // Domande scadute senza risposta: le segna in ritardo (una volta sola) e restituisce il posto nel limite del mese.
+  async #segnaRitardi() {
+    await this.db.transazione(async (tx) => {
+      const { rows } = await tx.query(
+        `update domanda_psicologo set in_ritardo_il = scade_il
+         where stato in ('in_attesa','presa') and in_ritardo_il is null and scade_il <= $1 returning account_id, creata_il`, [this.adesso()]);
+      for (const r of rows) {
+        await tx.query('update domanda_mese set numero = greatest(numero - 1, 0) where account_id = $1 and mese = $2', [r.account_id, meseDi(r.creata_il)]);
+      }
+    });
+  }
+
   // ---------- Genitore ----------
 
   // GET /api/domande/stato: serve all'app per mostrare o nascondere la funzione e il numero di domande rimaste.
   async stato(account) {
     const limite = this.config.domandeAlMese;
     if (!this.#accese) return { disponibile: false, famiglia_plus: this.config.famigliaPlus === true, limite, usate: 0, rimaste: 0, rinnovo: null };
+    await this.#segnaRitardi();
     const usate = await this.#usate(account.id);
     return { disponibile: true, famiglia_plus: true, limite, usate, rimaste: Math.max(limite - usate, 0), rinnovo: this.#prossimoMese() };
   }
@@ -73,6 +93,10 @@ export class Domande {
     if (!esito.listaA && esito.privacy.length) throw new ErroreApi(422, 'domanda_con_dati', { dati: esito.privacy });
     const id = nuovoId();
     const limite = this.config.domandeAlMese;
+    const adesso = this.adesso();
+    const ore = this.config.oreRispostaDomande[esito.listaB ? 'delicata' : 'normale'];
+    const scadeIl = esito.listaA ? null : new Date(adesso.getTime() + ore * 3600_000);
+    await this.#segnaRitardi();
     await this.db.transazione(async (tx) => {
       if (!esito.listaA) {
         const { rows } = await tx.query(
@@ -82,9 +106,10 @@ export class Domande {
         if (!rows.length) throw new ErroreApi(429, 'limite_domande', { limite, rinnovo: this.#prossimoMese() });
       }
       await tx.query(
-        `insert into domanda_psicologo (id, account_id, testo, stato, contenuto_forte, caso_delicato, consenso_faq, consenso_faq_il)
-         values ($1, $2, $3, $4, $5, $6, $7, case when $7 then now() end)`,
-        [id, account.id, testo, esito.listaA ? 'urgente' : 'in_attesa', esito.listaA, esito.listaB, consenso]);
+        `insert into domanda_psicologo (id, account_id, testo, stato, contenuto_forte, caso_delicato, consenso_faq, consenso_faq_il,
+                                        creata_il, scade_il)
+         values ($1, $2, $3, $4, $5, $6, $7, case when $7 then now() end, $8, $9)`,
+        [id, account.id, testo, esito.listaA ? 'urgente' : 'in_attesa', esito.listaA, esito.listaB, consenso, adesso, scadeIl]);
       if (esito.listaA) {
         await tx.query(`insert into segnalazione (id, domanda_id, origine, priorita) values ($1, $2, 'lista_a', 'P0')`, [nuovoId(), id]);
       }
@@ -94,6 +119,7 @@ export class Domande {
   }
 
   async mie(account) {
+    await this.#segnaRitardi();
     const { rows } = await this.db.query(
       `select ${CAMPI_GENITORE} from domanda_psicologo d left join account p on p.id = d.risposta_da
        where d.account_id = $1 order by d.creata_il desc`, [account.id]);
@@ -102,6 +128,7 @@ export class Domande {
 
   // Aprire una domanda con la risposta la segna come letta.
   async leggi(account, id) {
+    await this.#segnaRitardi();
     const { rows } = await this.db.query(
       `update domanda_psicologo set letta_il = coalesce(letta_il, case when stato in ('risposta','rifiutata') then now() end)
        where id = $1 and account_id = $2 returning id`, [id, account.id]);
@@ -135,21 +162,31 @@ export class Domande {
 
   // ---------- Psicologo (coda come moderazione/) ----------
   // Lo psicologo non vede chi ha scritto: solo il testo della domanda. Le domande della Lista A non arrivano qui.
+  // Ordine: prima le domande delicate (Lista B), poi le altre per scadenza. minuti_alla_scadenza < 0 = in ritardo da tanti minuti.
+
+  #tempi(d) {
+    const adesso = this.adesso().getTime();
+    return {
+      ...d,
+      ore_attesa: Math.floor((adesso - new Date(d.creata_il).getTime()) / 3600_000),
+      minuti_alla_scadenza: d.scade_il ? Math.floor((new Date(d.scade_il).getTime() - adesso) / 60_000) : null,
+    };
+  }
 
   async coda() {
     this.#richiediAccese();
+    await this.#segnaRitardi();
     const { rows } = await this.db.query(
-      `select d.id, d.testo, d.stato, d.caso_delicato, d.consenso_faq, d.creata_il, d.presa_il, p.nome_visibile as presa_da,
-              extract(epoch from now() - d.creata_il)::int / 3600 as ore_attesa
+      `select ${CAMPI_CODA}
        from domanda_psicologo d left join account p on p.id = d.presa_da
-       where d.stato in ('in_attesa','presa') order by d.creata_il`);
-    return { domande: rows };
+       where d.stato in ('in_attesa','presa') order by d.caso_delicato desc, d.scade_il, d.creata_il`);
+    return { domande: rows.map((d) => this.#tempi(d)) };
   }
 
   async #domandaInCoda(id) {
+    await this.#segnaRitardi();
     const d = (await this.db.query(
-      `select d.id, d.testo, d.stato, d.caso_delicato, d.consenso_faq, d.creata_il, d.presa_il, p.nome_visibile as presa_da,
-              d.risposta, d.risposta_il, d.motivo_rifiuto
+      `select ${CAMPI_CODA}, d.risposta, d.risposta_il, d.motivo_rifiuto
        from domanda_psicologo d left join account p on p.id = d.presa_da
        where d.id = $1 and d.stato <> 'urgente'`, [id])).rows[0];
     if (!d) throw new ErroreApi(404, 'non_trovato');
@@ -158,18 +195,19 @@ export class Domande {
 
   async apri(id) {
     this.#richiediAccese();
-    return { domanda: await this.#domandaInCoda(id) };
+    return { domanda: this.#tempi(await this.#domandaInCoda(id)) };
   }
 
   async prendi(psi, id) {
     this.#richiediAccese();
     const d = await this.#domandaInCoda(id);
     if (!['in_attesa', 'presa'].includes(d.stato)) throw new ErroreApi(409, 'domanda_chiusa');
-    await this.db.query(`update domanda_psicologo set stato = 'presa', presa_da = $2, presa_il = coalesce(presa_il, now())
-                         where id = $1 and stato in ('in_attesa','presa')`, [id, psi.id]);
+    await this.db.query(`update domanda_psicologo set stato = 'presa', presa_da = $2, presa_il = coalesce(presa_il, $3)
+                         where id = $1 and stato in ('in_attesa','presa')`, [id, psi.id, this.adesso()]);
   }
 
   // Corpo: {testo} (al massimo 4000 caratteri). Le risposte del team non passano dal filtro, come i messaggi del team.
+  // Anche una domanda in ritardo si può rispondere: resta in ritardo (conta nel report) e non torna nel limite del mese.
   async rispondi(psi, id, dati) {
     this.#richiediAccese();
     if (Object.keys(dati).join() !== 'testo' || typeof dati.testo !== 'string') throw datiNonValidi();
@@ -177,26 +215,43 @@ export class Domande {
     if (testo.length < 1 || testo.length > 4000) throw datiNonValidi();
     await this.#domandaInCoda(id);
     const { rows } = await this.db.query(
-      `update domanda_psicologo set stato = 'risposta', risposta = $2, risposta_da = $3, risposta_il = now(),
-              presa_da = coalesce(presa_da, $3), presa_il = coalesce(presa_il, now())
-       where id = $1 and stato in ('in_attesa','presa') returning id`, [id, testo, psi.id]);
+      `update domanda_psicologo set stato = 'risposta', risposta = $2, risposta_da = $3, risposta_il = $4,
+              presa_da = coalesce(presa_da, $3), presa_il = coalesce(presa_il, $4)
+       where id = $1 and stato in ('in_attesa','presa') returning id`, [id, testo, psi.id, this.adesso()]);
     if (!rows.length) throw new ErroreApi(409, 'domanda_chiusa');
   }
 
   // Corpo: {motivo} da MOTIVI_RIFIUTO: solo codici, il genitore vede il testo dell'app.
-  // Una domanda rifiutata non conta nel limite del mese in cui è stata inviata.
+  // Una domanda rifiutata non conta nel limite del mese in cui è stata inviata (se era in ritardo, il posto è già tornato).
   async rifiuta(psi, id, dati) {
     this.#richiediAccese();
     if (Object.keys(dati).join() !== 'motivo' || !MOTIVI_RIFIUTO.includes(dati.motivo)) throw datiNonValidi();
     await this.#domandaInCoda(id);
     await this.db.transazione(async (tx) => {
       const { rows } = await tx.query(
-        `update domanda_psicologo set stato = 'rifiutata', motivo_rifiuto = $2, risposta_da = $3, risposta_il = now(),
-                presa_da = coalesce(presa_da, $3), presa_il = coalesce(presa_il, now())
-         where id = $1 and stato in ('in_attesa','presa') returning account_id, creata_il`, [id, dati.motivo, psi.id]);
+        `update domanda_psicologo set stato = 'rifiutata', motivo_rifiuto = $2, risposta_da = $3, risposta_il = $4,
+                presa_da = coalesce(presa_da, $3), presa_il = coalesce(presa_il, $4)
+         where id = $1 and stato in ('in_attesa','presa') returning account_id, creata_il, in_ritardo_il`, [id, dati.motivo, psi.id, this.adesso()]);
       if (!rows.length) throw new ErroreApi(409, 'domanda_chiusa');
-      const mese = `${orarioItalia(new Date(rows[0].creata_il)).giorno.slice(0, 7)}-01`;
-      await tx.query('update domanda_mese set numero = greatest(numero - 1, 0) where account_id = $1 and mese = $2', [rows[0].account_id, mese]);
+      if (rows[0].in_ritardo_il) return;
+      await tx.query('update domanda_mese set numero = greatest(numero - 1, 0) where account_id = $1 and mese = $2', [rows[0].account_id, meseDi(rows[0].creata_il)]);
     });
+  }
+
+  // ---------- Report mensile (solo numeri, come i colloqui) ----------
+  // Domande inviate nel mese, senza la Lista A (via P0, contata nelle segnalazioni). Rifiuto = risposta, per i tempi.
+  // Ritardi: quanti (anche delicate a parte) e ore in più in media, fino alla risposta o fino ad adesso (docs/domande-psicologo.md §2).
+  async report(mese) {
+    await this.#segnaRitardi();
+    const { rows } = await this.db.query(
+      `select count(*)::int as ricevute, count(risposta_il)::int as con_risposta,
+              round(avg(extract(epoch from risposta_il - creata_il)) / 3600)::int as ore_medie_risposta,
+              count(in_ritardo_il)::int as in_ritardo,
+              count(in_ritardo_il) filter (where caso_delicato)::int as in_ritardo_delicate,
+              round(avg(extract(epoch from coalesce(risposta_il, $2) - scade_il)) filter (where in_ritardo_il is not null) / 3600)::int
+                as ore_medie_ritardo
+       from domanda_psicologo where stato <> 'urgente' and creata_il >= $1::date and creata_il < ($1::date + interval '1 month')`,
+      [`${mese}-01`, this.adesso()]);
+    return rows[0];
   }
 }
