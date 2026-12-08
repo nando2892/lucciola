@@ -67,7 +67,8 @@ const spegni=()=>{if(acceso){acceso.classList.remove('ascoltato');acceso=null}};
 function chiudiNuvola(){if(nuvola){nuvola.remove();nuvola=null}}
 /* il pezzo: quello con data-ascolta, altrimenti l'elemento toccato se ha solo testo (non un riquadro intero: Lu legge una cosa sola) */
 function pezzo(el){const d=el.closest('[data-ascolta]');if(d&&sez.contains(d))return d;
-  if(el.closest(NO)||!el.closest('[data-tool]'))return null;
+  /* i disegni (SVG: linea dei numeri, figure) hanno i loro comandi: Tocca e ascolta non li legge */
+  if(el.closest(NO)||!el.closest('[data-tool]')||el instanceof SVGElement)return null;
   if([...el.children].some(c=>!IN_RIGA.test(c.tagName)))return null;
   const s=el.innerText.trim();return s&&s.length<=200?el:null}
 const comeSiLegge=el=>{const s=(el.dataset.ascolta||el.innerText).trim().replace(/\s+/g,' ');

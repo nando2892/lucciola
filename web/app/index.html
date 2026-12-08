@@ -364,6 +364,32 @@ textarea{width:100%;min-height:110px;font:inherit;letter-spacing:inherit;word-sp
 .ck.uguale{background:var(--glow);grid-column:span 3}
 .tile .em svg.ico{width:34px;height:34px;color:var(--ink)}
 @media (max-height:740px){.calcStriscia button:not(:first-child){display:none}}
+/* Linea dei numeri (§7, linea-numeri.svg di Sofia): solo navy; tacche 8 / 14 / 22; archi con l'ovale bianco */
+[data-tool="linea"]{--lc-f-letter:"Atkinson Hyperlegible",var(--f-read)}
+.lTratti,.lSalti{display:flex;flex-wrap:wrap;gap:8px}
+.lTratti .chip,.lSalti .chip,.lVicino,.lScrivi .chip,#lCambia,#lRicomincia{min-height:48px;min-width:48px;font-size:1rem;background:var(--card)}
+.lTratti .chip[aria-pressed="true"],.lSalti .chip[aria-pressed="true"]{background:var(--glow);box-shadow:inset 0 0 0 4px var(--glow),0 0 0 2px var(--ink)}
+.lSalti .chip{font-family:var(--lc-f-letter);font-size:1.2rem}
+.lPos{margin:0;min-width:3.5em;text-align:center;font-family:var(--lc-f-letter);font-size:2.4rem;font-weight:700}
+.lRigaLinea{display:flex;align-items:center;justify-content:center;gap:24px}
+.lSvg{width:100%;height:auto;touch-action:pan-y;background:var(--card);border-radius:16px}
+.lFreccia{flex:none;width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:var(--press);font-size:1.6rem;font-weight:800}
+.lRiga{stroke:var(--ink);stroke-width:3}
+.lTacca{stroke:var(--ink);stroke-width:2}.lTacca.alta{stroke-width:3}.lTacca.zero{stroke-width:5}
+.lNum{fill:var(--ink);text-anchor:middle;font-family:var(--lc-f-letter)}
+.lArco{fill:none;stroke:var(--ink);stroke-width:2.5}
+.lOvale{fill:#fff;stroke:var(--ink);stroke-width:1.5}
+.lSalto{fill:var(--ink);text-anchor:middle;font:700 16px var(--lc-f-letter)}
+.lPosto{fill:var(--ink)}
+.lPezzo{fill:#FFF1C2;stroke:var(--ink);stroke-width:2}
+.lMappa{height:44px;background:var(--card);border-radius:12px;cursor:pointer}
+.lMappa[hidden]{display:none}.lMappa svg{width:100%;height:44px}
+.lScrivi{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lScrivi input{width:6.5em;min-height:48px;font:inherit;font-family:var(--lc-f-letter);font-size:1.3rem;padding:0 10px;border-radius:12px;border:2px solid var(--ink)}
+.lVai{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lMsg{margin:0;min-height:1.4em;text-align:center;font-weight:600}
+.lStriscia{min-height:48px;padding:8px 14px;border-radius:14px;background:#F2F6F0;font-family:var(--lc-f-letter);font-size:1.2rem;text-align:left}
+.lStriscia[hidden]{display:none}
 .legato-frase{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border-radius:18px;padding:10px 14px;box-shadow:var(--press);font-size:.92em;line-height:1.4}
 .legato-frase>svg{width:28px;height:28px;flex:none}
 div.legato-frase{flex-wrap:wrap}
@@ -442,6 +468,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
   <symbol id="ico-ascolta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></g></symbol>
   <symbol id="ico-voce-no" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></g></symbol>
   <symbol id="ico-calc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="4" rx="1"/></g><g fill="currentColor"><circle cx="9" cy="13" r="1.1"/><circle cx="12" cy="13" r="1.1"/><circle cx="15" cy="13" r="1.1"/><circle cx="9" cy="16.5" r="1.1"/><circle cx="12" cy="16.5" r="1.1"/><circle cx="15" cy="16.5" r="1.1"/></g></symbol>
+  <symbol id="ico-linea" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17h19"/><path d="M4 15v4M9 15.5v3M14 15.5v3M19 15v4"/><path d="M9 13c0-5 10-5 10 0"/><path d="m17 11.2 2 1.8 1.6-2.2"/></g></symbol>
   <symbol id="ico-cuffie" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/></g></symbol>
   <!-- G5: un grande e un bambino, l'icona che dice al bambino che il dispositivo è collegato -->
   <symbol id="ico-grandi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="7" r="3"/><path d="M3 20v-2a5 5 0 0 1 10 0v2"/><circle cx="17" cy="10" r="2.2"/><path d="M14 20v-1.5a3 3 0 0 1 6 0V20"/></g></symbol>
@@ -665,6 +692,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
         <button class="tile m" type="button" data-open-tool="ruler"><span class="em" aria-hidden="true">📏</span><span><b data-t="strumento.ruler.nome">Righello di lettura</b><small data-t="strumento.ruler.descrizione">Una riga alla volta, senza perdersi</small></span></button>
         <button class="tile s" type="button" data-open-tool="pita" data-acc-a><span class="em" aria-hidden="true">▦</span><span><b data-t="strumento.pita.nome">Tavola pitagorica</b><small data-t="strumento.pita.descrizione">Tocca due numeri e trovi il risultato</small></span></button>
         <button class="tile s" type="button" data-open-tool="calc" data-acc-a><span class="em" aria-hidden="true"><svg class="ico"><use href="#ico-calc"/></svg></span><span><b data-t="strumento.calc.nome">Calcolatrice</b><small data-t="strumento.calc.descrizione">Fa il calcolo e dice i numeri ad alta voce.</small></span></button>
+        <button class="tile s" type="button" data-open-tool="linea"><span class="em" aria-hidden="true"><svg class="ico"><use href="#ico-linea"/></svg></span><span><b data-t="strumento.linea.nome">Linea dei numeri</b><small data-t="strumento.linea.descrizione">I numeri in fila, per contare avanti e indietro a salti.</small></span></button>
         <button class="tile c" type="button" data-open-tool="font"><span class="em" aria-hidden="true">Aa</span><span><b data-t="strumento.font.nome">Lettere comode</b><small data-t="strumento.font.descrizione">Scegli il carattere che leggi meglio</small></span></button>
         <button class="tile w" type="button" data-open-tool="lista"><span class="em" aria-hidden="true">✅</span><span><b data-t="strumento.lista.nome">Agenda</b><small data-t="strumento.lista.descrizione">Cosa c'è da fare, per quando e cosa va nello zaino.</small></span></button>
       </div>
@@ -711,6 +739,22 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
         <p class="calcMsg" id="cMsg" role="status"></p>
         <div class="calcOpz"><label class="calcInt"><input type="checkbox" id="cOgni"><span data-t="strumento.calc.ognitasto">Dimmi ogni tasto</span></label><label class="calcInt"><input type="checkbox" id="cColori"><span data-t="strumento.calc.cifrecolorate">Cifre colorate</span></label></div>
         <div class="calcTasti" id="cTasti"><button type="button" class="ck" data-k="7">7</button><button type="button" class="ck" data-k="8">8</button><button type="button" class="ck" data-k="9">9</button><button type="button" class="ck op" data-k=":" data-t-attr="aria-label=strumento.calc.tasto.diviso.aria" aria-label="diviso">:</button><button type="button" class="ck" data-k="4">4</button><button type="button" class="ck" data-k="5">5</button><button type="button" class="ck" data-k="6">6</button><button type="button" class="ck op" data-k="x" data-t-attr="aria-label=strumento.calc.tasto.per.aria" aria-label="per">×</button><button type="button" class="ck" data-k="1">1</button><button type="button" class="ck" data-k="2">2</button><button type="button" class="ck" data-k="3">3</button><button type="button" class="ck op" data-k="-" data-t-attr="aria-label=strumento.calc.tasto.meno.aria" aria-label="meno">−</button><button type="button" class="ck" data-k="," data-t-attr="aria-label=strumento.calc.tasto.virgola.aria" aria-label="virgola">,</button><button type="button" class="ck" data-k="0">0</button><button type="button" class="ck op" data-k="back" data-t-attr="aria-label=strumento.calc.tasto.indietro.aria" aria-label="Cancella l'ultima cifra">⌫</button><button type="button" class="ck op" data-k="+" data-t-attr="aria-label=strumento.calc.tasto.piu.aria" aria-label="più">+</button><button type="button" class="ck op" data-k="C" data-t-attr="aria-label=strumento.calc.tasto.cancella.aria" aria-label="Cancella tutto">C</button><button type="button" class="ck uguale" data-k="=" data-t-attr="aria-label=strumento.calc.tasto.uguale.aria" aria-label="fa">=</button></div>
+      </div>
+      <div class="subview" data-tool="linea" hidden>
+        <button class="back" type="button" data-backtool data-t="app.indietro.strumenti">← Strumenti</button>
+        <h2 data-t="strumento.linea.nome">Linea dei numeri</h2>
+        <div class="lTratti" id="lTratti" role="group" data-t-attr="aria-label=strumento.linea.tratto" aria-label="Tratto"></div>
+        <div class="lMappa" id="lMappa" role="slider" tabindex="0" data-t-attr="aria-label=strumento.linea.mappa.aria" aria-label="Tutta la linea: tocca per spostarti" hidden><svg viewBox="0 0 320 44" aria-hidden="true"></svg></div>
+        <div class="lRigaLinea"><button class="lFreccia" type="button" id="lPrima" data-t-attr="aria-label=strumento.linea.prima.aria" aria-label="Un numero prima">‹</button><p class="lPos" id="lPos">0</p><button class="lFreccia" type="button" id="lDopo" data-t-attr="aria-label=strumento.linea.dopo.aria" aria-label="Un numero dopo">›</button></div>
+        <svg class="lSvg" id="lSvg" viewBox="0 0 320 130" role="slider" tabindex="0" data-t-attr="aria-label=strumento.linea.nome" aria-label="Linea dei numeri"></svg>
+        <button class="chip lVicino" type="button" id="lVicino" hidden data-t="strumento.linea.vicino">Guarda da vicino</button>
+        <form class="lScrivi" id="lScrivi"><label for="lNumero" data-t="strumento.linea.scrivi">Scrivi il numero</label><input id="lNumero" inputmode="numeric" autocomplete="off" maxlength="5"><button class="chip" type="submit" data-t="strumento.linea.vai">Vai lì</button></form>
+        <div class="lSalti" id="lSalti"></div>
+        <div class="lVai"><button class="btn" type="button" id="lIndietro" data-t="strumento.linea.indietro">Indietro</button><button class="btn y" type="button" id="lAvanti" data-t="strumento.linea.avanti">Avanti</button></div>
+        <p class="lMsg" id="lMsg" role="status"></p>
+        <button class="chip" type="button" id="lCambia" hidden data-t="strumento.linea.tratto.cambia">Cambia tratto</button>
+        <button class="lStriscia" type="button" id="lStriscia" hidden></button>
+        <button class="chip" type="button" id="lRicomincia" data-t="strumento.linea.ricomincia">Ricomincia</button>
       </div>
       <div class="subview" data-tool="font" hidden>
         <button class="back" type="button" data-backtool data-t="app.indietro.strumenti">← Strumenti</button>
@@ -944,6 +988,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 <script src="../js/giochi/motore.js"></script>
 <script src="../js/strumenti/pita.js"></script>
 <script src="../js/strumenti/calc.js"></script>
+<script src="../js/strumenti/linea.js"></script>
 <script src="../js/strumenti/tocca.js"></script>
 <script>
 LuTesti.pronto.then(()=>{

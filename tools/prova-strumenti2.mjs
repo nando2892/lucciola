@@ -1,4 +1,4 @@
-/* Prova degli strumenti v2 di Luca (LUC-237, spec-strumenti-v2): Tocca e ascolta e modo silenzioso §14.1 (TA1-TA6), Tavola pitagorica §14.2 (TP1-TP4), Calcolatrice §6 (CA1-CA8; il motore è in prova-calc.mjs).
+/* Prova degli strumenti v2 di Luca (LUC-237, spec-strumenti-v2): Tocca e ascolta e modo silenzioso §14.1 (TA1-TA6), Tavola pitagorica §14.2 (TP1-TP4), Calcolatrice §6 (CA1-CA8; il motore è in prova-calc.mjs), Linea dei numeri §7 (LN1-LN7; il modello è in prova-linea.mjs).
    Serve Chrome e puppeteer-core, come tools/prova-app.mjs.
    1. PORTA=8099 node tools/server-locale.mjs     2. node tools/prova-strumenti2.mjs [url dell'app] */
 import puppeteer from 'puppeteer-core';
@@ -164,6 +164,69 @@ await pg.evaluate(()=>{localStorage.setItem('lu-fascia','"a"');localStorage.remo
 check(await pg.$eval('[data-open-tool="calc"]',e=>e.hidden&&getComputedStyle(e.parentElement).display==='none'),'CA8: in fascia A la calcolatrice non compare');
 await pg.evaluate(()=>localStorage.setItem('lu-strumenti-accesi','["calc"]'));await pg.reload({waitUntil:'networkidle0'});
 check(!(await pg.$eval('[data-open-tool="calc"]',e=>e.hidden))&&await pg.$eval('[data-open-tool="pita"]',e=>e.hidden),'CA8: in fascia A compare quando l\'adulto la accende (e solo lei)');
+
+
+/* ---- Linea dei numeri §7 ---- */
+const fascia=async f=>{await pg.evaluate(f=>{localStorage.setItem('lu-fascia',JSON.stringify(f));localStorage.removeItem('lu-linea-tratto');localStorage.removeItem('lu-strumenti-accesi')},f);await pg.reload({waitUntil:'networkidle0'});await pg.mouse.click(5,5)};
+const apriLinea=async()=>{await click('[data-open-tool="linea"]');await sleep(60)};
+const premuto=()=>pg.$eval('#lTratti [aria-pressed="true"]',e=>e.textContent);
+const pos=()=>pg.$eval('#lSvg',e=>+e.getAttribute('aria-valuenow'));
+const scrivi=async n=>{await pg.$eval('#lNumero',(e,n)=>{e.value=n},String(n));await pg.$eval('#lScrivi',e=>e.requestSubmit());await sleep(40)};
+const saltoDa=async s=>{await click(`#lSalti [data-salto="${s}"]`)};
+await fascia('a');await apriLinea();
+check(await premuto()==='da 0 a 20'&&JSON.stringify(await pg.$$eval('#lSalti [data-salto]',x=>x.map(b=>b.textContent)))==='["+1","+2","+5","+10"]','LN1: in fascia A si apre su 0–20 con i salti 1, 2, 5, 10');
+check(/Tocca un numero per partire da lì/.test(await ultima()),'L1: all\'apertura Lu dice da dove si parte');
+check(await pg.$$eval('#lSvg text.lNum',x=>x.length)===21&&await pg.$eval('#lMappa',e=>e.hidden),'LN1: su 0–20 tutti i numeri scritti, tutta la linea, niente linea piccola');
+check(await pg.$$eval('#lTratti [data-tratto]',x=>x.map(b=>b.dataset.tratto).join())==='0-10,0-20','in A si sceglie tra 0–10 e 0–20');
+await click('[data-tool="linea"] [data-backtool]');
+await fascia('b');await apriLinea();
+check(await premuto()==='da 0 a 100'&&!(await pg.$eval('#lMappa',e=>e.hidden)),'LN1: in fascia B si apre su 0–100, con la linea piccola intera');
+const nums=await pg.$$eval('#lSvg text.lNum',x=>x.map(e=>+e.textContent.replace('−','-')));
+check(nums.length>0&&nums.every(n=>n%10===0),'LN1: su 0–100 i numeri sono scritti ogni 10');
+const tocca=async n=>{const r=await pg.$eval('#lSvg',e=>{const b=e.getBoundingClientRect();return[b.left,b.top,b.width]});const ws=await pg.evaluate(()=>0);
+  /* il numero n: dalla posizione della sua tacca nella finestra visibile */
+  const x=await pg.$$eval('#lSvg line.lTacca',(ls,n)=>{const svg=ls[0].ownerSVGElement,b=svg.getBoundingClientRect(),w=svg.viewBox.baseVal.width;
+    const xs=ls.map(l=>+l.getAttribute('x1'));const tx=[...svg.querySelectorAll('text.lNum')].map(t=>[+t.textContent.replace('−','-'),+t.getAttribute('x')]);
+    const [a,b2]=[tx[0],tx[tx.length-1]];const xn=a[1]+(n-a[0])*(b2[1]-a[1])/(b2[0]-a[0]);return b.left+xn*b.width/w},n);
+  await pg.mouse.click(x,r[1]+r[2]*74/320);await sleep(40)};
+const sbagliL=[];for(const n of [0,7,50]){await scrivi(n<40?20:50);await tocca(n);const p=await pos();if(p!==n||(await ultima())!==({0:'zero',7:'sette',50:'cinquanta'})[n])sbagliL.push(n+'→'+p+' '+await ultima())}
+check(!sbagliL.length,'LN2: il tocco porta il segnaposto sul numero più vicino e Lu lo dice (0, 7, 50) '+sbagliL.join('; '));
+await scrivi(95);await tocca(99);check(await pos()===99&&await ultima()==='novantanove','LN2: 99');
+await pg.$eval('#lSvg',e=>e.focus());await pg.keyboard.press('ArrowLeft');await sleep(30);
+check(await pos()===98,'tastiera: la freccia sposta di 1 (WCAG 2.5.8)');
+await click('#lDopo');await sleep(30);check(await pos()===99&&await ultima()==='novantanove','‹ › da 44 px spostano di 1');
+await scrivi(23);await saltoDa(10);for(let i=0;i<3;i++){await click('#lAvanti');await sleep(30)}
+check(await pos()===53&&await ultima()==='cinquantatré','LN3: da 23 tre salti +10 arrivano a 53 e Lu dice il numero d\'arrivo');
+check(await testo('#lStriscia')==='23 → +10 → +10 → +10 → 53','LN3: striscia "23 → +10 → +10 → +10 → 53"');
+check(await pg.$$eval('#lSvg .lArco',x=>x.length)===3&&(await pg.$$eval('#lSvg .lSalto',x=>x.map(e=>e.textContent))).every(x=>x==='+10'),'archi dei salti con la scritta "+10"');
+await click('#lStriscia');await sleep(30);check(await ultima()==='Da ventitré, tre salti da dieci: cinquantatré.','LN3: Lu legge la striscia come in §7.3');
+await click('#lRicomincia');await sleep(20);check(await pg.$eval('#lStriscia',e=>e.hidden)&&!(await pg.$$eval('#lSvg .lArco',x=>x.length))&&await pos()===53,'«Ricomincia» svuota striscia e archi');
+await click('#lTratti [data-tratto="0-20"]');await sleep(30);
+check(await pg.evaluate(()=>localStorage.getItem('lu-linea-tratto'))==='"0-20"','si salva il tratto scelto');
+await scrivi(18);await saltoDa(5);await click('#lAvanti');await sleep(120);
+check(await pos()===20&&await testo('#lMsg')==='Qui la mia linea finisce. Cambiamo tratto?'&&!(await pg.$eval('#lCambia',e=>e.hidden)),'LN4: da 18 un salto +5 si ferma a 20, L2 con «Cambia tratto»');
+await scrivi(2);await click('#lIndietro');await sleep(120);
+check(await pos()===0&&await testo('#lMsg')==='Questa linea comincia dallo zero.','LN4: da 2 un salto −5 si ferma a 0 e compare L3');
+await scrivi(150);check(await testo('#lMsg')==='Qui la mia linea finisce. Cambiamo tratto?','numero scritto fuori dalla linea: L2');
+await click('#lCambia');await sleep(30);check(await premuto()==='da 0 a 100'&&await pos()===0,'«Cambia tratto» passa al tratto più lungo della fascia');
+await click('[data-tool="linea"] [data-backtool]');
+await pg.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
+await fascia('c');await apriLinea();
+check(await premuto()==='da 0 a 1000'&&JSON.stringify(await pg.$$eval('#lSalti [data-salto]',x=>x.map(b=>b.textContent)))==='["+10","+50","+100"]','LN1: in fascia C si apre su 0–1000 con i salti 10, 50, 100');
+await scrivi(640);
+const map=await pg.$eval('#lMappa',e=>[+e.getAttribute('aria-valuenow'),e.getAttribute('aria-valuetext')]);
+check(await pos()===640&&map[0]<=640&&map[0]+400>=640&&await pg.$$eval('#lSvg text.lNum',x=>x.some(e=>e.textContent==='600')),'LN7: «Scrivi il numero» 640 porta lì il segnaposto e fa scorrere la linea');
+check(/^Pezzo di linea da \d+ a \d+$/.test(map[1]),'la linea piccola dice al lettore di schermo quale pezzo si vede');
+await saltoDa(100);await click('#lAvanti');await sleep(20);
+check(await pg.$eval('#lSvg .lArco',e=>!e.style.transition),'LN6: con movimento ridotto l\'arco non si anima');
+await pg.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'no-preference'}]);
+await click('#lVicino');await sleep(30);check(JSON.stringify(await pg.$$eval('#lSalti [data-salto]',x=>x.map(b=>b.textContent)))==='["+1","+10","+50","+100"]'&&await pos()===740,'0–1000 da vicino: tratto di 100 e anche il salto da 1');
+await click('#lVicino');
+await click('#lTratti [data-tratto="-20-20"]');await scrivi(3);await saltoDa(5);await click('#lIndietro');await sleep(20);await click('#lIndietro');await sleep(30);
+check(await pos()===-7&&await ultima()==='meno sette'&&await testo('#lPos')==='−7','LN5: su −20…+20 da 3 due salti −5 arrivano a −7 e Lu dice «meno sette»');
+check(await pg.$eval('#lSvg',e=>e.getAttribute('role')==='slider'&&e.getAttribute('aria-valuetext')==='meno sette'),'la linea è un cursore per il lettore di schermo');
+check(!/lucciol/i.test(await pg.$eval('[data-tool="linea"]',e=>e.innerHTML))&&!(await pg.$$('[data-tool="linea"] img')).length,'segnaposto triangolo navy, nessuna lucciola');
+await click('[data-tool="linea"] [data-backtool]');
 
 check(!errs.length,'nessun errore '+JSON.stringify(errs));
 await b.close();
