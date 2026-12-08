@@ -7,6 +7,7 @@ Regola: nessuna libreria caricata da altri domini (niente CDN). Ogni file sta ne
 | jsQR (cozmo/jsQR) | 1.4.0 (fissata) | `js/vendor/jsqr-1.4.0.js` | Apache-2.0, testo in `js/vendor/jsqr-1.4.0.LICENSE.txt` | App genitori (`genitori/genitori.js`), "Inquadra il QR" in Il mio bambino | Safari (iPhone) non ha `BarcodeDetector`: senza jsQR non si legge il QR dell'app del bambino |
 | PDFKit (foliojs/pdfkit) | 0.21.0 (fissata) | `js/vendor/pdfkit-0.21.0.standalone.js` | MIT, testo in `js/vendor/pdfkit-0.21.0.LICENSE.txt` | App genitori (`genitori/report.js`), "Report per la scuola o lo specialista" | È l'unica libreria PDF in JavaScript che crea PDF con tag (struttura, Lang, titolo): serve per un PDF accessibile creato sul telefono |
 | Lexend 400 e 700, sottoinsieme latin (@fontsource/lexend) | 5.3.1 | `fonts/lexend-400-latin.woff`, `fonts/lexend-700-latin.woff` | OFL-1.1, testo in `fonts/OFL.txt` | Font incorporato nel PDF del report | PDFKit non legge il font variabile woff2 del sito: servono i due pesi statici |
+| Tesseract.js | 7.0.0 (fissata), con tesseract.js-core 7.0.0 e il modello italiano `4.0.0_best_int` (@tesseract.js-data/ita 1.0.0) | `js/vendor/tesseract-7.0.0/` | Apache-2.0 (tesseract.js e core, testi in `js/vendor/tesseract-7.0.0/tesseract.js-7.0.0.LICENSE.txt` e `core/tesseract.js-core-7.0.0.LICENSE.txt`); modello MIT (pacchetto) e Apache-2.0 (tessdata_best), nota in `lang/ita-1.0.0.LICENSE.txt` | App del bambino (`js/strumenti/foto.js`), Foto che parla | Legge il testo della foto sul telefono, senza mandarla fuori. ML Kit non passa (manda metriche a Google: LUC-241, decisione di Chiara) |
 
 ## jsQR 1.4.0
 
@@ -24,6 +25,31 @@ Regola: nessuna libreria caricata da altri domini (niente CDN). Ogni file sta ne
 - **Quando si carica:** la libreria solo quando il genitore tocca "Vedi l'anteprima" nel report. Libreria e font sono nella cache del service worker dell'app genitori (`genitori/sw.js` v3), così il report si crea anche offline.
 - **Rete:** nessuna chiamata. Nel file non ci sono `fetch`, `XMLHttpRequest`, `sendBeacon`, `WebSocket` né `import()` (controllo in `tools/prova-report.mjs`). Le uniche URL sono nei commenti e negli spazi dei nomi XMP. Nella prova nel browser (`tools/prova-domande-report.mjs`) durante il report non parte nessuna richiesta a `/api` né ad altri domini.
 - **Aggiornare:** come per jsQR: nuovo file con il nuovo numero, nuova riga qui, di nuovo la verifica di Davide.
+
+## Tesseract.js 7.0.0 e il modello italiano (LUC-236, voce A2)
+
+- **Origine:** pacchetti npm, file senza modifiche. Verifica di rete di Davide in `docs/verifica-rete-ocr.md` (LUC-241), che vale con 5 condizioni, tutte rispettate:
+  1. percorsi tutti verso il nostro sito (`workerPath`, `corePath`, `langPath`) e `workerBlobURL: false` (`js/strumenti/foto.js`);
+  2. le **tre** varianti del motore LSTM nel progetto (`core/`): Tesseract sceglie quella giusta per il telefono. Scelta di Matteo: tre file invece di uno solo, perché la variante più veloce (relaxedsimd) su un telefono recente legge una pagina in meno di un secondo; git salva una volta sola i file uguali in `mobile/` e `web/`;
+  3. modello `4.0.0_best_int` (1,6 MB);
+  4. `cacheMethod: 'none'`: niente IndexedDB. La copia offline la fa il service worker in una cache a parte (`lucciola-ocr-1`), solo quando la Foto che parla si usa la prima volta; non è nella cache iniziale;
+  5. questa riga, con le impronte qui sotto.
+- **Pacchetti** (`dist.integrity` di npm): `tesseract.js@7.0.0` `sha512-exPBkd+z+wM1BuMkx/Bjv43OeLBxhL5kKWsz/9JY+DXcXdiBjiAch0V49QR3oAJqCaL5qURE0vx9Eo+G5YE7mA==` · `tesseract.js-core@7.0.0` `sha512-WnNH518NzmbSq9zgTPeoF8c+xmilS8rFIl1YKbk/ptuuc7p6cLNELNuPAzcmsYw450ca6bLa8j3t0VAtq435Vw==` · `@tesseract.js-data/ita@1.0.0` `sha512-Sx19NVYve5VAxEBDL6CWTX+evlvzV+iAS5ejJywcHVsmir/C9Tzw2fExoh97QFc06t48tYZA8VrMobsBzMAEhA==`.
+- **File e SHA-256** (uguali a quelli della verifica di Davide, controllati da `tools/prova-strumenti.mjs`):
+
+| File in `js/vendor/tesseract-7.0.0/` | Da | SHA-256 | Peso |
+|---|---|---|---|
+| `tesseract.min.js` | `tesseract.js/dist/tesseract.min.js` | `000c27d9cd0def655f77b36c72a389c0ab13793aa31cb4d7aab56d09c0afbc7e` | ~65 KB |
+| `worker.min.js` | `tesseract.js/dist/worker.min.js` | `576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d` | ~110 KB |
+| `core/tesseract-core-lstm.wasm.js` | `tesseract.js-core` | `eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680` | 3,9 MB |
+| `core/tesseract-core-simd-lstm.wasm.js` | `tesseract.js-core` | `c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38` | 3,9 MB |
+| `core/tesseract-core-relaxedsimd-lstm.wasm.js` | `tesseract.js-core` | `861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3` | 3,9 MB |
+| `lang/ita.traineddata.gz` | `@tesseract.js-data/ita/4.0.0_best_int/` | `f702fcfad297ce028ede3626d1467b67939f23ff23595f9badd54681cf25a4d3` | 1,6 MB |
+
+- **Quando si carica:** solo quando il bambino fa (o sceglie) la prima foto nella Foto che parla. Il primo uso scarica circa 5,6 MB dal nostro sito (un motore solo + modello + script): senza rete la prima volta Lu dice F13.
+- **Impostazione:** pagina automatica (`tessedit_pageseg_mode` 3), così colonne, riquadri e didascalie diventano pezzi separati (FT4). Di fabbrica Tesseract.js legge tutto come un solo blocco.
+- **Rete:** `node tools/prova-rete-tesseract.mjs` (di Davide) sui file del progetto, 8 dicembre 2026: **PASSA**, nessuna richiesta esterna.
+- **Aggiornare:** nuova cartella con il nuovo numero, nuova riga qui, nuove impronte, di nuovo la verifica di Davide.
 
 # Crediti
 

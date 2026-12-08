@@ -411,6 +411,39 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 .gSt{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px solid #E2E6EF}
 .gStImp:empty{display:none}
 /* LUC-236 (B): Agenda dei compiti. Spunta = alone giallo fermo (non una lucciola, R3); nessun colore diverso per i compiti passati (AG3) */
+.fPassi{display:flex;gap:8px;list-style:none;padding:0;margin:4px 0 12px}
+.fPassi li{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--muted)}
+.fPassi li.ora{color:var(--ink)}
+.fPassi .fNum{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);background:var(--card)}
+.fPassi li.ora .fNum,.fPassi li.fatto .fNum{background:var(--glow)}
+.fVuoto{display:grid;place-items:center;height:140px;margin:12px 0;border-radius:16px;background:var(--card);color:var(--ink)}
+.fVuoto svg{width:64px;height:64px}
+.fCorpo>.btn{display:flex;width:100%;margin-top:10px}
+.fUsa,.fCorpo .btn.w{min-height:48px}
+.fNonSalva{margin-top:10px}
+/* Sofia §5: angoli bianchi con bordo navy, scatto 80 px giallo con il nome sotto */
+.fInquadra{position:relative;margin:10px 0;border-radius:12px;overflow:hidden;background:#000}
+.fInquadra video{display:block;width:100%;max-height:55vh;object-fit:cover}
+.fAngolo{position:absolute;width:36px;height:36px;border:5px solid #fff;outline:2px solid var(--ink)}
+.fAngolo.a{top:12px;left:12px;border-width:5px 0 0 5px}.fAngolo.b{top:12px;right:12px;border-width:5px 5px 0 0}
+.fAngolo.c{bottom:12px;left:12px;border-width:0 0 5px 5px}.fAngolo.d{bottom:12px;right:12px;border-width:0 5px 5px 0}
+.fScatto{display:block;width:80px;height:80px;margin:8px auto 0;border-radius:50%;background:var(--glow);border:4px solid var(--ink);box-shadow:var(--press)}
+.fScattoNome{text-align:center;font-weight:700;margin:6px 0 0}
+.fAnteprima{display:block;width:100%;max-height:50vh;object-fit:contain;border-radius:12px;margin:10px 0}
+.fDomanda{font-weight:700;font-size:1.2em}
+/* «Sto leggendo la foto»: 3 puntini fermi, uno ogni 400 ms; con movimento ridotto solo la frase */
+.fLegge{font-weight:700;font-size:1.15em;margin:24px 0 8px}
+.fPunti{margin-left:6px}.fPunti i{display:inline-block;width:10px;height:10px;margin:0 3px;border-radius:50%;background:var(--muted);opacity:.25;animation:fPunto 1.2s steps(1) infinite}
+.fPunti i:nth-child(2){animation-delay:.4s}.fPunti i:nth-child(3){animation-delay:.8s}
+@keyframes fPunto{0%{opacity:1}33%{opacity:.25}}
+.calmo .fPunti{display:none}@media (prefers-reduced-motion:reduce){.fPunti{display:none}}
+.fAzioni{display:grid;gap:10px;margin-top:12px}.fAzioni .btn{min-height:52px}
+/* passo 2: scelto = giallo 4 px dentro + filo navy 2 px fuori e numero in un tondo; non scelto = tratteggio navy, senza numero; tocco almeno 44 px */
+.fPagina{position:relative;margin:10px 0}.fPagina img{display:block;width:100%;border-radius:8px}
+.fPezzo{position:absolute;padding:0;background:rgba(255,255,255,.08);border:2px dashed var(--ink);border-radius:6px}
+.fPezzo.scelto{border:4px solid var(--glow);outline:2px solid var(--ink);background:rgba(255,200,61,.12)}
+.fN{position:absolute;top:-14px;left:-14px;width:28px;height:28px;border-radius:50%;background:var(--glow);border:2px solid var(--ink);font-weight:800;color:var(--ink);display:none;place-items:center;font-size:15px}
+.fPezzo.scelto .fN{display:grid}
 .tmFrase{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
 .tmFrase p{margin:0;font-weight:600}
 .tmTempi{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
@@ -734,6 +767,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
           <div class="spoken" id="rOut"></div>
           <button class="btn w" type="button" id="rFrase" hidden data-t="strumento.read.frase">Rileggi la frase</button>
           <button class="btn w" type="button" id="rRuler"><svg class="ico" aria-hidden="true"><use href="#ico-righello"/></svg><span data-t="strumento.read.righello">Leggi con il righello</span></button>
+          <button class="btn w" type="button" id="rNuova" hidden><svg class="ico" aria-hidden="true"><use href="#ico-foto"/></svg><span data-t="strumento.foto.nuova">Nuova foto</span></button>
           <button class="btn w" type="button" id="rPassi" hidden><svg class="ico" aria-hidden="true"><use href="#ico-problema"/></svg><span data-t="strumento.read.passi">Usa nei Passi del problema</span></button>
         </div>
       </div>
@@ -995,6 +1029,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 <script src="../js/strumenti/elenco.js"></script>
 <script src="../js/strumenti/lista.js"></script>
 <script src="../js/strumenti/timer.js"></script>
+<script src="../js/strumenti/foto.js"></script>
 <script>
 LuTesti.pronto.then(()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1377,7 +1412,7 @@ function paintStrumenti(){const nav=$('#stNav'),box=$('#stGruppi');nav.innerHTML
     const tt=document.createElement('div');tt.className='stTessere';ss.forEach(s=>tt.appendChild(stTessera(s)));sec.append(h,tt);box.appendChild(sec);
     const n=document.createElement('button');n.type='button';n.className='g-'+gr;n.textContent=t('strumenti.gruppo.'+gr);n.onclick=()=>{h.scrollIntoView({block:'start'});h.focus()};nav.appendChild(n)});
   /* lo strumento aperto che l'adulto ha appena spento si chiude */
-  const ap=strumentoAperto&&strumentoAperto.n;if(ap&&!stAcceso(ap))tool('list')}
+  const ap=strumentoAperto&&strumentoAperto.n;if(ap&&!stApribile(ap))tool('list')}
 /* seconda riga di ogni strumento (Sofia LUC-223 punto 7): «Cosa fa» e «Tienilo nei miei» (R12, SC11, M8) */
 function stBarra(id){const v=$(`[data-tool="${id}"]`);if(!v||v.querySelector('.stBarra'))return;
   const bar=document.createElement('div');bar.className='stBarra';
@@ -1402,13 +1437,15 @@ function stTieni(id){const v=$(`[data-tool="${id}"]`),msg=v.querySelector('.stM8
     stMiei=stMiei.concat(id)}
   store.set('miei',stMiei);stTieniPaint(id);paintStrumenti()}
 /* riepilogo: tempo per strumento. FB4/FB8: il parere si chiede quando il bambino chiude lo strumento, mai mentre lo usa */
-let strumentoAperto=null;
-function tool(n){if(n!=='list'&&!stAcceso(n))n='list';
+let strumentoAperto=null,rDa='';
+/* il passo 3 della Foto che parla è Leggi per me: si apre anche se l'adulto ha spento Leggi per me (rDa='foto') */
+const stApribile=n=>stAcceso(n)||n==='read'&&rDa==='foto'&&stAcceso('foto');
+function tool(n){if(n!=='list'&&!stApribile(n))n='list';if(n!=='read')rDa='';
   $$('[data-tool]').forEach(d=>d.hidden=d.dataset.tool!==n);const box=$('#parereStrumento');box.hidden=true;box.innerHTML='';
   const prima=strumentoAperto&&ST.registrati[strumentoAperto.n];if(prima&&prima.chiudi&&strumentoAperto.n!==n)prima.chiudi();
   if(n==='list'){attStop();const s=strumentoAperto;strumentoAperto=null;$$('.stM8').forEach(m=>m.innerHTML='');
     if(s&&Date.now()-s.t0>=15000&&parereChiedibile('tool:'+s.n))mostraParere(box,'tool:'+s.n,false,()=>$('#strumentiTit'))}
-  else{strumentoAperto={n,t0:Date.now()};attVia(ST.codice(n));stBarra(n);stTieniPaint(n);const r=ST.registrati[n];if(r&&r.apri)r.apri()}
+  else{strumentoAperto={n,t0:Date.now()};attVia(ST.codice(n==='read'&&rDa==='foto'?'foto':n));stBarra(n);stTieniPaint(n);const r=ST.registrati[n];if(r&&r.apri)r.apri()}
   if(n==='read')rPassiPaint();else rFotoVia();if(n==='ruler')ruleText()}
 $$('[data-backtool]').forEach(b=>b.onclick=()=>{zitto();tool('list');if($('#parereStrumento').hidden)$('#strumentiTit').focus()});
 document.addEventListener('lu:fascia',paintStrumenti);
@@ -1423,9 +1460,12 @@ $('#rText').value=t('strumento.read.esempio');
    Il testo scritto dal bambino passa dal controllo delle emozioni (R7); quello letto dalla foto di un libro no (SC8) */
 let rDaFoto=false,rFotoUrl=null,rControllato='',rParole=[],rOra=-1;
 function rFotoVia(){if(rFotoUrl){URL.revokeObjectURL(rFotoUrl);rFotoUrl=null}$('#rFoto').hidden=true;$('#rFotoImg').removeAttribute('src');$('#rFotoGrandeImg').removeAttribute('src')}
-function leggiPerMe(o={}){stopRead();rFotoVia();rDaFoto=!!o.daFoto;rControllato='';$('#rText').value=o.testo||'';$('#rOut').innerHTML='';$('#rMsg').textContent='';$('#rFrase').hidden=true;
+function leggiPerMe(o={}){stopRead();rFotoVia();rDaFoto=!!o.daFoto;rDa=o.da||(o.daFoto?'foto':'');rControllato='';$('#rText').value=o.testo||'';$('#rOut').innerHTML='';$('#rMsg').textContent='';$('#rFrase').hidden=true;
   if(o.foto){rFotoUrl=typeof o.foto==='string'?null:URL.createObjectURL(o.foto);const src=rFotoUrl||o.foto;$('#rFotoImg').src=src;$('#rFotoGrandeImg').src=src;$('#rFoto').hidden=false}
-  tool('read');rPassiPaint();$('#rGo').focus()}
+  $('#rNuova').hidden=!o.daFoto;tool('read');rPassiPaint();$('#rGo').focus()}
+/* Foto che parla: «Nuova foto»; tornando alla Casa il testo letto dalla foto si cancella con la foto (§5.3, FT8) */
+$('#rNuova').onclick=()=>{stopRead();$('#rText').value='';$('#rOut').innerHTML='';rParole=[];rFotoVia();$('#rNuova').hidden=true;rDaFoto=false;ST.registrati.foto.nuova()};
+addEventListener('hashchange',()=>{if(/^#?strumenti/.test(location.hash)||$('#rNuova').hidden)return;stopRead();$('#rText').value='';$('#rOut').innerHTML='';rParole=[];rFotoVia();$('#rNuova').hidden=true;rDaFoto=false});
 $('#rText').addEventListener('input',()=>{rDaFoto=false});
 $('#rFotoBtn').onclick=()=>openDlg($('#rFotoGrande'),$('#rFotoChiudi'));
 $('#rFotoChiudi').onclick=()=>closeDlg();$('#rFotoGrande').onclick=e=>{if(e.target.id==='rFotoGrande')closeDlg()};
