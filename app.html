@@ -61,7 +61,9 @@ a.tile{text-decoration:none;color:inherit}
 .hello>svg{width:calc(110px - (var(--fs) - 18px)*6);flex:none}
 .say{background:var(--card);border:2.5px solid var(--ink);border-radius:22px 22px 22px 6px;padding:12px 14px;font-size:.98em;line-height:1.4;margin-bottom:40px;position:relative}
 .say .spk{position:absolute;right:-10px;bottom:-14px}
-.spk{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+.spk{position:relative;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+/* B4 (pre-QA di Davide, SC1): disegno da 34 px, tocco da 44 px */
+.spk::before{content:"";position:absolute;inset:-5px;border-radius:50%}
 .spk svg{width:16px;height:16px}
 .mission{background:var(--card);border-radius:24px;padding:18px;box-shadow:var(--press);display:grid;gap:10px}
 .mission li{list-style:none;display:flex;gap:12px;align-items:center;font-size:.95em}
@@ -394,7 +396,8 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 .stM8 p{font-weight:600}
 .stM8scelte{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
 .stSicura{display:flex;flex-direction:column;gap:12px;outline:2px solid var(--ink)}
-.rFoto{display:flex;align-items:center;gap:12px}
+/* B3 (pre-QA di Davide): miniatura fissa in alto anche quando la pagina scorre (§5.3, Sofia §5) */
+.rFoto{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:3;background:var(--card);padding:6px 0;margin:-6px 0}
 .rFoto button{flex:none;width:96px;height:96px;border-radius:12px;overflow:hidden;box-shadow:var(--press);padding:0}
 .rFoto img{width:96px;height:96px;object-fit:cover;display:block}
 #rFotoGrande img{width:100%;height:auto;max-height:70vh;object-fit:contain;border-radius:12px}
@@ -753,10 +756,11 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
         <div class="reader">
           <h2 data-t="strumento.read.nome">Leggi per me</h2>
           <!-- LUC-236 (A6): il testo può arrivare da fuori (Foto che parla) con la miniatura fissa della foto, che si ingrandisce con un tocco -->
+          <ol class="fPassi" id="rFotoPassi" hidden></ol>
           <div class="rFoto" id="rFoto" hidden><button type="button" id="rFotoBtn" data-t-attr="aria-label=strumento.read.foto.aria" aria-label="Ingrandisci la foto"><img id="rFotoImg" alt=""></button><p class="muted"><span data-t="strumento.read.foto.tocca">Tocca la foto per ingrandirla.</span> <span data-t="strumento.read.foto.nonsalva">La foto non si salva.</span></p></div>
           <label for="rText" class="muted" data-t="strumento.read.etichetta">Scrivi o incolla qui il testo</label>
           <textarea id="rText"></textarea>
-          <div class="seg" id="rRate" role="group" data-t-attr="aria-label=strumento.read.velocita.aria" aria-label="Velocità di lettura"><button type="button" data-v="0.7" data-t="strumento.read.velocita.piano">Piano</button><button type="button" data-v="0.85" data-t="strumento.read.velocita.normale">Normale</button><button type="button" data-v="1.05" data-t="strumento.read.velocita.veloce">Veloce</button></div>
+          <div class="seg" id="rRate" role="group" data-t-attr="aria-label=strumento.read.velocita.aria" aria-label="Velocità di lettura"><button type="button" data-v="0.7" data-t="strumento.read.velocita.piano">Piano</button><button type="button" data-v="0.85" data-t="strumento.read.velocita.normale">Normale</button><button type="button" data-v="1.05" data-t="strumento.read.velocita.veloce">Svelta</button></div>
           <button class="btn y" type="button" id="rGo"><svg class="ico" aria-hidden="true"><use href="#ico-ascolta"/></svg><span data-t="strumento.read.vai">Leggi ad alta voce</span></button>
           <button class="btn y" type="button" id="rStop" hidden><svg class="ico" aria-hidden="true"><use href="#stopv"/></svg><span data-t="strumento.read.ferma">Ferma</span></button>
           <p class="note" id="rMsg" role="status" aria-live="polite"></p>
@@ -1026,7 +1030,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 <script src="js/strumenti/elenco.js"></script>
 <script src="js/strumenti/lista.js"></script>
 <script src="js/strumenti/timer.js"></script>
-<script src="js/strumenti/foto.js"></script>
+<script src="js/strumenti/foto.js" data-ocr="js/vendor/tesseract-7.0.0/"></script>
 <script>
 LuTesti.pronto.then(()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1456,10 +1460,13 @@ $('#rText').value=t('strumento.read.esempio');
    la Foto che parla passa il testo letto e la miniatura (solo in memoria, URL che si libera all'uscita).
    Il testo scritto dal bambino passa dal controllo delle emozioni (R7); quello letto dalla foto di un libro no (SC8) */
 let rDaFoto=false,rFotoUrl=null,rControllato='',rParole=[],rOra=-1;
-function rFotoVia(){if(rFotoUrl){URL.revokeObjectURL(rFotoUrl);rFotoUrl=null}$('#rFoto').hidden=true;$('#rFotoImg').removeAttribute('src');$('#rFotoGrandeImg').removeAttribute('src')}
+/* B3: al passo 3 della Foto che parla l'indicatore dei 3 passi, con i primi due fatti */
+function rFotoPassi(si){const ol=$('#rFotoPassi');ol.hidden=!si;ol.innerHTML='';if(!si)return;ol.setAttribute('aria-label',t('strumento.foto.passi.aria'));
+  [1,2,3].forEach(i=>{const li=document.createElement('li');li.className=i<3?'fatto':'ora';const n=document.createElement('span');n.className='fNum';n.textContent=i<3?'✓':'3';const x=document.createElement('span');x.textContent=t('strumento.foto.passo.'+i);li.append(n,x);if(i===3)li.setAttribute('aria-current','step');ol.appendChild(li)})}
+function rFotoVia(){if(rFotoUrl){URL.revokeObjectURL(rFotoUrl);rFotoUrl=null}$('#rFotoPassi').hidden=true;$('#rFoto').hidden=true;$('#rFotoImg').removeAttribute('src');$('#rFotoGrandeImg').removeAttribute('src')}
 function leggiPerMe(o={}){stopRead();rFotoVia();rDaFoto=!!o.daFoto;rDa=o.da||(o.daFoto?'foto':'');rControllato='';$('#rText').value=o.testo||'';$('#rOut').innerHTML='';$('#rMsg').textContent='';$('#rFrase').hidden=true;
   if(o.foto){rFotoUrl=typeof o.foto==='string'?null:URL.createObjectURL(o.foto);const src=rFotoUrl||o.foto;$('#rFotoImg').src=src;$('#rFotoGrandeImg').src=src;$('#rFoto').hidden=false}
-  $('#rNuova').hidden=!o.daFoto;tool('read');rPassiPaint();$('#rGo').focus()}
+  $('#rNuova').hidden=!o.daFoto;rFotoPassi(!!o.daFoto);tool('read');rPassiPaint();$('#rGo').focus()}
 /* Foto che parla: «Nuova foto»; tornando alla Casa il testo letto dalla foto si cancella con la foto (§5.3, FT8) */
 $('#rNuova').onclick=()=>{stopRead();$('#rText').value='';$('#rOut').innerHTML='';rParole=[];rFotoVia();$('#rNuova').hidden=true;rDaFoto=false;ST.registrati.foto.nuova()};
 addEventListener('hashchange',()=>{if(/^#?strumenti/.test(location.hash)||$('#rNuova').hidden)return;stopRead();$('#rText').value='';$('#rOut').innerHTML='';rParole=[];rFotoVia();$('#rNuova').hidden=true;rDaFoto=false});

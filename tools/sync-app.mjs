@@ -26,14 +26,16 @@ const SW='<script>if("serviceWorker" in navigator&&(location.protocol==="https:"
 const sost=(s,a,b)=>{if(!s.includes(a))throw new Error('manca in app.html: '+a);return s.replace(a,b)};
 /* voce di Lu (LUC-155): gli mp3 stanno in web/app/voce/ (tools/voce-lu.py); nelle build sono accanto a index.html */
 let mob=sost(sost(sost(readFileSync(p('app.html'),'utf8'),'<title>App di Lu</title>\n',PWA),'</body>',SW),'data-voce="web/app/voce/"','data-voce="voce/"');
-const web=mob.replace(/(href|src)="(fonts|js)\//g,'$1="../$2/').replace('data-testi="testi/app.','data-testi="../testi/app.');
+const web=mob.replace(/(href|src)="(fonts|js)\//g,'$1="../$2/').replace('data-testi="testi/app.','data-testi="../testi/app.')
+  .replace('data-ocr="js/vendor/tesseract-7.0.0/"','data-ocr="vendor/tesseract-7.0.0/"');
 writeFileSync(p('mobile/index.html'),mob);writeFileSync(p('web/app/index.html'),web);
 for(const d of ['mobile/js','mobile/testi','web/js','web/testi'])mkdirSync(p(d),{recursive:true});
 /* LUC-236: gli strumenti nei loro file (js/strumenti/<id>.js) vanno nelle due build */
 for(const d of ['mobile/js/strumenti','web/js/strumenti']){mkdirSync(p(d),{recursive:true});for(const f of readdirSync(p('js/strumenti')))copyFileSync(p('js/strumenti/'+f),p(d+'/'+f))}
 /* Foto che parla: Tesseract.js e il modello italiano (docs/librerie-esterne.md), stessi file in tutte e due le app */
 const copiaDir=(da,a)=>{mkdirSync(p(a),{recursive:true});for(const f of readdirSync(p(da),{withFileTypes:true}))f.isDirectory()?copiaDir(da+'/'+f.name,a+'/'+f.name):copyFileSync(p(da+'/'+f.name),p(a+'/'+f.name))};
-for(const d of ['mobile','web'])copiaDir('js/vendor/tesseract-7.0.0',d+'/js/vendor/tesseract-7.0.0');
+/* nella build web dentro /app/: il Web Worker di Tesseract passa dal service worker solo se sta nella sua area (B1 di Davide) */
+copiaDir('js/vendor/tesseract-7.0.0','mobile/js/vendor/tesseract-7.0.0');copiaDir('js/vendor/tesseract-7.0.0','web/app/vendor/tesseract-7.0.0');
 for(const d of ['mobile','web']){for(const f of ['testi.js','qr.js','legame.js'])copyFileSync(p('js/'+f),p(d+'/js/'+f));for(const f of ['app.it.json','giochi.it.json'])copyFileSync(p('testi/'+f),p(d+'/testi/'+f))}
 mkdirSync(p('mobile/voce'),{recursive:true});for(const f of readdirSync(p('web/app/voce')))copyFileSync(p('web/app/voce/'+f),p('mobile/voce/'+f));
 console.log('mobile/ e web/app/ allineate');

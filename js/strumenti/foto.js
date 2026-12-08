@@ -33,7 +33,9 @@
   g.LuFoto={attacca,paragrafo,testo,numeroPagina,giudica,misura,TENTATIVI,LUCE_MIN,NITIDO_MIN};
   if(typeof document==='undefined'||!g.LuStrumenti)return;
 
-  const BASE=new URL('../vendor/tesseract-7.0.0/',document.currentScript.src).href;
+  /* dove sta Tesseract, rispetto alla pagina (data-ocr). B1 (pre-QA di Davide): nella build web sta dentro /app/,
+     perché il Web Worker è controllato dal service worker solo se il suo indirizzo è dentro l'area del service worker */
+  const BASE=new URL(document.currentScript.dataset.ocr||'js/vendor/tesseract-7.0.0/',location.href).href;
   let A,V,corpo,passi,motore=null;
   /* in memoria e basta */
   let foto=null,fotoUrl=null,pag=null,pezzi=[],scelti=[],tentativi=0,giro=0,flusso=null;
