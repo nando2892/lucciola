@@ -228,6 +228,88 @@ check(await pg.$eval('#lSvg',e=>e.getAttribute('role')==='slider'&&e.getAttribut
 check(!/lucciol/i.test(await pg.$eval('[data-tool="linea"]',e=>e.innerHTML))&&!(await pg.$$('[data-tool="linea"] img')).length,'segnaposto triangolo navy, nessuna lucciola');
 await click('[data-tool="linea"] [data-backtool]');
 
+/* ---- Incolonnare (§9, IC1–IC9) ---- */
+const fasciaC=async(f,extra={})=>{await pg.evaluate((f,extra)=>{localStorage.setItem('lu-fascia',JSON.stringify(f));localStorage.removeItem('lu-colonna-op');
+  localStorage.removeItem('lu-colonna-segnaposto');localStorage.removeItem('lu-colonna-controlla');for(const [k,v] of Object.entries(extra))localStorage.setItem(k,JSON.stringify(v))},f,extra);
+  await pg.reload({waitUntil:'networkidle0'});await pg.mouse.click(5,5)};
+const apriC=async()=>{await click('[data-open-tool="colonna"]');await sleep(60)};
+const icTasti=async s=>{for(const c of s){await pg.$eval(`#icTasti [data-k="${c}"]`,e=>e.click())}};
+const imposta=async(o,a,bb)=>{await click(`#icOps [data-op="${o}"]`);await icTasti(a);await click('#icAvanti');await icTasti(bb);await click('#icAvanti');await sleep(60)};
+const colonne=()=>pg.$$eval('#icSchema .icLettera',x=>x.map(e=>[e.textContent,e.getBoundingClientRect().left]));
+const rigaTop=()=>pg.$$eval('#icSchema .icTop',x=>x.map(e=>[e.textContent,e.getBoundingClientRect().left]));
+await fasciaC('b');await apriC();
+check(await pg.$eval('[data-tool="colonna"]',e=>!e.hidden),'Incolonnare si apre dalla pagina Strumenti in B');
+await imposta('+','47','38');
+const L=await colonne(),T=await rigaTop(),posL=Object.fromEntries(L.map(([n,x])=>[n,x]));
+const cifraSotto=(arr,c)=>arr.find(([v])=>v===c)?.[1];
+check(cifraSotto(T,'4')===posL.da&&cifraSotto(T,'7')===posL.u,'IC1: 47 e 38, cifre allineate sotto da e u, con le lettere sopra');
+const tinte=await pg.$$eval('#icSchema [data-c]',x=>x.filter(e=>e.dataset.c!=='').every(e=>{const c=e.className.match(/t-(\w+)/);return c&&e.closest('#icSchema')}));
+const uTinta=await pg.evaluate(()=>{const i=[...document.querySelectorAll('#icSchema .icLettera')].findIndex(e=>e.textContent==='u');
+  return [...document.querySelectorAll(`#icSchema [data-c="${i}"]`)].filter(e=>!e.classList.contains('icRis')).map(e=>getComputedStyle(e).backgroundColor)});
+check(tinte&&uTinta.length>=4&&uTinta.every(c=>c==='rgb(201, 211, 255)'),'IC1: la colonna u ha la sua tinta pervinca per tutta l\'altezza '+JSON.stringify(uTinta));
+check(await ultima()==='Unità: sette più otto.','IC2: Lu dice «Unità: sette più otto.» → '+await ultima());
+const corn=async()=>pg.$eval('#icSchema .icCornice',e=>[e.hidden,e.getBoundingClientRect().left]);
+let cc=await corn();check(!cc[0]&&Math.abs(cc[1]-posL.u)<1,'IC2: il contorno giallo è fermo sulla colonna delle unità');
+await click('#icAvanti');await sleep(30);cc=await corn();
+check(Math.abs(cc[1]-posL.da)<1&&(await ultima()).startsWith('Decine:'),'IC2: Avanti va a sinistra, sulle decine → '+await ultima());
+const vuote=await pg.$$eval('#icSchema [data-r]',x=>x.every(e=>e.textContent===''));
+await icTasti('8');const scritta=await pg.$eval('#icSchema .scelta',e=>[e.textContent,e.className]);
+check(vuote&&scritta[0]==='8'&&!/giust|sbagl|ok|errore|verde|rosso/.test(scritta[1]),'IC3: lo strumento non scrive cifre e non dice se una cifra è giusta o sbagliata');
+const lati=await pg.$$eval('#icSchema .icRis',x=>x.map(e=>parseFloat(getComputedStyle(e).width)));
+const sopraB=await pg.$$eval('#icSchema .icSopra',x=>x.map(e=>[e.getBoundingClientRect().width,e.getBoundingClientRect().height,getComputedStyle(e).borderTopStyle]));
+check(lati.every(w=>w===56)&&sopraB.length&&sopraB.every(([w,h,s])=>w===44&&h===44&&s==='dashed'),'IC8: caselle da 56, riporto 44 tratteggiato '+JSON.stringify([lati,sopraB[0]]));
+await click('#icAvanti');await sleep(30);
+for(let i=0;i<5&&await pg.$eval('#icFine',e=>e.hidden);i++){await click('#icAvanti');await sleep(20)}
+check(!(await pg.$eval('#icFine',e=>e.hidden))&&!(await pg.$eval('#icControlla',e=>e.hidden)),'IC7: alla fine c\'è «Controlla con la calcolatrice»');
+await click('#icControlla');await sleep(80);
+check(await pg.$eval('[data-tool="calc"]',e=>!e.hidden)&&await pg.$eval('[data-tool="colonna"]',e=>e.hidden)&&(await testo('#cNum'))==='38'&&/47/.test(await testo('#cSopra')),'IC7: apre la calcolatrice con 47 + 38 già scritto');
+await click('[data-tool="calc"] [data-backtool]');
+await fasciaC('b',{'lu-colonna-controlla':false});await apriC();await imposta('+','5','4');
+for(let i=0;i<4&&await pg.$eval('#icFine',e=>e.hidden);i++){await click('#icAvanti');await sleep(20)}
+check(await pg.$eval('#icControlla',e=>e.hidden),'IC7: se l\'adulto lo spegne, «Controlla» non c\'è');
+/* IC4 */
+await click('#icNuova');await imposta('-','35','58');
+check(await pg.$eval('#icScambia',e=>!e.hidden)&&(await testo('#icMsg'))==='In colonna il numero più grande va sopra. Li scambio?','IC4: 35 − 58 dà I6 e propone di scambiare');
+await click('#icScambia');await sleep(40);check((await rigaTop()).map(x=>x[0]).join('')==='58','IC4: Scambia mette 58 sopra');
+await click('#icNuova');await click('#icOps [data-op="x"]');await icTasti('156');await click('#icAvanti');await icTasti('23');
+check((await testo('#icMsg'))==='Questo numero non ci sta nelle mie colonne.'&&(await testo('#icB .icVal'))==='2','IC4: in B 156 × 23 non si imposta (moltiplicatore di una cifra) e compare I7');
+/* in C tutte le operazioni; IC5 segnaposto */
+await fasciaC('c');await apriC();
+const opsC=await pg.$$eval('#icOps [data-op]',x=>x.filter(e=>!e.hidden).length);
+await imposta('x','156','23');
+const righeR=await pg.$$eval('#icSchema .icRis',x=>[...new Set(x.map(e=>e.dataset.r))]);
+const sp=await pg.$eval('#icSchema .segnaposto',e=>[e.textContent,e.dataset.c]).catch(()=>null);
+const uIdx=await pg.evaluate(()=>String([...document.querySelectorAll('#icSchema .icLettera')].findIndex(e=>e.textContent==='u')));
+check(opsC===3&&righeR.join()==='p1,p2,ris'&&sp&&sp[0]==='−'&&sp[1]===uIdx,'IC5: 156 × 23 in C: due righe dei prodotti, segnaposto − sotto le unità, riga della somma '+JSON.stringify([opsC,righeR,sp]));
+await fasciaC('c',{'lu-colonna-segnaposto':'0'});await apriC();await imposta('x','156','23');
+check(await pg.$eval('#icSchema .segnaposto',e=>e.textContent)==='0','IC5: con «0» in Per i grandi il segnaposto è 0');
+/* IC6 */
+await click('#icNuova');await imposta('+','12,5','3,75');
+const virg=await pg.$$eval('#icSchema .icCifra',x=>x.filter(e=>e.textContent===',').map(e=>Math.round(e.getBoundingClientRect().left)));
+const legg=await pg.$$eval('#icSchema .icTop.leggero',x=>x.map(e=>e.textContent));
+check(virg.length===3&&new Set(virg).size===1&&legg.join()==='0','IC6: 12,5 + 3,75 virgola sotto virgola (anche nel risultato), zero leggero dopo 12,5 '+JSON.stringify([virg,legg]));
+/* IC9 a 360 px */
+await pg.setViewport({width:360,height:780,isMobile:true,hasTouch:true});
+await click('#icNuova');await imposta('+','47','38');
+const c56=await pg.$$eval('#icSchema .icRis',x=>x.map(e=>Math.round(parseFloat(getComputedStyle(e).height))));
+check(c56.every(h=>h===56),'IC9: a 360 px 47 + 38 ha caselle da 56 '+c56);
+await click('#icNuova');await imposta('+','12,5','3,75');
+const dec=await pg.evaluate(()=>{const g=document.querySelector('#icSchema');return[g.scrollWidth<=g.clientWidth,[...g.querySelectorAll('.icRis')].every(e=>parseFloat(getComputedStyle(e).width)===56)]});
+check(dec[0]&&dec[1],'IC9: a 360 px 12,5 + 3,75 ci sta tutto, caselle da 56 '+JSON.stringify(dec));
+await click('#icNuova');await imposta('+','999999','1');
+const n7=(await colonne()).length,dim=await pg.$$eval('#icSchema .icRis',x=>x.map(e=>[Math.round(parseFloat(getComputedStyle(e).width)),Math.round(parseFloat(getComputedStyle(e).height)),parseFloat(getComputedStyle(e).fontSize)]));
+const scorre=await pg.evaluate(()=>document.documentElement.scrollWidth>innerWidth||(()=>{const g=document.querySelector('#icSchema');return g.scrollWidth>g.clientWidth})());
+check(n7===7&&dim.every(([w,h,f])=>w===44&&h===44&&f>=24)&&!scorre,'IC9: 999 999 + 1 ha 7 colonne da 44 × 44, cifre ≥ 24 px, niente scorrimento '+JSON.stringify([n7,dim[0],scorre]));
+for(let i=0;i<3;i++){await click('#icAvanti');await sleep(20)}
+const dim2=await pg.$$eval('#icSchema .icRis',x=>x.map(e=>Math.round(parseFloat(getComputedStyle(e).width))));
+check(dim2.every(w=>w===44),'IC9: le caselle non cambiano durante i passi');
+await click('#icNuova');await icTasti('1234,');
+check((await testo('#icMsg'))==='Questo numero non ci sta nelle mie colonne.'&&(await testo('#icA .icVal'))==='1234','IC9: in C 1234,5 non si scrive con la virgola e compare I7');
+await pg.setViewport({width:390,height:844,isMobile:true,hasTouch:true});
+await fasciaC('a');
+check(await pg.$eval('[data-open-tool="colonna"]',e=>e.closest('.tileAscolta').offsetParent===null||e.offsetParent===null),'in A la tessera Incolonnare resta nascosta finché l\'adulto non la accende');
+await fasciaC('b');
+
 check(!errs.length,'nessun errore '+JSON.stringify(errs));
 await b.close();
 for(const m of ok)console.log('✓',m);for(const m of ko)console.log('✗',m);console.log(`\n${ok.length} ok, ${ko.length} ko`);process.exit(ko.length?1:0);

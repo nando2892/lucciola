@@ -818,6 +818,7 @@
   "strumento.colonna.col.k": "Migliaia",
   "strumento.colonna.col.dak": "Decine di migliaia",
   "strumento.colonna.col.hk": "Centinaia di migliaia",
+  "strumento.colonna.col.m": "Milioni",
   "strumento.colonna.col.d": "Decimi",
   "strumento.colonna.col.c": "Centesimi",
   "strumento.colonna.voce.piu": "{col}: {a} più {b}.",

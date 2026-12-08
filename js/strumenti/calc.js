@@ -95,6 +95,8 @@ function premi(k){$('#cMsg').textContent='';const e=calc.tasto(k);
   if(e.tipo==='uguale')speak(e.solo!=null?dici(e.solo):fraseOp(e),{tocco:true});
   if(e.tipo==='errore'){const m=t(e.codice==='zero'?'strumento.calc.zero':'strumento.calc.lungo');$('#cMsg').textContent=m;speak(m,{tocco:true,lu:true})}
   if(e.tipo!=='nulla'&&e.tipo!=='errore'||e.codice==='zero')dipingi(e)}
+/* Incolonnare «Controlla con la calcolatrice» (IC7): scrive l'operazione senza =, così il bambino vede "340 + 25" e preme = lui */
+window.LuCalcScrivi=seq=>{for(const k of String(seq).match(/[0-9,+\-x:=C]/g)||[])calc.tasto(k);dipingi()};
 $('#cTasti').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)premi(b.dataset.k)});
 /* tastiera fisica: cifre, virgola o punto, + - * x / :, Invio o =, Backspace, Esc o C */
 const TAST={'*':'x','x':'x','X':'x','/':':',':':':','.':',',',':',','Enter':'=','=':'=','Backspace':'back','Escape':'C','c':'C','C':'C','+':'+','-':'-'};

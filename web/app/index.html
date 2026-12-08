@@ -390,6 +390,46 @@ textarea{width:100%;min-height:110px;font:inherit;letter-spacing:inherit;word-sp
 .lMsg{margin:0;min-height:1.4em;text-align:center;font-weight:600}
 .lStriscia{min-height:48px;padding:8px 14px;border-radius:14px;background:#F2F6F0;font-family:var(--lc-f-letter);font-size:1.2rem;text-align:left}
 .lStriscia[hidden]{display:none}
+/* Incolonnare (§9, incolonnare.svg e note di Sofia): colonne con la loro tinta per tutta l'altezza, k giallo, h menta, da pesca, u pervinca,
+   d e c salvia; caselle 56 (44 sopra le 5 colonne, IC9); riporto e prestito 44 tratteggiati; contorno giallo fermo con il filo navy */
+[data-tool="colonna"]{--lc-f-letter:"Atkinson Hyperlegible",var(--f-read)}
+.icOps{display:flex;gap:10px;justify-content:center}
+.icOps .chip{min-width:64px;min-height:64px;font-size:2rem;background:var(--card)}
+.icOps .chip[aria-pressed="true"]{background:var(--glow);box-shadow:inset 0 0 0 4px var(--glow),0 0 0 2px var(--ink)}
+.icNumeri{display:grid;gap:8px;justify-items:end}
+.icNumeri[hidden]{display:none}
+.icNum{display:flex;gap:12px;align-items:center;justify-content:flex-end;min-width:220px;min-height:56px;padding:0 14px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 2px #E3E8E1;font-family:var(--lc-f-letter);font-size:1.8rem;font-weight:700}
+.icNum[aria-pressed="true"]{box-shadow:inset 0 0 0 4px var(--glow),0 0 0 2px var(--ink)}
+.icSegno{min-width:1em;color:var(--ink)}
+.icSchema{--ic-cella:56px;--ic-segno:24px;--ic-virgola:16px;position:relative;display:grid;column-gap:4px;justify-content:center;max-width:100%;overflow:hidden;font-family:var(--lc-f-letter)}
+.icSchema.stretto{--ic-cella:44px;--ic-segno:16px;column-gap:0}
+.icSchema.unito{column-gap:0;--ic-segno:20px}
+.icSchema.unito .linea::before{right:0}.icSchema.unito .icRis.linea::before{right:-2px}
+.icSchema>span,.icSchema>button{box-sizing:border-box;height:var(--ic-cella);display:grid;place-items:center;font-size:1.9rem;font-weight:700;color:var(--ink)}
+.icSchema.stretto>span,.icSchema.stretto>button{font-size:1.5rem}
+.icSchema .icAngolo{height:32px}
+.icSchema .icLettera{height:32px;font-size:1rem;font-weight:700}
+.icSchema .icPosto .icSopra{font-family:inherit;color:var(--ink);font-weight:700}
+.icSchema .icSopra{height:44px;width:44px;border:2px dashed var(--ink);border-radius:8px;background:rgba(255,255,255,.7);font-size:1.3rem}
+.icSchema .icRis{background:#fff;border:2px solid var(--ink);border-radius:8px}
+.icSchema .scelta{box-shadow:0 0 0 3px var(--glow),0 0 0 5px var(--ink)}
+.icSchema .linea{position:relative}
+.icSchema .linea::before{content:"";position:absolute;left:0;right:-4px;top:-5px;height:3px;background:var(--ink)}
+.icSchema .icRis.linea::before{left:-2px;right:-6px;top:-7px}
+.icSchema.stretto .linea::before{right:0}.icSchema.stretto .icRis.linea::before{right:-2px}
+.icSchema .icCifra.linea::before{right:-4px}
+.icSchema .leggero{color:#5B6280;font-weight:400}
+.icSchema .barrata{color:#5B6280;font-weight:400;text-decoration:line-through 2px #5B6280}
+.icSchema .t-k{background-color:#FFEDB5}.icSchema .t-h,.icSchema .t-hk{background-color:#9FE3CF}.icSchema .t-da,.icSchema .t-dak{background-color:#FFB4A6}
+.icSchema .t-u,.icSchema .t-m{background-color:#C9D3FF}.icSchema .t-d{background-color:#D7E0D4}.icSchema .t-c{background-color:#F2F6F0}
+.icSchema .icRis[class*=" t-"]{background-color:#fff}
+.icCornice{position:absolute;pointer-events:none;border-radius:6px;box-shadow:inset 0 0 0 4px var(--glow),0 0 0 2px var(--ink)}
+.icCornice[hidden]{display:none}
+.icProm{margin:0;text-align:center}
+.icTasti{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center}
+.icTasti .ck[hidden]{visibility:hidden;display:block}
+#icAvanti,.icFine .btn{width:100%}
+.icFine{display:grid;gap:10px}.icFine[hidden]{display:none}
 .legato-frase{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border-radius:18px;padding:10px 14px;box-shadow:var(--press);font-size:.92em;line-height:1.4}
 .legato-frase>svg{width:28px;height:28px;flex:none}
 div.legato-frase{flex-wrap:wrap}
@@ -469,6 +509,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
   <symbol id="ico-voce-no" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></g></symbol>
   <symbol id="ico-calc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="4" rx="1"/></g><g fill="currentColor"><circle cx="9" cy="13" r="1.1"/><circle cx="12" cy="13" r="1.1"/><circle cx="15" cy="13" r="1.1"/><circle cx="9" cy="16.5" r="1.1"/><circle cx="12" cy="16.5" r="1.1"/><circle cx="15" cy="16.5" r="1.1"/></g></symbol>
   <symbol id="ico-linea" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17h19"/><path d="M4 15v4M9 15.5v3M14 15.5v3M19 15v4"/><path d="M9 13c0-5 10-5 10 0"/><path d="m17 11.2 2 1.8 1.6-2.2"/></g></symbol>
+  <symbol id="ico-colonna" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="4.5" height="18" rx="1"/><rect x="11.5" y="3" width="4.5" height="18" rx="1"/><rect x="16" y="3" width="4.5" height="18" rx="1"/><path d="M2.5 11h3M4 9.5v3M6 16h15"/></g></symbol>
   <symbol id="ico-cuffie" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/></g></symbol>
   <!-- G5: un grande e un bambino, l'icona che dice al bambino che il dispositivo è collegato -->
   <symbol id="ico-grandi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="7" r="3"/><path d="M3 20v-2a5 5 0 0 1 10 0v2"/><circle cx="17" cy="10" r="2.2"/><path d="M14 20v-1.5a3 3 0 0 1 6 0V20"/></g></symbol>
@@ -693,6 +734,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
         <button class="tile s" type="button" data-open-tool="pita" data-acc-a><span class="em" aria-hidden="true">▦</span><span><b data-t="strumento.pita.nome">Tavola pitagorica</b><small data-t="strumento.pita.descrizione">Tocca due numeri e trovi il risultato</small></span></button>
         <button class="tile s" type="button" data-open-tool="calc" data-acc-a><span class="em" aria-hidden="true"><svg class="ico"><use href="#ico-calc"/></svg></span><span><b data-t="strumento.calc.nome">Calcolatrice</b><small data-t="strumento.calc.descrizione">Fa il calcolo e dice i numeri ad alta voce.</small></span></button>
         <button class="tile s" type="button" data-open-tool="linea"><span class="em" aria-hidden="true"><svg class="ico"><use href="#ico-linea"/></svg></span><span><b data-t="strumento.linea.nome">Linea dei numeri</b><small data-t="strumento.linea.descrizione">I numeri in fila, per contare avanti e indietro a salti.</small></span></button>
+        <button class="tile s" type="button" data-open-tool="colonna" data-acc-a><span class="em" aria-hidden="true"><svg class="ico"><use href="#ico-colonna"/></svg></span><span><b data-t="strumento.colonna.nome">Incolonnare</b><small data-t="strumento.colonna.descrizione">Mette le cifre nella colonna giusta, un passo alla volta.</small></span></button>
         <button class="tile c" type="button" data-open-tool="font"><span class="em" aria-hidden="true">Aa</span><span><b data-t="strumento.font.nome">Lettere comode</b><small data-t="strumento.font.descrizione">Scegli il carattere che leggi meglio</small></span></button>
         <button class="tile w" type="button" data-open-tool="lista"><span class="em" aria-hidden="true">✅</span><span><b data-t="strumento.lista.nome">Agenda</b><small data-t="strumento.lista.descrizione">Cosa c'è da fare, per quando e cosa va nello zaino.</small></span></button>
       </div>
@@ -755,6 +797,19 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
         <button class="chip" type="button" id="lCambia" hidden data-t="strumento.linea.tratto.cambia">Cambia tratto</button>
         <button class="lStriscia" type="button" id="lStriscia" hidden></button>
         <button class="chip" type="button" id="lRicomincia" data-t="strumento.linea.ricomincia">Ricomincia</button>
+      </div>
+      <div class="subview" data-tool="colonna" hidden>
+        <button class="back" type="button" data-backtool data-t="app.indietro.strumenti">← Strumenti</button>
+        <h2 data-t="strumento.colonna.nome">Incolonnare</h2>
+        <div class="icOps" id="icOps" role="group" data-t-attr="aria-label=strumento.colonna.scegli" aria-label="Che operazione fai?"><button type="button" class="chip" data-op="+" data-t-attr="aria-label=strumento.colonna.op.addizione" aria-label="Addizione">+</button><button type="button" class="chip" data-op="-" data-t-attr="aria-label=strumento.colonna.op.sottrazione" aria-label="Sottrazione">−</button><button type="button" class="chip" data-op="x" data-t-attr="aria-label=strumento.colonna.op.moltiplicazione" aria-label="Moltiplicazione">×</button></div>
+        <div class="icNumeri" id="icNumeri"><button type="button" class="icNum" id="icA"><span class="icSegno"></span><span class="icVal"></span></button><button type="button" class="icNum" id="icB"><span class="icSegno">+</span><span class="icVal"></span></button></div>
+        <div class="icSchema" id="icSchema"></div>
+        <p class="icProm" id="icProm"></p>
+        <p class="lMsg" id="icMsg" role="status"></p>
+        <button class="chip" type="button" id="icScambia" hidden data-t="strumento.colonna.scambia">Scambia</button>
+        <div class="icTasti" id="icTasti"><button type="button" class="ck" data-k="7">7</button><button type="button" class="ck" data-k="8">8</button><button type="button" class="ck" data-k="9">9</button><button type="button" class="ck" data-k="4">4</button><button type="button" class="ck" data-k="5">5</button><button type="button" class="ck" data-k="6">6</button><button type="button" class="ck" data-k="1">1</button><button type="button" class="ck" data-k="2">2</button><button type="button" class="ck" data-k="3">3</button><button type="button" class="ck op" data-k="," data-t-attr="aria-label=strumento.calc.tasto.virgola.aria" aria-label="virgola">,</button><button type="button" class="ck" data-k="0">0</button><button type="button" class="ck op" data-k="back" data-t-attr="aria-label=strumento.comune.tastierino.cancella.aria" aria-label="Cancella l'ultima cifra">⌫</button></div>
+        <button class="btn y" type="button" id="icAvanti" data-t="strumento.comune.avanti">Avanti</button>
+        <div class="icFine" id="icFine" hidden><button class="btn" type="button" id="icControlla" data-t="strumento.colonna.controlla">Controlla con la calcolatrice</button><button class="btn y" type="button" id="icNuova" data-t="strumento.colonna.nuova">Nuova operazione</button></div>
       </div>
       <div class="subview" data-tool="font" hidden>
         <button class="back" type="button" data-backtool data-t="app.indietro.strumenti">← Strumenti</button>
@@ -989,6 +1044,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 <script src="../js/strumenti/pita.js"></script>
 <script src="../js/strumenti/calc.js"></script>
 <script src="../js/strumenti/linea.js"></script>
+<script src="../js/strumenti/colonna.js"></script>
 <script src="../js/strumenti/tocca.js"></script>
 <script>
 LuTesti.pronto.then(()=>{
