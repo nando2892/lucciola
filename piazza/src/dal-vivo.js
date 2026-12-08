@@ -5,7 +5,7 @@
 // non parte finché una persona non lo approva (CO3). Il testo il sito lo legge con le chiamate di sempre.
 import { diNotte } from './orario.js';
 
-const RUOLI_TEAM = new Set(['moderatore', 'amministratore', 'psicologo', 'team']);
+const RUOLI_TEAM = new Set(['moderatore', 'amministratore', 'specialista', 'team']);
 const MINIMO_VISIBILE = 5; // sotto i 5 connessi il numero direbbe chi c'è (CO1)
 const SEGNALE_MS = 90_000; // la pagina manda un segnale ogni 60 secondi mentre è aperta e visibile
 const MAX_FLUSSI_PER_ACCOUNT = 4;

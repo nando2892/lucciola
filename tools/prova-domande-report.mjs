@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-/* Prova di LUC-165 in Chrome headless, contro sito e backend in locale: Domande allo psicologo e Report sul telefono.
+/* Prova di LUC-165 in Chrome headless, contro sito e backend in locale: Domande allo specialista e Report sul telefono.
    1. cd piazza && DATABASE_URL=pglite://$(mktemp -d) npm run seed        → copia il segreto di otpauth:// (secret=…)
    2. cd piazza && DATABASE_URL=<stesso> URL_SITO=http://localhost:8166 PORT=8865 npm run dev
    3. PORTA=8166 API=http://127.0.0.1:8865 node tools/server-locale.mjs
    4. SITO=http://localhost:8166 SEGRETO=<secret> OUT=<cartella per i PDF> node tools/prova-domande-report.mjs
    Controlla: limiti, avviso sui dati e numeri di aiuto prima di Invia; consenso; filtro dei dati; Lista A;
-   la psicologa di prova risponde e il genitore legge; scuse per una risposta in ritardo (LUC-181); cancellazione. Report: 4 e 8 settimane, scuola e specialista,
+   lo specialista di prova (logopedista) corregge e approva la bozza IA e il genitore legge firma e riga di trasparenza (LUC-197); scuse per una risposta in ritardo (LUC-181); cancellazione. Report: 4 e 8 settimane, scuola e specialista,
    anteprima con tutto il PDF, PDF scaricato, nessuna richiesta di rete con i dati del report, note mai salvate. */
 import puppeteer from 'puppeteer-core';
 import {readdirSync,readFileSync,statSync,mkdirSync,mkdtempSync,writeFileSync} from 'node:fs';
@@ -18,7 +18,7 @@ import {OGGI,NOTE,giorni} from './report-prova.mjs';
 const SITO=process.env.SITO||'http://localhost:8166',REPO=new URL('..',import.meta.url).pathname;
 const POSTA=process.env.POSTA_DIR||join(REPO,'piazza/var/posta'),SEGRETO=process.env.SEGRETO;
 const OUT=process.env.OUT||mkdtempSync(join(tmpdir(),'lucciola-report-'));mkdirSync(OUT,{recursive:true});
-assert.ok(SEGRETO,'serve SEGRETO: il segreto TOTP della psicologa di prova (npm run seed)');
+assert.ok(SEGRETO,'serve SEGRETO: il segreto TOTP dello specialista di prova (npm run seed)');
 const browser=await puppeteer.launch({executablePath:process.env.CHROME||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:'new'});
 const page=await browser.newPage();
 await page.setViewport({width:360,height:740,isMobile:true,hasTouch:true});
@@ -151,9 +151,9 @@ await ok('Lista A: subito il riquadro con i numeri e il focus, la domanda va al 
   assert.match(await testo('#agDomMie'),/Ti scrive una persona del team/);
 });
 
-/* la psicologa di prova risponde dalla sua coda (rotte di LUC-163) */
-await ok('la psicologa di prova risponde dalla coda (secondo fattore TOTP)',async()=>{
-  const PSI='psicologa@prova.localhost',prima=Date.now()-1000;
+/* lo specialista di prova approva la bozza IA dalla sua coda (rotte di LUC-163 e LUC-197) */
+await ok('lo specialista di prova corregge e approva la bozza IA (secondo fattore TOTP)',async()=>{
+  const PSI='specialista@prova.localhost',prima=Date.now()-1000;
   const h={'Content-Type':'application/json','X-Lucciola':'1'};
   assert.equal((await fetch(SITO+'/api/accesso',{method:'POST',headers:h,body:JSON.stringify({email:PSI})})).status,202);
   const link=/https?:\/\/\S+token=[^\s&]+/.exec(await postaPer(PSI,prima))?.[0];
@@ -161,13 +161,14 @@ await ok('la psicologa di prova risponde dalla coda (secondo fattore TOTP)',asyn
   const cookie=v.headers.getSetCookie().map(c=>c.split(';')[0]).join('; ');assert.ok(cookie);
   const H={...h,cookie};
   assert.equal((await fetch(SITO+'/api/moderazione/secondo-fattore',{method:'POST',headers:H,body:JSON.stringify({codice:codiceTotp(SEGRETO)})})).status,204);
-  const coda=await (await fetch(SITO+'/api/psicologo/domande',{headers:H})).json();
-  const d=coda.domande.find(x=>x.testo===DOMANDA);assert.ok(d,'domanda nella coda dello psicologo');
+  const coda=await (await fetch(SITO+'/api/specialista/domande',{headers:H})).json();
+  const d=coda.domande.find(x=>x.testo===DOMANDA);assert.ok(d,'domanda nella coda dello specialista');
+  assert.ok(d.bozza,'la finta IA locale ha preparato la bozza');
   assert.equal(d.al_sostituto,false,'appena arrivata non è ancora passata al sostituto (LUC-181)');
-  assert.equal(coda.domande.some(x=>/farla finita/.test(x.testo)),false,'la Lista A non va allo psicologo');
-  assert.equal((await fetch(SITO+`/api/psicologo/domande/${d.id}/prendi`,{method:'POST',headers:H})).status,204);
-  assert.equal((await fetch(SITO+`/api/psicologo/domande/${d.id}/risposta`,{method:'POST',headers:H,
-    body:JSON.stringify({testo:'Può sedersi vicino a lui all\'inizio e poi allontanarsi un po\' alla volta. La tavola pitagorica aiuta a non fermarsi sul calcolo.'})})).status,204);
+  assert.equal(coda.domande.some(x=>/farla finita/.test(x.testo)),false,'la Lista A non va allo specialista');
+  assert.equal((await fetch(SITO+`/api/specialista/domande/${d.id}/prendi`,{method:'POST',headers:H})).status,204);
+  assert.equal((await fetch(SITO+`/api/specialista/bozze/${d.bozza.id}/approva`,{method:'POST',headers:H,
+    body:JSON.stringify({testo:'Può sedersi vicino a lui all\'inizio e poi allontanarsi un po\' alla volta. La tavola pitagorica aiuta a non fermarsi sul calcolo.'})})).status,200);
 });
 await ok('il genitore legge la risposta: avviso in Oggi, "nuova", poi letta',async()=>{
   await vai('#oggi');await pausa(400);
@@ -175,7 +176,7 @@ await ok('il genitore legge la risposta: avviso in Oggi, "nuova", poi letta',asy
   await vai('#domande');
   assert.match(await testo('#agDomMie li:first-child'),/● [\s\S]*Risposta arrivata/);
   await tocca('#agDomMie li:first-child a');await pausa(700);
-  assert.match(await testo('#agDomUna'),/Risposta dello psicologo[\s\S]*Psicologa di prova[\s\S]*tavola pitagorica aiuta/);
+  assert.match(await testo('#agDomUna'),/Risposta dello specialista[\s\S]*Specialista di prova · logopedista[\s\S]*tavola pitagorica aiuta[\s\S]*Bozza preparata con l'aiuto dell'IA, rivista e approvata da Specialista di prova, logopedista\./);
   assert.match(await testo('#agDomUna'),/orientamento generale, non una valutazione/);
   await foto('domande-risposta');
   assert.ok(await visibile('#agDomUrgenze'),'urgenze anche nella lettura');
@@ -193,7 +194,7 @@ await ok('risposta arrivata in ritardo: prima della risposta ci scusiamo, con pa
     if(!/\/api\/domande\/[0-9a-f-]{36}$/.test(String(u))||(o&&o.method&&o.method!=='GET'))return r;
     const j=await r.json();j.domanda.in_ritardo=true;return new Response(JSON.stringify(j),{status:r.status,headers:r.headers})}});
   await vai('#domande');await apriRisposta();
-  assert.match(await testo('#agDomUna'),/Ci scusiamo: questa risposta è arrivata in ritardo\. La domanda non conta nel tuo limite del mese\.[\s\S]*Risposta dello psicologo/);
+  assert.match(await testo('#agDomUna'),/Ci scusiamo: questa risposta è arrivata in ritardo\. La domanda non conta nel tuo limite del mese\.[\s\S]*Risposta dello specialista/);
   assert.equal(/sta tardando/.test(await testo('#agDomUna')),false,'non il testo di quando si aspetta ancora');
   await foto('domande-risposta-ritardo');
   await page.evaluate(()=>{window.fetch=window.__fetch});

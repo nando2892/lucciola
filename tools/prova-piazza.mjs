@@ -2,7 +2,7 @@
 /* Prova end-to-end della Piazza (sito + coda moderatori) contro il backend vero, in Chrome headless. Solo in locale.
    1. account staff:      cd piazza && npm run staff -- --email mod@esempio.it --nome "Staff uno" --ruolo moderatore
                           npm run staff -- --email mod2@esempio.it --nome "Responsabile due" --ruolo amministratore
-                          npm run staff -- --email psi@esempio.it --nome "Psicologa tre" --ruolo psicologo
+                          npm run staff -- --email psi@esempio.it --nome "Psicologa tre" --ruolo specialista --professione psicologo
    2. backend:            cd piazza && URL_SITO=http://localhost:8080 npm run dev   (indirizzi finti @localhost per allerte e colloqui)
    3. sito:               node tools/server-locale.mjs
    4. prova:              S1=<segreto di mod> S2=<segreto di mod2> S3=<segreto di psi> node tools/prova-piazza.mjs

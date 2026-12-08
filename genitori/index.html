@@ -52,12 +52,12 @@
         <p id="agOggiBambino"></p>
         <a class="more" href="#bambino" data-t="genitori.oggi.bambino.apri">Vedi la settimana</a>
       </article>
-      <!-- LUC-165: solo con account, domandePsicologo e famigliaPlus accesi -->
+      <!-- LUC-165: solo con account, domandeSpecialista e famigliaPlus accesi -->
       <article class="panel ag-scheda" id="agOggiDomande" hidden>
-        <h2 data-t="genitori.app.domande.titolo">Domande allo psicologo</h2>
+        <h2 data-t="genitori.app.domande.titolo">Domande allo specialista</h2>
         <p id="agOggiDomandeNuova" class="ag-nuova" hidden><span class="ag-luce" aria-hidden="true"></span><span data-t="genitori.app.domande.stato.risposta">Risposta arrivata</span></p>
         <p data-t="genitori.app.domande.tempo">Rispondiamo entro 3 giorni.</p>
-        <a class="more" href="#domande" data-t="genitori.app.domande.voce">Fai una domanda allo psicologo</a>
+        <a class="more" href="#domande" data-t="genitori.app.domande.voce">Fai una domanda allo specialista</a>
       </article>
       <!-- LUC-165: solo con l'app del bambino collegata -->
       <article class="panel ag-scheda" id="agOggiReport" hidden>
@@ -446,12 +446,12 @@ Con regole chiare e senza giudizi.</p>
   </div>
 </section>
 
-<!-- ============ DOMANDE ALLO PSICOLOGO (LUC-159 §A, LUC-165; design LUC-162 §1) ============ -->
+<!-- ============ DOMANDE ALLO SPECIALISTA (LUC-159 §A, LUC-165; design LUC-162 §1) ============ -->
 <section class="view ag-vista" data-view="domande" aria-labelledby="h-domande">
   <div class="wrap">
-    <h1 id="h-domande" tabindex="-1" data-t="genitori.app.domande.titolo">Domande allo psicologo</h1>
+    <h1 id="h-domande" tabindex="-1" data-t="genitori.app.domande.titolo">Domande allo specialista</h1>
     <div class="status" id="agDomStato" role="status"></div>
-    <p class="lead" data-t="genitori.app.domande.intro">Hai un dubbio su scuola, compiti, emozioni, diagnosi o PDP? Scrivi una domanda breve. Ti risponde per iscritto uno psicologo.</p>
+    <p class="lead" data-t="genitori.app.domande.intro">Hai un dubbio su scuola, compiti, emozioni, diagnosi o PDP? Scrivi una domanda breve. Ti risponde per iscritto uno specialista: psicologo, logopedista, terapista della neuro e psicomotricità (TNPEE) o neuropsichiatra infantile.</p>
 
     <!-- riquadro urgenze: sempre, in ogni stato della vista e prima di Invia (LUC-162 §1.6, D4). Numeri dalla costante unica (G8) -->
     <div class="alert ag-urgenze" id="agDomUrgenze">
@@ -468,14 +468,14 @@ Con regole chiare e senza giudizi.</p>
       <p data-t="genitori.app.famiglia.riepilogo">Il riepilogo della settimana resta in "Il mio bambino".</p>
       <p><a href="#bambino" data-t="genitori.app.famiglia.vai">Vai a Il mio bambino</a></p>
     </div>
-    <!-- domandePsicologo spento: si leggono e si cancellano le domande già fatte -->
+    <!-- domandeSpecialista spento: si leggono e si cancellano le domande già fatte -->
     <p class="panel" id="agDomPausa" hidden data-t="genitori.app.domande.pausa">In questo periodo non possiamo ricevere domande. Ci scusiamo. Se è urgente, chiama i numeri qui sopra.</p>
 
     <!-- elenco: #domande -->
     <div id="agDomElenco" hidden>
       <div class="panel" id="agDomNuovaBox">
         <p class="ag-restano" id="agDomRestano"></p>
-        <p id="agDomNuovaVai"><a class="btn btn-glow" href="#domande/nuova" data-t="genitori.app.domande.voce">Fai una domanda allo psicologo</a></p>
+        <p id="agDomNuovaVai"><a class="btn btn-glow" href="#domande/nuova" data-t="genitori.app.domande.voce">Fai una domanda allo specialista</a></p>
       </div>
       <h2 id="agDomMieTitolo" tabindex="-1" data-t="genitori.app.domande.mie.titolo">Le mie domande</h2>
       <ul class="ag-domande" id="agDomMie"></ul>
@@ -488,7 +488,7 @@ Con regole chiare e senza giudizi.</p>
     <!-- nuova domanda: #domande/nuova. Ordine: consenso, limiti, privacy, domanda, urgenze, Invia -->
     <form id="agDomForm" hidden novalidate autocomplete="off">
       <p><a class="back" href="#domande" data-t="genitori.app.domande.mie.titolo">Le mie domande</a></p>
-      <h2 data-t="genitori.app.domande.voce">Fai una domanda allo psicologo</h2>
+      <h2 data-t="genitori.app.domande.voce">Fai una domanda allo specialista</h2>
       <fieldset class="ag-consenso" id="agDomConsenso" hidden>
         <legend data-t="genitori.app.domande.consenso.titolo">Prima di iniziare</legend>
         <p data-t="genitori.app.domande.consenso.testo"></p>

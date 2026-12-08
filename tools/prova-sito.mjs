@@ -49,7 +49,7 @@ if(VERO){
   api=spawn('node',[join(REPO,'piazza/src/server.js')],{cwd:join(REPO,'piazza'),stdio:'ignore',env:{...process.env,PORT:String(PORTA_API),
     DATABASE_URL:'pglite://'+join(R,'.db'),POSTA:'file',CARTELLA_POSTA:POSTA,COOKIE_SECURE:'false',URL_SITO:BASE,
     CANDIDATURE_EMAIL:'candidature@localhost',REPERIBILI_EMAIL:'reperibile@localhost',SECONDI_TURNO_EMAIL:'secondo@localhost',
-    RESPONSABILI_EMAIL:'responsabile@localhost',PSICOLOGI_EMAIL:'psicologo@localhost',COLLOQUI_EMAIL:'professionista@localhost'}});
+    RESPONSABILI_EMAIL:'responsabile@localhost',SPECIALISTI_EMAIL:'specialista@localhost',COLLOQUI_EMAIL:'professionista@localhost'}});
   api.close=()=>api.kill();
   for(let i=0;i<100;i++){try{await fetch(`http://127.0.0.1:${PORTA_API}/api/stato`);break}catch{await sleep(150)}}
 }else api=createServer((req,res)=>{let b='';req.on('data',c=>b+=c);req.on('end',()=>{

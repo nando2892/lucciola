@@ -45,10 +45,10 @@ In locale le email **non partono**: finiscono in `piazza/var/posta/*.txt` (link 
 
 ```sh
 npm run staff -- --email moderatrice@esempio.it --nome "Sara · Moderatrice" --ruolo moderatore
-npm run staff -- --email psicologa@esempio.it --nome "Elena · Psicologa" --ruolo psicologo
+npm run staff -- --email specialista@esempio.it --nome "Anna Rossi" --ruolo specialista --professione psicologo --albo "Ordine degli Psicologi del Lazio n. 12345"
 ```
 
-Ruoli: `moderatore`, `amministratore` (responsabile della moderazione: inviti, iscrizioni, liste) e `psicologo` (vede solo i casi passati da un moderatore, scrive al genitore, chiede la chiusura di una discussione, cambia le liste del filtro). L'account ufficiale **"Team Lucciola"** (ruolo `team`, email `team@piazza.invalid`) si crea da solo la prima volta che qualcuno del team pubblica con `"firma":"team"`; non può entrare.
+Ruoli: `moderatore`, `amministratore` (responsabile della moderazione: inviti, iscrizioni, liste) e `specialista` (prima `psicologo`, LUC-197; professione `psicologo`, `logopedista`, `tnpee` o `npi`, obbligatoria; vede solo i casi passati da un moderatore, scrive al genitore, chiede la chiusura di una discussione, cambia le liste del filtro, risponde alle Domande e approva con la sua firma le bozze IA). L'account ufficiale **"Team Lucciola"** (ruolo `team`, email `team@piazza.invalid`) si crea da solo la prima volta che qualcuno del team pubblica con `"firma":"team"`; non può entrare.
 
 Lo script stampa un indirizzo `otpauth://` da aggiungere a un'app di autenticazione open source (FreeOTP, Aegis). Poi si entra con il link via email e si manda il codice a `POST /api/moderazione/secondo-fattore`.
 
@@ -70,7 +70,7 @@ Lo script stampa un indirizzo `otpauth://` da aggiungere a un'app di autenticazi
 | `TIMEOUT_IA_MS` | `10000` | tempo massimo per la risposta dell'IA: oltre, il messaggio resta trattenuto |
 | `SECONDI_TURNO_EMAIL` | — | allerta se nessuno preme "Prendo io" su un P0 entro 30 minuti |
 | `RESPONSABILI_EMAIL` | — | responsabile della moderazione: P0 non preso a 30 e a 60 minuti |
-| `PSICOLOGI_EMAIL` | — | avviso (senza testo) quando un moderatore passa un caso allo Psicologo |
+| `SPECIALISTI_EMAIL` | — | avviso (senza testo) quando un moderatore passa un caso allo Specialista; promemoria delle Domande. Vecchio nome: `PSICOLOGI_EMAIL` |
 | `MINUTI_P0_SECONDO`, `MINUTI_P0_RESPONSABILE` | `30`, `60` | soglie dei richiami dei P0 (regolamento §5.2) |
 | `COLLOQUI_EMAIL` | — | professionista che riceve le richieste di colloquio; vuoto = modulo chiuso (503) |
 | `CANDIDATURE_EMAIL` | — | chi riceve l'avviso delle candidature dei professionisti; vuoto = modulo chiuso (503) |
@@ -86,13 +86,14 @@ Lo script stampa un indirizzo `otpauth://` da aggiungere a un'app di autenticazi
 | `PROFESSIONI_AMMESSE` | solo professioni con Albo | D2 (c) |
 | `EMAIL_SETTIMANALE`, `GIORNO_EMAIL_SETTIMANALE` | attiva, `6` (sabato) | email settimanale di guide e notizie, solo a chi la sceglie |
 | `PUSH_ATTIVE`, `VAPID_CHIAVE`, `VAPID_CONTATTO` | **spente** | web push: `1` solo dopo il parere positivo del legale (R-16); chiave da `npm run vapid` |
-| `DOMANDE_PSICOLOGO` | **spento** (`npm run dev`: acceso) | Domande allo psicologo (LUC-159): `1` solo quando lo psicologo D3(a) è nominato |
+| `DOMANDE_SPECIALISTA` | **spento** (`npm run dev`: acceso) | Domande allo specialista (LUC-159, LUC-197): `1` solo quando lo specialista D3(a) è nominato. Il vecchio nome `DOMANDE_PSICOLOGO` vale ancora |
+| `IA` | `finta` | bozze IA per lo specialista (LUC-197): `finta` (finta IA locale, senza rete) o `spenta`. Nessun fornitore e nessuna chiave in questa fase: un altro valore ferma l'avvio |
 | `FAMIGLIA_PLUS` | attivo | extra di Lucciola Famiglia; nella prova attivo per tutti, `0` lo spegne |
-| `DOMANDE_AL_MESE` | `2` | domande allo psicologo al mese per famiglia |
+| `DOMANDE_AL_MESE` | `2` | domande allo specialista al mese per famiglia |
 | `ORE_RISPOSTA_DOMANDE`, `ORE_RISPOSTA_DELICATE` | `72`, `24` | tempo di risposta in ore dall'invio. **72 ore sono i 3 giorni promessi** al genitore ("Rispondiamo entro 3 giorni.", decisione del Titolare, 8 dic): se cambiate uno, cambiate anche il testo. Le delicate (Lista B) entro 24 ore |
-| `ORE_PROMEMORIA` | `48` | ore senza risposta prima del promemoria agli psicologi (`PSICOLOGI_EMAIL`), una volta per domanda. Per le delicate la stessa proporzione: 16 ore |
-| `ORE_SOSTITUTO` | `60` | ore senza risposta prima che la domanda passi anche al sostituto: email a `SOSTITUTI_PSICOLOGO_EMAIL` (se è vuota, a `REPERIBILI_EMAIL`) e a `RESPONSABILI_EMAIL`. Per le delicate 20 ore |
-| `SOSTITUTI_PSICOLOGO_EMAIL` | — | il sostituto dello psicologo (D3 a, Reg. §5.3). Le email di promemoria e sostituto non contengono il testo della domanda; se non partono, si riprova ogni 10 minuti |
+| `ORE_PROMEMORIA` | `48` | ore senza risposta prima del promemoria agli specialisti (`SPECIALISTI_EMAIL`, vecchio nome `PSICOLOGI_EMAIL`), una volta per domanda. Per le delicate la stessa proporzione: 16 ore |
+| `ORE_SOSTITUTO` | `60` | ore senza risposta prima che la domanda passi anche al sostituto: email a `SOSTITUTI_SPECIALISTA_EMAIL` (se è vuota, a `REPERIBILI_EMAIL`) e a `RESPONSABILI_EMAIL`. Per le delicate 20 ore |
+| `SOSTITUTI_SPECIALISTA_EMAIL` | — | il sostituto dello specialista (vecchio nome `SOSTITUTI_PSICOLOGO_EMAIL`) (D3 a, Reg. §5.3). Le email di promemoria e sostituto non contengono il testo della domanda; se non partono, si riprova ogni 10 minuti |
 | `CONSERVAZIONE_DOMANDE_MESI` | `12` | provvisorio, finché Elena non dà le regole (LUC-160) |
 
 ## 2. Come gira in produzione
@@ -168,7 +169,8 @@ Ogni colonna corrisponde a una riga di `docs/piazza-backend.md` §3. Il test `te
 | `invio_notifica` | account, canale, data | limiti 1/giorno, 3/settimana | 14 giorni |
 | `candidatura` | 6 campi, informativa, data, stato, lista di controllo | candidature dei professionisti | 90 giorni dopo la chiusura, al massimo 12 mesi |
 | `ritrovo` | discussione, inizio, fine, chi, apertura, chiusura | Ritrovo | 12 mesi |
-| `domanda_psicologo` (LUC-163) | account del genitore (**mai** il bambino), testo (1000), stato, esito del filtro, presa in carico, risposta (4000) e chi l'ha scritta, motivo del rifiuto (**codice fisso**), lettura, consenso FAQ e data, data | Domande allo psicologo | 12 mesi (`CONSERVAZIONE_DOMANDE_MESI`, provvisorio fino alle regole di Elena, LUC-160); cancellabile dal genitore; con l'account |
+| `domanda_psicologo` (LUC-163) | account del genitore (**mai** il bambino), testo (1000), stato, esito del filtro, presa in carico, risposta (4000) e chi l'ha scritta, motivo del rifiuto (**codice fisso**), lettura, consenso FAQ e data, data | Domande allo specialista | 12 mesi (`CONSERVAZIONE_DOMANDE_MESI`, provvisorio fino alle regole di Elena, LUC-160); cancellabile dal genitore; con l'account |
+| `bozza_ia` (LUC-197) | tipo, domanda (per le risposte) o argomento, testo dell'IA e testo corretto, modello, stato, chi ha corretto e deciso, firma, motivo del rifiuto (codice) | coda delle bozze IA dello specialista | con la domanda (si cancella con lei); bozze di contenuti: provvisorio, regole da Elena |
 | `domanda_mese` | account, mese, numero | limite di domande al mese | mese in corso e precedente |
 | `segnalazione`, `allerta` (LUC-163) | `domanda_id` | domanda della Lista A nella via P0 | come sopra |
 
@@ -225,15 +227,15 @@ Verificata il 7 dicembre 2026 con `npm test`: **90/90 su PGlite** (su questa mac
 | PR2-PR3: 6 campi, conferma, verifica manuale | `app-genitori.test.js` |
 | NL1-NL4, BL1, BL3: zone accese solo con notizie vere, guide complete | `app-genitori.test.js` |
 
-### Domande allo psicologo (LUC-163) in locale
+### Domande allo specialista e bozze IA (LUC-163, LUC-197) in locale
 
-`npm run dev` accende `DOMANDE_PSICOLOGO`. Lo psicologo di prova si crea **solo in locale** (lo script si ferma se il database non è PGlite o PostgreSQL su localhost, o con `NODE_ENV=production`):
+`npm run dev` accende `DOMANDE_SPECIALISTA`. Lo specialista di prova si crea **solo in locale** (lo script si ferma se il database non è PGlite o PostgreSQL su localhost, o con `NODE_ENV=production`):
 
 ```sh
-npm run seed        # psicologa@prova.localhost, ruolo psicologo; stampa l'otpauth:// per FreeOTP o Aegis
+npm run seed        # specialista@prova.localhost, ruolo specialista, logopedista; stampa l'otpauth:// per FreeOTP o Aegis
 ```
 
-Si entra da `/moderazione/` (link in `var/posta`, poi codice TOTP) e si apre `/psicologo/`: elenco, apri, prendi, rispondi, rifiuta con motivo. Prove: `test/domande-psicologo.test.js`.
+Si entra da `/moderazione/` (link in `var/posta`, poi codice TOTP) e si apre `/specialista/`: elenco, prendi, bozza IA da correggere e approvare (o rifiutare), risposta a mano, rifiuto con motivo; sotto, le bozze di guide, articoli e notizie. Prove: `test/domande-specialista.test.js`, `test/bozze-ia.test.js`.
 
 ## 7. Cosa manca per il deploy
 

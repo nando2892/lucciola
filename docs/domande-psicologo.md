@@ -1,4 +1,12 @@
-# Domande allo psicologo — regole, limiti, urgenze, privacy e consenso
+# Domande allo specialista (prima "Domande allo psicologo") — regole, limiti, urgenze, privacy e consenso
+
+> **Aggiornamento LUC-197 (8 dicembre 2026, decisioni del Titolare in LUC-193, D3 (a)).** Il servizio si chiama
+> **"Domande allo specialista"**. Risponde uno **Specialista**: psicologo, logopedista, TNPEE o neuropsichiatra infantile,
+> iscritto all'Albo. Le risposte possono partire da una **bozza preparata dall'IA**, che lo specialista legge, corregge e
+> **approva con la sua firma**: niente arriva al genitore senza approvazione. Restano 2 domande al mese, risposta entro
+> 3 giorni e i promemoria di LUC-181. Come funziona nel codice: §4.7. Le regole di Elena su bozze IA e domande fuori
+> competenza arrivano da LUC-194 e sostituiscono le righe di questo documento che dicono il contrario (segnate qui sotto).
+> Il nome del file resta lo stesso perché molti documenti lo citano.
 
 Versione 0.1 · 7 dicembre 2026 · a cura della Psicologa dell'età evolutiva (Elena) · Task: LUC-160 (padre LUC-159)
 Stato: **pronto per Giorgio (testi, LUC-164) e Luca (regole della coda, LUC-163)**. §6 (parole del report) da confermare con Paolo (LUC-161). Non è un parere legale: i punti segnati **[legale]** vanno al legale con la DPIA (D3 c, R-9).
@@ -11,7 +19,7 @@ Riferimenti: piano di LUC-159 (regole comuni, interruttori `famigliaPlus` e `dom
 
 Un genitore fa **una domanda breve e non urgente** e uno **psicologo iscritto all'Albo** risponde **per iscritto**, in generale e in modo semplice. È un orientamento, **non** una visita, **non** una diagnosi, **non** una terapia. Chi è in pericolo non aspetta la risposta: chiama subito.
 
-Il servizio è acceso solo con l'interruttore lato server `domandePsicologo` (spento in produzione finché D3 (a) non è nominato, §4.1). Con l'interruttore spento il genitore **non vede nulla**: niente voce di menu, niente "in arrivo".
+Il servizio è acceso solo con l'interruttore lato server `domandeSpecialista` (`DOMANDE_SPECIALISTA`; il vecchio `DOMANDE_PSICOLOGO` vale ancora) (spento in produzione finché D3 (a) non è nominato, §4.1). Con l'interruttore spento il genitore **non vede nulla**: niente voce di menu, niente "in arrivo".
 
 ---
 
@@ -146,7 +154,7 @@ Rischio **D** (non immediato: crisi prima dei compiti, rifiuto della scuola, gen
 - Solo uno **psicologo iscritto all'Albo**, con esperienza sui DSA, con nome, numero di iscrizione e regione verificabili sul sito dell'Ordine (Y5). Più un **sostituto** con gli stessi requisiti (Reg. §5.3).
 - **Accordo scritto** con Lucciola (Y6): ruoli privacy, tempi, queste regole, riservatezza, nessun compenso legato al numero di risposte.
 - **D3 (a) non è ancora nominato.** Fino ad allora l'interruttore `domandePsicologo` resta **spento in produzione**. In locale si prova con l'account psicologo di test, che **non** risponde a domande vere.
-- **Bozze IA (D3 a, 8 dicembre 2026):** un'IA può preparare una bozza; lo specialista la corregge, la approva e la firma. Regole in `docs/bozze-ia-specialista.md` §1-2. Le risposte ai **P0** le scrive sempre e solo una persona, e le domande P0 non vanno mai all'IA.
+- **Bozze IA (D3 a, 8 dicembre 2026):** un'IA può preparare una bozza; lo specialista la corregge, la approva e la firma. Regole in `docs/bozze-ia-specialista.md` §1-2; come funziona nel codice: §4.7 qui sotto (LUC-197). Le risposte ai **P0** le scrive sempre e solo una persona, e le domande P0 non vanno mai all'IA.
 - **Copertura dei 3 giorni.** Psicologo e sostituto si dividono i giorni in modo che ogni domanda abbia una risposta entro 72 ore, anche nei fine settimana, nei festivi e in agosto. Il turno è scritto nell'accordo (Y6).
 - Se né lo psicologo né il sostituto possono rispettare i 3 giorni (ferie insieme, malattia): **prima** che succeda, le nuove domande si chiudono con un messaggio onesto ("In questo periodo non possiamo ricevere domande. Se è urgente: [numeri]."). Le domande in attesa ricevono l'avviso di ritardo di §2 e non contano nel limite. Meglio chiudere che promettere 3 giorni e non mantenerli.
 
@@ -227,6 +235,28 @@ Si rifiuta quando la domanda è tutta in §1.2 e non resta niente da dire in gen
 - Lo psicologo non può esportare le domande fuori dal backend; nessuna copia per email.
 - Il registro (come `moderazione/`): data, coda, stato, chi ha risposto, tempo di risposta. Mai il testo.
 - Report mensile per il Titolare: numero di domande per coda, tempi medi, rifiuti per motivo, P0, **ogni ritardo** (normali oltre 72 ore, delicate oltre 24 ore, con le ore in più) (solo numeri).
+
+### 4.7 Bozze IA e firma dello specialista (LUC-197)
+
+**Chi.** Il ruolo dello staff si chiama `specialista` (prima `psicologo`; la migrazione `009_specialista_bozze_ia.sql` cambia gli account esistenti e dà loro la professione `psicologo`, senza perdere domande e risposte). Ogni specialista ha una **professione** (`psicologo`, `logopedista`, `tnpee`, `npi`) e, se vuole, l'**albo** per la firma: `npm run staff -- --ruolo specialista --professione logopedista --albo "…"`.
+
+**Coda.** La pagina è `/specialista/` (il vecchio `/psicologo/` rimanda lì).
+
+1. Il genitore manda la domanda. Se è **normale**, l'adattatore IA (`piazza/src/ia.js`) prepara una **bozza** di risposta. Per i **casi delicati (Lista B)** e per la **Lista A** niente bozza: scrive lo specialista.
+2. La bozza sta nella tabella `bozza_ia`, **fuori** dalla domanda. Il genitore non la vede in nessuna risposta dell'API.
+3. Lo specialista la apre accanto alla domanda, la **corregge** (si salva il testo dell'IA e quello corretto), poi:
+   - **approva** → solo ora la risposta arriva al genitore, con la **firma** (nome, professione, albo) e la riga di **trasparenza** "Bozza preparata con l'aiuto dell'IA, rivista e approvata da …" (testo definitivo di Elena e Giorgio);
+   - **rifiuta** con un motivo da lista fissa → la domanda resta in coda; si può chiedere una nuova bozza o rispondere a mano.
+4. La risposta **a mano** resta sempre possibile: chiude l'eventuale bozza aperta e non ha la riga di trasparenza.
+5. Se l'IA non risponde (o è spenta con `IA=spenta`) la domanda arriva lo stesso e lo specialista scrive a mano.
+
+**Guide, articoli e notizie.** Dalla stessa pagina lo specialista chiede una bozza su un argomento, la corregge e la approva con la firma. Solo da una bozza **approvata** si scarica il file per `dati/guide` o `dati/notizie`; il file va completato (fonti, registro editoriale, date: BL1, BL3, NL3). Il server (`contenuti.js`) **scarta** un contenuto con il campo `ia` se manca l'approvazione (data e firma di uno specialista), e l'app genitori mostra la riga di trasparenza.
+
+**Regola di Elena: emozioni, ansia, rifiuto della scuola.** Il server segna queste domande (`tema_emotivo`, elenco di parole **provvisorio**, A6). Se risponde uno specialista che **non** è psicologo, alla risposta si aggiunge da sola la frase `piazza.domande.invito_psicologo` (una volta sola). Vale per le bozze approvate e per le risposte a mano.
+
+**Cosa non cambia.** 2 domande al mese, risposta entro 3 giorni (24 ore le delicate), promemoria e sostituto di LUC-181, Lista A ai moderatori. Il **report PDF** per scuola e terapista (`docs/report-scuola-terapista.md`) resta com'è e **senza firma**. Nessun pagamento né contratto economico nel prodotto.
+
+**IA: nessun fornitore, nessuna chiave.** `IA=finta` (predefinita) usa testi fissi di prova, senza rete; `IA=spenta` non prepara bozze. Qualsiasi altro valore ferma l'avvio del server. Lo stesso adattatore serve alla moderazione (LUC-196).
 
 ---
 
@@ -324,7 +354,7 @@ Il segnaposto è il nome che il genitore dà al profilo (§0.1, inventario §9.5
 - [ ] DP8. Consenso alle domande frequenti spento di default, separato, revocabile; la revoca è registrata con la data.
 - [ ] DP9. Cancellazione dal genitore: domanda e risposta spariscono subito dal database e sono nell'export prima di cancellarle.
 - [ ] DP10. Cancellazione automatica a 12 mesi dalla risposta (3 mesi per le rifiutate).
-- [ ] DP11. Nessuna chiamata a servizi esterni con il testo delle domande (nessuna IA, nessuna email con il testo: l'avviso email dice solo "C'è una risposta per te nell'app").
+- [ ] DP11. Nessuna chiamata a servizi esterni con il testo delle domande (oggi nessuna IA esterna: solo la finta IA locale di §4.7; nessuna email con il testo: l'avviso email dice solo "C'è una risposta per te nell'app").
 - [ ] DP12. Report: nessuna parola di §6.1 nei testi fissi (ricerca testuale); frase di apertura in entrambe le versioni.
 - [ ] DP13. Testi validati da Elena (tono e sicurezza) e Giorgio (leggibilità).
 - [ ] DP14. Una domanda normale senza risposta dopo 72 ore dall'invio (calendario, weekend compresi) mostra `genitori.app.domande.ritardo` e non conta nel limite del mese; le domande P0 non generano questo avviso.
@@ -338,3 +368,4 @@ Il segnaposto è il nome che il genitore dà al profilo (§0.1, inventario §9.5
 | A3 | ~~Tempo di risposta~~ **Deciso** l'8 dicembre 2026: "entro 3 giorni" (commit 7e2b391). Resta da scrivere il turno nell'accordo (A1) | Titolare; turno: D3 (a) |
 | A4 | Costante unica dei numeri nell'app genitori con il 1522 | Luca, Matteo |
 | A5 | Conferma delle parole di §6 e mappa PDP | Paolo, LUC-161 |
+| A6 | Bozze IA (§4.7): elenco provvisorio delle parole del "tema emotivo", testo dell'invito a parlarne con uno psicologo, riga di trasparenza (AI Act art. 50), testo del consenso e dell'informativa sull'uso dell'IA, se lo specialista non psicologo può gestire i casi passati dalla Piazza e cambiare le Liste A/B | Elena (LUC-194), Giorgio (LUC-198), legale |

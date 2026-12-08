@@ -20,10 +20,10 @@ const MOTIVI=['regola_1','regola_2','regola_3','regola_4','regola_5','regola_6',
 const DATI_MODELLO={M1:['nome','scuola','citta','nascita','punteggi','contatto'],M2:['maestra','insegnante','istituto','professionista'],
   M3:['farmaci','terapie','integratori','diete'],M4:[]};
 
-/* ruolo di chi è entrato: moderatore · admin · psicologo */
+/* ruolo di chi è entrato: moderatore · admin · specialista (prima psicologo, LUC-197) */
 let ruolo=null;
 const staff=()=>ruolo==='moderatore'||ruolo==='admin';
-const puoListe=()=>ruolo==='psicologo'||ruolo==='admin';
+const puoListe=()=>ruolo==='specialista'||ruolo==='admin';
 
 class ErroreApi extends Error{constructor(stato,codice){super(codice);this.stato=stato;this.codice=codice}}
 async function api(metodo,percorso,corpo){
@@ -57,8 +57,8 @@ function preparaRuolo(){
   document.querySelectorAll('[data-scheda]').forEach(b=>{b.hidden=nascoste.includes(b.dataset.scheda)});
   $('mProvaAllerte').hidden=!staff();
   $('mInviti').hidden=ruolo!=='admin';
-  /* Domande allo psicologo (LUC-163): pagina a parte, solo per lo Psicologo */
-  $('mDomande').hidden=ruolo!=='psicologo';
+  /* Domande allo specialista e bozze IA (LUC-163, LUC-197): pagina a parte, solo per lo Specialista */
+  $('mDomande').hidden=ruolo!=='specialista';
 }
 /* link dell'email al team: /moderazione/#candidatura=<id>. L'id si tiene da parte per un'ora, così vale anche
    dopo l'ingresso con il link via email (che si apre in un'altra scheda del browser). Solo l'id, nessun dato. */
@@ -88,7 +88,7 @@ async function avvia(){
   let s;
   try{s=(await api('GET','/sessione')).genitore}
   catch(e){if(e.stato===401){mostraPasso('accesso');return}stato(statoPagina,testoErrore(e),true);return}
-  if(!['moderatore','admin','psicologo'].includes(s.ruolo)){mostraPasso('nessuno');stato(statoPagina,t('mod.solostaff'),true);$('mEsci').hidden=false;return}
+  if(!['moderatore','admin','specialista'].includes(s.ruolo)){mostraPasso('nessuno');stato(statoPagina,t('mod.solostaff'),true);$('mEsci').hidden=false;return}
   ruolo=s.ruolo;
   try{await api('GET','/moderazione/coda');entraNelLavoro()}
   catch(e){if(e.codice==='secondo_fattore')mostraPasso('codice');else stato(statoPagina,testoErrore(e),true)}
@@ -190,7 +190,7 @@ function testoMessaggio(box,m){
   if(m.titolo)box.appendChild(el('h3',null,m.titolo));
   box.appendChild(el('div','txt',m.testo??t('mod.messaggio.vuoto')));
 }
-/* Feedback dei genitori (FB2) e domande allo psicologo (LUC-163) della Lista A o B: non sono pubblici, quindi niente
+/* Feedback dei genitori (FB2) e domande allo specialista (LUC-163) della Lista A o B: non sono pubblici, quindi niente
    azioni sul messaggio. Si prende, si passa allo Psicologo, si chiude; la risposta va sempre in privato al genitore. */
 function vocePrivata(v){
   const tipo=v.feedback_id?'feedback':'domanda',x=v[tipo],id=v.feedback_id||v.domanda_id,n='p'+id.slice(0,8);

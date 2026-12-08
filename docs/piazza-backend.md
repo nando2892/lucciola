@@ -103,7 +103,7 @@ Il testo libero può comunque contenere informazioni sulla salute del figlio (es
 ## 4. Sicurezza minima
 
 - HTTPS ovunque, cookie `Secure`, `HttpOnly`, `SameSite`.
-- Ruoli separati: genitore, moderatore, psicologo, amministratore. Accesso dei moderatori con secondo fattore.
+- Ruoli separati: genitore, moderatore, specialista (prima psicologo, LUC-197), amministratore. Accesso dei moderatori con secondo fattore.
 - Il testo dei messaggi viene mostrato come testo, mai come HTML (niente XSS).
 - Backup cifrati in UE, con cancellazione degli account rimossi anche dai backup entro 30 giorni.
 - Il service worker della PWA **non** mette in cache le risposte della Piazza (vedi LUC-17 §2).
@@ -185,7 +185,7 @@ La prova entra nella coda dei moderatori con tre account. Ognuno ha il suo secon
 |---|---|---|
 | `S1` | `mod@esempio.it` · "Staff uno" | moderatore |
 | `S2` | `mod2@esempio.it` · "Responsabile due" | amministratore |
-| `S3` | `psi@esempio.it` · "Psicologa tre" | psicologo |
+| `S3` | `psi@esempio.it` · "Psicologa tre" | specialista (professione psicologo) |
 
 Email e nomi devono essere **esattamente questi**: la prova li cerca così.
 
@@ -193,10 +193,10 @@ Email e nomi devono essere **esattamente questi**: la prova li cerca così.
 
 ```sh
 cd piazza
-nuovo(){ npm run -s staff -- --email "$1" --nome "$2" --ruolo "$3" | sed -n 's/.*secret=\([A-Z2-7]*\).*/\1/p'; }
+nuovo(){ npm run -s staff -- --email "$1" --nome "$2" --ruolo "$3" ${4:+--professione "$4"} | sed -n 's/.*secret=\([A-Z2-7]*\).*/\1/p'; }
 export S1=$(nuovo mod@esempio.it "Staff uno" moderatore)
 export S2=$(nuovo mod2@esempio.it "Responsabile due" amministratore)
-export S3=$(nuovo psi@esempio.it "Psicologa tre" psicologo)
+export S3=$(nuovo psi@esempio.it "Psicologa tre" specialista psicologo)
 echo "${#S1} ${#S2} ${#S3}"     # deve stampare: 32 32 32
 cd ..
 ```
@@ -227,7 +227,7 @@ Deve scrivere `Piazza in ascolto su http://localhost:8787`. Lasciala aperta.
 | `DATABASE_URL` | `pglite://./var/db` | database locale |
 | `COOKIE_SECURE` | `false` | in locale non c'è HTTPS |
 | `POSTA` | `file` | le email vanno in `piazza/var/posta/*.txt`, non partono |
-| `REPERIBILI_EMAIL`, `SECONDI_TURNO_EMAIL`, `RESPONSABILI_EMAIL`, `PSICOLOGI_EMAIL`, `COLLOQUI_EMAIL` | `reperibile@localhost`, `secondo@localhost`, `responsabile@localhost`, `psicologo@localhost`, `professionista@localhost` | indirizzi finti: la prova legge queste email nella cartella |
+| `REPERIBILI_EMAIL`, `SECONDI_TURNO_EMAIL`, `RESPONSABILI_EMAIL`, `SPECIALISTI_EMAIL`, `COLLOQUI_EMAIL` | `reperibile@localhost`, `secondo@localhost`, `responsabile@localhost`, `psicologo@localhost`, `professionista@localhost` | indirizzi finti: la prova legge queste email nella cartella |
 
 **Finestra 3: sito.** Mette sito e `/api` sulla stessa origine, come farà il reverse proxy in produzione:
 

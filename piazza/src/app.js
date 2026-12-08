@@ -10,6 +10,8 @@ import { Candidature } from './candidature.js';
 import { Pareri } from './pareri.js';
 import { Notifiche } from './notifiche.js';
 import { Domande } from './domande.js';
+import { Bozze } from './bozze.js';
+import { creaIa } from './ia.js';
 import { creaPush } from './push.js';
 
 const COOKIE = 'piazza_sessione';
@@ -62,12 +64,13 @@ async function leggiCorpo(req) {
 const vuota = (stato = 204) => ({ stato, corpo: undefined });
 const creata = (corpo) => ({ stato: 201, corpo });
 
-// Tabella delle rotte: [metodo, percorso, accesso, funzione]. accesso: pubblico | legame | genitore | staff | team | admin | psicologo.
+// Tabella delle rotte: [metodo, percorso, accesso, funzione]. accesso: pubblico | legame | genitore | staff | team | admin | specialista.
 // "legame" = app del bambino o app genitori con il token del passaggio cifrato (Authorization: Bearer), senza cookie.
-// "genitore" = qualsiasi account con sessione (anche lo staff); "staff" = moderatore o admin; "team" = staff + Psicologo;
-// "admin" = amministratore; "psicologo" = solo lo Psicologo (coda delle domande). staff, team, admin e psicologo sempre con secondo fattore.
+// "genitore" = qualsiasi account con sessione (anche lo staff); "staff" = moderatore o admin; "team" = staff + Specialista;
+// "admin" = amministratore; "specialista" = solo lo Specialista (domande e bozze IA). staff, team, admin e specialista sempre
+// con secondo fattore.
 function rotte(p, c, config, x) {
-  const { legame: l, vivo: v, contenuti: ct, candidature: cand, pareri: par, notifiche: n, domande: dom } = x;
+  const { legame: l, vivo: v, contenuti: ct, candidature: cand, pareri: par, notifiche: n, domande: dom, bozze: bz } = x;
   return [
     // ---- Passaggio cifrato del riepilogo (§0.1, LUC-110). Nessun cookie, nessun account del bambino. ----
     ['POST', '/api/legame', 'pubblico', async ({ corpo, ip }) => creata(await l.apri(corpo, ip))],
@@ -106,18 +109,27 @@ function rotte(p, c, config, x) {
     ['POST', '/api/notifiche/push', 'genitore', async ({ account, corpo }) => { await n.iscriviPush(account, corpo); return creata({}); }],
     ['DELETE', '/api/notifiche/push', 'genitore', async ({ account }) => { await n.togliPush(account); return vuota(); }],
 
-    // ---- Domande allo psicologo (LUC-163). Interruttori DOMANDE_PSICOLOGO e FAMIGLIA_PLUS. ----
+    // ---- Domande allo specialista (LUC-163, LUC-197). Interruttori DOMANDE_SPECIALISTA e FAMIGLIA_PLUS. ----
     ['GET', '/api/domande/stato', 'genitore', ({ account }) => dom.stato(account)],
     ['POST', '/api/domande', 'genitore', async ({ account, corpo }) => creata(await dom.invia(account, corpo))],
     ['GET', '/api/domande', 'genitore', ({ account }) => dom.mie(account)],
     ['GET', '/api/domande/:id', 'genitore', ({ account, params }) => dom.leggi(account, params.id)],
     ['DELETE', '/api/domande/:id', 'genitore', async ({ account, params }) => { await dom.cancella(account, params.id); return vuota(); }],
     ['POST', '/api/domande/:id/consenso', 'genitore', ({ account, corpo, params }) => dom.consensoFaq(account, params.id, corpo)],
-    ['GET', '/api/psicologo/domande', 'psicologo', () => dom.coda()],
-    ['GET', '/api/psicologo/domande/:id', 'psicologo', ({ params }) => dom.apri(params.id)],
-    ['POST', '/api/psicologo/domande/:id/prendi', 'psicologo', async ({ account, params }) => { await dom.prendi(account, params.id); return vuota(); }],
-    ['POST', '/api/psicologo/domande/:id/risposta', 'psicologo', async ({ account, corpo, params }) => { await dom.rispondi(account, params.id, corpo); return vuota(); }],
-    ['POST', '/api/psicologo/domande/:id/rifiuta', 'psicologo', async ({ account, corpo, params }) => { await dom.rifiuta(account, params.id, corpo); return vuota(); }],
+    ['GET', '/api/specialista/domande', 'specialista', () => dom.coda()],
+    ['GET', '/api/specialista/domande/:id', 'specialista', ({ params }) => dom.apri(params.id)],
+    ['POST', '/api/specialista/domande/:id/prendi', 'specialista', async ({ account, params }) => { await dom.prendi(account, params.id); return vuota(); }],
+    ['POST', '/api/specialista/domande/:id/risposta', 'specialista', async ({ account, corpo, params }) => { await dom.rispondi(account, params.id, corpo); return vuota(); }],
+    ['POST', '/api/specialista/domande/:id/rifiuta', 'specialista', async ({ account, corpo, params }) => { await dom.rifiuta(account, params.id, corpo); return vuota(); }],
+    ['POST', '/api/specialista/domande/:id/bozza', 'specialista', async ({ params }) => { dom.richiediAccese(); return creata(await bz.nuovaRisposta(params.id)); }],
+    // ---- Bozze IA (LUC-197): niente esce senza l'approvazione dello specialista ----
+    ['GET', '/api/specialista/bozze', 'specialista', () => bz.elenco()],
+    ['POST', '/api/specialista/bozze', 'specialista', async ({ corpo }) => creata(await bz.crea(corpo))],
+    ['GET', '/api/specialista/bozze/:id', 'specialista', ({ params }) => bz.apri(params.id)],
+    ['POST', '/api/specialista/bozze/:id', 'specialista', ({ account, corpo, params }) => bz.modifica(account, params.id, corpo)],
+    ['POST', '/api/specialista/bozze/:id/approva', 'specialista', ({ account, corpo, params }) => bz.approva(account, params.id, corpo)],
+    ['POST', '/api/specialista/bozze/:id/rifiuta', 'specialista', ({ account, corpo, params }) => bz.rifiuta(account, params.id, corpo)],
+    ['GET', '/api/specialista/bozze/:id/esporta', 'specialista', ({ params }) => bz.esporta(params.id)],
 
     // Richiesta di colloquio (§7): nessuna sessione, 3 richieste l'ora per IP.
     ['POST', '/api/colloqui', 'pubblico', async ({ corpo, ip }) => { await c.richiedi(corpo, ip); return creata({}); }],
@@ -230,6 +242,9 @@ export async function creaApp({ db, config, posta }) {
     notifiche: new Notifiche({ db, config, posta, contenuti, push }),
     domande: new Domande({ db, config, piazza, posta }),
   };
+  // Bozze IA (LUC-197): adattatore neutro, oggi solo la finta IA locale. Le domande chiedono la bozza all'invio.
+  x.bozze = new Bozze({ db, config, ia: creaIa(config), domande: x.domande });
+  x.domande.bozze = x.bozze;
   const tabella = rotte(piazza, colloqui, config, x);
 
   async function gestisci(req, res) {

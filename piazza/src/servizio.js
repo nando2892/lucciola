@@ -67,12 +67,12 @@ const sembraNomeECognome = (n) => {
     && parole.slice(1).every((p) => /^\p{Lu}\p{Ll}+$/u.test(p));
 };
 
-// staff = moderatore o amministratore; team = staff + Psicologo. L'account 'team' ("Team Lucciola") non entra mai.
+// staff = moderatore o amministratore; team = staff + Specialista (prima "Psicologo", LUC-197). L'account 'team' ("Team Lucciola") non entra mai.
 const ruoloStaff = (a) => a.ruolo === 'moderatore' || a.ruolo === 'amministratore';
-const ruoloTeam = (a) => ruoloStaff(a) || a.ruolo === 'psicologo';
-const RUOLO_API = { genitore: 'genitore', moderatore: 'moderatore', amministratore: 'admin', psicologo: 'psicologo', team: 'team' };
-// Etichette visibili accanto al nome (§2 Account del team): Team Lucciola, Moderatore, Psicologo.
-const ETICHETTA = { genitore: null, moderatore: 'moderatore', amministratore: 'team', psicologo: 'psicologo', team: 'team' };
+const ruoloTeam = (a) => ruoloStaff(a) || a.ruolo === 'specialista';
+const RUOLO_API = { genitore: 'genitore', moderatore: 'moderatore', amministratore: 'admin', specialista: 'specialista', team: 'team' };
+// Etichette visibili accanto al nome (§2 Account del team): Team Lucciola, Moderatore, Specialista.
+const ETICHETTA = { genitore: null, moderatore: 'moderatore', amministratore: 'team', specialista: 'specialista', team: 'team' };
 const MODALITA = ['normale', 'protetta', 'sola_lettura'];
 // Codici di invito: lettere e cifre facili da dettare (niente 0/O, 1/I/L).
 const ALFABETO_INVITO = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -155,14 +155,14 @@ export class Piazza {
     return this.#liste();
   }
 
-  // Stesso filtro della Piazza per le domande allo psicologo (domande.js).
+  // Stesso filtro della Piazza per le Domande allo specialista (domande.js).
   async analizzaTesto(testo) {
     return this.#analizza(testo);
   }
 
   // Lo Psicologo (o un amministratore) cambia le liste dal pannello, senza un nuovo rilascio (§2).
   async cambiaListe(chi, dati) {
-    if (chi.ruolo !== 'psicologo' && chi.ruolo !== 'amministratore') throw errore(403, 'vietato');
+    if (chi.ruolo !== 'specialista' && chi.ruolo !== 'amministratore') throw errore(403, 'vietato');
     const pulisci = (voci) => {
       if (!Array.isArray(voci) || voci.length > 400) throw datiNonValidi();
       const v = voci.map(voceValida);
@@ -200,7 +200,7 @@ export class Piazza {
     const n = nome.trim();
     if (n.length < 3 || n.length > 30) throw errore(422, 'nome_non_valido');
     if (analizza(n).privacy.length || /\d{4,}/.test(n) || haNomeDelBambino(n) || sembraNomeECognome(n)
-        || /lucciola|team|moderat|psicolog|staff/i.test(n)) throw errore(422, 'nome_non_valido');
+        || /lucciola|team|moderat|psicolog|specialist|staff/i.test(n)) throw errore(422, 'nome_non_valido');
     return n;
   }
 
@@ -386,6 +386,8 @@ export class Piazza {
         ruolo: RUOLO_API[account.ruolo],
         stato: account.stato,
         etichetta: ETICHETTA[account.ruolo],
+        // Solo per lo specialista (LUC-197): la professione della firma "Rivisto da".
+        ...(account.ruolo === 'specialista' ? { professione: account.professione } : {}),
         // Firmare come "Team Lucciola" e aprire discussioni negli Avvisi: solo il team, dopo il secondo fattore.
         firma_team: ruoloTeam(account) && account.secondo_fattore_ok === true,
       },
@@ -437,8 +439,9 @@ export class Piazza {
       preferenze: (await q(`select regione_notizie, citta_notizie, canale_app, canale_email, canale_push, temi, notizie, cambiata_il
                             from preferenza where account_id = $1`))[0] ?? null,
       iscrizioni_push: await q(`select endpoint, creata_il from iscrizione_push where account_id = $1 order by creata_il`),
-      // Domande allo psicologo (LUC-163): domande, risposte e consenso al riuso anonimo.
-      domande_psicologo: await q(`select id, testo, stato, risposta, risposta_il, motivo_rifiuto, consenso_faq, consenso_faq_il, creata_il
+      // Domande allo specialista (LUC-163, LUC-197): domande, risposte con la firma e consenso al riuso anonimo.
+      domande_specialista: await q(`select id, testo, stato, risposta, risposta_il, risposta_firma, risposta_professione, bozza_ia,
+                                         invito_psicologo, motivo_rifiuto, consenso_faq, consenso_faq_il, creata_il
                                   from domanda_psicologo where account_id = $1 order by creata_il`),
     };
   }
@@ -725,7 +728,7 @@ export class Piazza {
         reperibili: this.config.reperibili.length,
         secondi_di_turno: this.config.secondiDiTurno.length,
         responsabili: this.config.responsabili.length,
-        psicologi: this.config.psicologi.length,
+        specialisti: this.config.specialisti.length,
       },
     };
   }
@@ -1077,7 +1080,7 @@ export class Piazza {
       `select m.id, m.argomento_id, a.ruolo from messaggio m join account a on a.id = m.autore_id
        where m.id = $1 and m.discussione_id is null and m.stato = 'pubblicato'`, [String(dati.discussione)])).rows[0];
     if (!d) throw errore(404, 'non_trovato');
-    if (d.argomento_id !== 'avvisi' || !['team', 'moderatore', 'amministratore', 'psicologo'].includes(d.ruolo)) throw errore(422, 'non_del_team');
+    if (d.argomento_id !== 'avvisi' || !['team', 'moderatore', 'amministratore', 'specialista'].includes(d.ruolo)) throw errore(422, 'non_del_team');
     const id = nuovoId();
     await this.db.transazione(async (tx) => {
       await tx.query(`insert into ritrovo (id, discussione_id, inizio, fine, creato_da) values ($1,$2,$3,$4,$5)`, [id, d.id, inizio, fine, mod.id]);
@@ -1125,11 +1128,11 @@ export class Piazza {
 
   // ---------- Moderazione ----------
 
-  // livello: staff (moderatore, amministratore) · team (staff + Psicologo) · admin · psicologo (coda delle domande,
-  // solo lo Psicologo). Sempre con secondo fattore.
+  // livello: staff (moderatore, amministratore) · team (staff + Specialista) · admin · specialista (domande e bozze IA,
+  // solo lo Specialista). Sempre con secondo fattore.
   verificaStaff(account, livello = 'staff') {
     const ok = {
-      staff: ruoloStaff(account), team: ruoloTeam(account), admin: account.ruolo === 'amministratore', psicologo: account.ruolo === 'psicologo',
+      staff: ruoloStaff(account), team: ruoloTeam(account), admin: account.ruolo === 'amministratore', specialista: account.ruolo === 'specialista',
     }[livello];
     if (!ok) throw errore(403, 'vietato');
     if (!account.secondo_fattore_ok) throw errore(401, 'secondo_fattore');
@@ -1137,7 +1140,7 @@ export class Piazza {
 
   // Lo Psicologo vede solo i casi che un moderatore gli ha passato (§2 Psicologo 1).
   async coda(chi) {
-    const soloPassati = chi?.ruolo === 'psicologo';
+    const soloPassati = chi?.ruolo === 'specialista';
     // Ogni voce è un messaggio della Piazza, un feedback dei genitori della Lista A o B (FB2, FB9)
     // oppure una domanda allo psicologo della Lista A (LUC-163).
     const { rows } = await this.db.query(
@@ -1236,7 +1239,7 @@ export class Piazza {
   }
 
   async apriMessaggio(chi, id) {
-    if (chi.ruolo === 'psicologo') await this.#passatoAllPsicologo(id);
+    if (chi.ruolo === 'specialista') await this.#passatoAllPsicologo(id);
     const m = (await this.db.query(
       `select m.id, m.discussione_id, m.argomento_id, m.titolo, m.testo, m.stato, m.contenuto_forte, m.creato_il,
               m.modificato_il, m.autore_id, a.nome_visibile as autore_nome
@@ -1290,7 +1293,7 @@ export class Piazza {
       return rows.length;
     });
     if (!n) throw errore(404, 'non_trovato');
-    for (const a of this.config.psicologi) {
+    for (const a of this.config.specialisti) {
       await this.posta.invia({
         a, oggetto: t('piazza.email.psicologo.oggetto'),
         testo: t('piazza.email.psicologo.corpo', { link: `${this.config.urlCodaModeratori}#messaggio=${messaggioId}` }),
@@ -1466,10 +1469,10 @@ export class Piazza {
 
   // Lo Psicologo scrive al genitore nello stesso canale team → genitore (§2 Psicologo 1), solo sui casi passati a lui.
   async scriviDaPsicologo(chi, accountId, dati) {
-    if (chi.ruolo !== 'psicologo' && chi.ruolo !== 'amministratore') throw errore(403, 'vietato');
+    if (chi.ruolo !== 'specialista' && chi.ruolo !== 'amministratore') throw errore(403, 'vietato');
     const a = (await this.db.query('select id, ruolo from account where id = $1', [accountId])).rows[0];
     if (!a || a.ruolo !== 'genitore') throw errore(404, 'non_trovato');
-    if (chi.ruolo === 'psicologo') {
+    if (chi.ruolo === 'specialista') {
       const { rows } = await this.db.query(
         `select 1 from segnalazione s left join messaggio m on m.id = s.messaggio_id left join feedback f on f.id = s.feedback_id
          left join domanda_psicologo d on d.id = s.domanda_id
@@ -1592,7 +1595,7 @@ export class Piazza {
   // Staff che può leggere i messaggi in revisione durante la modalità protetta (scelta nel pannello).
   async staff() {
     const { rows } = await this.db.query(
-      `select id, nome_visibile as nome, ruolo from account where ruolo in ('moderatore','amministratore','psicologo') order by nome_visibile`);
+      `select id, nome_visibile as nome, ruolo from account where ruolo in ('moderatore','amministratore','specialista') order by nome_visibile`);
     return { staff: rows.map((r) => ({ ...r, ruolo: RUOLO_API[r.ruolo] })) };
   }
 

@@ -24,6 +24,11 @@ const testo = (v, max = 20000) => typeof v === 'string' && v.trim().length > 0 &
 const url = (v) => typeof v === 'string' && /^https:\/\/[^\s]+$/.test(v) && v.length <= 500;
 const persona = (p) => p && testo(p.nome, 120) && testo(p.titolo, 120);
 const passo = (p) => p && testo(p.chi, 120) && DATA.test(p.data ?? '');
+// Contenuto nato da una bozza IA (LUC-197): si pubblica solo con l'approvazione dello specialista (data e firma), che
+// arriva dal file esportato da bozze.js. Serve anche alla riga di trasparenza. Senza "ia" il contenuto è scritto a mano.
+const PROFESSIONI = ['psicologo', 'logopedista', 'tnpee', 'npi'];
+const iaApprovata = (ia) => ia == null || (ia.bozza === true && DATA.test(ia.approvata_il ?? '') && testo(ia.rivista_da?.nome, 120)
+  && PROFESSIONI.includes(ia.rivista_da?.professione));
 const piuMesi = (giorno, mesi) => {
   const d = new Date(`${giorno}T12:00:00Z`);
   d.setUTCMonth(d.getUTCMonth() + mesi);
@@ -44,7 +49,8 @@ function validaGuida(g, file) {
     && persona(g.rivisto_da) && testo(g.rivisto_da.albo, 200) && url(g.rivisto_da.verifica)
     && DATA.test(g.pubblicata ?? '') && DATA.test(g.prossima_revisione ?? '') && (g.riletta == null || DATA.test(g.riletta))
     && testo(g.conflitto, 500) && typeof g.emotivo === 'boolean'
-    && passo(g.registro?.linguaggio) && passo(g.registro?.scientifica) && passo(g.registro?.controllo);
+    && passo(g.registro?.linguaggio) && passo(g.registro?.scientifica) && passo(g.registro?.controllo)
+    && iaApprovata(g.ia);
   if (!ok) console.error(`[contenuti] guida non pubblicata, campi mancanti o non validi: ${file}`);
   return ok;
 }
@@ -54,7 +60,7 @@ function validaNotizia(n, file) {
   const zona = n.zona === 'italia' || REGIONI.includes(n.zona) || n.zona in CITTA;
   const ok = SLUG.test(n.id ?? '') && testo(n.lingua, 5) && zona && testo(n.titolo, 200) && testo(n.testo, 3000)
     && testo(n.fonte?.nome, 200) && url(n.fonte?.url) && DATA.test(n.data ?? '') && DATA.test(n.scadenza ?? '')
-    && n.scadenza >= n.data && passo(n.controllata);
+    && n.scadenza >= n.data && passo(n.controllata) && iaApprovata(n.ia);
   if (!ok) console.error(`[contenuti] notizia non pubblicata, campi mancanti o non validi: ${file}`);
   return ok;
 }

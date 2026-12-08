@@ -10,7 +10,7 @@ before(async () => {
   mod = await amb.staff('mod@lucciola.test', 'moderatore', 'Sara Moderatrice');
   mod2 = await amb.staff('mod2@lucciola.test', 'moderatore', 'Secondo Turno');
   admin = await amb.staff('admin@lucciola.test', 'amministratore', 'Responsabile');
-  psi = await amb.staff('psi@lucciola.test', 'psicologo', 'Elena Psicologa');
+  psi = await amb.staff('psi@lucciola.test', 'specialista', 'Elena Psicologa');
   for (const s of [mod, mod2, admin, psi]) assert.equal((await s.secondoFattore()).status, 204);
 });
 after(() => amb.chiudi());
@@ -101,7 +101,7 @@ test('5f: prova giornaliera delle allerte, con avviso se una notifica non parte'
   const st = (await psi.get('/api/moderazione/allerte')).body;
   assert.equal(st.prova.inviata_il, null);
   assert.ok(st.non_partite.some((x) => x.tipo === 'prova'));
-  assert.deepEqual(st.destinatari, { reperibili: 1, secondi_di_turno: 1, responsabili: 1, psicologi: 1 });
+  assert.deepEqual(st.destinatari, { reperibili: 1, secondi_di_turno: 1, responsabili: 1, specialisti: 1 });
   await amb.piazza.inviaAllertePendenti();
   assert.equal((await mod.get('/api/moderazione/allerte')).body.non_partite.length, 0);
 });
@@ -255,9 +255,9 @@ test('Psicologo: vede solo i casi passati, scrive al genitore, chiede la chiusur
   assert.equal((await voce(mod, d.id)).segnalazioni.some((x) => x.origine === 'richiesta_chiusura'), false);
   assert.equal((await psi.post(`/api/moderazione/discussioni/${d.id}/richiedi-chiusura`)).status, 409);
   // Senza secondo fattore niente coda, anche per lo Psicologo.
-  const psi2 = await amb.staff('psi2@lucciola.test', 'psicologo', 'Sostituto');
+  const psi2 = await amb.staff('psi2@lucciola.test', 'specialista', 'Sostituto');
   assert.equal((await psi2.get('/api/moderazione/coda')).body.errore, 'secondo_fattore');
-  assert.equal((await psi2.get('/api/sessione')).body.genitore.ruolo, 'psicologo');
+  assert.equal((await psi2.get('/api/sessione')).body.genitore.ruolo, 'specialista');
 });
 
 test('Liste A/B modificabili dal pannello senza nuovo rilascio (Psicologo o amministratore)', async () => {
@@ -306,7 +306,7 @@ test('Team Lucciola: firma del team, etichette, Avvisi del Team aperti solo dal 
   const r2 = await psi.post(`/api/piazza/discussioni/${av.id}/risposte`, { testo: 'Ci sono anche io' });
   const risposte = (await g.get(`/api/piazza/discussioni/${av.id}`)).body.risposte;
   assert.equal(risposte.find((x) => x.id === r1.body.id).autore.etichetta, 'moderatore');
-  assert.equal(risposte.find((x) => x.id === r2.body.id).autore.etichetta, 'psicologo');
+  assert.equal(risposte.find((x) => x.id === r2.body.id).autore.etichetta, 'specialista');
   // Il messaggio di risposta a un P0 (modello A di LUC-8 §5.2) contiene parole della Lista A: dal team non va in revisione.
   const p0 = await mod.post(`/api/piazza/discussioni/${av.id}/risposte`, { testo: 'Se pensi di farti del male, chiama subito il 112.' });
   assert.deepEqual([p0.body.stato, p0.body.rischio], ['pubblicato', false]);

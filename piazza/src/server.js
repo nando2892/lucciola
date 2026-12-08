@@ -20,7 +20,7 @@ setTimeout(prova, 10_000).unref();
 setInterval(prova, 3600_000).unref();
 // Conservazione dei dati (§3): una volta al giorno.
 setInterval(() => piazza.pulizia().catch((e) => console.error('[pulizia]', e.message)), 24 * 3600_000).unref();
-// Domande allo psicologo (LUC-181): promemoria a 48 ore, sostituto e responsabile a 60. Ogni 10 minuti.
+// Domande allo specialista (LUC-181): promemoria a 48 ore, sostituto e responsabile a 60. Ogni 10 minuti.
 setInterval(() => domande.controllaScadenze().catch((e) => console.error('[domande]', e.message)), 10 * 60_000).unref();
 
 // Ritrovo (CO7): si apre e si chiude da solo all'orario previsto. Ogni minuto.
