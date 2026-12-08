@@ -398,7 +398,7 @@ test('migrazione 010: lo psicologo diventa specialista (professione psicologo) s
     // Il ruolo di prima non esiste più, e uno specialista senza professione non si può creare.
     await assert.rejects(db.query(`insert into account (id, email, nome_visibile, ruolo) values (gen_random_uuid(), 'p2@x.it', 'P', 'psicologo')`));
     await assert.rejects(db.query(`insert into account (id, email, nome_visibile, ruolo) values (gen_random_uuid(), 'p3@x.it', 'P', 'specialista')`));
-    // Migrazione 011 (LUC-204): lo specialista di prima senza Albo non blocca la migrazione; si sistema aggiungendo l'Albo.
+    // Migrazione 012 (LUC-204): lo specialista di prima senza Albo non blocca la migrazione; si sistema aggiungendo l'Albo.
     assert.equal((await db.query('select albo from account where id = $1', [psi])).rows[0].albo, null);
     await assert.rejects(db.query(`update account set nome_visibile = 'Elena R.' where id = $1`, [psi]));
     await db.query(`update account set albo = 'Albo Lazio n. 9' where id = $1`, [psi]);
