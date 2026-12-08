@@ -102,21 +102,6 @@ def frasi():
               'aiuto2.piccolo', 'amici.aiuto1', 'amici.aiuto2', 'via.due']:
         add('gioco.ten.' + k, T['gioco.ten.' + k])
     add('gioco.ten.aiuto3', T['gioco.ten.aiuto3'].split('{sequenza}')[0].strip())  # + i numeri
-    # Squadra Scintilla, prototipo (LUC-231): frasi di Lu, nomi da supereroe, mantelli, simboli, parole del giornale
-    for k in ['avv.apertura', 'avv.crea.nome', 'avv.mappa.voce', 'avv.t3.pasticcio', 'avv.t3.tartaruga.1',
-              'avv.t3.tartaruga.2', 'avv.t3.consegna', 'avv.t3.offerta', 'avv.aiuto2', 'avv.aiuto3',
-              'avv.t3.fine', 'avv.t3.fine.scintilla']:
-        add(k, T[k])
-    for k in sorted(k for k in T if re.match(r'avv\.(nome|mantello|simbolo)\.', k)):
-        add(k, T[k])
-    # "Che forza, {nome}! Adesso fai parte…" e "Sì! {parola}": pezzo fisso + nome o parola
-    for k in ['avv.crea.benvenuto', 'avv.giusto']:
-        for i, pezzo in enumerate(T[k].split('{')[0:1] + T[k].split('}')[1:]):
-            add('%s.%d' % (k, i + 1), pezzo.strip(' ,!'))
-    for liv in 'abc':
-        for it in G['ortografia'][liv]:
-            parola = (it['p'] + it['b'] + it['d']).strip()
-            add('parola.' + chiave_norm(parola).replace(' ', '_'), parola)
     # parole dei giochi (giochi.it.json)
     for it in G['bdpq']['parola']:
         add('parola.' + it['w'], it['w'])
@@ -134,6 +119,21 @@ def frasi():
         for it in G['syl'][liv]:
             for s in it[1:]:
                 add('sillaba.' + s, s)
+    # Squadra Scintilla, prototipo (LUC-231), dopo le parole dei giochi così gli mp3 che già c'erano tengono il loro nome: frasi di Lu, nomi da supereroe, mantelli, simboli, parole del giornale
+    for k in ['avv.apertura', 'avv.crea.nome', 'avv.mappa.voce', 'avv.t3.pasticcio', 'avv.t3.tartaruga.1',
+              'avv.t3.tartaruga.2', 'avv.t3.consegna', 'avv.t3.offerta', 'avv.aiuto2', 'avv.aiuto3',
+              'avv.t3.fine', 'avv.t3.fine.scintilla']:
+        add(k, T[k])
+    for k in sorted(k for k in T if re.match(r'avv\.(nome|mantello|simbolo)\.', k)):
+        add(k, T[k])
+    # "Che forza, {nome}! Adesso fai parte…" e "Sì! {parola}": pezzo fisso + nome o parola
+    for k in ['avv.crea.benvenuto', 'avv.giusto']:
+        for i, pezzo in enumerate(T[k].split('{')[0:1] + T[k].split('}')[1:]):
+            add('%s.%d' % (k, i + 1), pezzo.strip(' ,!'))
+    for liv in 'abc':
+        for it in G['ortografia'][liv]:
+            add('parola.' + chiave_norm(it['leggi']).replace(' ', '_'), it['leggi'])
+            add('ortografia.aiuto1.' + it['id'], it['a1'])
     # numeri da soli (Cornice, Tavola): in lettere, così Carlotta non li legge come cifre
     for n in range(1, 21):
         add('numero.%d' % n, str(n), NUMERI[n - 1])
