@@ -155,7 +155,9 @@ if(!process.argv.includes('--senza-browser')){
   check(await pg.$$eval('#stGruppi .stT',x=>x.every(t=>t.querySelectorAll('button').length===2&&t.querySelector('.stAsc').getAttribute('aria-label').startsWith('Ascolta'))),'TA2: ogni tessera ha «ascolta» separato, con un nome');
   check(await pg.$eval('#stGruppi .stT small',e=>getComputedStyle(e).display!=='none'),'R11: in fascia A la frase sotto il nome');
   check(!(await pg.$$eval('#stGruppi',x=>/\p{Extended_Pictographic}/u.test(x[0].textContent))),'SC10: niente emoji nella pagina Strumenti');
-  const piccoli=await pg.$$eval('[data-s="strumenti"] button',x=>x.filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return [e.textContent.trim().slice(0,20),Math.round(r.width),Math.round(r.height)]}).filter(([,w,h])=>w<44||h<44));
+  /* misura a pagina ferma: appena caricata, a volte un'unica misura arriva a metà di un passaggio */
+  const misuraTocchi=()=>pg.$$eval('[data-s="strumenti"] button',x=>x.filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return [e.textContent.trim().slice(0,20),Math.round(r.width),Math.round(r.height)]}).filter(([,w,h])=>w<44||h<44));
+  let piccoli=await misuraTocchi();if(piccoli.length){await sleep(300);piccoli=await misuraTocchi()}
   check(!piccoli.length,'SC1: tocchi ≥ 44 px nella pagina Strumenti a 360 px '+JSON.stringify(piccoli));
   check(!(await pg.$$eval('[data-s="strumenti"]',x=>x[0].scrollWidth>x[0].clientWidth+1)),'Sofia 13: niente scorrimento orizzontale a 360 px');
   await click('#stGruppi [data-open-tool="read"]');await sleep(80);

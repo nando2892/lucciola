@@ -101,6 +101,8 @@
   "figura.sole": "sole",
   "figura.stella": "stella",
   "giochi.titolo": "Giochi",
+  "giochi.avventura.nome": "Squadra Scintilla",
+  "giochi.avventura.descrizione": "Nuova avventura in prova: crea il tuo supereroe",
   "gioco.bdpq.aiuto2": "Ascolta ancora: {suono}.",
   "gioco.bdpq.aiuto2.parola": "Ascolta ancora, piano: {parola}.",
   "gioco.bdpq.aiuto3": "Guarda: la lettera giusta si accende.",
