@@ -136,6 +136,9 @@ $('#icTasti').addEventListener('click',e=>{const b=e.target.closest('[data-k]');
 $('#icAvanti').onclick=()=>{if(fase==='numeri'){if(sel===0&&num[0]){sel=1;dipingiNumeri();return}if(num[0]&&num[1])costruisciSchema();else{sel=num[0]?1:0;dipingiNumeri()}return}
   if(fase==='passi')vaiPasso(passo+1)};
 $('#icNuova').onclick=()=>{nuova();$('#icA').focus()};
+/* Passi del problema (§13, PP7): apre Incolonnare con i numeri delle carte già scritti; il bambino tocca Avanti.
+   La divisione qui non c'è: resta l'ultima operazione scelta */
+window.LuColonnaScrivi=(o,a,b)=>{if(SEGNO[o]&&(o!=='x'||LIMITI[fascia()].molt))op=o;nuova();num=[String(a||''),String(b||'')];sel=num[0]?1:0;dipingiNumeri()};
 $('#icControlla').onclick=()=>{const seq=num[0]+op+num[1];A.tool('calc');if(window.LuCalcScrivi)window.LuCalcScrivi(seq)};
 addEventListener('resize',()=>{if(fase==='passi'&&S.passi[passo])cornice(S.passi[passo].col)});
 /* apertura: l'operazione resta l'ultima scelta; Lu chiede I1 la prima volta nella sessione; l'operazione sparisce alla chiusura */

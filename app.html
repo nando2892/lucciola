@@ -410,6 +410,53 @@ textarea{width:100%;min-height:110px;font:inherit;letter-spacing:inherit;word-sp
 .icTasti .ck[hidden]{visibility:hidden;display:block}
 #icAvanti,.icFine .btn{width:100%}
 .icFine{display:grid;gap:10px}.icFine[hidden]{display:none}
+/* Passi del problema (§13, note di Sofia): numeri con sfondo pervinca chiaro e sottolineatura navy 2 px (il colore non è l'unico segno);
+   domanda con sfondo giallo chiaro e l'icona domanda; 5 cerchi fermi da 44 px con sotto solo il nome del passo in corso */
+.ppCerchi{display:flex;justify-content:center;gap:10px;margin:0;padding:0;list-style:none}.ppCerchi[hidden]{display:none}
+.ppCerchi button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);font:700 1.1rem var(--f-read);display:grid;place-items:center}
+.ppCerchi button[aria-current="step"]{background:var(--glow);box-shadow:0 0 0 3px var(--ink)}
+.ppCerchi button:disabled{opacity:.45}
+.ppNomePasso{margin:0;text-align:center;font-weight:700;font-size:1.1rem}
+.ppTesto{background:var(--card);border-radius:16px;padding:14px;font:1.15rem/1.9 var(--f-read)}.ppTesto[hidden]{display:none}
+.ppNum{background:#EDF0FF;border:0;border-bottom:2px solid var(--ink);border-radius:4px 4px 0 0;padding:0 3px;font:inherit;color:inherit}
+button.ppNum{min-height:44px;line-height:1.3;cursor:pointer}
+button.ppNum[aria-pressed="true"]{background:var(--sky);box-shadow:inset 0 0 0 2px var(--ink)}
+.ppDomanda{background:#FFF1C7;border-radius:8px;padding:2px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ppDomanda .ico{width:1.1em;height:1.1em;vertical-align:-.15em;margin-right:4px}
+.ppParola{background:none;border:0;border-bottom:2px dashed var(--muted);font:inherit;color:inherit;padding:0 2px;min-height:44px;cursor:pointer}
+.ppParola[aria-pressed="true"]{background:var(--glow);border-bottom:2px solid var(--ink)}
+.ppFrase{display:inline;background:none;border:2px dashed var(--muted);border-radius:8px;font:inherit;color:inherit;text-align:left;padding:2px 6px;margin:2px 0;min-height:44px}
+.ppVuoto,.ppComandi,.ppFine,.ppStrumenti{display:grid;gap:10px}.ppVuoto[hidden],.ppFine[hidden]{display:none}
+.ppVuoto .btn,.ppComandi .btn,.ppFine .btn,.ppStrumenti .btn{width:100%}
+.ppScrivi{display:grid;gap:8px}.ppScrivi[hidden],.ppScrivi [hidden]{display:none}
+.ppScrivi label{font-weight:700}.ppScrivi textarea{font:1.1rem/1.5 var(--f-read);padding:10px;border-radius:12px;border:2px solid var(--ink)}
+.ppCarte{display:flex;flex-wrap:wrap;gap:8px}.ppCarte[hidden]{display:none}
+.ppCarta{display:flex;align-items:center;gap:4px;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:4px 4px 4px 10px;font-family:var(--f-read)}
+.ppCarta b{background:#EDF0FF;border-bottom:2px solid var(--ink);padding:0 3px}
+.ppTogli{width:44px;height:44px;border:0;background:none;font-size:1.4rem;color:var(--ink);border-radius:10px}
+.ppCartaScegli{min-height:48px;min-width:56px;border:0;background:none;font:inherit;padding:0 8px;border-radius:10px}
+.ppCartaScegli[aria-pressed="true"]{background:var(--glow);box-shadow:inset 0 0 0 3px var(--ink)}
+.ppCerco{margin:0;display:inline-block;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:8px 12px;font-weight:700}.ppCerco[hidden]{display:none}
+.ppBarre{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ppBarra{display:grid;gap:4px;padding:6px;border:2px solid var(--ink);border-radius:14px;background:var(--card);font:600 .95rem var(--f-read);color:var(--ink)}
+.ppBarra svg{width:100%;height:auto;border-radius:10px}
+.ppBarra[aria-pressed="true"]{background:var(--glow);box-shadow:inset 0 0 0 3px var(--ink)}
+.ppMetti{margin:6px 0 0;font-weight:600}.ppMetti[hidden]{display:none}
+.ppGrande{position:relative}.ppGrande[hidden]{display:none}
+.ppGrande svg{display:block;width:100%;height:auto;border-radius:14px}
+.ppCasella{position:absolute;transform:translate(-50%,-50%);min-width:48px;min-height:44px;padding:0 4px;border:0;border-radius:8px;background:transparent;font:700 1rem var(--f-read);color:var(--ink)}
+.ppCasella.piena{background:var(--card);box-shadow:0 0 0 2px var(--ink)}
+.ppSegni{display:flex;gap:10px}
+.ppSegno{min-width:56px;min-height:56px;font-size:1.5rem;background:var(--card)}
+.ppSegno[aria-pressed="true"]{background:var(--glow);box-shadow:inset 0 0 0 3px var(--ink)}
+.ppPronti{margin:0;text-align:center;font:700 1.4rem var(--f-read)}.ppPronti[hidden]{display:none}
+.ppStrumenti .btn[hidden]{display:none}
+.ppCampoRiga{display:grid;gap:6px;font-weight:700}.ppCampoRiga input{font:1.2rem var(--f-read);padding:10px;border-radius:12px;border:2px solid var(--ink)}
+.ppDomanda5{margin:0;background:#FFF1C7;border-radius:12px;padding:10px 12px;font-family:var(--f-read)}
+.ppAiuto .row{display:grid;gap:8px}.ppAiuto[hidden],.ppEsempio[hidden]{display:none}
+.ppEsempio{display:grid;gap:8px}.ppEsTit{margin:0}.ppEsScelta{display:grid;gap:8px}
+.ppEsCarta{display:grid;gap:4px;text-align:left}.ppEsCarta span{font-weight:400}
+.ppEsPassi{margin:0;padding-left:1.4em;display:grid;gap:6px;font-family:var(--f-read)}.ppEsCalc{font-weight:700}
 /* Misure e formule (§12, formule.svg e note di Sofia): scala a scalini, unità principale gialla chiara con bordo navy spesso
    (non solo colore), frecce ×10 e :10 tra uno scalino e l'altro; figure con linee navy e area pervinca (gruppo Contare);
    lettere e formule in Atkinson Hyperlegible (nota 8 di Sofia: in Lexend la l sembra I e 1) */
@@ -985,6 +1032,51 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
           </div>
         </div>
       </div>
+      <div class="subview" data-tool="problema" hidden>
+        <button class="back" type="button" data-backtool data-t="app.indietro.strumenti">← Strumenti</button>
+        <h2 data-t="strumento.problema.nome">Passi del problema</h2>
+        <ol class="ppCerchi" id="ppCerchi" data-t-attr="aria-label=strumento.problema.passi.aria" aria-label="I passi" hidden></ol>
+        <p class="ppNomePasso" id="ppNomePasso" aria-hidden="true" hidden></p>
+        <p class="lMsg ppMsg" id="ppMsg" role="status"></p>
+        <div class="ppTesto" id="ppTesto" data-t-attr="aria-label=strumento.problema.testo.aria" aria-label="Il testo del problema" role="group" hidden></div>
+        <div id="ppPasso0">
+          <div class="ppVuoto" id="ppVuoto">
+            <button class="btn y" type="button" id="ppFoto"><svg class="ico" aria-hidden="true"><use href="#ico-foto"/></svg><span data-t="strumento.problema.foto">Fai la foto</span></button>
+            <button class="btn w" type="button" id="ppScriviApri" data-t="strumento.problema.scrivi">Scrivi il testo</button>
+            <button class="btn w" type="button" id="ppEsempi" data-t="strumento.problema.esempio">Prova un esempio</button>
+          </div>
+          <form class="ppScrivi" id="ppScrivi" hidden><label for="ppCampo" data-t="strumento.problema.scrivi">Scrivi il testo</label><textarea id="ppCampo" rows="4" maxlength="800" autocomplete="off"></textarea><button class="btn y" type="submit" data-t="strumento.comune.avanti">Avanti</button></form>
+        </div>
+        <div id="ppPasso1" hidden><div class="ppCarte" id="ppCarte" data-t-attr="aria-label=strumento.problema.carte.aria" aria-label="Le tue carte" role="group" hidden></div></div>
+        <div id="ppPasso2" hidden><p class="ppCerco" id="ppCerco" hidden></p></div>
+        <div id="ppPasso3" hidden>
+          <div class="ppBarre" id="ppBarre" role="group" data-t-attr="aria-label=strumento.problema.disegno" aria-label="Quale disegno somiglia alla storia del problema?"></div>
+          <p class="ppMetti" id="ppMetti" data-t="strumento.problema.metti" hidden>Tocca una carta, poi una casella del disegno.</p>
+          <div class="ppCarte" id="ppCarteBarra" data-t-attr="aria-label=strumento.problema.carte.aria" aria-label="Le tue carte" role="group" hidden></div>
+          <div class="ppGrande" id="ppGrande" hidden></div>
+          <h3 data-t="strumento.problema.segno">Che segno usi?</h3>
+          <div class="ppSegni" id="ppSegni" role="group" data-t-attr="aria-label=strumento.problema.segno" aria-label="Che segno usi?"></div>
+        </div>
+        <div id="ppPasso4" hidden>
+          <p class="ppPronti" id="ppPronti" hidden></p>
+          <div class="ppStrumenti"><button class="btn w" type="button" id="ppCalc"><svg class="ico" aria-hidden="true"><use href="#ico-calc"/></svg><span data-t="strumento.problema.calcolatrice">Calcolatrice</span></button><button class="btn w" type="button" id="ppColonna"><svg class="ico" aria-hidden="true"><use href="#ico-colonna"/></svg><span data-t="strumento.problema.incolonnare">Incolonnare</span></button></div>
+          <label class="ppCampoRiga"><span data-t="strumento.problema.risultato">Scrivi il risultato</span><input id="ppRisultato" inputmode="decimal" autocomplete="off" maxlength="16"></label>
+        </div>
+        <div id="ppPasso5" hidden>
+          <p class="ppDomanda5" id="ppDomanda5"></p>
+          <p class="ppCerco" id="ppCerco5" hidden></p>
+          <form class="ppScrivi" id="ppRispondi"><label for="ppRisposta" data-t="strumento.problema.risposta.campo">Scrivi la risposta</label><textarea id="ppRisposta" rows="3" maxlength="400" autocomplete="off"></textarea>
+            <p class="muted" data-t="strumento.problema.risposta.quaderno">Puoi scriverla anche sul quaderno.</p><button class="btn y" type="submit" data-t="strumento.comune.avanti">Avanti</button></form>
+        </div>
+        <div class="ppFine" id="ppFine" hidden>
+          <button class="btn y ppNuovo2" type="button" data-t="strumento.problema.nuovo">Nuovo problema</button>
+          <button class="btn w" type="button" id="ppProssima" data-t="strumento.problema.prossima" hidden>La domanda dopo</button>
+          <button class="btn w" type="button" id="ppAltro" data-t="strumento.problema.altro" hidden>Mi serve un altro calcolo</button>
+        </div>
+        <div class="ppAiuto card" id="ppAiuto" hidden><p id="ppAiutoMsg" tabindex="-1"></p><div class="row"><button class="btn w" type="button" id="ppAiutoEsempio" data-t="strumento.problema.aiuto.esempio">Un esempio</button><button class="btn w" type="button" id="ppAiutoGrande" data-t="strumento.problema.aiuto.grande">Chiedo a un grande</button></div></div>
+        <div class="ppEsempio card" id="ppEsempio" hidden></div>
+        <div class="ppComandi"><button class="btn y" type="button" id="ppAvanti" data-t="strumento.comune.avanti" hidden>Avanti</button><button class="btn w" type="button" id="ppAiutami" data-t="strumento.problema.aiutami" hidden>Aiutami</button><button class="btn w" type="button" id="ppNuovo" data-t="strumento.problema.nuovo" hidden>Nuovo problema</button></div>
+      </div>
       <div class="subview" data-tool="colonna" hidden>
         <button class="back" type="button" data-backtool data-t="app.indietro.strumenti">← Strumenti</button>
         <h2 data-t="strumento.colonna.nome">Incolonnare</h2>
@@ -1245,6 +1337,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 <script src="js/strumenti/lista.js"></script>
 <script src="js/strumenti/timer.js"></script>
 <script src="js/strumenti/foto.js" data-ocr="js/vendor/tesseract-7.0.0/"></script>
+<script src="js/strumenti/problema.js"></script>
 <script src="js/strumenti/tocca.js"></script>
 <script>
 LuTesti.pronto.then(()=>{

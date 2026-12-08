@@ -1,4 +1,4 @@
-/* Prova degli strumenti v2 di Luca (LUC-237, spec-strumenti-v2): Tocca e ascolta e modo silenzioso §14.1 (TA1-TA6), Tavola pitagorica §14.2 (TP1-TP4), Calcolatrice §6 (CA1-CA8; il motore è in prova-calc.mjs), Linea dei numeri §7 (LN1-LN7; il modello è in prova-linea.mjs).
+/* Prova degli strumenti v2 di Luca (LUC-237, spec-strumenti-v2): Tocca e ascolta e modo silenzioso §14.1 (TA1-TA6), Tavola pitagorica §14.2 (TP1-TP4), Calcolatrice §6 (CA1-CA8; il motore è in prova-calc.mjs), Linea dei numeri §7 (LN1-LN7; il modello è in prova-linea.mjs), Incolonnare §9, Misure e formule §12, Passi del problema §13 (PP1-PP9; il modello è in prova-problema.mjs).
    Serve Chrome e puppeteer-core, come tools/prova-app.mjs.
    1. PORTA=8099 node tools/server-locale.mjs     2. node tools/prova-strumenti2.mjs [url dell'app] */
 import puppeteer from 'puppeteer-core';
@@ -388,6 +388,117 @@ await click('[data-tool="misure"] [data-backtool]');
 await pg.evaluate(()=>{for(const k of Object.keys(localStorage))if(/misure|lu-strumenti$/.test(k))localStorage.removeItem(k)});await fasciaC('b');
 
 /* TA6 nell'app Android: plugin finto come quello di Matteo (LuApp.cuffie, LuApp.nativo.addListener('cuffie')) */
+/* ---- Passi del problema (§13, PP1–PP9, note di Elena E6 e E7, note di Sofia) ---- */
+await pg.evaluate(()=>{location.hash='strumenti'});await sleep(30);await click('[data-tool="misure"] [data-backtool]');await sleep(30);
+const PT=await pg.evaluate(()=>({p1:LuApp.t('strumento.problema.prova.1.testo'),p6:LuApp.t('strumento.problema.prova.6.testo'),p8:LuApp.t('strumento.problema.aiuto.1'),p9:LuApp.t('strumento.problema.aiuto.2'),
+  p10:LuApp.t('strumento.problema.fine'),p11:LuApp.t('strumento.problema.aiuto.aspetto'),p1v:LuApp.t('strumento.problema.vuoto'),p2:LuApp.t('strumento.problema.nodomanda')}));
+const dbPrima=await pg.evaluate(async()=>indexedDB.databases?(await indexedDB.databases()).map(d=>d.name).sort().join():'');
+await click('[data-open-tool="problema"]');await sleep(60);
+check(await testo('#ppMsg')===PT.p1v&&await pg.$$eval('#ppVuoto .btn',x=>x.map(e=>e.textContent.trim()).join('|'))==='Fai la foto|Scrivi il testo|Prova un esempio'&&await pg.$eval('#ppCerchi',e=>e.hidden),'§13.3: stato vuoto con P1 e i tre modi');
+await click('#ppEsempi');await sleep(80);
+check(await pg.$$eval('#ppTesto .ppNum',x=>x.map(e=>e.textContent).join())==='24,3','PP1: problema 1, colorati 24 e 3 (non «un», «una», «uno»)');
+check(await pg.$$eval('#ppTesto .ppNum',x=>x.every(e=>{const c=getComputedStyle(e);return c.backgroundColor==='rgb(237, 240, 255)'&&c.borderBottomWidth==='2px'&&c.borderBottomStyle==='solid'})),'PP1: numeri con sfondo pervinca chiaro e sottolineatura navy 2 px');
+check(await pg.$eval('#ppTesto .ppDomanda',e=>/Quanti bambini ci sono in classe oggi\?/.test(e.textContent)&&getComputedStyle(e).backgroundColor==='rgb(255, 241, 199)'&&e.querySelector('use').getAttribute('href')==='#ico-domanda'),'PP1: la domanda ha lo sfondo giallo chiaro e l\'icona domanda');
+check(await pg.evaluate(t=>__voce.includes(t),PT.p1),'§13.3: Lu legge tutto il testo');
+check(await pg.$$eval('#ppCerchi button',x=>x.length===5&&x.every(e=>getComputedStyle(e).width==='44px'&&getComputedStyle(e).height==='44px'))&&await pg.$$eval('#ppCerchi button',x=>x.map(e=>e.getAttribute('aria-label')).join('|'))==='Passo 1 di 5: Cosa so?|Passo 2 di 5: Cosa mi chiede?|Passo 3 di 5: Che operazione?|Passo 4 di 5: Calcolo|Passo 5 di 5: Rispondo con una frase','Sofia: 5 cerchi da 44 px, il lettore di schermo legge tutti i nomi');
+await click('#ppAvanti');await sleep(40);
+check(await pg.$eval('#ppCerchi [aria-current="step"]',e=>e.dataset.passo)==='1'&&await testo('#ppNomePasso')==='Cosa so?'&&await testo('#ppMsg')==='Quali numeri ti servono? Toccali.','§13.3 passo 1: sotto solo il nome del passo in corso, P4');
+await click('#ppTesto button.ppNum[data-i]');await sleep(10);await pg.$$eval('#ppTesto button.ppNum',x=>x[1].click());await sleep(10);
+check(await pg.$$eval('#ppCarte .ppCartaTesto',x=>x.map(e=>e.textContent).join('|'))==='24 bambini|Oggi 3','§13.3 passo 1: carte con le parole vicine ("24 bambini")');
+await pg.$$eval('#ppCarte .ppTogli',x=>x[1].click());await sleep(10);
+check(await pg.$$eval('#ppCarte .ppCartaTesto',x=>x.length)===1,'§13.3 passo 1: una carta si può togliere');
+await pg.$$eval('#ppTesto button.ppNum',x=>x[1].click());await sleep(10);
+await sleep(60);await pg.$eval('#ppCarte .ppCartaTesto',e=>e.click());await sleep(40);
+check(await ultima()==='In classe ci sono 24 bambini.','§13.3 passo 1: Tocca e ascolta sulla carta legge la frase da cui viene');
+await click('#ppAvanti');await sleep(80);
+check(await pg.evaluate(()=>__voce.includes('Quanti bambini ci sono in classe oggi?'))&&await testo('#ppMsg')==='Cosa ti chiede la domanda? Tocca la parola.','§13.3 passo 2: Lu rilegge la domanda, P5');
+await pg.$$eval('#ppTesto .ppParola',x=>x.find(e=>e.textContent==='bambini').click());await sleep(20);
+check(await testo('#ppCerco')==='Cerco: bambini','§13.3 passo 2: la parola va nella carta «Cerco: …»');
+await click('#ppAvanti');await sleep(40);
+check(await testo('#ppMsg')==='Quale disegno somiglia alla storia del problema?'&&await pg.$$eval('#ppBarre .ppBarra',x=>x.length===4&&x.every(e=>e.getAttribute('aria-pressed')==='false'))&&await pg.$$eval('#ppSegni .ppSegno',x=>x.map(e=>e.textContent).join(' ')==='+ − × :'&&x.every(e=>e.getAttribute('aria-pressed')==='false')),'PP3: passo 3 con P6, 4 barre e 4 segni, nessuno suggerito');
+await click('#ppBarre [data-barra="tolgo"]');await sleep(20);
+check(await pg.$$eval('#ppGrande .ppCasella',x=>x.map(e=>e.getAttribute('aria-label')).join('|'))==='Il tutto: casella vuota|Quello che resta: casella vuota|Quello che tolgo: casella vuota','§13.3 passo 3: le caselle del disegno di Sofia');
+await click('#ppGrande [data-k="0"]');await sleep(10);await click('#ppGrande [data-k="2"]');await sleep(10);await click('#ppSegni [data-segno="-"]');await sleep(10);
+check(await pg.$$eval('#ppGrande .ppCasella',x=>x.map(e=>e.textContent).join('|'))==='24||3','§13.3 passo 3: tocca una carta e poi una casella');
+/* «Aiutami» (PP4, E7): P8, poi P9 con l'esempio della stessa situazione, diverso; dalla terza P9 di nuovo; con «Chiedo a un grande» resta tutto */
+const n0p=await voci();await click('#ppAiutami');await sleep(120);
+check(await testo('#ppMsg')===PT.p8&&await pg.$eval('#ppAiuto',e=>e.hidden)&&await pg.evaluate(n=>__voce.filter(x=>x!=='|').slice(n).join('|'),n0p)==='Quanti bambini ci sono in classe oggi?|'+PT.p8,'PP4: la prima volta Lu rilegge la domanda e dice P8');
+await click('#ppAiutami');await sleep(30);
+check(await pg.$eval('#ppAiuto',e=>!e.hidden)&&await testo('#ppAiutoMsg')===PT.p9,'PP4: la seconda volta P9');
+await click('#ppAiutoEsempio');await sleep(30);
+const es=await testo('#ppEsempio');
+check(/Sul ramo ci sono 9 uccellini/.test(es)&&/9 − 4 = 5/.test(es)&&!/24|21|bambini/.test(es),'PP4: esempio risolto della stessa situazione (Tolgo o resta), diverso dal problema; mai la sua soluzione');
+await click('#ppEsempio .ppEsTorna');await click('#ppAiutami');await sleep(20);const terza=await testo('#ppAiutoMsg');await click('#ppAiutami');await sleep(20);
+check(terza===PT.p9&&await testo('#ppAiutoMsg')===PT.p9&&await pg.$eval('#ppAiuto',e=>!/hai già chiesto|ancora\?/i.test(e.textContent)),'E7: alla terza e quarta richiesta di nuovo P9, senza commenti');
+await click('#ppAiutoGrande');await sleep(20);
+check(await testo('#ppMsg')===PT.p11&&await pg.$$eval('#ppGrande .ppCasella',x=>x.map(e=>e.textContent).join('|'))==='24||3'&&await pg.$eval('#ppCerchi [aria-current="step"]',e=>e.dataset.passo)==='3','E7: «Chiedo a un grande» con P11, il problema e le carte restano lì');
+await click('#ppAvanti');await sleep(30);
+check(await testo('#ppPronti')==='24 − 3','PP7: passo 4 con i numeri delle carte');
+await click('#ppCalc');await sleep(60);
+check(await pg.$eval('[data-tool="calc"]',e=>!e.hidden)&&await testo('#cSopra')==='24 −'&&await testo('#cNum')==='3','PP7: «Calcolatrice» apre la calcolatrice con 24 − 3 già scritto');
+await click('[data-tool="calc"] [data-backtool]');await sleep(20);await click('[data-open-tool="problema"]');await sleep(40);
+check(await pg.$eval('#ppCerchi [aria-current="step"]',e=>e.dataset.passo)==='4'&&await pg.$$eval('#ppTesto .ppNum',x=>x.length)===2,'§13.7: tornando dalla calcolatrice il lavoro è dove era');
+await click('#ppColonna');await sleep(60);
+check(await pg.$eval('[data-tool="colonna"]',e=>!e.hidden)&&await testo('#icA .icVal')==='24'&&await testo('#icB .icVal')==='3'&&await pg.$eval('#icOps [data-op="-"]',e=>e.getAttribute('aria-pressed'))==='true','PP7: «Incolonnare» apre con 24 − 3');
+await click('[data-tool="colonna"] [data-backtool]');await sleep(20);await click('[data-open-tool="problema"]');await sleep(40);
+await pg.type('#ppRisultato','21');await click('#ppAvanti');await sleep(30);
+check(await testo('#ppDomanda5')==='Quanti bambini ci sono in classe oggi?'&&await testo('#ppCerco5')==='Cerco: bambini'&&await testo('#ppMsg')==='Rispondi con una frase. Usa le parole della domanda.','§13.3 passo 5: si vedono la domanda e «Cerco: …», P7');
+check(await pg.evaluate(()=>!JSON.stringify(localStorage).includes('raffreddore')&&!JSON.stringify(sessionStorage).includes('raffreddore')),'PP8: il testo non è nella memoria salvata mentre si lavora');
+await pg.type('#ppRisposta','sono stupido');await click('#ppRispondi [type=submit]');await sleep(40);
+check(!!(await pg.$('[data-tool="problema"] .stSicura'))&&await pg.$eval('#ppRisposta',e=>e.value)==='sono stupido'&&await pg.$eval('#ppFine',e=>e.hidden),'PP9: «sono stupido» nella risposta, risposta di sicurezza e il testo resta');
+await click('[data-tool="problema"] .stSicura .btn.y');await sleep(20);
+check(await pg.evaluate(()=>document.activeElement.id)==='ppRisposta','E1: «Torna allo strumento» riporta al campo della risposta');
+await click('#ppRispondi [type=submit]');await sleep(30);
+check(await pg.$eval('#ppFine',e=>!e.hidden)&&await testo('#ppMsg')===PT.p10&&await pg.$eval('#ppAltro',e=>e.hidden),'E6: fine con P10, niente «giusto»; «Mi serve un altro calcolo» solo in C');
+check(await pg.evaluate(()=>!__voce.some(x=>/\b(giusto|giusta|sbagliat|bravo|brava)\b/i.test(x))),'PP3: Lu non dice mai giusto o sbagliato');
+await click('#ppFine .ppNuovo2');await sleep(30);
+const dbDopo=await pg.evaluate(async()=>indexedDB.databases?(await indexedDB.databases()).map(d=>d.name).sort().join():'');
+check(await pg.$eval('#ppTesto',e=>e.hidden&&!e.textContent)&&await testo('#ppMsg')===PT.p1v&&await pg.evaluate(()=>!JSON.stringify(localStorage).includes('bambini'))&&dbPrima===dbDopo,'PP8: dopo «Nuovo problema» testo e carte non ci sono, niente in localStorage né IndexedDB');
+/* PP2: senza "?" con "Calcola"; senza domanda P2 e si tocca la frase */
+await click('#ppScriviApri');await pg.type('#ppCampo','Un rettangolo ha la base di 12 cm. Calcola il perimetro.');await click('#ppScrivi [type=submit]');await sleep(40);
+check(await testo('#ppTesto .ppDomanda')==='Domanda: Calcola il perimetro.'&&await pg.$$eval('#ppTesto .ppNum',x=>x.map(e=>e.textContent).join())==='12','PP2: senza «?» la frase con «Calcola» è la domanda');
+await click('#ppNuovo');await click('#ppScriviApri');await pg.type('#ppCampo','Marco ha 12 biglie. Ne regala 5 a Luca.');await click('#ppScrivi [type=submit]');await sleep(40);
+check(await testo('#ppMsg')===PT.p2&&await pg.$$eval('#ppTesto .ppFrase',x=>x.length)===2&&await pg.$eval('#ppAvanti',e=>e.hidden),'PP2: senza domanda P2, le frasi si toccano');
+await pg.$$eval('#ppTesto .ppFrase',x=>x[1].click());await sleep(20);
+check(await testo('#ppTesto .ppDomanda')==='Domanda: Ne regala 5 a Luca.'&&await pg.$eval('#ppAvanti',e=>!e.hidden),'PP2: il bambino tocca la frase e diventa la domanda');
+/* R7 sul testo scritto: la risposta di sicurezza, il testo resta; toccando di nuovo si va avanti */
+await click('#ppNuovo');await click('#ppScriviApri');await pg.type('#ppCampo','Voglio morire. Quanti sono?');await click('#ppScrivi [type=submit]');await sleep(30);
+check(!!(await pg.$('[data-tool="problema"] .stSicura'))&&await pg.$eval('#ppCampo',e=>e.value)==='Voglio morire. Quanti sono?'&&await pg.$eval('#ppTesto',e=>e.hidden),'§13.3: «Scrivi il testo» passa dal controllo R7, il testo resta');
+await click('[data-tool="problema"] .stSicura .btn.y');await click('#ppNuovo');
+/* PP5: «Fai la foto» apre la Foto che parla; dalla lettura «Usa nei Passi del problema» torna al passo 0 con il testo */
+await click('#ppFoto');await sleep(40);
+check(await pg.$eval('[data-tool="foto"]',e=>!e.hidden),'PP5: «Fai la foto» porta alla Foto che parla');
+await pg.evaluate(t=>LuApp.leggiPerMe({testo:t,daFoto:true}),PT.p6);await sleep(40);
+check(await pg.$eval('#rPassi',e=>!e.hidden),'PP5: in Leggi per me c\'è «Usa nei Passi del problema»');
+await click('#rPassi');await sleep(80);
+check(await pg.$eval('[data-tool="problema"]',e=>!e.hidden)&&await pg.$$eval('#ppTesto .ppNum',x=>x.map(e=>e.textContent).join())==='3,48,127'&&await pg.$eval('#ppPasso0',e=>!e.hidden)&&await pg.evaluate(t=>__voce.includes(t),PT.p6),'PP5: torna al passo 0 con il testo, letto');
+check(await pg.evaluate(()=>LuStrumenti.codice('problema'))==='tool:problema','§13.7: codice tool:problema');
+await click('[data-tool="problema"] [data-backtool]');await sleep(20);await click('[data-open-tool="problema"]');await sleep(30);
+check(await pg.$eval('#ppTesto',e=>e.hidden)&&await testo('#ppMsg')===PT.p1v,'§13.7: chiudendo lo strumento il problema si cancella');
+/* PP6 e PP3 in C: due passaggi; problemi 3 e 5 senza suggerimenti */
+{const p3=await b.newPage();await p3.setViewport({width:360,height:780,isMobile:true,hasTouch:true});p3.on('pageerror',e=>errs.push(e.message));
+  await p3.evaluateOnNewDocument(()=>{localStorage.setItem('lu-fascia','"c"');localStorage.setItem('lu-cuffie-chieste','true');window.__voce=[];
+    class U{constructor(t){this.text=t}}window.SpeechSynthesisUtterance=U;
+    Object.defineProperty(window,'speechSynthesis',{value:{speaking:false,cancel(){},getVoices(){return[{lang:'it-IT',localService:true}]},speak(u){window.__voce.push(u.text);setTimeout(()=>u.onend&&u.onend(),30)}}})});
+  await p3.goto(URL_APP+'#strumenti',{waitUntil:'networkidle0'});await p3.mouse.click(5,5);
+  const c3=s=>p3.$eval(s,e=>e.click()),tx=s=>p3.$eval(s,e=>e.textContent.trim());
+  const carica=async n=>{await p3.evaluate(n=>{LuStrumenti.registrati.problema.riceviTesto(LuApp.t(`strumento.problema.prova.${n}.testo`));LuApp.tool('problema')},n);await sleep(60)};
+  for(const n of [3,5]){await carica(n);await c3('#ppAvanti');for(let k=0;k<2;k++)await p3.$$eval('#ppTesto button.ppNum',(x,k)=>x[k].click(),k);await c3('#ppAvanti');await c3('#ppAvanti');await sleep(20);
+    const st=await p3.evaluate(()=>({msg:document.querySelector('#ppMsg').textContent,premuti:document.querySelectorAll('#ppPasso3 [aria-pressed="true"]').length,
+      segni:[...document.querySelectorAll('.ppSegno')].map(e=>e.className).join('|'),barre:[...document.querySelectorAll('.ppBarra')].map(e=>e.className).join('|')}));
+    check(st.msg==='Quale disegno somiglia alla storia del problema?'&&st.premuti===0&&new Set(st.segni.split('|')).size===1&&new Set(st.barre.split('|')).size===1,`PP3: problema ${n}, al passo 3 nessun segno o disegno è suggerito né evidenziato`);
+    await c3('#ppNuovo')}
+  await carica(6);await c3('#ppAvanti');await p3.$$eval('#ppTesto button.ppNum',x=>x[0].click());await p3.$$eval('#ppTesto button.ppNum',x=>x[1].click());await c3('#ppAvanti');await c3('#ppAvanti');
+  await c3('#ppBarre [data-barra="gruppi"]');await c3('#ppSegni [data-segno="x"]');await c3('#ppAvanti');await p3.type('#ppRisultato','144');await c3('#ppAvanti');await c3('#ppRispondi [type=submit]');await sleep(20);
+  check(await p3.$eval('#ppAltro',e=>!e.hidden),'PP6: in C dopo il passo 5 c\'è «Mi serve un altro calcolo»');
+  await c3('#ppAltro');await sleep(30);
+  check(await p3.$eval('#ppCerchi [aria-current="step"]',e=>e.dataset.passo)==='3'&&await p3.$$eval('#ppCarteBarra .ppCartaScegli',x=>x.map(e=>e.textContent).join())==='3,48,144'&&await p3.$$eval('#ppCerchi button',x=>x[3].disabled&&x[4].disabled),'PP6: problema 6, torna al passo 3 con 144 come carta');
+  await c3('#ppNuovo');await p3.evaluate(()=>{LuStrumenti.registrati.problema.riceviTesto('Ci sono 8 gatti e 5 cani. Quanti animali ci sono? Quanti gatti più dei cani?');LuApp.tool('problema')});await sleep(60);
+  check(await tx('#ppMsg')==='Qui ci sono due domande. Cominciamo dalla prima.'&&await p3.$$eval('#ppTesto .ppDomanda.ora',x=>x.length===1&&/animali/.test(x[0].textContent)),'P3: due domande, si comincia dalla prima');
+  /* 360 px: niente scorrimento in orizzontale, i 5 cerchi in una riga */
+  await carica(1);await c3('#ppAvanti');await c3('#ppAvanti');await c3('#ppAvanti');await c3('#ppBarre [data-barra="confronto"]');await sleep(20);
+  check(await p3.evaluate(()=>document.documentElement.scrollWidth<=360&&new Set([...document.querySelectorAll('#ppCerchi button')].map(e=>Math.round(e.getBoundingClientRect().top))).size===1),'Sofia: a 360 px i 5 cerchi stanno in una riga e niente esce di lato');
+  await p3.close()}
 {const p2=await b.newPage();await p2.setViewport({width:390,height:844,isMobile:true,hasTouch:true});p2.on('pageerror',e=>errs.push(e.message));
   await p2.evaluateOnNewDocument(()=>{localStorage.setItem('lu-fascia','"b"');localStorage.setItem('lu-cuffie-chieste','true');
     window.__cuffie=null;window.Capacitor={Plugins:{LucciolaNativo:{cuffie:()=>Promise.resolve({cuffie:false}),addListener:(n,f)=>{if(n==='cuffie')window.__cuffie=f}}}}});
