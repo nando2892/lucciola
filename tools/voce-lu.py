@@ -71,7 +71,10 @@ def frasi():
     for k in ['avvio.bambino', 'avvio.conferma', 'home.saluto', 'home.saluto.fatto', 'feedback.grazie',
               'gioco.comune.fine', 'gioco.comune.dopo', 'gioco.comune.sfida',
               'legame.cosa.titolo', 'legame.cosa.1', 'legame.cosa.2', 'legame.cosa.3', 'legame.cosa.4',
-              'legame.mai.titolo', 'legame.mai.1', 'legame.mai.2', 'legame.mai.3']:
+              'legame.mai.titolo', 'legame.mai.1', 'legame.mai.2', 'legame.mai.3',
+              # LUC-208: Respira con Lu e missione di oggi (finché non sono registrate parla la voce del telefono)
+              'respiro.spiega', 'respiro.dentro', 'respiro.fuori', 'respiro.aiuto.risposta',
+              'home.missione.titolo', 'home.missione.bdpq', 'home.missione.syl', 'home.missione.ten']:
         add(k, T[k])
     # pareri: domanda e risposte in una frase sola, come le dice l'app
     for k, opz in [('feedback.domanda.piaciuto', ['si', 'cosi', 'no']),

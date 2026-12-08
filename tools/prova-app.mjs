@@ -15,7 +15,7 @@ pg.on('pageerror',e=>errs.push(e.message));pg.on('console',m=>{if(m.type()==='er
 pg.on('response',r=>{if(r.status()>=400)errs.push('HTTP '+r.status()+' '+r.url())});
 pg.on('request',r=>{const u=new URL(r.url());if(u.host!==new URL(URL_APP).host&&!u.protocol.startsWith('data'))esterne.push(r.url())});
 /* voce finta: registra cosa direbbe Lu. "|" = Lu si ferma (cancel); "mp3:file" = pezzo con la voce di Carlotta; il resto = voce del telefono.
-   Ogni pezzo mp3 finto dura 400 ms, così si può provare il secondo tocco che ferma Lu.
+   Ogni pezzo mp3 finto dura 400 ms (window.__dura per cambiarlo), così si può provare il secondo tocco che ferma Lu.
    __rotti: prefissi di mp3 che non si caricano (offline e non in cache): errore come nel browser vero */
 await pg.evaluateOnNewDocument(()=>{window.__voce=[];window.__mp3=[];
   class U{constructor(t){this.text=t}}window.SpeechSynthesisUtterance=U;
@@ -23,7 +23,7 @@ await pg.evaluateOnNewDocument(()=>{window.__voce=[];window.__mp3=[];
   window.__rotti=[];
   window.Audio=class{constructor(src){this.src=src;this.paused=true;const f=src.split('/').pop();window.__voce.push('mp3:'+f);window.__mp3.push(this);
       this.rotto=window.__rotti.some(r=>f.startsWith(r));if(this.rotto)setTimeout(()=>this.onerror&&this.onerror(),5)}
-    play(){if(this.rotto)return Promise.reject(new Error('MEDIA_ERR_SRC_NOT_SUPPORTED'));this.paused=false;this.suonato=true;this.rate=this.playbackRate;this.t=setTimeout(()=>{this.paused=true;this.onended&&this.onended()},400);return Promise.resolve()}
+    play(){if(this.rotto)return Promise.reject(new Error('MEDIA_ERR_SRC_NOT_SUPPORTED'));this.paused=false;this.suonato=true;this.rate=this.playbackRate;this.t=setTimeout(()=>{this.paused=true;this.onended&&this.onended()},window.__dura||400);return Promise.resolve()}
     pause(){this.paused=true;clearTimeout(this.t)}}});
 const FRASI=Object.fromEntries(JSON.parse(readFileSync(new URL('../design/voce-lu-carlotta/frasi.json',import.meta.url))).map(f=>[f.id+'.mp3',f.testo]));
 /* l'ultima cosa detta da Lu: i pezzi mp3 dopo l'ultimo "|" si rimettono insieme */
@@ -116,6 +116,48 @@ check(await daMp3()&&/Ciao! Sono qui/.test(await voce()),'chat: 🔊 legge la ri
 check(await pg.$eval('#msgs .spk',e=>e.getAttribute('aria-label')==='Ferma Lu'),'chat: mentre Lu parla il 🔊 si chiama "Ferma Lu"');
 await click('#msgs .spk');await sleep(50);
 check(await pg.evaluate(()=>__mp3.every(a=>a.paused)&&__voce.at(-1)==='|')&&await pg.$eval('#msgs .spk',(e,a)=>e.getAttribute('aria-label')===a,ascoltaAria),'chat: un secondo tocco su 🔊 ferma Lu e il pulsante torna "Ascolta"');
+
+/* LUC-208: toccando un pulsante della chat Lu legge subito la risposta da sola, con la voce di Carlotta */
+const rapido=async re=>{const x=await pg.$$('#quick button');for(const h of x)if(re.test(await h.evaluate(e=>e.textContent))){await h.click();return}throw new Error('manca '+re)};
+const nVoce=()=>pg.evaluate(()=>__voce.length);
+await rapido(/tabellin/i);await sleep(50);
+check(await daMp3()&&await voce()===FRASI['chat.tabelline.mp3'],'chat: dopo il tocco di "Le tabelline!" Lu legge da sola la risposta con la voce di Carlotta (LUC-208)');
+await rapido(/legg/i);await sleep(50);
+check(await daMp3()&&await voce()===FRASI['chat.leggere.mp3']&&await pg.evaluate(()=>__mp3.filter(a=>a.src.includes('chat.tabelline')).every(a=>a.paused)),'chat: una risposta nuova ferma quella di prima (LUC-208)');
+await sleep(1000);
+/* risposta lunga: quando compare, il suo 🔊 è "Ferma Lu" e un tocco la ferma */
+await pg.evaluate(()=>window.__dura=3000);
+await rapido(/tabellin/i);await sleep(900);
+check(await pg.$eval('#msgs .luMsg:last-child .spk',e=>e.getAttribute('aria-label')==='Ferma Lu'),'chat: mentre Lu legge da sola, il 🔊 della risposta si chiama "Ferma Lu" (LUC-208)');
+await click('#msgs .luMsg:last-child .spk');await sleep(50);
+check(await pg.evaluate(()=>__mp3.every(a=>a.paused)&&__voce.at(-1)==='|')&&await pg.$eval('#msgs .luMsg:last-child .spk',(e,a)=>e.getAttribute('aria-label')===a,ascoltaAria),'chat: un tocco su "Ferma Lu" ferma la lettura automatica (LUC-208)');
+await rapido(/tabellin/i);await sleep(100);await pg.evaluate(()=>location.hash='casa');await sleep(900);
+check(await pg.evaluate(()=>__mp3.every(a=>a.paused)),'chat: cambiando schermata Lu smette di leggere (LUC-208)');
+await pg.evaluate(()=>{window.__dura=0;location.hash='lu'});await sleep(1000);
+/* interruttore "Lu legge le risposte" (Lettere comode): spento, niente audio dopo il tocco; il 🔊 funziona sempre */
+await click('#aaBtn');await sleep(100);
+check(await pg.$eval('#fLegge',e=>e.getAttribute('aria-pressed'))==='true','lettere comode: "Lu legge le risposte" acceso di default (LUC-208)');
+await click('#fLegge');
+check(await pg.$eval('#fLegge',e=>e.getAttribute('aria-pressed'))==='false'&&await pg.evaluate(()=>localStorage.getItem('lu-legge'))==='false','lettere comode: "Lu legge le risposte" si spegne e resta salvato sul dispositivo (LUC-208)');
+await click('#sheetClose');await sleep(100);
+let n0=await nVoce();await rapido(/tabellin/i);await sleep(1000);
+check(await pg.evaluate(n=>__voce.slice(n).every(x=>x==='|'),n0),'chat: con "Lu legge le risposte" spento, dopo il tocco nessun audio (LUC-208)');
+await click('#msgs .luMsg:last-child .spk');await sleep(50);
+check(await daMp3()&&await voce()===FRASI['chat.tabelline.mp3'],'chat: con l\'interruttore spento il 🔊 legge comunque la risposta (LUC-208)');
+await sleep(500);await click('#aaBtn');await sleep(100);await click('#fLegge');await click('#sheetClose');await sleep(100);
+/* Respira con Lu e Casa: Lu parla dopo il tocco (LUC-208) */
+await pg.evaluate(()=>location.hash='casa');await sleep(200);
+await pg.click('.scr.on [data-breathe]');await sleep(50);
+check(/Segui la luce/.test(await voce()),'respira con Lu: dopo il tocco Lu spiega a voce (LUC-208)');
+await click('#bEsci');await sleep(50);
+await pg.evaluate(()=>location.hash='lu');await sleep(200);
+await pg.click('.tabs a[href="#casa"]');await sleep(100);
+check(await daMp3()&&await voce()===await pg.$eval('#greet',e=>e.textContent),'casa: toccando la scheda Lu dice il saluto (LUC-208)');
+await sleep(600);
+check(/Missione di oggi/.test(await voce()),'casa: dopo il saluto Lu dice la missione di oggi (LUC-208)');
+await click('#missAscolta');await sleep(50);
+check(/Missione di oggi/.test(await voce())&&await pg.$eval('#missAscolta',e=>e.getAttribute('aria-label')==='Ferma Lu'),'casa: il 🔊 della missione la legge e diventa "Ferma Lu" (LUC-208)');
+await click('#missAscolta');await sleep(500);
 
 /* Strumenti */
 await pg.evaluate(()=>location.hash='strumenti');await sleep(200);

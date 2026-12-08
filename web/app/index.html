@@ -466,7 +466,7 @@ div.legato-frase{flex-wrap:wrap}
       <button class="legato-frase" type="button" id="legatoFrase" hidden><svg aria-hidden="true"><use href="#ico-grandi"/></svg><span data-t="legame.frase">I tuoi grandi vedono quali giochi fai. Quello che dici a Lu resta tuo.</span></button>
       <div class="legato-frase" id="scollegato" role="status" hidden><span data-t="legame.scollegato">Adesso i tuoi grandi non vedono più i tuoi giochi.</span><button class="btn w" type="button" id="scollegatoOk" data-t="legame.scollegato.ok">Va bene</button></div>
       <div class="mission">
-        <h2 data-t="home.missione.titolo">Missione di oggi</h2>
+        <div class="q row2" style="align-items:center"><h2 data-t="home.missione.titolo">Missione di oggi</h2><button class="spk" type="button" id="missAscolta" style="flex:none" data-t-attr="aria-label=home.missione.ascolta.aria" aria-label="Ascolta la missione"><svg><use href="#spk"/></svg></button></div>
         <ul id="mission">
           <li data-m="bdpq"><span class="ck" aria-hidden="true"></span><span data-t="home.missione.bdpq">Gioca a Specchio</span></li>
           <li data-m="syl"><span class="ck" aria-hidden="true"></span><span data-t="home.missione.syl">Costruisci una parola con le sillabe</span></li>
@@ -668,6 +668,8 @@ div.legato-frase{flex-wrap:wrap}
       <label class="range"><span data-t="strumento.font.parole">Spazio tra le parole</span><input type="range" id="fWord" min="0" max="0.3" step="0.05" value="0"></label>
       <div><p class="muted" id="fBgLbl" data-t="strumento.font.sfondo">Colore dello sfondo</p><div class="seg" id="fBg" role="group" aria-labelledby="fBgLbl"><button type="button" data-v="crema" data-t="strumento.font.sfondo.crema">Crema</button><button type="button" data-v="bianco" data-t="strumento.font.sfondo.bianco">Bianco</button></div></div>
       <button class="toggle" type="button" id="fCalm" aria-pressed="false" data-t="app.animazioni">Ferma le animazioni</button>
+      <button class="toggle" type="button" id="fLegge" aria-pressed="true" aria-describedby="fLeggeNota" data-t="app.legge">Lu legge le risposte</button>
+      <p class="muted" id="fLeggeNota" data-t="app.legge.nota">Spegni se usi VoiceOver o TalkBack: Lu parla solo quando tocchi 🔊.</p>
       <div class="preview" data-t="strumento.font.anteprima">La lucciola Lu ha nove anni e una luce sulla coda.</div>
       <button class="btn y" type="button" id="sheetClose" data-t="strumento.font.fatto">Fatto</button>
       <button class="link" type="button" id="fAge" data-t="avvio.cambia">Cambia età</button>
@@ -810,7 +812,7 @@ const parla=()=>!!clip||('speechSynthesis' in window&&speechSynthesis.speaking);
 /* pulsanti 🔊: un secondo tocco mentre Lu parla la ferma (stop per le frasi lunghe della chat).
    Si ferma solo se è stato lo stesso pulsante a farla partire: Riascolta sulla consegna letta da sola la ripete più piano */
 function ascolta(text,b,opt={}){if(parla()&&voceOra===text&&btnOra===(b||null)){zitto();return}
-  if(speak(text,{...opt,onend:()=>{if(btnOra===b)liberaBtn();opt.onend&&opt.onend()}}))segnaBtn(b||null)}
+  if(speak(text,{tocco:true,...opt,onend:()=>{if(btnOra===b)liberaBtn();opt.onend&&opt.onend()}}))segnaBtn(b||null)}
 /* Lu si ferma se l'app va in background o si chiude */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)zitto()});addEventListener('pagehide',()=>zitto());
 function telefono(text,opt){if(!('speechSynthesis' in window))return false;
@@ -818,9 +820,13 @@ function telefono(text,opt){if(!('speechSynthesis' in window))return false;
   /* privacy (LUC-17): solo voci sul dispositivo; le voci online (es. "Google italiano" su Chrome) mandano il testo a un server */
   const it=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.startsWith('it')),v=it.find(v=>v.localService);if(v)u.voice=v;
   if(opt.onb)u.onboundary=opt.onb;if(opt.onend)u.onend=opt.onend;if(opt.onstart)u.onstart=opt.onstart;speechSynthesis.speak(u);return true}
+/* LUC-208: "Lu legge le risposte" (Lettere comode), acceso di default. Spento, Lu parla solo con 🔊 e "Leggi per me" ({tocco:true}):
+   serve a chi usa VoiceOver o TalkBack, per non sentire due voci insieme. Si salva solo sul dispositivo (lu-legge) */
+let leggeDaSola=store.get('legge',true);
 function speak(text,opt={}){
   /* a11y: niente audio che parte da solo, Lu parla solo dopo un tocco del bambino o del grande */
   if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return false;
+  if(!opt.tocco&&!leggeDaSola)return false;
   zitto();voceOra=text;
   const pezzi=!opt.telefono&&vocePezzi(text);
   if(!pezzi)return telefono(text,opt);
@@ -859,7 +865,7 @@ function win(from,key){stars++;store.set('stars',stars);if(key){done[key]=true;s
 paintStars();
 
 /* routing */
-const scr=['casa','giochi','strumenti','lu'];
+const scr=['casa','giochi','strumenti','lu'];let senzaSaluto=false;
 function route(){const n=scr.includes(location.hash.slice(1))?location.hash.slice(1):'casa';zitto();
   $$('.scr').forEach(s=>s.classList.toggle('on',s.dataset.s===n));
   $$('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+n));
@@ -867,9 +873,15 @@ function route(){const n=scr.includes(location.hash.slice(1))?location.hash.slic
   if(n!=='giochi'&&n!=='strumenti'){attStop();strumentoAperto=null}
   /* FB8: dopo la chat con Lu, in questa sessione, niente domande sui giochi */
   if(n==='lu')sessioneDelicata=true;
-  if(n==='casa')frasiViste();
-  $('#main').scrollTop=0;if(n==='lu'&&!$('#msgs').children.length)luSay(t(CHAT_SCRITTA?'chat.benvenuto':'chat.benvenuto.pulsanti'),[],'base');}
+  if(n==='casa'){frasiViste();if(leggiCasa)casaVoce()}leggiCasa=false;
+  $('#main').scrollTop=0;if(n==='lu'&&!senzaSaluto&&!$('#msgs').children.length)luSay(t(CHAT_SCRITTA?'chat.benvenuto':'chat.benvenuto.pulsanti'),[],'base');}
 addEventListener('hashchange',route);
+/* LUC-208: toccando la scheda Casa Lu dice il saluto e la missione di oggi (solo dal tocco, mai all'apertura) */
+let leggiCasa=false;
+const missioneVoce=()=>t('home.missione.titolo')+'. '+$$('#mission li').map(li=>{const m=li.lastElementChild.textContent;return done[li.dataset.m]?t('home.missione.fatta.aria',{missione:m}):m}).join('. ');
+function casaVoce(){const m=missioneVoce();speak($('#greet').textContent,{onend:()=>{if(!parla())speak(m)}})}
+$('.tabs a[href="#casa"]').addEventListener('click',()=>{if(location.hash!=='#casa')leggiCasa=true;else casaVoce()});
+$('#missAscolta').onclick=e=>ascolta(missioneVoce(),e.currentTarget);
 /* LUC-50: se un'etichetta delle schede non entra, solo icone. Si ricontrolla quando cambiano larghezza,
    grandezza del testo (anche quella di sistema, che su Android scala i rem: la misura .rem) o carattere */
 function tabsFit(){const n=$('.tabs');n.classList.remove('icone');
@@ -1035,7 +1047,7 @@ $('#rGo').onclick=()=>{const txt=$('#rText').value.trim(),out=$('#rOut'),msg=$('
   if(!('speechSynthesis' in window)||(voci.length&&!voci.some(v=>v.lang&&v.lang.startsWith('it')))){msg.textContent=t('strumento.read.novoce');return}
   const words=[];let html='',re=/\S+/g,m;while((m=re.exec(txt))){words.push(m.index);html+='<span>'+m[0].replace(/[<&]/g,c=>c==='<'?'&lt;':'&amp;')+'</span> '}
   out.innerHTML=html;const sp=[...out.children];let colora=false,timer;
-  speak(txt,{rate:+rate,telefono:true,
+  speak(txt,{rate:+rate,telefono:true,tocco:true,
     onstart:()=>{timer=setTimeout(()=>{if(!colora)msg.textContent=t('strumento.read.nocolore')},1500)},
     onb:e=>{colora=true;let i=words.findIndex((w,j)=>e.charIndex>=w&&(j===words.length-1||e.charIndex<words[j+1]));sp.forEach((s,j)=>s.classList.toggle('now',j===i))},
     onend:()=>{clearTimeout(timer);stopRead()}});
@@ -1102,6 +1114,9 @@ function applyFont(){root.style.setProperty('--f-read',fam[pref.f]);root.style.s
 $('#fFam').onclick=e=>{const b=e.target.closest('button');if(b){pref.f=b.dataset.v;applyFont()}};
 $('#fBg').onclick=e=>{const b=e.target.closest('button');if(b){pref.bg=b.dataset.v;applyFont()}};
 $('#fCalm').onclick=()=>{pref.calmo=!pref.calmo;applyFont()};
+/* LUC-208: spento, Lu si ferma subito e poi parla solo con 🔊 */
+const paintLegge=()=>$('#fLegge').setAttribute('aria-pressed',leggeDaSola);paintLegge();
+$('#fLegge').onclick=()=>{leggeDaSola=!leggeDaSola;store.set('legge',leggeDaSola);paintLegge();if(!leggeDaSola)zitto()};
 $('#fSize').oninput=e=>{pref.s=+e.target.value;applyFont()};$('#fSpace').oninput=e=>{pref.l=+e.target.value;applyFont()};
 $('#fLine').oninput=e=>{pref.h=+e.target.value;applyFont()};$('#fWord').oninput=e=>{pref.w=+e.target.value;applyFont()};
 /* dialoghi modali (LUC-22, WCAG 2.4.3): il focus entra nel dialogo, il resto dell'app diventa inert
@@ -1135,7 +1150,9 @@ let bt;function breathe(){const s=fascia==='a'?3:4,orb=$('#orb');openDlg($('#bre
   orb.style.animation='none';void orb.offsetWidth;orb.style.animation='';orb.style.animationDuration=(2*s)+'s';
   /* Lu calma respira con la sfera: stesso ciclo, ripartono insieme */
   const lr=$('#luRespiro');lr.style.setProperty('--lu-ciclo',(2*s)+'s');lr.style.setProperty('--lu-bagliore',(2*s)+'s');lr.classList.remove('lu');void lr.getBoundingClientRect();lr.classList.add('lu');
-  clearInterval(bt);bt=setInterval(()=>{inh=!inh;$('#bTxt').textContent=t(inh?'respiro.dentro':'respiro.fuori')},s*1000)}
+  /* LUC-208: Lu spiega e poi accompagna "Inspira… Espira…" a voce, senza parlare sopra se stessa */
+  speak(t('respiro.spiega'));
+  clearInterval(bt);bt=setInterval(()=>{inh=!inh;const f=t(inh?'respiro.dentro':'respiro.fuori');$('#bTxt').textContent=f;if(!parla())speak(f)},s*1000)}
 $$('[data-breathe]').forEach(b=>b.onclick=breathe);
 /* V4: "Mi sento meglio" chiude e basta (nessun premio per le emozioni). "Ho ancora bisogno di aiuto" è gestito con la chat, più sotto */
 $('#bClose').onclick=()=>closeDlg();$('#bEsci').onclick=()=>closeDlg();
@@ -1191,11 +1208,16 @@ function luRisposta(t,s){const low=luNorm(t),hit=intents.find(([re])=>re.test(lo
 const acts={read:()=>{location.hash='strumenti';tool('read')},ruler:()=>{location.hash='strumenti';tool('ruler')},pita:()=>{location.hash='strumenti';tool('pita')},breathe:()=>breathe(),games:()=>{location.hash='giochi';sub('list')},syl:()=>{location.hash='giochi';sub('syl')},help:()=>{location.href='tel:'+LU_NUMERI.telefonoAzzurro},sos:()=>{location.href='tel:'+LU_NUMERI.emergenza}};
 /* per la voce: i numeri di emergenza cifra per cifra, niente emoji */
 function luVoce(s){for(const n of Object.values(LU_NUMERI))s=s.replace(new RegExp('\\b'+n+'\\b','g'),n.split('').join(' '));return s.replace(/\p{Extended_Pictographic}/gu,'')}
-function luSay(text,a=[],posa='ascolta'){const box=$('#msgs');const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<span class="vh"></span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>';ty.firstChild.textContent=t('chat.scrive.aria');box.appendChild(ty);scrollChat();
+/* LUC-208: Lu legge da sola la risposta, subito, dentro il tocco del bambino (su iOS l'audio parte solo lì), mentre scrive.
+   Quando la risposta compare il suo 🔊 diventa "Ferma Lu" finché parla; una risposta nuova ferma la precedente (speak → zitto) */
+let chatTurno=0;
+function luSay(text,a=[],posa='ascolta'){const box=$('#msgs'),v=luVoce(text),turno=++chatTurno;let s=null;
+  speak(v,{onend:()=>{if(s&&btnOra===s)liberaBtn()}});const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<span class="vh"></span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>';ty.firstChild.textContent=t('chat.scrive.aria');box.appendChild(ty);scrollChat();
   setTimeout(()=>{ty.remove();const m=document.createElement('div');m.className='msg lu';const p=document.createElement('p');p.textContent=text;m.appendChild(p);
-    const row=document.createElement('div');row.className='row';const s=document.createElement('button');s.className='spk';s.type='button';s.setAttribute('aria-label',t('chat.ascolta.aria'));s.innerHTML='<svg aria-hidden="true"><use href="#spk"/></svg>';s.onclick=()=>ascolta(luVoce(text),s);row.appendChild(s);
+    const row=document.createElement('div');row.className='row';s=document.createElement('button');s.className='spk';s.type='button';s.setAttribute('aria-label',t('chat.ascolta.aria'));s.innerHTML='<svg aria-hidden="true"><use href="#spk"/></svg>';s.onclick=()=>ascolta(v,s);row.appendChild(s);
     a.forEach(k=>{const b=document.createElement('button');b.className='act';b.type='button';b.textContent=t('chat.azione.'+k);b.onclick=acts[k];row.appendChild(b)});m.appendChild(row);
-    const w=document.createElement('div');w.className='luMsg';const av=document.createElement('span');av.className='luPosto';av.setAttribute('aria-hidden','true');luPosa(av,posa);w.append(av,m);box.appendChild(w);scrollChat()},800)}
+    const w=document.createElement('div');w.className='luMsg';const av=document.createElement('span');av.className='luPosto';av.setAttribute('aria-hidden','true');luPosa(av,posa);w.append(av,m);box.appendChild(w);scrollChat();
+    if(turno===chatTurno&&parla()&&voceOra===v&&!btnOra)segnaBtn(s)},800)}
 const chatSess={feel:0};
 /* posa di Lu (lu-identita §4, Elena LUC-115): vicina accanto alle frasi su pericolo, segreti, emozioni forti e adulto di fiducia (G3), poi torna ad ascoltare */
 const LU_VICINA=/^chat\.(pericolo|segreto|bullismo|lutto|famiglia|triste|paura|rabbia|terza_emozione|aiuto|dolore)\b/;
@@ -1206,7 +1228,10 @@ $('#quick').onclick=e=>{const b=e.target.closest('button');if(b)ask(b.textConten
 $('#composer').onsubmit=e=>{e.preventDefault();ask($('#say').value);$('#say').value=''};
 if(!CHAT_SCRITTA)$('#composer').hidden=true;
 /* Respira con Lu: "Ho ancora bisogno di aiuto" porta alla chat (copy-app §10, conta come emozione forte) */
-$('#bHelp').onclick=()=>{closeDlg();sessioneDelicata=true;chatSess.feel++;luSay(t('respiro.aiuto.risposta'),['help'],'vicina');location.hash='lu'};
+/* LUC-208: prima si va alla chat (route ferma la voce; niente saluto, c'è già la risposta), poi Lu risponde e la legge, dentro il tocco */
+$('#bHelp').onclick=()=>{closeDlg();sessioneDelicata=true;chatSess.feel++;
+  if(location.hash!=='#lu'){senzaSaluto=true;history.pushState(null,'','#lu');route();senzaSaluto=false}
+  luSay(t('respiro.aiuto.risposta'),['help'],'vicina')};
 
 /* LUC-117 — collegamento con l'app dei grandi (G5, roadmap §0.1, AB2-AB6) e pareri a faccine (AB7, app-genitori-community §2.2, FB4-FB8).
    AB6: l'invio sta dietro RIEPILOGO_GENITORI, acceso solo dopo LUC-110, AB5 (traffico, Davide) e l'ok di Elena.

@@ -1,5 +1,7 @@
 {
   "app.animazioni": "Ferma le animazioni",
+  "app.legge": "Lu legge le risposte",
+  "app.legge.nota": "Spegni se usi VoiceOver o TalkBack: Lu parla solo quando tocchi 🔊.",
   "app.ascolta.aria": "Ascolta",
   "app.errore": "Ops, qualcosa si è inceppato. Non è colpa tua. Riproviamo?",
   "app.errore.riprova": "Riprova",
@@ -230,6 +232,7 @@
   "home.cielo": "Il tuo cielo",
   "home.giochi.sotto": "Una partita, una lucciola",
   "home.giochi.titolo": "Giochi",
+  "home.missione.ascolta.aria": "Ascolta la missione",
   "home.missione.bdpq": "Gioca a Specchio",
   "home.missione.fatta.aria": "{missione}: fatto",
   "home.missione.syl": "Costruisci una parola con le sillabe",
