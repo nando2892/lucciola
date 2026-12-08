@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>olio</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 6H70V18H50Z" fill="#9C6640"/>
+<path d="M52 18H68V40C80 46 88 58 88 74V98C88 102 85 106 80 106H40C35 106 32 102 32 98V74C32 58 40 46 52 40Z" fill="#A8DBF5"/>
+<path d="M36 62H84C85 66 85 70 85 74V97C85 100 83 102 80 102H40C37 102 35 100 35 97V74C35 70 35 66 36 62Z" fill="#FFC83D" stroke-width="2"/>
+<path d="M60 76C52 74 48 80 50 88C58 90 62 84 60 76Z" fill="#24876F" stroke-width="2"/>
+<path d="M60 76C66 70 74 72 74 80C68 84 62 82 60 76Z" fill="#24876F" stroke-width="2"/>
+<path d="M42 50C40 54 38 58 38 62" stroke="#FFFFFF" stroke-width="3"/>
+</g></svg>

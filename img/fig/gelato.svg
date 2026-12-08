@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>gelato</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M40 60L60 112L80 60Z" fill="#D49A6A"/>
+<path d="M46 70L72 84M44 64L76 74M70 66L52 100M58 62L48 84" stroke-width="2"/>
+<circle cx="60" cy="28" r="16" fill="#FFF4D6"/>
+<path d="M34 62C26 42 42 32 60 34C78 32 94 42 86 62C80 58 76 66 70 62C64 66 56 66 50 62C44 66 38 58 34 62Z" fill="#FFB4A6"/>
+<path d="M44 46C46 42 50 40 54 39" stroke="#FFFFFF" stroke-width="3"/>
+</g></svg>

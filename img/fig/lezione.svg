@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>lezione</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<rect x="14" y="8" width="92" height="52" rx="3" fill="#D49A6A"/>
+<rect x="20" y="14" width="80" height="40" fill="#24876F"/>
+<path d="M28 24H70M28 34H84M28 44H58" stroke="#FFFFFF" stroke-width="2"/>
+<path d="M14 80H54M66 80H106" stroke-width="7"/>
+<path d="M14 80H54M66 80H106" stroke="#D49A6A" stroke-width="2"/>
+<path d="M18 84V106M50 84V106M70 84V106M102 84V106" stroke-width="3"/>
+<path d="M28 96H40V112M80 96H92V112" stroke="#4D6CF0" stroke-width="5"/>
+</g></svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>penna</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-35 60 60)">
+<path d="M86 52L100 56V64L86 68Z" fill="#C3C9D6"/>
+<path d="M100 57.5L108 60L100 62.5Z" fill="#1C2340"/>
+<rect x="16" y="52" width="70" height="16" rx="3" fill="#4D6CF0"/>
+<rect x="16" y="52" width="26" height="16" rx="3" fill="#26305C"/>
+<path d="M22 52V44H44V52" fill="#C3C9D6"/>
+</g>
+</g></svg>

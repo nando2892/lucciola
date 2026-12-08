@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img"><title>Matematica</title><style>.i{fill:none;stroke:#1C2340;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dot{fill:#1C2340;stroke:none}</style>
+<g class="i"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 3v18M3 12h18"/><path d="M7.5 5.5v4M5.5 7.5h4M14.5 7.5h4M5.8 14.8l3.4 3.4M9.2 14.8l-3.4 3.4M14.5 16.5h4"/></g><circle class="dot" cx="16.5" cy="14.6" r=".9"/><circle class="dot" cx="16.5" cy="18.4" r=".9"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>matita</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-35 60 60)">
+<path d="M88 50L110 60L88 70Z" fill="#D49A6A"/>
+<path d="M102 56.4L110 60L102 63.6Z" fill="#1C2340"/>
+<rect x="26" y="50" width="62" height="20" fill="#FFC83D"/>
+<path d="M26 57H88M26 63H88" stroke-width="2"/>
+<rect x="18" y="50" width="8" height="20" fill="#C3C9D6"/>
+<path d="M18 50H12C10 50 8 52 8 54V66C8 68 10 70 12 70H18Z" fill="#FFB4A6"/>
+</g>
+</g></svg>

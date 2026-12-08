@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>aereo</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M54 60L36 96H50L78 60Z" fill="#C9D3FF"/>
+<path d="M58 52L44 28H54L74 52Z" fill="#C9D3FF"/>
+<path d="M12 50L6 32H16L26 48Z" fill="#4D6CF0"/>
+<path d="M10 50C10 44 16 44 22 44H94C104 44 112 50 112 56C112 62 104 66 94 66H22C14 66 10 60 10 50Z" fill="#FFFFFF"/>
+<path d="M98 48C104 48 108 52 110 55H98Z" fill="#A8DBF5" stroke-width="2"/>
+<circle cx="40" cy="54" r="3" fill="#A8DBF5" stroke-width="2"/>
+<circle cx="54" cy="54" r="3" fill="#A8DBF5" stroke-width="2"/>
+<circle cx="68" cy="54" r="3" fill="#A8DBF5" stroke-width="2"/>
+<circle cx="82" cy="54" r="3" fill="#A8DBF5" stroke-width="2"/>
+<path d="M22 62H96" stroke="#4D6CF0" stroke-width="3"/>
+</g></svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 90" width="170" height="90" role="img"><title>Banconota da 20 euro</title>
+<rect x="18.5" y="9.0" width="133" height="72" rx="5" fill="#C9D3FF" stroke="#1C2340" stroke-width="2.5"/>
+<path d="M87.66 73.0V45.0a21.28 21.28 0 0 1 42.56 0V73.0" fill="none" stroke="#1C2340" stroke-width="2" opacity=".55"/>
+<path d="M87.66 73.0H130.22" stroke="#1C2340" stroke-width="2" opacity=".55"/>
+<text x="27.5" y="26.0" font-family="Atkinson Hyperlegible,Lexend,Verdana,sans-serif" font-size="12" font-weight="700" fill="#1C2340" text-anchor="start">20 €</text>
+<text x="57.07" y="72.0" font-family="Atkinson Hyperlegible,Lexend,Verdana,sans-serif" font-size="34" font-weight="700" fill="#1C2340" text-anchor="middle">20</text>
+</svg>

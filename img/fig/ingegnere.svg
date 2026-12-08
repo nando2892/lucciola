@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>ingegnere</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M30 106V74C30 66 36 62 44 62H76C84 62 90 66 90 74V106Z" fill="#FFB4A6"/>
+<path d="M42 64V106M78 64V106" stroke="#FFC83D" stroke-width="6"/>
+<path d="M30 84H90" stroke="#FFC83D" stroke-width="5"/>
+<rect x="14" y="88" width="56" height="14" rx="7" fill="#A8DBF5"/>
+<circle cx="21" cy="95" r="4" stroke-width="2"/>
+<circle cx="60" cy="42" r="16" fill="#B97A55"/>
+<circle cx="54" cy="44" r="2.4" fill="#1C2340" stroke="none"/>
+<circle cx="66" cy="44" r="2.4" fill="#1C2340" stroke="none"/>
+<path d="M55 51C58 54 62 54 65 51" stroke-width="2"/>
+<path d="M40 34C40 18 80 18 80 34Z" fill="#FFC83D"/>
+<path d="M36 34H84" stroke-width="5"/>
+<path d="M60 20V30" stroke-width="2"/>
+</g></svg>

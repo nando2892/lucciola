@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>finestra</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<rect x="20" y="14" width="80" height="84" rx="3" fill="#FFFFFF"/>
+<rect x="28" y="22" width="64" height="68" fill="#A8DBF5"/>
+<path d="M60 22V90M28 56H92" stroke-width="3"/>
+<path d="M28 22H48C42 42 44 70 36 90H28Z" fill="#FFB4A6"/>
+<path d="M92 22H72C78 42 76 70 84 90H92Z" fill="#FFB4A6"/>
+<rect x="14" y="98" width="92" height="9" rx="3" fill="#D49A6A"/>
+</g></svg>

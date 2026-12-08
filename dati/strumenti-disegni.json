@@ -1,0 +1,399 @@
+{
+ "versione": 1,
+ "fonte": "design/strumenti-v2/disegni-238.py (LUC-238, Sofia)",
+ "barre": [
+  {
+   "id": "metto-insieme",
+   "nome": "Metto insieme: due parti formano il tutto",
+   "file": "img/strumenti/barre/metto-insieme.svg",
+   "viewBox": "0 0 320 168",
+   "caselle": [
+    {
+     "ruolo": "tutto",
+     "x": 138,
+     "y": 40,
+     "w": 44,
+     "h": 30
+    },
+    {
+     "ruolo": "parte",
+     "x": 77,
+     "y": 109,
+     "w": 44,
+     "h": 30
+    },
+    {
+     "ruolo": "parte",
+     "x": 213,
+     "y": 109,
+     "w": 44,
+     "h": 30
+    }
+   ]
+  },
+  {
+   "id": "tolgo-resta",
+   "nome": "Tolgo o resta: dal tutto si toglie una parte",
+   "file": "img/strumenti/barre/tolgo-resta.svg",
+   "viewBox": "0 0 320 168",
+   "caselle": [
+    {
+     "ruolo": "tutto",
+     "x": 138,
+     "y": 45,
+     "w": 44,
+     "h": 30
+    },
+    {
+     "ruolo": "resta",
+     "x": 82,
+     "y": 111,
+     "w": 44,
+     "h": 30
+    },
+    {
+     "ruolo": "tolgo",
+     "x": 218,
+     "y": 111,
+     "w": 44,
+     "h": 30
+    }
+   ]
+  },
+  {
+   "id": "confronto",
+   "nome": "Confronto: due barre, la differenza è il pezzo che manca",
+   "file": "img/strumenti/barre/confronto.svg",
+   "viewBox": "0 0 320 168",
+   "caselle": [
+    {
+     "ruolo": "grande",
+     "x": 138,
+     "y": 47,
+     "w": 44,
+     "h": 30
+    },
+    {
+     "ruolo": "piccola",
+     "x": 86,
+     "y": 111,
+     "w": 44,
+     "h": 30
+    },
+    {
+     "ruolo": "differenza",
+     "x": 222,
+     "y": 111,
+     "w": 44,
+     "h": 30
+    }
+   ]
+  },
+  {
+   "id": "gruppi-uguali",
+   "nome": "Gruppi uguali: una barra divisa in parti uguali",
+   "file": "img/strumenti/barre/gruppi-uguali.svg",
+   "viewBox": "0 0 320 168",
+   "caselle": [
+    {
+     "ruolo": "tutto",
+     "x": 138,
+     "y": 40,
+     "w": 44,
+     "h": 30
+    },
+    {
+     "ruolo": "in ogni gruppo",
+     "x": 36,
+     "y": 109,
+     "w": 44,
+     "h": 30
+    },
+    {
+     "ruolo": "gruppi",
+     "x": 250,
+     "y": 40,
+     "w": 46,
+     "h": 30
+    }
+   ]
+  }
+ ],
+ "soldi": [
+  {
+   "id": "moneta-1c",
+   "nome": "Moneta da 1 centesimo",
+   "file": "img/strumenti/soldi/moneta-1c.svg",
+   "mm": 16.25
+  },
+  {
+   "id": "moneta-2c",
+   "nome": "Moneta da 2 centesimi",
+   "file": "img/strumenti/soldi/moneta-2c.svg",
+   "mm": 18.75
+  },
+  {
+   "id": "moneta-5c",
+   "nome": "Moneta da 5 centesimi",
+   "file": "img/strumenti/soldi/moneta-5c.svg",
+   "mm": 21.25
+  },
+  {
+   "id": "moneta-10c",
+   "nome": "Moneta da 10 centesimi",
+   "file": "img/strumenti/soldi/moneta-10c.svg",
+   "mm": 19.75
+  },
+  {
+   "id": "moneta-20c",
+   "nome": "Moneta da 20 centesimi",
+   "file": "img/strumenti/soldi/moneta-20c.svg",
+   "mm": 22.25
+  },
+  {
+   "id": "moneta-50c",
+   "nome": "Moneta da 50 centesimi",
+   "file": "img/strumenti/soldi/moneta-50c.svg",
+   "mm": 24.25
+  },
+  {
+   "id": "moneta-1e",
+   "nome": "Moneta da 1 euro",
+   "file": "img/strumenti/soldi/moneta-1e.svg",
+   "mm": 23.25
+  },
+  {
+   "id": "moneta-2e",
+   "nome": "Moneta da 2 euro",
+   "file": "img/strumenti/soldi/moneta-2e.svg",
+   "mm": 25.75
+  },
+  {
+   "id": "banconota-5",
+   "nome": "Banconota da 5 euro",
+   "file": "img/strumenti/soldi/banconota-5.svg",
+   "mm": [
+    120,
+    62
+   ]
+  },
+  {
+   "id": "banconota-10",
+   "nome": "Banconota da 10 euro",
+   "file": "img/strumenti/soldi/banconota-10.svg",
+   "mm": [
+    127,
+    67
+   ]
+  },
+  {
+   "id": "banconota-20",
+   "nome": "Banconota da 20 euro",
+   "file": "img/strumenti/soldi/banconota-20.svg",
+   "mm": [
+    133,
+    72
+   ]
+  },
+  {
+   "id": "banconota-50",
+   "nome": "Banconota da 50 euro",
+   "file": "img/strumenti/soldi/banconota-50.svg",
+   "mm": [
+    140,
+    77
+   ]
+  },
+  {
+   "id": "banconota-100",
+   "nome": "Banconota da 100 euro",
+   "file": "img/strumenti/soldi/banconota-100.svg",
+   "mm": [
+    147,
+    82
+   ]
+  },
+  {
+   "id": "banconota-200",
+   "nome": "Banconota da 200 euro",
+   "file": "img/strumenti/soldi/banconota-200.svg",
+   "mm": [
+    153,
+    77
+   ]
+  },
+  {
+   "id": "banconota-500",
+   "nome": "Banconota da 500 euro",
+   "file": "img/strumenti/soldi/banconota-500.svg",
+   "mm": [
+    160,
+    82
+   ]
+  }
+ ],
+ "agenda": [
+  {
+   "id": "italiano",
+   "gruppo": "materia",
+   "nome": "Italiano",
+   "file": "img/strumenti/agenda/italiano.svg"
+  },
+  {
+   "id": "matematica",
+   "gruppo": "materia",
+   "nome": "Matematica",
+   "file": "img/strumenti/agenda/matematica.svg"
+  },
+  {
+   "id": "inglese",
+   "gruppo": "materia",
+   "nome": "Inglese",
+   "file": "img/strumenti/agenda/inglese.svg"
+  },
+  {
+   "id": "storia",
+   "gruppo": "materia",
+   "nome": "Storia",
+   "file": "img/strumenti/agenda/storia.svg"
+  },
+  {
+   "id": "geografia",
+   "gruppo": "materia",
+   "nome": "Geografia",
+   "file": "img/strumenti/agenda/geografia.svg"
+  },
+  {
+   "id": "scienze",
+   "gruppo": "materia",
+   "nome": "Scienze",
+   "file": "img/strumenti/agenda/scienze.svg"
+  },
+  {
+   "id": "tecnologia",
+   "gruppo": "materia",
+   "nome": "Tecnologia",
+   "file": "img/strumenti/agenda/tecnologia.svg"
+  },
+  {
+   "id": "arte",
+   "gruppo": "materia",
+   "nome": "Arte",
+   "file": "img/strumenti/agenda/arte.svg"
+  },
+  {
+   "id": "musica",
+   "gruppo": "materia",
+   "nome": "Musica",
+   "file": "img/strumenti/agenda/musica.svg"
+  },
+  {
+   "id": "motoria",
+   "gruppo": "materia",
+   "nome": "Motoria",
+   "file": "img/strumenti/agenda/motoria.svg"
+  },
+  {
+   "id": "religione",
+   "gruppo": "materia",
+   "nome": "Religione",
+   "file": "img/strumenti/agenda/religione.svg"
+  },
+  {
+   "id": "alternativa",
+   "gruppo": "materia",
+   "nome": "Attività alternativa",
+   "file": "img/strumenti/agenda/alternativa.svg"
+  },
+  {
+   "id": "civica",
+   "gruppo": "materia",
+   "nome": "Educazione civica",
+   "file": "img/strumenti/agenda/civica.svg"
+  },
+  {
+   "id": "altro",
+   "gruppo": "materia",
+   "nome": "Altro",
+   "file": "img/strumenti/agenda/altro.svg"
+  },
+  {
+   "id": "leggere",
+   "gruppo": "cosa",
+   "nome": "Leggere",
+   "file": "img/strumenti/agenda/leggere.svg"
+  },
+  {
+   "id": "scrivere",
+   "gruppo": "cosa",
+   "nome": "Scrivere",
+   "file": "img/strumenti/agenda/scrivere.svg"
+  },
+  {
+   "id": "esercizi",
+   "gruppo": "cosa",
+   "nome": "Esercizi",
+   "file": "img/strumenti/agenda/esercizi.svg"
+  },
+  {
+   "id": "studiare",
+   "gruppo": "cosa",
+   "nome": "Studiare",
+   "file": "img/strumenti/agenda/studiare.svg"
+  },
+  {
+   "id": "portare",
+   "gruppo": "cosa",
+   "nome": "Portare a scuola",
+   "file": "img/strumenti/agenda/portare.svg"
+  },
+  {
+   "id": "astuccio",
+   "gruppo": "zaino",
+   "nome": "Astuccio",
+   "file": "img/strumenti/agenda/astuccio.svg"
+  },
+  {
+   "id": "diario",
+   "gruppo": "zaino",
+   "nome": "Diario",
+   "file": "img/strumenti/agenda/diario.svg"
+  },
+  {
+   "id": "merenda",
+   "gruppo": "zaino",
+   "nome": "Merenda",
+   "file": "img/strumenti/agenda/merenda.svg"
+  },
+  {
+   "id": "borraccia",
+   "gruppo": "zaino",
+   "nome": "Borraccia",
+   "file": "img/strumenti/agenda/borraccia.svg"
+  },
+  {
+   "id": "tuta",
+   "gruppo": "zaino",
+   "nome": "Tuta di ginnastica",
+   "file": "img/strumenti/agenda/tuta.svg"
+  },
+  {
+   "id": "flauto",
+   "gruppo": "zaino",
+   "nome": "Flauto",
+   "file": "img/strumenti/agenda/flauto.svg"
+  },
+  {
+   "id": "biblioteca",
+   "gruppo": "zaino",
+   "nome": "Libro della biblioteca",
+   "file": "img/strumenti/agenda/biblioteca.svg"
+  },
+  {
+   "id": "firma",
+   "gruppo": "zaino",
+   "nome": "Firma di un grande",
+   "file": "img/strumenti/agenda/firma.svg"
+  }
+ ]
+}

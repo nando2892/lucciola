@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>aquila</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M48 54C34 42 18 40 6 44C14 50 18 56 26 58C18 60 14 64 12 70C26 68 38 66 48 64Z" fill="#9C6640"/>
+<path d="M72 54C86 42 102 40 114 44C106 50 102 56 94 58C102 60 106 64 108 70C94 68 82 66 72 64Z" fill="#9C6640"/>
+<path d="M52 92L60 110L68 92Z" fill="#FFFFFF"/>
+<path d="M46 54C46 44 74 44 74 54L70 92H50Z" fill="#9C6640"/>
+<circle cx="60" cy="36" r="13" fill="#FFFFFF"/>
+<path d="M58 40L66 40C66 46 62 50 58 48Z" fill="#FFC83D" stroke-width="2"/>
+<circle cx="56" cy="33" r="2.4" fill="#1C2340" stroke="none"/>
+<circle cx="65" cy="33" r="2.4" fill="#1C2340" stroke="none"/>
+<path d="M54 92V98M60 92V98M66 92V98" stroke="#FFC83D" stroke-width="3"/>
+</g></svg>
