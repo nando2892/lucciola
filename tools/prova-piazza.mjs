@@ -139,6 +139,7 @@ try{
   await pubblica(A,titR,'A volte penso che voglio morire, sono a pezzi.');
   await A.aspetta("document.querySelector('#pzNuova .status a[href=\"tel:112\"]')");
   check('A: Lista A mostra subito il riquadro 112/19696/114',await A.ev("return [...document.querySelectorAll('#pzNuova .status a')].map(a=>a.getAttribute('href')).join(',')").then(x=>x.includes('tel:112')&&x.includes('tel:19696')&&x.includes('tel:114')));
+  check('A: il riquadro P0 ha role="alert" e il fuoco, come FB2 (LUC-215)',await A.ev("const a=document.querySelector('#pzNuova .status [role=alert]');return !!a && a.contains(document.activeElement) && a.tabIndex===-1 && !!a.querySelector('a[href=\"tel:112\"]')"));
   check('A: Lista A resta in revisione ("Il tuo messaggio è importante")',await A.ev("return document.querySelector('#pzNuova .status').textContent.includes('Il tuo messaggio è importante')"));
 
   // 5. coda: P0 chiuso dietro un clic, M1 ad A, sospensione di B
