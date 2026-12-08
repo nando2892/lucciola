@@ -178,7 +178,7 @@ await ok('il genitore legge la risposta: avviso in Oggi, "nuova", poi letta',asy
   await vai('#domande');
   assert.match(await testo('#agDomMie li:first-child'),/● [\s\S]*Risposta arrivata/);
   await tocca('#agDomMie li:first-child a');await pausa(700);
-  assert.match(await testo('#agDomUna'),/Risposta dello specialista[\s\S]*tavola pitagorica aiuta[\s\S]*Scritto con l'aiuto dell'IA\. Letto, corretto e approvato da Specialista di prova, logopedista\.[\s\S]*Specialista di prova · logopedista/);
+  assert.match(await testo('#agDomUna'),/Risposta dello specialista[\s\S]*tavola pitagorica aiuta[\s\S]*Scritto con l'aiuto dell'IA\. Letto, corretto e approvato da Specialista di prova, logopedista\.[\s\S]*Risponde Specialista di prova, logopedista · \d+ \w+/);
   assert.match(await testo('#agDomUna'),/orientamento generale, non una valutazione/);
   await foto('domande-risposta');
   assert.ok(await visibile('#agDomUrgenze'),'urgenze anche nella lettura');

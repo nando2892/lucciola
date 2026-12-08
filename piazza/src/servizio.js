@@ -503,6 +503,9 @@ export class Piazza {
       mio: m.autore_id === lettore.id || (m.scritto_da != null && m.scritto_da === lettore.id),
     };
     if (m.cita_id) v.cita = { id: m.cita_id, testo: m.cita_testo ?? null, autore: m.cita_nome ?? null };
+    // Messaggio non ancora uscito, visto solo da chi l'ha scritto (regolamento §9.4-9.6, LUC-199): perché aspetta.
+    // rischio = P0 (riquadro con i numeri, resta sul messaggio), ia_ferma = l'IA non ha risposto, persona = tutti gli altri.
+    if (m.stato === 'in_revisione' && v.mio) v.trattenuto = m.contenuto_forte ? 'rischio' : m.ia_ferma ? 'ia_ferma' : 'persona';
     return v;
   }
 
@@ -517,7 +520,9 @@ export class Piazza {
       cursore = { data, id };
     }
     const { rows } = await this.db.query(
-      `select m.*, a.nome_visibile, a.regione, a.ruolo, r.risposte, coalesce(r.ultima, m.creato_il) as ultima
+      `select m.*, a.nome_visibile, a.regione, a.ruolo, r.risposte, coalesce(r.ultima, m.creato_il) as ultima,
+         (m.stato = 'in_revisione' and exists (select 1 from segnalazione s where s.messaggio_id = m.id
+                  and s.motivo_ia = 'ia_non_disponibile' and s.chiusa_il is null)) as ia_ferma
        from messaggio m
        left join account a on a.id = m.autore_id
        left join lateral (select count(*)::int as risposte, max(creato_il) as ultima from messaggio r
@@ -531,7 +536,9 @@ export class Piazza {
        order by m.creato_il desc, m.id desc limit $5`,
       [argomento || null, lettore.id, cursore?.data ?? null, cursore?.id ?? null, ARGOMENTI_PER_PAGINA + 1]);
     const fissate = cursore ? [] : (await this.db.query(
-      `select m.*, a.nome_visibile, a.regione, a.ruolo, r.risposte, coalesce(r.ultima, m.creato_il) as ultima
+      `select m.*, a.nome_visibile, a.regione, a.ruolo, r.risposte, coalesce(r.ultima, m.creato_il) as ultima,
+         (m.stato = 'in_revisione' and exists (select 1 from segnalazione s where s.messaggio_id = m.id
+                  and s.motivo_ia = 'ia_non_disponibile' and s.chiusa_il is null)) as ia_ferma
        from messaggio m
        left join account a on a.id = m.autore_id
        left join lateral (select count(*)::int as risposte, max(creato_il) as ultima from messaggio r
@@ -552,6 +559,8 @@ export class Piazza {
   async discussione(lettore, id) {
     const { rows } = await this.db.query(
       `select m.*, a.nome_visibile, a.regione, a.ruolo,
+         (m.stato = 'in_revisione' and exists (select 1 from segnalazione s where s.messaggio_id = m.id
+                  and s.motivo_ia = 'ia_non_disponibile' and s.chiusa_il is null)) as ia_ferma,
          case when c.stato = 'pubblicato' then c.testo end as cita_testo,
          case when c.stato = 'pubblicato' then ca.nome_visibile end as cita_nome
        from messaggio m
@@ -1064,10 +1073,19 @@ export class Piazza {
 
   // ---------- Ritrovo (§1.3, CO7) ----------
   // Una discussione negli "Avvisi del Team", firmata Team Lucciola, che si apre all'inizio e si chiude alla fine.
-  // Si accende solo con l'organico (5 moderatori + 1 riserva, D3): interruttore RITROVO.
+  // Interruttore RITROVO. Dalla 0.5 (R-8, D3 b) si accende con IA attiva + un reperibile presente per tutta la mezz'ora,
+  // con l'altro raggiungibile: il reperibile lo sa chi crea il ritrovo, il server controlla il resto (#ritrovoFermo).
 
   #ritrovoAcceso() {
     if (!this.config.ritrovo) throw errore(503, 'ritrovo_spento');
+  }
+
+  // Ritrovo fermo (docs/app-genitori-community.md §1.3): un "IA ferma" nell'ultima ora, oppure la Piazza in modalità
+  // protetta o in sola lettura. Senza IA il reperibile da solo non regge la revisione dal vivo.
+  async #ritrovoFermo() {
+    if ((await this.modalita()) !== 'normale') return true;
+    return (await this.db.query(
+      `select exists (select 1 from segnalazione where motivo_ia = 'ia_non_disponibile' and creata_il > now() - interval '1 hour') as f`)).rows[0].f;
   }
 
   // Corpo: {discussione: "<id>", inizio: "<data ISO>", fine: "<data ISO>"}. Al massimo 2 ore; la discussione resta chiusa fino all'inizio.
@@ -1103,7 +1121,8 @@ export class Piazza {
       `select r.id, r.discussione_id, m.titolo, r.inizio, r.fine, now() between r.inizio and r.fine as in_corso
        from ritrovo r join messaggio m on m.id = r.discussione_id
        where r.fine > now() and m.stato = 'pubblicato' order by r.inizio limit 10`);
-    return { acceso: true, ritrovi: rows };
+    // fermo: l'app non lo apre (se è in corso dice che per oggi finisce qui); la discussione resta negli Avvisi del Team.
+    return { acceso: true, fermo: await this.#ritrovoFermo(), ritrovi: rows };
   }
 
   // Ogni minuto: apre i ritrovi iniziati e chiude quelli finiti (CO7, anche in automatico).

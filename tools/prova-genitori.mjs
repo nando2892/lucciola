@@ -73,6 +73,45 @@ await ok('Piazza dentro l\'app: si apre una discussione con js/piazza.js',async(
   assert.match(await page.evaluate(()=>location.hash),/^#piazza/);
 });
 
+/* LUC-199: cosa vede il genitore quando scrive (regolamento §9), con la finta IA del backend in locale */
+await ok('Piazza h24: la riga "Un\'IA legge ogni messaggio" si vede a ogni ora',async()=>{
+  await page.waitForFunction(()=>/IA legge ogni messaggio/.test(document.querySelector('#pzStato + [data-vivo]')?.innerText||''),{timeout:5000});
+  assert.doesNotMatch(await page.$eval('[data-view="piazza"]',e=>e.innerText),/dalle 8 alle 22/);
+});
+await ok('§9.3: messaggio non uscito, senza rosso, con il motivo, il testo nel campo, Cambia e Chiedi a una persona',async()=>{
+  await vai('#piazza');
+  await page.type('#pzTitolo','Una giornata storta');await page.type('#pzTesto','Siete dei cretini, tutti quanti');
+  await page.click('#pzNuova [type=submit]');
+  await page.waitForFunction(()=>/non è ancora uscito/.test(document.querySelector('#pzNuova .status').innerText),{timeout:5000});
+  const r=await page.$eval('#pzNuova .status',e=>({testo:e.innerText,alert:e.classList.contains('alert'),bottoni:[...e.querySelectorAll('button')].map(b=>b.textContent)}));
+  assert.match(r.testo,/Alcune parole potrebbero ferire[\s\S]*Il tuo testo è ancora qui[\s\S]*sistema automatico e può sbagliare/);
+  assert.equal(r.alert,false);assert.deepEqual(r.bottoni,['Cambia il messaggio','Chiedi a una persona']);
+  assert.doesNotMatch(r.testo,/bloccat|violazion|vietat|segnalat/i);
+  assert.equal(await page.$eval('#pzTesto',e=>e.value),'Siete dei cretini, tutti quanti');
+  await page.click('#pzNuova .status .btn-glow');assert.equal(await page.evaluate(()=>document.activeElement.id),'pzTesto');
+  await page.click('#pzNuova .status .btn-ghost');
+  await page.waitForFunction(()=>/passato a una persona del team/.test(document.querySelector('#pzNuova .status').innerText),{timeout:5000});
+  assert.equal(await page.$eval('#pzNuova .status',e=>e.classList.contains('salvato')),true);
+  /* nell'elenco lo vede solo chi l'ha scritto, con l'etichetta */
+  await page.waitForFunction(()=>/Solo tu lo vedi · lo legge una persona del team/.test(document.querySelector('#pzDiscussioni').innerText),{timeout:5000});
+});
+await ok('§9.5: P0 → riquadro con 112, 19696, 114 e Telefono Amico come pulsanti; resta sul messaggio quando lo riapri',async()=>{
+  await page.$eval('#pzTitolo',e=>{e.value=''});await page.$eval('#pzTesto',e=>{e.value=''});
+  await page.type('#pzTitolo','Non so cosa fare');await page.type('#pzTesto','Mio figlio dice che vuole morire');
+  await page.click('#pzNuova [type=submit]');
+  await page.waitForFunction(()=>document.querySelector('#pzNuova .status a[href="tel:112"]'),{timeout:5000});
+  const tel=await page.$$eval('#pzNuova .status a',as=>as.map(a=>a.getAttribute('href')));
+  assert.deepEqual(tel,['tel:112','tel:19696','tel:114','tel:0223272327']);
+  assert.equal(await page.$eval('#pzNuova .status',e=>e.classList.contains('alert')),false);
+  const h=await page.$$eval('#pzNuova .status a',as=>as.map(a=>a.getBoundingClientRect().height));assert.ok(h.every(x=>x>=44),h.join());
+  /* riaperto: etichetta "Solo tu lo vedi" e di nuovo i numeri sotto il messaggio, senza tempi promessi */
+  const id=await page.evaluate(async()=>(await (await fetch('/api/piazza/discussioni',{cache:'no-store'})).json()).discussioni.find(x=>x.titolo==='Non so cosa fare').id);
+  await vai('#piazza/d/'+id);
+  await page.waitForFunction(()=>document.querySelector('#pzPost a[href="tel:19696"]'),{timeout:5000});
+  const post=await testo('#pzPost');
+  assert.match(post,/Solo tu lo vedi · lo legge una persona del team/);assert.doesNotMatch(post,/12 ore/);
+});
+
 /* AG1: su iPhone il link apre Safari, non l'app installata. Dall'app si entra con il codice di 6 cifre della stessa email */
 await ok('accesso dall\'app con il codice di 6 cifre dell\'email (AG1)',async()=>{
   assert.equal(await page.evaluate(async()=>(await fetch('/api/esci',{method:'POST',headers:{'Content-Type':'application/json','X-Lucciola':'1'}})).status),204);
@@ -266,6 +305,12 @@ await ok('CO7: la scheda Ritrovo compare solo con un ritrovo di oggi, aperto o i
   if(new Date(Date.now()+120000).getDate()===new Date().getDate()){
     risposta={acceso:true,ritrovi:[{id:'r2',discussione_id:'d2',titolo:'Il sonno',inizio:tra(1),fine:tra(2),in_corso:false}]};
     await apri();assert.match(await p.$eval('#agRitrovoStato',e=>e.innerText),/inizia alle \d{2}:\d{2}/)}
+  /* R-8 (LUC-199): con l'IA ferma o la Piazza protetta il ritrovo in corso finisce qui, quello in arrivo non si mostra */
+  risposta={acceso:true,fermo:true,ritrovi:[{id:'r5',discussione_id:'d5',titolo:'I compiti delle vacanze',inizio,fine:tra(20),in_corso:true}]};
+  await apri();assert.equal(await p.$eval('#agRitrovo',e=>e.hidden),false);
+  assert.match(await p.$eval('#agRitrovoStato',e=>e.innerText),/finisce qui/);assert.equal(await p.$eval('#agRitrovoApri',e=>e.hidden),true);
+  risposta={acceso:true,fermo:true,ritrovi:[{id:'r6',discussione_id:'d6',titolo:'Il sonno',inizio:tra(1),fine:tra(2),in_corso:false}]};
+  await apri();assert.equal(await p.$eval('#agRitrovo',e=>e.hidden),true,'fermo e non ancora iniziato: niente scheda');
   await ctx.close();
 });
 await ok('offline: avviso chiaro',async()=>{

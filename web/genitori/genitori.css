@@ -62,6 +62,8 @@ html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .ag-scelte{border:0;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px 16px}
 .ag-scelte legend{font-weight:700;margin-bottom:8px;width:100%}
 .ag-guida-meta{color:var(--muted);font-size:.95rem}
+/* firma e riga di trasparenza IA (docs/bozze-ia-specialista.md §3.2): testo normale, non grigio e non piccolo (G4) */
+.ag-firma{color:var(--ink);font-size:1rem;margin:6px 0}
 
 /* barra in basso: 6 voci, tocco ≥ 48px, a 360px le etichette vanno a capo */
 .ag-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(6,1fr);background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}

@@ -67,6 +67,7 @@ Dalla v1.4 ogni discussione, risposta e modifica di un genitore passa dalla **mo
 - `revisione:"trattenuto"`: l'IA ha chiesto una persona (caso delicato o dubbio, §9.4 A).
 - `revisione:"protetta"`: la Piazza è in modalità protetta (regolamento §8): tutti i messaggi aspettano una persona.
 - `revisione:"nuovo_account"`: è tra i primi 3 messaggi dell'account (`piazza-backend.md` §2).
+- **`trattenuto`** (LUC-199): nelle letture (`GET /piazza/discussioni`, `GET /piazza/discussioni/:id`) un messaggio proprio `in_revisione` porta `trattenuto: "rischio"|"ia_ferma"|"persona"`. Serve all'app per l'etichetta "Solo tu lo vedi · …" e per lasciare il riquadro con i numeri sotto un P0 (regolamento §9.4-9.6). Gli altri genitori non ricevono il messaggio né il campo.
 - In sola lettura `POST`/`PATCH` dei messaggi rispondono 403 `sola_lettura`; "Segnala" e la cancellazione dei propri messaggi restano attivi.
 - I messaggi del team (moderatori, Psicologo) non passano dal filtro né dall'IA: rispondono ai P0 con i modelli di LUC-8 §5.2, che contengono proprio parole della Lista A.
 - La Lista B non cambia nulla per chi scrive: va solo nella coda "caso delicato".
@@ -90,6 +91,8 @@ Decisione del Titolare dell'8 dicembre (D3 b, LUC-193): un'IA modera **24 ore su
 **Coda e registro.** Un messaggio trattenuto dall'IA entra in coda con `origine:"ia"`, la priorità data dall'IA (P0, D o R) e `motivo_ia` (`rischio|caso_delicato|dubbio|ia_non_disponibile|richiesta_persona`); i P0 della Lista A restano `origine:"lista_a"`. Nel registro: `ia_blocca` (con l'account, senza messaggio: non è stato salvato) e `ia_trattieni`, con motivo `ia_insulti|ia_spam|ia_dati_bambino|ia_rischio|ia_caso_delicato|ia_dubbio|ia_non_disponibile|ia_richiesta_persona` e `adattatore` (quale IA ha deciso). Mai il testo. Una persona decide sui trattenuti con "Approva e pubblica", "Tieni nascosto" (azione `nascondi`) o le altre azioni.
 
 **Allerte P0.** Lista A → `lista_a`, P0 dell'IA senza Lista A → `ia_p0`; tutte e due a `REPERIBILI_EMAIL` (il Titolare o il socio), **subito** e poi con i richiami dei 30 e 60 minuti come prima. I canali sono astratti (`piazza/src/canali-avviso.js`, `CANALI_AVVISO`): in locale email finta in `piazza/var/posta` più una riga nel log; un'allerta conta come partita solo se almeno un canale che raggiunge una persona ce l'ha fatta. L'avviso contiene solo il tipo e il link alla coda.
+
+**Ritrovo (R-8, LUC-199).** `GET /piazza/ritrovi` risponde anche `fermo: true|false`: fermo con la Piazza in modalità protetta o in sola lettura, o con un "IA ferma" nell'ultima ora (`docs/app-genitori-community.md` §1.3). L'app non mostra un ritrovo fermo non ancora iniziato; uno in corso dice "Il ritrovo di oggi finisce qui". Il reperibile presente lo controlla chi crea il ritrovo. Da fare (Luca): chiudere da sola la discussione del ritrovo in corso quando l'IA si ferma.
 
 **Orari.** La moderazione è h24: `GET /piazza/presenza` risponde sempre `in_turno:true` (il campo resta per le app già installate). Il numero dei connessi resta nascosto dalle 22 alle 8 (CO1, LUC-113): non riguarda la moderazione ma il non far credere che "qualcuno c'è".
 

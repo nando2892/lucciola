@@ -141,6 +141,17 @@ test('CO7: il Ritrovo si apre e si chiude da solo; i messaggi R del ritrovo vann
     // Prima dell'inizio la discussione è chiusa.
     assert.equal((await g.post(`/api/piazza/discussioni/${d.body.id}/risposte`, { testo: 'Ci sono!' })).status, 403);
     assert.equal((await g.get('/api/piazza/ritrovi')).body.ritrovi[0].in_corso, false);
+    // Condizione della 0.5 (R-8, LUC-199): fermo con la Piazza protetta o con un "IA ferma" nell'ultima ora.
+    assert.equal((await g.get('/api/piazza/ritrovi')).body.fermo, false);
+    assert.equal((await mod.post('/api/moderazione/modalita', { modalita: 'protetta' })).status, 200);
+    assert.equal((await g.get('/api/piazza/ritrovi')).body.fermo, true);
+    assert.equal((await mod.post('/api/moderazione/modalita', { modalita: 'normale' })).status, 200);
+    await amb.db.query(`insert into segnalazione (id, messaggio_id, origine, priorita, motivo_ia, creata_il)
+      values (gen_random_uuid(), $1, 'ia', 'R', 'ia_non_disponibile', now() - interval '50 minutes')`, [d.body.id]);
+    assert.equal((await g.get('/api/piazza/ritrovi')).body.fermo, true);
+    await amb.db.query(`update segnalazione set creata_il = now() - interval '61 minutes' where motivo_ia = 'ia_non_disponibile'`);
+    assert.equal((await g.get('/api/piazza/ritrovi')).body.fermo, false);
+    await amb.db.query(`delete from segnalazione where motivo_ia = 'ia_non_disponibile'`);
     // Inizio: si apre da sola.
     await amb.db.query(`update ritrovo set inizio = now() - interval '6 minutes'`);
     assert.deepEqual(await amb.piazza.aggiornaRitrovi(), { aperti: 1, chiusi: 0 });

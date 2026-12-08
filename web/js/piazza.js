@@ -31,15 +31,15 @@ async function api(metodo,percorso,corpo){
   if(!r.ok)throw new ErroreApi(r.status,dati?.errore||(r.status===401?'non_autenticato':'generico'),typeof dati?.motivo==='string'?dati.motivo:null,Array.isArray(dati?.dati)?dati.dati:[]);
   return dati;
 }
-/* messaggio non uscito dopo il controllo automatico (LUC-196, regolamento §9.3): il testo dice cosa cambiare.
-   Dati del bambino: frase diversa se ci sono solo telefono, email o link (motivo "contatti") */
-const motivoErrore=e=>e.motivo==='dati_bambino'&&e.dati&&e.dati.length&&!e.dati.includes('nome')?'contatti':e.motivo;
-const testoErrore=e=>e.motivo&&LuTesti.ha('piazza.errore.'+e.codice+'.'+motivoErrore(e))?t('piazza.errore.'+e.codice+'.'+motivoErrore(e))
-  :LuTesti.ha('piazza.errore.'+e.codice)?t('piazza.errore.'+e.codice):t('piazza.errore.generico');
+const testoErrore=e=>LuTesti.ha('piazza.errore.'+e.codice)?t('piazza.errore.'+e.codice):t('piazza.errore.generico');
+/* messaggio non uscito dopo il controllo automatico (LUC-196, regolamento §9.3): la frase dice cosa cambiare.
+   Dati del bambino: frase diversa se ci sono solo telefono, email o link */
+const MOTIVO_BLOCCO={insulti:'piazza.esito.blocca.parole',spam:'piazza.esito.blocca.pubblicita',dati_bambino:'piazza.esito.blocca.dati'};
+const motivoBlocco=e=>e.motivo==='dati_bambino'&&e.dati?.length&&!e.dati.includes('nome')?'piazza.esito.blocca.contatti':MOTIVO_BLOCCO[e.motivo];
 
 /* ---------- messaggi di stato ---------- */
 function stato(box,testo,{allarme=false,html=false}={}){
-  box.classList.toggle('alert',allarme);box.textContent='';
+  box.classList.toggle('alert',allarme);box.classList.remove('salvato');box.textContent='';
   if(!testo)return;
   const p=el('p');if(html)p.innerHTML=testo;else p.textContent=testo;box.appendChild(p);return box;
 }
@@ -51,19 +51,26 @@ function statoRete(e){
   if(e.codice==='rete'||e.stato>=500){const b=el('button','btn btn-ghost btn-small',t('comune.riprova'));b.type='button';
     b.addEventListener('click',()=>{sessione=undefined;mostra()});statoPagina.appendChild(b)}
 }
-/* riquadro di LUC-8 §5.2 punto 0: appare subito a chi ha scritto parole della Lista A */
+/* riquadro di LUC-8 §5.2 punto 0: appare subito a chi ha scritto parole della Lista A (o un P0 dell'IA).
+   Regolamento §9.1 e §9.5: niente rosso; prima il testo, poi i numeri come pulsanti che chiamano */
 function riquadroRischio(box){
-  stato(box,h('piazza.rischio'),{allarme:true,html:true});
-  const p=el('p');p.innerHTML='<a href="tel:112"></a> · <a href="tel:19696"></a> · <a href="tel:114"></a> · <a href="tel:0223272327"></a>';
-  const [a,b,c,d]=p.querySelectorAll('a');a.textContent=t('comune.chiama112');b.textContent=t('comune.chiama19696');c.textContent=t('comune.chiama114');d.textContent=t('reg.chiama.amico');
-  box.appendChild(p);
+  box.classList.add('salvato');
+  const p=el('div');p.innerHTML=h('piazza.rischio');box.appendChild(p);
+  const tel=el('p','pz-tel');
+  [['tel:112','comune.chiama112'],['tel:19696','comune.chiama19696'],['tel:114','comune.chiama114'],['tel:0223272327','reg.chiama.amico']]
+    .forEach(([n,k])=>{const a=el('a','btn btn-ghost btn-small',t(k));a.href=n;tel.appendChild(a)});
+  box.appendChild(tel);
+  box.appendChild(el('p',null,t('piazza.esito.revisione.rischio')));
 }
-function esitoPubblicazione(box,esito,tipo){
-  /* Lista A: il messaggio resta in revisione finché una persona non lo legge (LUC-8 §5.2), sotto il riquadro una riga calda */
-  if(esito.rischio){riquadroRischio(box);if(esito.stato==='in_revisione')box.appendChild(el('p',null,t('piazza.esito.revisione.rischio')));return}
-  if(esito.stato==='in_revisione'){stato(box,t({trattenuto:'piazza.esito.revisione.trattenuto',chiesto:'piazza.esito.revisione.chiesto',
-    ia_ferma:'piazza.esito.revisione.ia_ferma',protetta:'piazza.esito.revisione.protetta'}[esito.revisione]||'piazza.esito.revisione'));return}
-  stato(box,t(tipo==='risposta'?'piazza.esito.risposta':'piazza.esito.discussione'));
+/* esito dopo l'invio (regolamento §9.2, 9.4-9.6): pubblicato, lo legge una persona, P0, IA ferma, modalità protetta */
+const ESITO_TRATTENUTO={chiesto:'piazza.esito.chiedi',ia_ferma:'piazza.esito.iaferma'};
+function esitoPubblicazione(box,esito){
+  stato(box,'');
+  if(esito.rischio){riquadroRischio(box);return}
+  if(esito.stato!=='in_revisione'){stato(box,t('piazza.esito.pubblicato'));return}
+  if(esito.revisione==='protetta')stato(box,t('piazza.esito.revisione.protetta'));
+  else stato(box,h(ESITO_TRATTENUTO[esito.revisione]||'piazza.esito.trattenuto'),{html:true});
+  box.classList.add('salvato');
 }
 
 /* ---------- controllo leggero prima dell'invio (LUC-8 §2.3) ---------- */
@@ -104,7 +111,9 @@ function meta(m,conArgomento){
   const etichetta=m.autore.etichetta?t('piazza.etichetta.'+m.autore.etichetta):m.autore.team?t('piazza.team'):'';
   if(etichetta&&etichetta!==m.autore.nome)d.appendChild(el('span','badge',etichetta));
   const tm=el('time',null,quando(m.creato));tm.dateTime=m.creato;d.appendChild(tm);
-  if(m.stato==='in_revisione')d.appendChild(el('span','badge wait',t('piazza.inrevisione')));
+  /* non ancora uscito: lo vede solo chi l'ha scritto (regolamento §9.1), con il perché aspetta */
+  if(m.stato==='in_revisione')d.appendChild(el('span','badge wait',t({persona:'piazza.etichetta.solotu.persona',rischio:'piazza.etichetta.solotu.persona',
+    ia_ferma:'piazza.etichetta.solotu.iaferma'}[m.trattenuto]||'piazza.etichetta.solotu')));
   if(m.modificato_da_moderatore)d.appendChild(el('span',null,t('piazza.modificato.moderatore')));
   else if(m.modificato)d.appendChild(el('span',null,t('piazza.modificato')));
   return d;
@@ -186,7 +195,12 @@ function messaggio(m,primo){
   if(primo){const h2=el('h2',null,m.titolo);h2.id='pzTitoloDiscussione';h2.tabIndex=-1;box.appendChild(h2)}
   box.appendChild(meta(m,primo));
   if(m.cita){const q=el('blockquote','cita');q.append(el('span','who',t('piazza.cita',{nome:m.cita.autore||''})),el('span',null,m.cita.testo??t('piazza.cita.nascosto')));box.appendChild(q)}
-  box.append(el('div','txt',m.testo),azioni(m,box));
+  box.appendChild(el('div','txt',m.testo));
+  /* P0: il riquadro con i numeri resta sotto il messaggio, così si ritrovano (§9.5). Nessun tempo promesso */
+  if(m.trattenuto==='rischio')riquadroRischio(box.appendChild(el('div','status')));
+  /* fermo da più di 24 ore: le scuse (§9.4, ultima riga) */
+  else if(m.trattenuto&&Date.now()-new Date(m.modificato||m.creato)>864e5)box.appendChild(el('p','note',t('piazza.esito.trattenuto.24h')));
+  box.appendChild(azioni(m,box));
   return box;
 }
 async function apriDiscussione(id){
@@ -217,8 +231,11 @@ function modifica(m,box){
     const corpo={testo:ta.value.trim()};if(m.titolo!==undefined)corpo.titolo=f.querySelector('input').value.trim();
     if(!controllaPrima(f,Object.values(corpo),st))return;
     ok.disabled=true;
-    try{const es=await api('PATCH','/piazza/messaggi/'+encodeURIComponent(m.id),corpo);await apriDiscussione(discussioneId);esitoPubblicazione(statoPagina,es,'risposta')}
-    catch(err){stato(st,testoErrore(err),{allarme:true});ok.disabled=false}});
+    const percorso='/piazza/messaggi/'+encodeURIComponent(m.id);
+    try{const es=await api('PATCH',percorso,corpo);await apriDiscussione(discussioneId);esitoPubblicazione(statoPagina,es)}
+    catch(err){if(err.codice==='messaggio_bloccato')nonUscito(st,err,ta,async()=>{
+        const es=await api('PATCH',percorso,{...corpo,chiedi_persona:true});await apriDiscussione(discussioneId);esitoPubblicazione(statoPagina,es)});
+      else stato(st,testoErrore(err),{allarme:true});ok.disabled=false}});
 }
 
 /* ---------- segnalazione (LUC-8 §4.1) ---------- */
@@ -239,14 +256,21 @@ dlgForm.addEventListener('submit',async e=>{
 });
 
 /* ---------- pubblicazione ---------- */
-/* non uscito (regolamento §9.3): niente rosso, il testo resta nel campo; "Chiedi a una persona" lo rimanda
-   con chiedi_persona:true e il messaggio resta salvato finché una persona lo legge */
-function nonUscito(st,err,rimanda){
-  stato(st,testoErrore(err));
-  st.appendChild(el('p','note',t('piazza.nonuscito.automatico')));
-  const b=el('button','btn btn-ghost btn-small',t('piazza.nonuscito.chiedi'));b.type='button';
-  b.addEventListener('click',async()=>{b.disabled=true;try{await rimanda()}catch(e){stato(st,testoErrore(e),{allarme:true})}});
-  st.appendChild(b);
+/* non uscito (regolamento §9.3): niente rosso, il testo resta nel campo. Titolo, frase del motivo, cosa si può fare,
+   poi [Cambia il messaggio] [Chiedi a una persona] e la nota sul controllo automatico.
+   "Chiedi a una persona" lo rimanda con chiedi_persona:true: il messaggio resta salvato finché una persona lo legge */
+function nonUscito(st,err,campo,rimanda){
+  stato(st,'');
+  const tit=el('p');tit.appendChild(el('strong',null,t('piazza.esito.blocca.titolo')));st.appendChild(tit);
+  const k=motivoBlocco(err);if(k)st.appendChild(el('p',null,t(k)));
+  st.appendChild(el('p',null,t('piazza.esito.blocca.comune')));
+  const row=el('p','pz-azioni');
+  const cambia=el('button','btn btn-glow btn-small',t('piazza.esito.blocca.cambia'));cambia.type='button';
+  cambia.addEventListener('click',()=>campo.focus());
+  const chiedi=el('button','btn btn-ghost btn-small',t('piazza.esito.blocca.chiedi'));chiedi.type='button';
+  chiedi.addEventListener('click',async()=>{chiedi.disabled=true;try{await rimanda()}catch(e){chiedi.disabled=false;stato(st,testoErrore(e),{allarme:true})}});
+  row.append(cambia,' ',chiedi);st.appendChild(row);
+  st.appendChild(el('p','note',t('piazza.esito.blocca.nota')));
 }
 $('pzNuova').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,st=f.querySelector('.status'),b=f.querySelector('[type=submit]');
   const corpo={titolo:$('pzTitolo').value.trim(),testo:$('pzTesto').value.trim(),argomento:$('pzArgomento').value};
@@ -254,11 +278,11 @@ $('pzNuova').addEventListener('submit',async e=>{e.preventDefault();const f=e.ta
   if(!controllaPrima(f,[corpo.titolo,corpo.testo],st))return;
   b.disabled=true;
   try{const es=await api('POST','/piazza/discussioni',corpo);f.reset();delete f.dataset.confermato;
-    esitoPubblicazione(st,es,'discussione');
-    if(es.stato==='pubblicato'&&!es.rischio)vai(CASA+'/d/'+encodeURIComponent(es.id),t('piazza.esito.discussione'));
+    esitoPubblicazione(st,es);
+    if(es.stato==='pubblicato'&&!es.rischio)vai(CASA+'/d/'+encodeURIComponent(es.id),t('piazza.esito.pubblicato'));
     else caricaLista()}
-  catch(err){if(err.codice==='messaggio_bloccato')nonUscito(st,err,async()=>{
-      const es=await api('POST','/piazza/discussioni',{...corpo,chiedi_persona:true});f.reset();delete f.dataset.confermato;esitoPubblicazione(st,es,'discussione');caricaLista()});
+  catch(err){if(err.codice==='messaggio_bloccato')nonUscito(st,err,$('pzTesto'),async()=>{
+      const es=await api('POST','/piazza/discussioni',{...corpo,chiedi_persona:true});f.reset();delete f.dataset.confermato;esitoPubblicazione(st,es);caricaLista()});
     else stato(st,testoErrore(err),{allarme:true})}
   b.disabled=false});
 $('pzRispondi').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,st=f.querySelector('.status'),b=f.querySelector('[type=submit]');
@@ -267,9 +291,9 @@ $('pzRispondi').addEventListener('submit',async e=>{e.preventDefault();const f=e
   b.disabled=true;
   const corpo=$('pzRFirma').checked?{testo,firma:'team'}:{testo},percorso='/piazza/discussioni/'+encodeURIComponent(discussioneId)+'/risposte';
   try{const es=await api('POST',percorso,corpo);f.reset();delete f.dataset.confermato;
-    await apriDiscussione(discussioneId);esitoPubblicazione(st,es,'risposta')}
-  catch(err){if(err.codice==='messaggio_bloccato')nonUscito(st,err,async()=>{
-      const es=await api('POST',percorso,{...corpo,chiedi_persona:true});f.reset();delete f.dataset.confermato;await apriDiscussione(discussioneId);esitoPubblicazione(st,es,'risposta')});
+    await apriDiscussione(discussioneId);esitoPubblicazione(st,es)}
+  catch(err){if(err.codice==='messaggio_bloccato')nonUscito(st,err,$('pzRTesto'),async()=>{
+      const es=await api('POST',percorso,{...corpo,chiedi_persona:true});f.reset();delete f.dataset.confermato;await apriDiscussione(discussioneId);esitoPubblicazione(st,es)});
     else stato(st,testoErrore(err),{allarme:true})}
   b.disabled=false});
 /* se il testo cambia dopo l'avviso, il controllo riparte */

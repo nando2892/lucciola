@@ -346,10 +346,14 @@ async function ritrovo(){
   const oggi=giornoLocale(new Date()),adesso=Date.now();
   const r=d?.acceso&&(d.ritrovi||[]).filter(x=>giornoLocale(new Date(x.inizio))===oggi)
     .sort((a,b)=>(b.in_corso-a.in_corso)||(new Date(a.inizio)-new Date(b.inizio)))[0];
-  box.hidden=!r;if(!r)return;
+  /* condizione della 0.5 (R-8): con l'IA ferma o la Piazza protetta il ritrovo non parte; se era in corso, finisce qui.
+     Il rinvio lo dice il team negli "Avvisi del Team", senza dire perché (docs/app-genitori-community.md §1.3) */
+  box.hidden=!r||(d.fermo&&!r.in_corso);if(box.hidden)return;
   $('agRitrovoTema').textContent=t('genitori.ritrovo.tema',{tema:r.titolo});
   const st=$('agRitrovoStato');st.textContent='';
-  if(r.in_corso)st.append(el('p',null,t('genitori.ritrovo.aperto')),el('p','note',t('genitori.ritrovo.revisione')));
+  $('agRitrovoApri').hidden=!!d.fermo;
+  if(d.fermo)st.appendChild(el('p',null,t('genitori.ritrovo.chiusoprima')));
+  else if(r.in_corso)st.append(el('p',null,t('genitori.ritrovo.aperto')),el('p','note',t('genitori.ritrovo.revisione')));
   else st.appendChild(el('p',null,new Date(r.fine).getTime()<adesso?t('genitori.ritrovo.finito'):t('genitori.ritrovo.inizia',{ora:ora(r.inizio)})));
   $('agRitrovoApri').href='#piazza/d/'+encodeURIComponent(r.discussione_id);
 }
@@ -382,16 +386,14 @@ async function apriOggi(resto){
 }
 
 /* ============ PIAZZA DAL VIVO (CO1-CO6) ============ */
-/* "Adesso nella Piazza": solo un numero, nascosto sotto i 5 e dalle 22 alle 8 (anche se il server sbagliasse) */
+/* "Adesso nella Piazza": solo un numero, nascosto sotto i 5 e dalle 22 alle 8 (CO1, anche se il server sbagliasse).
+   La moderazione invece è h24 (D3 b, LUC-199): la riga "Un'IA legge ogni messaggio…" si vede sempre, anche di notte */
 async function presenza(){
   const box=[...document.querySelectorAll('[data-vivo]')];
   const ora=new Date().getHours(),diGiorno=ora>=8&&ora<22;
   let d=null;try{d=await api('GET','/piazza/presenza')}catch(e){}
-  const turno=d?d.in_turno&&diGiorno:diGiorno;
-  const riga=d&&diGiorno&&d.numero>=5?t('genitori.online.numero',{n:d.numero}):t('genitori.online.aperta');
-  box.forEach(b=>{b.textContent='';
-    if(diGiorno)b.append(riga,el('small',null,turno?t('genitori.online.team'):t('genitori.online.fuorifascia')));
-    else b.appendChild(el('span',null,t('genitori.online.fuorifascia')))});
+  const riga=diGiorno?d&&d.numero>=5?t('genitori.online.numero',{n:d.numero}):t('genitori.online.aperta'):t('genitori.online.fuorifascia');
+  box.forEach(b=>{b.textContent='';b.append(riga,el('small',null,t('genitori.online.team')))});
 }
 /* un segnale ogni 60 secondi solo se l'app è aperta, visibile e l'utente è iscritto: il server lo tiene solo in memoria */
 setInterval(()=>{if(document.visibilityState==='visible'&&sessione&&navigator.onLine)api('POST','/piazza/presenza').catch(()=>{})},60000);
@@ -455,6 +457,10 @@ async function mostraGuida(id){
   try{g=(await api('GET','/guide/'+encodeURIComponent(id))).guida;ricorda(g)}
   catch(e){g=lette()[id];if(!g){art.appendChild(el('p','empty',e.codice==='rete'?t('guide.offline'):e.stato===404?t('piazza.errore.non_trovato'):t('genitori.app.nonpronto')));return}}
   const h2=el('h2',null,g.titolo);h2.tabIndex=-1;art.appendChild(h2);
+  /* firma sotto il titolo, in testo normale (docs/bozze-ia-specialista.md §3.2, G4): con una bozza IA approvata (LUC-197)
+     la riga di trasparenza al posto di "Rivista da" */
+  if(g.ia?.rivista_da)art.appendChild(el('p','ag-firma',trasparenzaIa(g.ia)));
+  else if(g.rivisto_da)art.appendChild(el('p','ag-firma',t('guide.rivista')+' '+g.rivisto_da.nome+', '+g.rivisto_da.titolo));
   art.appendChild(el('p','ag-guida-meta',t('guide.data',{data:dataBreve(g.pubblicata)})));
   if(g.vecchia)art.appendChild(el('p','fixed-note',t('guide.vecchia',{data:dataBreve(g.riletta||g.pubblicata)})));
   /* "Leggi per me" (BL5) */
@@ -477,9 +483,6 @@ async function mostraGuida(id){
   const sch=el('div','panel');
   sch.appendChild(el('p',null,t('guide.autore')+' '+nomeAutore(g.autore)));
   if(g.autore?.verifica)sch.appendChild(el('p')).appendChild(link(t('guide.albo'),g.autore.verifica));
-  /* guida nata da una bozza IA approvata (LUC-197): la riga di trasparenza al posto di "Rivista da" */
-  if(g.ia?.rivista_da)sch.appendChild(el('p',null,trasparenzaIa(g.ia)));
-  else if(g.rivisto_da)sch.appendChild(el('p',null,t('guide.rivista')+' '+g.rivisto_da.nome+', '+g.rivisto_da.titolo));
   if(g.rivisto_da?.verifica)sch.appendChild(el('p')).appendChild(link(t('guide.albo'),g.rivisto_da.verifica));
   if(g.conflitto)sch.appendChild(el('p','note',t('guide.conflitto')+': '+g.conflitto));
   if(g.prossima_revisione)sch.appendChild(el('p','note',t('guide.prossima',{data:dataBreve(g.prossima_revisione)})));
@@ -506,10 +509,12 @@ async function apriNotizie(){
     if(d.spenta)stato(st,t('notizie.vuota'));     // NL4
     if(!d.notizie.length)ul.appendChild(el('li','empty',t('notizie.vuota')));
     d.notizie.forEach(n=>{const li=el('li','thread'),box=el('div');
-      box.append(el('h3',null,n.titolo),el('p',null,n.testo));
+      box.appendChild(el('h3',null,n.titolo));
+      /* notizia nata da una bozza IA approvata: la riga di trasparenza sotto il titolo (§3.2) */
+      if(n.ia?.rivista_da)box.appendChild(el('p','ag-firma',trasparenzaIa(n.ia)));
+      box.appendChild(el('p',null,n.testo));
       const m=el('p','meta');m.append(t('notizie.data',{data:dataBreve(n.data)}),' · ',t('notizie.scadenza',{data:dataBreve(n.scadenza)}));box.appendChild(m);
       if(n.fonte?.url)box.appendChild(el('p')).appendChild(link(t('notizie.leggi')+' ('+n.fonte.nome+')',n.fonte.url));
-      if(n.ia?.rivista_da)box.appendChild(el('p',null,trasparenzaIa(n.ia)));
       li.appendChild(box);ul.appendChild(li)})}
   catch(e){stato(st,e.stato===404?t('genitori.app.nonpronto'):messaggioErrore(e),true)}
 }
@@ -560,7 +565,7 @@ LuTesti.pronto.then(()=>{
   telefoni($('agDomTel'),['emergenza','telefonoAzzurro','emergenzaInfanzia','antiviolenza']);
 });
 
-/* ============ DOMANDE ALLO PSICOLOGO (LUC-159 §A, rotte di LUC-163 in docs/piazza-api.md) ============ */
+/* ============ DOMANDE ALLO SPECIALISTA (LUC-197; prima "allo psicologo", LUC-159 §A, rotte di LUC-163 in docs/piazza-api.md) ============ */
 /* Il genitore vede limiti, avviso sui dati e numeri di aiuto prima di Invia. Il testo resta solo in memoria
    finché non si invia: niente bozze su disco (LUC-162 §1.3). La domanda è dell'account del genitore, mai del bambino. */
 const DOMANDA_MAX=1000;                                // come il backend (POST /domande, 1-1000)
@@ -697,10 +702,11 @@ async function apriUna(id){
     const prof=d.risposta_professione?professioneDi(d.risposta_professione):null;
     const chi=d.risposta_firma||d.risposta_da;
     art.appendChild(el('div','ag-risposta',d.risposta));
-    /* in fondo: prima la riga di trasparenza (solo con bozza IA), subito sotto la firma */
-    if(d.bozza_ia&&chi&&prof){const [nome,albo]=chi.split(' · ');
-      art.appendChild(el('p',null,t('trasparenza.ia.firma',{firma:[nome,prof,albo].filter(Boolean).join(', ')})))}
-    if(chi)art.appendChild(el('p','note',(prof?t('genitori.app.domande.risposta.firma',{nome:chi,professione:prof}):chi)+(d.risposta_il?' · '+dataDi(d.risposta_il):'')));
+    /* in fondo: prima la riga di trasparenza (solo con bozza IA), subito sotto la firma "Risponde …" (§3.2).
+       risposta_firma è "nome · albo" (l'albo con il numero di iscrizione, piazza/src/domande.js) */
+    const [nome,albo]=(chi||'').split(' · ');
+    if(d.bozza_ia&&chi&&prof)art.appendChild(el('p','ag-firma',t('trasparenza.ia.firma',{firma:[nome,prof,albo].filter(Boolean).join(', ')})));
+    if(chi)art.appendChild(el('p','ag-firma',(prof?t(albo?'genitori.app.domande.risposta.firma.albo':'genitori.app.domande.risposta.firma',{nome,professione:prof,albo}):chi)+(d.risposta_il?' · '+dataDi(d.risposta_il):'')));
     art.appendChild(el('p','fixed-note',t('genitori.app.domande.risposta.chiusura')));
   }else if(k==='rifiutata'){
     const m=RIFIUTO[d.motivo_rifiuto];

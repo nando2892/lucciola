@@ -308,3 +308,33 @@ test('report del mese: decisioni dell\'IA per motivo, solo numeri', async () => 
   assert.ok(n('ia_trattieni', 'ia_rischio') >= 1);
   assert.ok(n('ia_trattieni', 'ia_non_disponibile') >= 3);
 });
+
+test('chi ha scritto vede perché il suo messaggio aspetta (LUC-199, regolamento §9.4-9.6); gli altri non vedono niente', async () => {
+  const a = await amb.iscrivi('ia-stati@esempio.it', 'Genitore Stati');
+  const b = await amb.iscrivi('ia-stati-lettore@esempio.it', 'Lettore Stati');
+  const d = await apri(a, 'Come fate con i compiti di storia?');
+  const risposta = (testo) => a.post(`/api/piazza/discussioni/${d.body.id}/risposte`, { testo });
+  const p0 = await risposta('Mio figlio dice che vuole morire');
+  const ferma = await conErroriZitti(async () => { comportamento = () => { throw new Error('giù'); }; return risposta('Noi usiamo le mappe'); });
+  comportamento = () => ({ esito: 'trattieni', priorita: 'D', motivo: 'caso_delicato' });
+  const persona = await risposta('Una giornata pesante');
+  comportamento = null;
+  const ok = await risposta('Noi leggiamo ad alta voce');
+  const mie = (await a.get(`/api/piazza/discussioni/${d.body.id}`)).body.risposte;
+  const di = (id) => mie.find((m) => m.id === id);
+  assert.equal(di(p0.body.id).trattenuto, 'rischio');
+  assert.equal(di(ferma.body.id).trattenuto, 'ia_ferma');
+  assert.equal(di(persona.body.id).trattenuto, 'persona');
+  assert.equal('trattenuto' in di(ok.body.id), false);
+  // Anche nell'elenco delle discussioni, per una discussione propria trattenuta.
+  const fermaD = await conErroriZitti(async () => { comportamento = () => ({ esito: 'forse' }); return apri(a, 'Una domanda di notte', 'Notte'); });
+  const elenco = (await a.get('/api/piazza/discussioni')).body.discussioni;
+  assert.equal(elenco.find((x) => x.id === fermaD.body.id).trattenuto, 'ia_ferma');
+  // Gli altri vedono solo il messaggio pubblicato, senza segnaposto.
+  const loro = (await b.get(`/api/piazza/discussioni/${d.body.id}`)).body.risposte;
+  assert.deepEqual(loro.map((m) => m.id), [ok.body.id]);
+  assert.equal((await b.get('/api/piazza/discussioni')).body.discussioni.some((x) => x.id === fermaD.body.id), false);
+  // Una persona approva: esce, e il campo sparisce.
+  assert.equal((await mod.post(`/api/moderazione/messaggi/${ferma.body.id}/azione`, { azione: 'approva', motivo: 'verificato_ok' })).status, 200);
+  assert.equal('trattenuto' in (await a.get(`/api/piazza/discussioni/${d.body.id}`)).body.risposte.find((m) => m.id === ferma.body.id), false);
+});
