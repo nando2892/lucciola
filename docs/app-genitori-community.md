@@ -1,8 +1,10 @@
 # App genitori — Community: online ora, feedback, blog dei professionisti, notizie locali
 
-Versione 0.4 · 7 dicembre 2026 · a cura del Community Manager (Sara) · Task: LUC-109 (padre LUC-103)
+Versione 0.5 · 8 dicembre 2026 · a cura del Community Manager (Sara) · Task: LUC-109 (padre LUC-103); 0.5 in LUC-195
 Stato: **proposta**. Da confrontare con Chiara (spec dell'app genitori, LUC-104, revisione LUC-112) e da far validare a Elena (LUC-113) e Paolo (LUC-114). Le decisioni del Titolare sono raccolte in §7, pronte per la **lista unica** di Chiara.
 
+> **Novità della 0.5 (LUC-195, decisione D3 b del Titolare).** La Piazza è moderata da un'IA 24 ore su 24, prima della pubblicazione, con 1–2 reperibili per i casi gravi (Reg. v1.3 §3.6). Cambiano: §0 (punti 1 e 4), "Il team è qui" e il numero di notte (§1.1-1.2), **condizione per accendere il Ritrovo** (§1.3: IA attiva + un reperibile presente, al posto di "5 moderatori + 1 riserva"), §1.5, feedback P0 (§2.1), RC1, D2 e DC2 (§5.1, §7).
+>
 > **Novità della 0.4.** Revisione di Chiara (LUC-112) chiusa con correzioni, già applicate. Tutte le validazioni di §8 sono chiuse; resta solo la stima tecnica di Luca e Matteo (LUC-116), che va nella spec. Le push dipendono dal parere del legale (DC4), non da una decisione del Titolare. Le decisioni per il Titolare sono solo DC2 e DC5, dentro la lista unica di Chiara (§7).
 >
 > **Novità della 0.3.** Revisioni di Elena (LUC-113) e Paolo (LUC-114) chiuse con correzioni, tutte applicate; allineati §3.5 (Ospite del mese) e §7 (D3 già deciso dalla G5).
@@ -15,10 +17,10 @@ Riferimenti: `docs/roadmap-v1.md` (G1-G8, S3, S4), `docs/piazza-regolamento.md` 
 
 La community dell'app genitori **non è un posto nuovo**: è la Piazza che già esiste, vista dall'app, con qualche funzione in più. Quindi:
 
-1. **Stesse regole, stessa moderazione.** Regolamento, filtro, Liste A e B, priorità P0-P3, D e R, turni 8-22, reperibile, modalità protetta: tutto vale anche qui. Nessuna funzione nuova scavalca la coda di revisione.
+1. **Stesse regole, stessa moderazione.** Regolamento, filtro, Liste A e B, IA prima della pubblicazione (h24), priorità P0-P3, D e R, reperibili, modalità protetta: tutto vale anche qui. Nessuna funzione nuova scavalca la coda di revisione.
 2. **Prima la sicurezza, poi la velocità.** Se una funzione "in tempo reale" obbliga a togliere la revisione umana, non si fa.
 3. **Nessun bambino riconoscibile** (Reg. §2). Le funzioni nuove non aggiungono dati sul bambino e non permettono di incrociare dati (presenza + città + orari).
-4. **Onestà sugli orari.** Non diciamo mai "siamo sempre qui": la Piazza è moderata dalle 8 alle 22.
+4. **Onestà su chi legge.** La Piazza è controllata 24 ore su 24, ma non diciamo mai "siamo sempre qui": legge un'IA, i casi gravi li legge una persona, e una persona può metterci di più di notte (Reg. §5.2).
 5. **Niente che crei ansia o dipendenza:** niente "ultimo accesso", niente "sta scrivendo…", niente notifiche a raffica, niente classifiche.
 6. **G1-G8 per tutto.** In particolare G1 (niente promesse cliniche) vale anche per gli articoli dei professionisti, e G8 per ogni testo dell'interfaccia (chiavi proposte in §6).
 
@@ -31,8 +33,8 @@ La community dell'app genitori **non è un posto nuovo**: è la Piazza che già 
 | Funzione | Al lancio? | Come funziona |
 |---|---|---|
 | **"Adesso nella Piazza"** (numero di genitori connessi) | Sì | Un numero, non una lista di nomi. Vedi 1.2 |
-| **"Il team è qui"** (moderazione attiva) | Sì | Dalle 8 alle 22: "Oggi c'è un moderatore in turno". Fuori fascia: "La Piazza è moderata dalle 8 alle 22. In pericolo chiama il 112." In modalità protetta compare l'avviso di Reg. §8 |
-| **Discussioni dal vivo** (le risposte nuove compaiono senza ricaricare) | Sì | Le risposte già pubblicate arrivano in diretta. Il percorso di pubblicazione resta quello di oggi: filtro, primi 3 messaggi in revisione, Lista A trattenuta |
+| **"Il team è qui"** (moderazione attiva) | Sì | *(0.5)* Sempre: "Un'IA legge ogni messaggio prima che esca. I casi gravi li legge una persona." (Reg. §10, T4). Con IA ferma, modalità protetta o sola lettura compare l'avviso di Reg. §8 |
+| **Discussioni dal vivo** (le risposte nuove compaiono senza ricaricare) | Sì | Le risposte già pubblicate arrivano in diretta. Il percorso di pubblicazione è quello della Piazza: controllo fisso + IA prima della pubblicazione, Lista A trattenuta, trattenuti invisibili agli altri (Reg. §3.6) |
 | **"Ritrovo"** (mezz'ora di confronto dal vivo su un tema, a orario fisso) | Sì, provato prima nella prova chiusa | Vedi 1.3 |
 | Chat libera sempre aperta, messaggi privati tra genitori, audio, video | **No** | Vedi 1.4 |
 
@@ -43,7 +45,7 @@ La community dell'app genitori **non è un posto nuovo**: è la Piazza che già 
 - **Nessuno storico.** La presenza si calcola in memoria (un segnale ogni 60 secondi mentre la pagina è aperta e visibile) e non si salva nel database né nei log. Non esiste "ultimo accesso" né "visto alle 22:14".
 - Il team **non** entra nel conteggio (non gonfiamo i numeri).
 - Il numero non è un invito a restare: niente "non andartene, ci sono 12 persone!".
-- *(LUC-113)* **Dalle 22 alle 8 il numero non si mostra**: compare solo l'avviso fuori fascia ("La Piazza è moderata dalle 8 alle 22. In pericolo chiama il 112."). Di notte un genitore in difficoltà non deve pensare che "qualcuno c'è" e affidarsi alla Piazza al posto dei numeri di aiuto.
+- *(LUC-113)* **Dalle 22 alle 8 il numero non si mostra**: compare solo l'avviso di notte (*0.5*, Reg. §10 T5: "La Piazza è aperta. Di notte rispondono meno genitori. In pericolo chiama il 112."). Di notte un genitore in difficoltà non deve pensare che "qualcuno c'è" e affidarsi alla Piazza al posto dei numeri di aiuto. Con la moderazione h24 la regola resta: riguarda gli altri genitori, non la moderazione (da confermare con Elena, LUC-194).
 
 > Perché non la lista dei nomi: anche con lo pseudonimo, sapere *quando* un genitore è connesso è un'informazione sulle sue abitudini e su quelle della famiglia (per esempio: "è sempre online alle 21, quando il bambino dorme"). Non serve alla community e aumenta il rischio di contatti non voluti. **Decisione del Titolare: D1 in §7.**
 
@@ -52,17 +54,17 @@ La community dell'app genitori **non è un posto nuovo**: è la Piazza che già 
 Un appuntamento fisso, per esempio **giovedì 21:00-21:30**, su un tema annunciato una settimana prima in "Avvisi del Team" (es. "Le verifiche di matematica"). Tecnicamente è una discussione normale, aperta dal Team Lucciola, che si apre all'ora del ritrovo e si chiude alla fine (Backend §2 punto 5b).
 
 Regole:
-- **Due persone del team presenti** per tutta la mezz'ora: un moderatore che legge la coda e uno che anima. Il reperibile notturno quel giorno è un'altra persona.
-- **Stessa pubblicazione**: primi 3 messaggi di un account nuovo in revisione, Lista A trattenuta. Durante il ritrovo la revisione "R" si fa **entro 5 minuti** (non 2 ore): è il motivo per cui servono due persone.
+- *(0.5, R-8)* **IA attiva + un reperibile presente** per tutta la mezz'ora (Reg. §3.6). L'IA modera come sempre, prima della pubblicazione. Il reperibile tiene aperta la coda e legge i trattenuti del ritrovo **entro 5 minuti**. Le domande del ritrovo le prepara prima il Team Lucciola (il Community Manager le scrive, il reperibile le pubblica): così una sola persona basta. Se c'è il secondo reperibile, anima lui; non è obbligatorio.
+- **Stessa pubblicazione**: controllo fisso + IA, Lista A trattenuta, trattenuti invisibili agli altri (Reg. §3.6, §9). Durante il ritrovo la coda mostra i trattenuti del ritrovo in testa, dopo i P0.
 - **Temi pratici**, mai temi ad alto rischio emotivo. *(Correzioni dello Psicologo, LUC-113.)* Nei **primi 3 mesi dal lancio** niente "Emozioni e autostima". **Mai**, nemmeno dopo i 3 mesi: autolesionismo, violenza in famiglia, separazioni e affido, lutto, farmaci e diagnosi, "È colpa mia?". Dopo i 3 mesi un tema emotivo si fa solo con lo Psicologo presente come terza persona e con il suo ok sul titolo. Anche un tema pratico ("le verifiche") può diventare emotivo: l'animatore riporta con calma al tema e, se serve, rimanda allo Spazio psicologia.
-- **Se emerge un P0** il moderatore segue Reg. §5.2: il messaggio della Lista A è già trattenuto e la risposta all'autore va in privato. Il ritrovo **non si chiude** per un P0: chiuderlo davanti a tutti farebbe sentire chi ha scritto colpevole di averlo interrotto e lo renderebbe riconoscibile. L'animatore continua normalmente. Si chiude prima della fine, con una nota gentile e senza spiegazioni, solo se più persone reagiscono con paura o rabbia (caso D, Reg. §5.1) o se il moderatore ha bisogno anche dell'animatore per il P0. Il moderatore resta in turno fino alle 22 per seguire il P0: non stacca alle 21:30.
-- Con lo Psicologo ospite si può fare un ritrovo "Domande allo Psicologo" **una volta al mese**, a partire dal secondo mese: risponde in generale, mai su un bambino preciso (Reg. regola 3). *(LUC-113)* Le domande si **raccolgono prima** (modulo con lo stesso filtro della Piazza, chiuso 2 giorni prima) e lo Psicologo sceglie quelle generali. Durante il ritrovo le domande nuove seguono la revisione dei 5 minuti. In apertura si dice chiaro: "Non è una consulenza: qui si parla in generale. Per tuo figlio parlane con il pediatra o uno specialista." Chiusura sempre con le risorse (Spazio psicologia, 19696, Telefono Amico, 112). Il sostituto dello Psicologo deve essere raggiungibile.
+- **Se emerge un P0** il reperibile segue Reg. §5.2: il messaggio è già trattenuto e la risposta all'autore va in privato. Il ritrovo **non si chiude** per un P0: chiuderlo davanti a tutti farebbe sentire chi ha scritto colpevole di averlo interrotto e lo renderebbe riconoscibile. *(0.5)* Mentre il reperibile segue il P0, l'IA continua a moderare; gli altri trattenuti del ritrovo aspettano un po' di più e in testa alla discussione compare "Durante il ritrovo alcuni messaggi escono più lentamente.". Si chiude prima della fine, con una nota gentile e senza spiegazioni, solo se più persone reagiscono con paura o rabbia (caso D, Reg. §5.1). Il reperibile segue il P0 fino alla fine: non stacca alle 21:30.
+- Con lo specialista ospite *(0.5: D3 a, "Domande allo specialista")* si può fare un ritrovo "Domande allo specialista" **una volta al mese**, a partire dal secondo mese: risponde in generale, mai su un bambino preciso (Reg. regola 3). *(LUC-113)* Le domande si **raccolgono prima** (modulo con lo stesso filtro della Piazza, chiuso 2 giorni prima) e lo Psicologo sceglie quelle generali. Durante il ritrovo le domande nuove seguono la revisione dei 5 minuti. In apertura si dice chiaro: "Non è una consulenza: qui si parla in generale. Per tuo figlio parlane con il pediatra o uno specialista." Chiusura sempre con le risorse (Spazio psicologia, 19696, Telefono Amico, 112). Il sostituto dello Psicologo deve essere raggiungibile.
 - Fine con un riepilogo del Team in "Avvisi del Team" il giorno dopo, senza citare utenti.
 
 **Come arriviamo pronti al lancio** (al posto delle 4 settimane di prova che proponevo nella 0.1):
 - **Due ritrovi nella prova chiusa** (Reg. §7), con i genitori invitati, per provare tempi di revisione, passaggio di un P0 e chiusura. Più un'esercitazione su ambiente di prova con un P0 simulato durante un ritrovo (come Reg. §7, testi scritti dallo Psicologo).
-- **Primo ritrovo pubblico nella seconda settimana dopo il lancio**, non nella prima: la prima settimana i moderatori sono già occupati con la coda dei nuovi iscritti (Reg. §3.6, 60-150 messaggi in revisione al giorno).
-- **Il ritrovo si fa solo se:** ci sono 2 persone del team libere oltre a chi è di turno, la Piazza non è in modalità protetta o in sola lettura, lo Psicologo o il sostituto è raggiungibile. Se manca una condizione, il ritrovo si rinvia con un avviso in "Avvisi del Team" ("Il ritrovo di oggi è spostato a giovedì prossimo"), senza dire perché.
+- **Primo ritrovo pubblico nella seconda settimana dopo il lancio**, non nella prima: la prima settimana i reperibili sono già occupati con i trattenuti dei nuovi iscritti (Reg. §3.6).
+- *(0.5, R-8)* **Il ritrovo si accende solo se:** l'IA risponde (nessun "IA ferma" nell'ultima ora), **un reperibile** è libero e presente per tutta la mezz'ora, **l'altro reperibile** (o, se c'è un solo reperibile, lo specialista) è raggiungibile al telefono per la regola "mai soli su un P0" (Reg. §5.5), la Piazza non è in modalità protetta o in sola lettura. Se l'IA si ferma durante il ritrovo, il ritrovo si chiude con una nota gentile ("Ci vediamo giovedì prossimo"): senza IA il reperibile da solo non regge la revisione dal vivo. Se manca una condizione, il ritrovo si rinvia con un avviso in "Avvisi del Team" ("Il ritrovo di oggi è spostato a giovedì prossimo"), senza dire perché.
 
 ### 1.4 Cosa non facciamo e perché
 
@@ -77,7 +79,7 @@ Regole:
 ### 1.5 Effetto sulla moderazione
 
 - Le discussioni dal vivo **non aumentano** i messaggi da rivedere: cambia solo come arrivano le risposte pubblicate.
-- Il ritrovo aggiunge 2 persone per 30 minuti a settimana (più 30 minuti di preparazione). Va scritto nei turni di Reg. §3.6.
+- *(0.5)* Il ritrovo chiede 1 reperibile per 30 minuti a settimana (più 30 minuti di preparazione del Community Manager). Va scritto nel calendario di reperibilità di Reg. §3.6.
 - Il report settimanale (Reg. §4.4) aggiunge: ritrovi fatti, messaggi, revisioni R durante il ritrovo, P0 durante il ritrovo.
 
 ### 1.6 Criteri di accettazione (proposta per Chiara)
@@ -88,7 +90,7 @@ Regole:
 - [ ] CO4. Lo stato "Il team è qui" cambia alle 8 e alle 22 e mostra l'avviso di Reg. §8 in modalità protetta e in sola lettura.
 - [ ] CO5. Gli aggiornamenti dal vivo non passano dalla cache del service worker (Backend §4) e funzionano con lettore di schermo: le nuove risposte sono annunciate in modo gentile (`aria-live="polite"`), con un pulsante "Mostra 3 nuove risposte" invece di spostare il testo mentre si legge (G4).
 - [ ] CO6. Con `prefers-reduced-motion` nessuna animazione per i messaggi in arrivo.
-- [ ] CO7. Ritrovo: la discussione si apre e si chiude all'orario previsto (anche in automatico); la coda mostra i messaggi "R" del ritrovo in testa, dopo i P0; il moderatore vede il tempo trascorso e un avviso a 5 minuti.
+- [ ] CO7. Ritrovo: la discussione si apre e si chiude all'orario previsto (anche in automatico); la coda mostra i messaggi "R" del ritrovo in testa, dopo i P0; il reperibile vede il tempo trascorso e un avviso a 5 minuti. *(0.5)* Il ritrovo non si apre se l'IA è ferma, e si chiude da solo se l'IA si ferma durante il ritrovo.
 - [ ] CO8. Due ritrovi fatti nella prova chiusa e un'esercitazione P0 durante un ritrovo, con esito scritto nel report della prova (Reg. §7).
 
 ---
@@ -112,12 +114,12 @@ Sopra il campo di testo, sempre visibile:
 
 **Regole:**
 - Il feedback **non è pubblico** e non va in Piazza. Lo leggono il Community Manager e il team prodotto.
-- **Stesso filtro della Piazza** (dati, Lista A, Lista B). Se c'è una parola della Lista A: il genitore vede subito il riquadro di Reg. §5.2 punto 0 e il feedback entra nella coda P0 dei moderatori, non in quella del prodotto. Un feedback non è mai un posto dove un grido d'aiuto si perde. *(Validato dallo Psicologo, con correzioni, LUC-113:)*
+- **Stesso filtro della Piazza** (dati, Lista A, Lista B). Se c'è una parola della Lista A: il genitore vede subito il riquadro di Reg. §5.2 punto 0 e il feedback entra nella coda P0 dei reperibili, non in quella del prodotto. Un feedback non è mai un posto dove un grido d'aiuto si perde. *(Validato dallo Psicologo, con correzioni, LUC-113:)*
   - Sotto il riquadro il genitore legge: "Il tuo messaggio è importante. Lo legge una persona del team e ti scrive." (non "Grazie per il suggerimento").
-  - Il feedback non è pubblico, quindi la risposta di Reg. §5.2 punto 1 non va in Piazza: il moderatore scrive **sempre in privato** (canale team → genitore, Reg. §5.3) con il modello A o B. Nel caso P0 si contatta il genitore **anche se ha risposto "no" a "Posso ricontattarti"**, come per i P0 in Piazza (Reg. §5.3).
+  - Il feedback non è pubblico, quindi la risposta di Reg. §5.2 punto 1 non va in Piazza: il reperibile scrive **sempre in privato** (canale team → genitore, Reg. §5.3) con il modello A o B. Nel caso P0 si contatta il genitore **anche se ha risposto "no" a "Posso ricontattarti"**, come per i P0 in Piazza (Reg. §5.3).
   - Valgono i tempi P0, il controllo dei 30 minuti, il reperibile di notte e l'avviso allo Psicologo (Reg. §5.2 punti 3-5).
-  - Un feedback P0 lo vedono **solo** moderatori, reperibile e Psicologo: si toglie dalla vista del team prodotto. Il registro non copia dati del bambino.
-  - **Lista B** → coda "caso delicato" dei moderatori (non del prodotto), con i tempi D.
+  - Un feedback P0 lo vedono **solo** i reperibili e lo specialista: si toglie dalla vista del team prodotto. Il registro non copia dati del bambino.
+  - **Lista B** → coda "caso delicato" dei reperibili (non del prodotto), con i tempi D.
   - Nomi, scuole o numeri di telefono trovati dal filtro dei dati si coprono prima che il testo arrivi al team prodotto.
 - Si salvano solo: categoria, valutazione, testo, data, "posso ricontattarti" e il collegamento all'account. *(LUC-113)* Il collegamento c'è sempre, ma lo vede solo il Community Manager. Serve per "I miei dati", per la cancellazione e per poter raggiungere il genitore in un P0; "posso ricontattarti" decide solo i contatti che non riguardano la sicurezza. **Nessun dato tecnico del dispositivo** oltre a versione dell'app e sistema operativo.
 - Conservazione: **12 mesi**, poi si cancella. Il genitore lo ritrova in "I miei dati" e lo può cancellare.
@@ -168,13 +170,13 @@ Seconda domanda, facoltativa, solo per i giochi:
 ### 2.3 Criteri di accettazione (proposta per Chiara)
 
 - [ ] FB1. Feedback genitori: categoria e valutazione a pulsanti, testo facoltativo di massimo 500 caratteri, avviso privacy ed emergenza sempre visibile sopra il campo.
-- [ ] FB2. Una frase della Lista A in un feedback mostra il riquadro di Reg. §5.2 punto 0 e crea un P0 nella coda dei moderatori (test come B4).
+- [ ] FB2. Una frase della Lista A in un feedback mostra il riquadro di Reg. §5.2 punto 0 e crea un P0 nella coda dei reperibili (test come B4).
 - [ ] FB3. Feedback cancellato in automatico dopo 12 mesi; visibile e cancellabile da "I miei dati"; presente nell'export (API `GET /account/dati`).
 - [ ] FB4. Feedback bambini: nessun campo di testo; ogni domanda ha audio (con "Leggi per me" anche le risposte); pulsanti ≥ 44×44 px con faccina e parola; "Chiudi" sempre presente; nessuna risposta chiamata "Giusto"; al massimo una volta al giorno per attività.
 - [ ] FB5. *(LUC-113)* Il feedback del bambino **non** entra mai nel pacchetto del riepilogo per il genitore (verifica sul traffico prima della cifratura, come G5 §0.1.3). Senza la scelta di FB6, nessuna richiesta di rete dall'app del bambino per il feedback (controllo come LUC-17 §8).
 - [ ] FB6. L'invio a Lucciola si attiva solo da "Per i grandi" (spento di default), su un canale separato dal riepilogo, e manda solo conteggi settimanali per attività e fascia d'età, senza identificativo del dispositivo o dell'account e senza ora.
 - [ ] FB8. *(LUC-113)* La domanda non compare dopo un errore o un'attività interrotta, mentre si usa uno strumento, né nella sessione in cui il bambino ha usato la chat con Lu, "Parla con un grande" o i numeri di aiuto. La faccina "No" non è triste; nessuna risposta cambia cosa dice Lu dopo, a parte "Grazie!".
-- [ ] FB9. *(LUC-113)* Feedback genitori P0: risposta privata da una persona anche con "Posso ricontattarti" = no; il feedback P0 non è visibile al team prodotto; Lista B → coda D dei moderatori.
+- [ ] FB9. *(LUC-113)* Feedback genitori P0: risposta privata da una persona anche con "Posso ricontattarti" = no; il feedback P0 non è visibile al team prodotto; Lista B → coda D dei reperibili.
 - [ ] FB7. Testi validati da Elena (tono) e Paolo (leggibilità, G2).
 
 ---
@@ -362,14 +364,14 @@ Dopo il lancio restano solo: "Domande allo Psicologo" dal secondo mese (§1.3), 
 
 | # | Rischio | Effetto | Proposta |
 |---|---|---|---|
-| RC1 | **Organico per il Ritrovo.** Il ritrovo chiede 2 persone libere oltre a chi è di turno, 1 ora a settimana (preparazione compresa) | Con il minimo di 5 moderatori delle prime settimane (Reg. §3.6) non c'è margine | Il "consigliato" di Reg. §3.6 (**5 + 1 riserva**) diventa il minimo se il Ritrovo esce al lancio. Va nella richiesta di persone al Titolare (R-8) |
+| RC1 | **Persone per il Ritrovo.** *(0.5, D3 b)* Il ritrovo chiede **IA attiva + 1 reperibile presente** per 30 minuti a settimana, con l'altro reperibile (o lo specialista) raggiungibile | Con 1–2 reperibili il giovedì sera pesa su poche persone | Condizione di §1.3. Se il reperibile non c'è, il ritrovo si sposta. ~~5 moderatori + 1 riserva~~ (superato da D3 b) |
 | RC2 | **Notifiche push e servizi fuori UE** | Senza l'ok del legale le push restano spente: la decisione "tutto al lancio" non sarebbe rispettata per questa parte | *(PM, LUC-112)* Le push si costruiscono per il lancio. Il parere va al **legale** nella DPIA (R-9), come l'art. 9 per la G5: non è una decisione del Titolare |
 | RC3 | **Lavoro editoriale.** Notizie di partenza (4-5 giornate), poi 1 giornata a settimana; 3 guide del Team; revisioni di Giorgio, Paolo, Elena; seconda lettura di Paolo sulle notizie sanitarie e scolastiche | È il carico più grande di questa parte, più della moderazione | Partire subito con le 3 guide e con l'elenco delle fonti per regione; decidere chi controlla le notizie (D7) |
 | RC4 | **Articoli dei professionisti** | Dipendono dal reclutamento (R-4) e da un accordo scritto. Senza, escono solo le guide del Team | Proposta di articolo appena c'è l'accordo, pubblicazione prima del go/no-go di Fase 3 (§3.7) |
 | RC5 | **Lavoro tecnico** per Luca e Matteo: canale dal vivo e presenza, Ritrovo con apertura/chiusura automatica, feedback (genitori e bambini), preferenze di notifica, email settimanale, web push, pagine guide e notizie con scadenze | Si aggiunge al backend della Piazza già in corso | Stima da chiedere a Luca e Matteo per la spec di LUC-104 |
 | RC6 | **Privacy e DPIA** | Nuovi dati: feedback dei genitori, regione/città per le notizie, iscrizioni alle push (indirizzo tecnico del browser) | Aggiungerli a Backend §3 e alla DPIA (R-9) prima del lancio |
 
-Il carico in più per i **moderatori** resta basso: le discussioni dal vivo e il numero di connessi non creano messaggi nuovi da rivedere. Il Ritrovo sì (RC1).
+Il carico in più per i **reperibili** resta basso: le discussioni dal vivo e il numero di connessi non creano messaggi nuovi da rivedere (li legge l'IA). Il Ritrovo sì (RC1).
 
 Note tecniche per Luca e Matteo (da confermare con loro): presenza e aggiornamenti dal vivo con un canale del backend esistente (per esempio Server-Sent Events) sotto `/api/`, quindi non messo in cache dal service worker; presenza solo in memoria; feedback genitori, preferenze di notifica, iscrizioni push e regione/città come nuove tabelle con la conservazione di §2.1 e §4.2, da aggiungere a Backend §3; email settimanale con il fornitore UE già previsto; web push con chiavi del server Lucciola (VAPID), senza servizi di terze parti per l'invio oltre ai servizi push dei browser.
 
@@ -391,7 +393,7 @@ I numeri di emergenza restano nella costante unica (G8).
 | # | Decisione | Proposta | Se non decide (valore di default) |
 |---|---|---|---|
 | D1 | Chi è online: numero o nomi? | **Solo un numero**, nascosto sotto i 5 connessi e dalle 22 alle 8, nessuno storico | Si fa la proposta |
-| D2 | Organico per il Ritrovo al lancio | **5 moderatori + 1 riserva** come minimo (oggi è il "consigliato" di Reg. §3.6), per avere 2 persone libere 1 ora a settimana | Senza la sesta persona il Ritrovo resta spento finché l'organico non c'è |
+| D2 | Organico per il Ritrovo al lancio | ~~5 moderatori + 1 riserva~~ **Deciso (D3 b, LUC-193):** IA + 1–2 reperibili; il Ritrovo si accende con IA attiva + un reperibile presente (§1.3) | — |
 | D3 | Feedback dei bambini | **Già deciso** dalla G5 del Titolare (roadmap §0.1.3): resta sul dispositivo e non entra nel riepilogo per il genitore; a Lucciola solo conteggi anonimi se un adulto lo attiva. Solo per informazione, non serve una nuova decisione *(LUC-113)* | — |
 | D4 | Notifiche push al lancio (passano da Google/Apple/Mozilla, anche fuori UE) | **Sì al lancio**, solo se il genitore le attiva, con testo generico e senza titolo dell'articolo, dopo il parere del legale | Al lancio solo notifiche nell'app ed email settimanale |
 | D5 | Professionisti: gli articoli si pagano? | **Mai**: nessun pagamento per scrivere o per essere pubblicati. La visibilità a pagamento (se ci sarà) sta nell'area professionisti, con l'etichetta "Pubblicità", separata dalle guide | Articoli gratuiti e senza link promozionali |
@@ -405,7 +407,7 @@ Tutte le altre scelte di questo documento sono interne al team.
 | # | Esito | Dove va |
 |---|---|---|
 | DC1 (D1) | Approvata dalla PM come proposta: è una regola di sicurezza, non serve il Titolare | Spec app genitori (CO1) |
-| DC2 (D2) | **Va al Titolare**, ma dentro la richiesta di persone di R-8: il minimo diventa **5 moderatori + 1 riserva**. Senza la sesta persona il Ritrovo resta spento, il resto della Piazza apre | Lista unica, punto moderatori (R-8) |
+| DC2 (D2) | ✅ **Decisa dal Titolare l'8 dicembre (D3 b):** non servono più 5 moderatori. Ritrovo acceso con IA + reperibile (§1.3) | R-8 nella roadmap |
 | DC3 (D3) | Già decisa: la G5 approvata dal Titolare (roadmap §0.1.3) la copre | Spec (FB5-FB6); Elena conferma (LUC-113) |
 | DC4 (D4) | Non è del Titolare: le push si costruiscono per il lancio, il parere sui servizi fuori UE va al legale (R-9), come l'art. 9 per la G5. Senza parere positivo restano spente; app ed email ci sono comunque | Rischio RC2, legale |
 | DC5 (D5) | **Va al Titolare**, unita alle domande di Giorgio sui professionisti (LUC-107, domanda 2 sui posti a pagamento): "Gli articoli non si pagano mai e non hanno link promozionali". Consiglio: sì | Lista unica, punto prezzo e regole per professionisti ed enti |
