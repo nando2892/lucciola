@@ -1,290 +1,206 @@
 # Giochi e strumenti v2: cosa serve davvero al bambino per i compiti
 
-> **LUC-185.** Analisi e proposta, **niente codice**. Autore: Paolo (Esperto DSA). Aspetto emotivo ed età: bozza di Paolo da confermare con Elena (§6). Come si vedono: bozza di Paolo da confermare con Sofia (§7). Il Titolare sceglie cosa fare partendo dal riassunto (§9).
->
-> Data: 8 dicembre 2026. Ramo: `build/luc-13-app`.
+> LUC-185 · Paolo (Esperto DSA), 8 dicembre 2026 · **Solo analisi e proposta, niente codice.**
+> Da rivedere: Elena (aspetto emotivo ed età, §5) e Sofia (come si vedono, §6). Le loro note andranno nei punti segnati **[Elena]** e **[Sofia]**.
+> Il riassunto per il Titolare è alla fine (§8).
 
 ## 0. In breve
 
-Oggi l'app ha **3 giochi e 5 strumenti**. Sono fatti bene (niente voti, aiuti a scalini, voce di Lu), ma **per i compiti veri servono poco**: "Leggi per me" chiede di scrivere a mano il testo da leggere, che è proprio quello che un bambino dislessico non riesce a fare. Per la matematica c'è solo la tavola pitagorica. Per la scrittura non c'è niente.
+Oggi l'app ha **3 giochi e 5 strumenti**. Sono fatti bene (voce, aiuti a scalini, niente voti, tutto sul dispositivo), ma **coprono poco i compiti veri**:
 
-La proposta: **8 strumenti nuovi o rifatti e 3 giochi nuovi per il lancio (P1)**, altri dopo. Il più utile di tutti è **"Fotografa e leggi"**: il bambino fotografa la pagina del libro e Lu la legge. Funziona tutto sul telefono, senza mandare foto o voce fuori.
+- per leggere il libro bisogna **riscrivere il testo** a mano in "Leggi per me": chi ha la dislessia non lo farà mai;
+- per la matematica c'è solo la **tavola pitagorica**: mancano calcolatrice, linea dei numeri, incolonnare, misure e formule, cioè quello che c'è in quasi ogni PDP della primaria;
+- per scrivere non c'è **niente** (né alfabetiere, né aiuto per doppie e suoni difficili, né correttore);
+- i giochi allenano solo 3 abilità (b/d/p/q, sillabe, quantità fino a 20). Manca l'ortografia italiana (doppie, gn/gl/sc, h) e il calcolo a mente.
 
-Una regola vale per tutto il documento: **lo strumento compensa la difficoltà, non fa il compito al posto del bambino.** La calcolatrice fa il calcolo (è nel PDP), ma lo strumento per i problemi non dà la soluzione. La dettatura scrive quello che il bambino dice, ma non inventa le frasi.
-
----
-
-## 1. Da dove partiamo: la legge e i PDP
-
-**Legge 170/2010, art. 5:** gli studenti con DSA hanno diritto a strumenti compensativi e misure dispensative. Gli strumenti si scrivono nel **PDP** (Piano Didattico Personalizzato), che la scuola fa con la famiglia.
-
-**Linee guida MIUR 2011 (§4):** gli strumenti compensativi "sollevano l'alunno da una prestazione resa difficoltosa dal disturbo, senza facilitargli il compito dal punto di vista cognitivo". Esempi citati: sintesi vocale, registratore, programmi di videoscrittura con correttore ortografico, calcolatrice, tabelle, formulari, mappe concettuali.
-
-**Cosa si scrive di solito nei PDP della primaria** (dalla pratica, non c'è un elenco ufficiale):
-
-| Area | Strumenti tipici nel PDP |
-|---|---|
-| Lettura (dislessia) | sintesi vocale, libri digitali o audiolibri, carattere grande e spaziato, righello o segnariga, lettura dell'adulto o del compagno, consegne lette ad alta voce |
-| Scrittura (disortografia, disgrafia) | stampato maiuscolo ammesso, computer o tablet con correttore, dettatura, alfabetiere e tabella delle sillabe, schede delle regole ortografiche, meno copiatura dalla lavagna (foto o fotocopia) |
-| Calcolo (discalculia) | tavola pitagorica, calcolatrice, linea dei numeri, tabella delle misure, formulari di geometria, schemi per incolonnare, problemi letti e spezzati in passi |
-| Organizzazione e studio | mappe concettuali, schemi, diario o agenda con aiuto, tempi più lunghi, pause |
-
-Le **misure dispensative** (tempi più lunghi, meno esercizi, interrogazioni programmate) le decide la scuola: l'app non le tocca. L'app può solo aiutare con **tempi e pause** a casa.
-
-**Giochi e strumenti non sono la stessa cosa.** Gli strumenti si usano *durante* i compiti e sono un diritto. I giochi sono *allenamento* breve: aiutano a esercitare un'abilità, non sono una terapia e non sostituiscono il logopedista. Nei testi per i genitori va detto sempre così (G1, TU6).
+La proposta (§7) aggiunge **9 strumenti e 4 giochi al lancio (P1)**, più altri dopo. Le scelte più importanti sono due: **la foto della pagina letta da Lu** (OCR sul dispositivo) e **il pacchetto matematica** (calcolatrice che parla, linea dei numeri, incolonnare, misure e formule).
 
 ---
 
-## 2. Inventario di oggi
+## 1. Inventario di oggi
 
-Fasce d'età dell'app: **A** = 6-7 anni (classi 1ª-2ª), **B** = 8-9 (3ª-4ª), **C** = 10-11 (5ª e inizio media).
+Codice letto: `app.html` e `testi/giochi.it.json` sul ramo `build/luc-13-app` (commit `52a95a0`). Fasce d'età dell'app: **A** 6–7 anni, **B** 8–9, **C** 10–11.
 
-### 2.1 Strumenti (5)
+### 1.1 Giochi (partite brevi, 5/6/8 prove per fascia, aiuti in 3 scalini, una lucciola alla fine)
 
-| Strumento | A cosa serve | Per chi | Età | Cosa manca per usarlo davvero nei compiti |
+| Gioco | Cosa allena | Per quale DSA | Età (livelli) | Cosa gli manca per i compiti |
 |---|---|---|---|---|
-| **Leggi per me** (`tool:read`) | Lu legge ad alta voce un testo, a 3 velocità, colorando la parola letta | dislessia | B, C (in A il bambino non sa scrivere il testo) | **Il testo va scritto o incollato a mano.** Per un bambino dislessico copiare la pagina del libro è più difficile che leggerla: lo strumento così non si usa per i compiti. Manca: foto della pagina, toccare una parola per sentirla, rileggere una frase sola, ritrovare i testi letti ieri. La voce è quella del telefono (qualità diversa da un telefono all'altro); su molti telefoni la parola letta non si colora. |
-| **Righello di lettura** (`tool:ruler`) | Mostra una riga alla volta, con fascia colorata e righe scure intorno | dislessia | A, B, C | Funziona solo sul testo dentro l'app, non sul libro di carta. Diventa utile solo insieme alla foto della pagina. |
-| **Tavola pitagorica** (`tool:pita`) | Tocchi due numeri, si illuminano riga e colonna, Lu dice il risultato | discalculia | B, C (nascosta in A) | Va bene così. Mancano: la tabellina intera letta in fila, il contrario (da 56 trovare 7 × 8, per le divisioni), la versione da stampare per la scuola. In A è nascosta, ma le tabelline si iniziano in 2ª: va mostrata in A se il grande la accende. |
-| **Lettere comode** (`tool:font`) | Carattere, grandezza, spazi e sfondo per tutta l'app | dislessia | A, B, C | Completo. Vale solo dentro l'app. |
-| **La mia lista** (`tool:lista`) | Scrivi i compiti, spunta, cancella; resta sul telefono | tutti (organizzazione) | B, C | Bisogna scrivere a mano (difficile in A e con disgrafia). Mancano: giorno e materia, Lu che legge la voce della lista, foto del diario o della lavagna, "uno alla volta". |
+| **Specchio** (`bdpq`) | Distinguere b, d, p, q: prima la forma, poi il suono, poi la lettera dentro una parola e la parola intera (`dado / bado / pado`) | Dislessia, disortografia | A: forma, b/d, p/q · B: suono, parola · C: parola intera | Va bene come allenamento. Manca il **riferimento da consultare durante i compiti** (vedi strumento "Lettere gemelle", §2). Le confusioni vere sono anche altre: **f/v, t/d, p/b, m/n** (suoni simili) e **6/9, 2/5, 3/ε** (forme). In fascia C ha un solo livello. |
+| **Treno delle sillabe** (`syl`) | Rimettere in ordine le sillabe di una parola (`ca-sa`, `far-fal-la`, `qua-dri-fo-glio`) e le parole di una frase | Dislessia, disortografia | A: 2 sillabe · B: 3–4 sillabe · C: sillabe complesse e frasi | Allena la **sintesi sillabica**, ma non la **lettura veloce** delle sillabe, che è il punto debole della dislessia in italiano (vedi §3). Non tocca le **doppie** né i **suoni difficili** (gn, gl, sc, qu/cu), che sono gli errori più comuni nei dettati. |
+| **Cornice del 10** (`ten`) | Vedere quanti sono senza contare uno a uno (riga da 5), numeri fino a 20, amici del 10 | Discalculia | A: fino a 10 · B e C: fino a 20 e amici del 10 | In fascia C è troppo facile. Si ferma a 20: mancano **numeri grandi, valore posizionale (h-da-u), calcolo a mente, tabelline con strategie**. |
 
-### 2.2 Giochi (3)
+### 1.2 Strumenti (a 2 tocchi dalla Casa, tutto sul dispositivo)
 
-| Gioco | Cosa allena | Per chi | Età | Cosa manca |
+| Strumento | A cosa serve | Per quale DSA | Età | Cosa gli manca per i compiti |
 |---|---|---|---|---|
-| **Specchio** (`game:bdpq`) | Distinguere b, d, p, q (forma, suono, dentro la parola) | dislessia, disortografia | A, B, C | Solo 4 lettere. Mancano le altre confusioni frequenti: m/n, u/n, a/o, e le coppie di suoni f/v, t/d, p/b, c/g. Pochi item (13 parole + 9 gruppi): dopo una settimana si ripetono. |
-| **Treno delle sillabe** (`game:syl`) | Rimettere in fila le sillabe di una parola o le parole di una frase | dislessia, disortografia | A, B, C | Pochi item (10, 11, 9 parole e 5 frasi). Mancano le sillabe difficili dell'italiano: gn, gli, sc, ch, gh, qu, doppie. |
-| **Cornice del 10** (`game:ten`) | Vedere le quantità a colpo d'occhio, comporre il 10 e il 20, gli "amici del 10" | discalculia | A, B | In C (10-11 anni) è uguale a B: per la 5ª non c'è niente (numeri grandi, decimali, frazioni). Nessun gioco sul calcolo a mente né sulla linea dei numeri. |
+| **Leggi per me** (`read`) | Sintesi vocale con 3 velocità, la parola letta si colora | Dislessia | Tutte | **Il testo va scritto o incollato.** Il bambino non può copiare una pagina del libro: serve la **foto della pagina** (§2, OCR). Manca "tocca una parola e Lu la legge" e "rileggi questa frase". Da controllare: su Chrome per computer alcune voci italiane ("Google italiano") **funzionano in rete**; bisogna preferire le voci del dispositivo (`localService`). |
+| **Righello di lettura** (`ruler`) | Una riga alla volta, fascia colorata, scurisce il resto | Dislessia | Tutte | Funziona solo sul testo dentro l'app (esempio o testo da "Leggi per me"). Con la foto della pagina diventa davvero utile. |
+| **Tavola pitagorica** (`pita`) | Tocchi due numeri, si illuminano riga e colonna, Lu legge il risultato; ricorda che 3×4 = 4×3 | Discalculia | Nascosta in fascia A | Va bene. Le tabelline però si iniziano in **seconda** (7 anni, fascia A): un adulto deve poterla accendere anche lì. Utile in più: "nascondi i risultati" per allenarsi da solo. |
+| **Lettere comode** (`font`) | Carattere (Lexend, Atkinson, classico), grandezza, spazi, sfondo | Dislessia | Tutte | Completo. Vale per tutta l'app, quindi anche per gli strumenti nuovi. |
+| **La mia lista** (`lista`) | Scrivere i compiti e spuntarli | Tutti (organizzazione) | Tutte | Bisogna **scrivere**: per un bambino con disgrafia o in prima è faticoso. Mancano **materie con icone**, il **giorno** ("per domani", "per venerdì"), lo **zaino** da preparare. |
+| **Pausa** (`data-breathe`, non è nella lista strumenti) | Respiro guidato con Lu a fine partita | Tutti | Tutte | C'è solo nei giochi. Durante i compiti serve un **timer di lavoro e pausa** (§2). |
 
-### 2.3 Cosa funziona già e va tenuto
-
-- Niente voti, niente timer, niente "game over"; l'errore porta un aiuto (GI2).
-- Aiuti a 3 scalini e consegne sempre ascoltabili (GI3).
-- Tutto funziona senza internet e i dati restano sul telefono.
-- Il riepilogo per i genitori manda solo quali attività e quanti minuti, mai gli errori (§0.1 della roadmap).
-
-Ogni cosa nuova deve rispettare queste regole.
+**In sintesi:** gli strumenti di oggi servono a **leggere un testo che è già nell'app**. I compiti però stanno **sul libro e sul quaderno**. Il passo più importante è portare in app quello che c'è sulla carta (foto, voce) e coprire la matematica e la scrittura.
 
 ---
 
-## 3. Cosa serve davvero: valutazione degli esempi
+## 2. Cosa serve davvero a un bambino di 6–11 anni con DSA
 
-Per ogni idea: **utile?** (quanto aiuta nei compiti di tutti i giorni), **per chi**, **età**, **attenzioni**. Voto di utilità da ★ a ★★★.
+### 2.1 Da dove partiamo
 
-### 3.1 Lettura
+- **Legge 170/2010, art. 5:** gli studenti con DSA hanno diritto a strumenti compensativi e a misure dispensative, anche con tecnologie informatiche.
+- **Linee guida MIUR 2011 (allegate al DM 5669/2011), §4.3.1 e §4.4:** gli strumenti compensativi "sostituiscono o facilitano la prestazione richiesta nell'abilità deficitaria". Gli esempi citati sono: **sintesi vocale, registratore, programmi di videoscrittura con correttore ortografico, calcolatrice, tabelle, formulari, mappe concettuali**. Nella primaria le Linee guida chiedono anche di **potenziare** le abilità (lettura, scrittura, calcolo) e di introdurre gli strumenti in modo graduale, insegnando al bambino a usarli.
+- **Cosa si trova di solito nei PDP della primaria** (dalla mia esperienza con PDP e modelli di scuole e AID): tabella dell'alfabeto nei 4 caratteri, tabella delle sillabe e dei suoni difficili, linea dei numeri, tavola pitagorica, tabella delle misure, formulari di geometria, calcolatrice, sintesi vocale e audiolibri, schemi e mappe, testi più grandi e con meno righe, tempi più lunghi, verifiche orali al posto di quelle scritte.
 
-**Fotografa e leggi (foto della pagina letta ad alta voce)** ★★★
-- Per: dislessia. Età: B, C; in A con un grande vicino.
-- È lo strumento che manca di più. Oggi un bambino dislessico per farsi leggere una pagina ha bisogno di un adulto. Con la foto fa da solo: consegne degli esercizi, testi di storia e geografia, problemi.
-- Come: il bambino inquadra la pagina, il testo viene riconosciuto **sul telefono** (OCR), poi si apre in "Leggi per me" con righello e parole toccabili. Deve poter scegliere un pezzo di pagina (una consegna sola).
-- Attenzioni: la foto non si salva, non esce dal telefono, si cancella dopo il riconoscimento. Il riconoscimento sbaglia con le pagine piene di disegni o storte: Lu lo dice con calma ("Non vedo bene. Proviamo con più luce?"). In "Leggi per me" il testo riconosciuto si può correggere.
+**Regola per Lucciola:** ogni strumento **aiuta a fare**, non **fa al posto del bambino** quando il compito è proprio imparare quella cosa. Per esempio: la calcolatrice va bene per controllare o per un problema; l'incolonnatore guida i passi ma non scrive il risultato da solo. Quale strumento usare per quale compito lo decide il PDP con la scuola, non l'app. Nell'app lo diciamo ai genitori in modo semplice.
 
-**Leggi per me 2** (rifatto) ★★★
-- Toccare una parola e sentirla; rileggere una frase sola; i testi delle ultime foto restano sul telefono per 7 giorni (per finire i compiti il giorno dopo). Lu legge le consegne anche dentro "Problemi a passi" e "Agenda".
+### 2.2 Valutazione degli esempi del Titolare
 
-**Alfabetiere e sillabe** ★★ (★★★ in A)
-- Per: dislessia, disortografia, disgrafia. Età: soprattutto A, poi B.
-- Alfabetiere con i 4 caratteri della scuola (stampato maiuscolo, stampato minuscolo, **corsivo maiuscolo e minuscolo**), un'immagine e il suono. Tabella delle sillabe (consonante × vocale) e dei **gruppi difficili**: ci/ce, chi/che, gi/ge, ghi/ghe, gn, gli, sc, sci/sce, qu/cu/cqu. Tocchi e Lu legge.
-- È uno degli strumenti più scritti nei PDP di 1ª e 2ª.
-
-**Lettere e numeri che si confondono ("Lettere gemelle")** ★★
-- Per: dislessia, disortografia, discalculia. Età: A, B.
-- Schede per le coppie che si scambiano: b/d/p/q, m/n, u/n, a/o; numeri 6/9, 2/5, 3/E, 12/21; e i suoni simili f/v, t/d, p/b, c/g (con il trucco "metti la mano sulla gola"). Va dentro l'Alfabetiere, non come strumento a parte.
-
-### 3.2 Scrittura
-
-**Dettatura vocale** ★★★ (ma difficile)
-- Per: disgrafia, disortografia. Età: B, C.
-- Il bambino dice la frase e la vede scritta, poi Lu la rilegge. Serve per i temi, le risposte di storia, la lista dei compiti.
-- Attenzioni: **deve funzionare sul telefono**. La dettatura del browser (Chrome) manda la voce ai server di Google: non si può usare. Sul telefono si può (iOS e Android hanno il riconoscimento sul dispositivo), ma non su tutti i modelli e su Android serve il pacchetto della lingua italiana. Nella versione web dell'app per ora non c'è. La voce non si salva mai.
-- Nota didattica: nella primaria si scrive ancora tanto a mano. La dettatura serve per **preparare** il testo (poi lo ricopia o lo stampa, secondo il PDP), non per non scrivere mai.
-
-**Rileggi quello che ho scritto** ★★
-- Il bambino scrive (o detta) e Lu rilegge piano. Si sente subito se manca una parola. È semplice: usa "Leggi per me" su un campo di scrittura. Si può fare subito, anche senza dettatura.
-
-**Correttore che segnala senza giudicare** ★
-- Per: disortografia. Età: C.
-- Le parole dubbie si sottolineano con un colore tenue (mai rosso), Lu propone 2-3 parole e le legge. Niente conteggio degli errori.
-- Attenzioni: un buon correttore italiano è difficile da fare bene (molti falsi allarmi con i nomi propri, i verbi, le parole dei bambini) e i dizionari italiani liberi hanno licenze da verificare. Nella primaria conta meno di quanto sembra. **Dopo il lancio.**
-
-**Regole di Lu (schede di ortografia)** ★★
-- Per: disortografia. Età: B, C.
-- Una scheda per regola, con esempi letti: doppie, accento, apostrofo, h del verbo avere (ho/o, ha/a, hanno/anno), qu/cu/cqu, gli/li, gn/ni, sc/sci, e/è. Si fanno con i testi, poco codice.
-
-### 3.3 Calcolo
-
-**Calcolatrice che parla** ★★★
-- Per: discalculia. Età: B, C (in A se il PDP la prevede).
-- Tasti grandi, Lu dice ogni tasto e il risultato, la virgola all'italiana, il segno × (non "x") e ÷. Il **nastro** con i passaggi resta visibile, così il bambino li ricopia sul quaderno. È nel PDP di quasi tutti i bambini con discalculia.
-- Facile da fare.
-
-**Linea dei numeri** ★★★
-- Per: discalculia. Età: A, B, C.
-- Linea da toccare: 0-20 (A), 0-100 e 0-1000 (B), decimali (C). Per + e − si vedono i salti ("parto da 8, salto avanti di 5"). Lu dice i numeri.
-- Ha anche una solida base scientifica come allenamento (vedi gioco "Salta sulla linea", §4).
-
-**Incolonnare le operazioni** ★★★
-- Per: discalculia, disgrafia. Età: B, C.
-- Il bambino scrive i numeri, lo strumento li mette **in colonna giusta** (migliaia, centinaia, decine, unità con colori diversi) con le caselle per il riporto e il prestito. **Non fa il calcolo**: guida un passo alla volta ("Parti dalle unità. Quanto fa 7 + 5?"). Se il PDP prevede la calcolatrice, c'è il bottone per controllare.
-- Molto utile: nei bambini con disgrafia e discalculia l'errore più frequente nei compiti è la colonna sbagliata, non il calcolo.
-
-**Tavola pitagorica 2** (rifatta) ★★
-- Tabellina intera letta in fila, ricerca al contrario per le divisioni, visibile in A se il grande la accende.
-
-**Formulari e misure** ★★
-- Per: discalculia. Età: B, C (geometria e misure sono da 3ª in poi).
-- Tabella delle misure a scala (km … mm, kg … g, l … ml) con le frecce ×10 e :10; formule di perimetro e area delle figure della primaria con disegno; frazioni con la torta. Solo schede con voce.
-
-**Problemi a passi** ★★
-- Per: dislessia e discalculia. Età: B, C.
-- Il testo del problema (scritto o fotografato) viene letto e spezzato: 1) Lu legge; 2) "Cosa so?" i numeri si evidenziano e il bambino li tocca; 3) "Cosa mi chiede?" la domanda si evidenzia; 4) un disegno a barre per vedere il problema; 5) il bambino sceglie l'operazione; 6) calcolo con calcolatrice o incolonnamento; 7) risposta con una frase.
-- **Mai** la soluzione pronta. **Mai** la regola "parola chiave = operazione" ("in tutto" = +): sbaglia spesso ed è sconsigliata dalla ricerca. Funziona meglio dopo "Fotografa e leggi".
-
-### 3.4 Studio e organizzazione
-
-**Agenda dei compiti** (rifà "La mia lista") ★★★
-- Per: tutti, soprattutto chi fatica a scrivere e a ricordare. Età: A (con un grande), B, C.
-- Compiti per giorno e materia (con icona), Lu legge ogni voce, **foto del diario o della lavagna** (resta sul telefono), "uno alla volta": si vede un compito per volta con il bottone "Fatto".
-- Collegata al timer: "Inizia questo compito" apre il timer.
-
-**Timer e pause** ★★★
-- Per: tutti (attenzione e fatica sono comuni nei DSA). Età: A, B, C.
-- Il bambino sceglie un tempo di lavoro (5, 10, 15 o 20 minuti) e uno di pausa. Il tempo si vede come un disco colorato che si svuota, **senza numeri che corrono**. Alla fine un suono dolce e Lu propone la pausa (c'è già la respirazione). Non dà lucciole e non entra nei giochi.
-- Facile da fare.
-
-**Orologio e calendario** ★★
-- Per: dislessia e discalculia (leggere l'ora e ricordare le sequenze è difficile per molti). Età: A, B.
-- Orologio con lancette da muovere che dice l'ora a voce ("Sono le tre e un quarto"); giorni della settimana, mesi e stagioni in fila, da toccare e ascoltare.
-
-**Mappe concettuali semplici** ★★
-- Per: dislessia (studio). Età: C, un po' B.
-- Un riquadro al centro e fino a 6 rami, ognuno con parole e un'icona; Lu legge la mappa. Resta sul telefono, si può stampare.
-- Utile in 4ª e 5ª per storia, geografia e scienze. Fatta bene è lavoro medio-grande: **dopo il lancio**, oppure una versione molto semplice.
-
-### 3.5 Cose che **non** consiglio
-
-- **Registratore della lezione:** è nelle Linee guida, ma in classe registra anche insegnanti e compagni (privacy) e nella primaria si usa poco. No.
-- **Riassunti o risposte fatte dall'AI:** fanno il compito al posto del bambino e la v1 non usa AI generativa (C1). No.
-- **Timer nei giochi o classifiche:** creano ansia, soprattutto in matematica. No.
-
-### 3.6 Una cosa in più: le tabelle da stampare
-
-Molte scuole non lasciano usare il telefono in classe e nelle verifiche servono le tabelle **di carta**. Proposta: nell'area "Per i grandi" un bottone **"Stampa le tabelle"** con PDF pronti (tavola pitagorica, linea dei numeri, alfabetiere e sillabe, misure, formule, regole di ortografia), nello stesso stile dell'app. Costa poco e serve molto.
-
-### 3.7 Lo zaino del PDP
-
-Nell'area "Per i grandi" il genitore spunta gli strumenti scritti nel PDP. Quelli compaiono **in alto** nella pagina Strumenti, con la scritta "Nel mio zaino". Il bambino capisce che sono suoi per diritto, non un aiuto in più. La scelta resta sul telefono.
-
----
-
-## 4. Giochi di allenamento da aggiungere
-
-Regole uguali ai giochi di oggi: circa 3 minuti, prove contate (5/6/8 per fascia), aiuti a scalini, nessun timer visibile, nessun voto, una lucciola a fine partita. Le parole nuove le approvo io prima del rilascio (GI4). Item registrati con la voce di Lu (Carlotta), così funzionano anche senza internet.
-
-| Gioco | Cosa allena | Base scientifica (in breve) | Per chi | Età |
+| Proposta | Serve? | A chi | Perché | Note didattiche |
 |---|---|---|---|---|
-| **Suoni in fila** | Consapevolezza fonologica: primo suono, ultimo suono, fondere i suoni in parola (/s/ /o/ /l/ /e/ → sole), contare le sillabe | È l'abilità che prevede meglio l'imparare a leggere. L'allenamento fonologico insieme alle lettere migliora la lettura iniziale (meta-analisi Ehri e colleghi, 2001; National Reading Panel, 2000). | dislessia, disortografia | A, B |
-| **Sillabe difficili** | Riconoscere e leggere i gruppi complessi dell'italiano: gn, gli, sc, ch, gh, qu, ci/ce, gi/ge | L'italiano è una lingua "trasparente": la difficoltà più grande è la **velocità**, non la correttezza. L'allenamento sulle sillabe e sui pezzi di parola (trattamento sublessicale) migliora la fluenza (Tressoldi, Vio, Iozzino, 2007). Linee guida ISS sui DSA (2022). | dislessia | A, B, C |
-| **Salta sulla linea** | Senso del numero: mettere un numero al suo posto sulla linea 0-10, 0-20, 0-100, 0-1000, poi decimali | Stimare la posizione sulla linea è legato al successo in matematica; i giochi lineari con i numeri migliorano il senso del numero (Siegler e Booth, 2004; Siegler e Ramani, 2008-2009). | discalculia | A, B, C (è il primo gioco per la fascia C) |
-| **Coppie di suoni** (dopo il lancio) | Ortografia: Lu dice una parola, il bambino tocca l'immagine giusta tra due: doppie (palla/pala, nonno/nono) e suoni simili (tetto/detto, pollo/bollo). Le coppie cambiano un suono solo e sono sempre **parole vere** | Gli errori fonetici (doppie, accenti) e di scambio sordo/sonoro sono i più frequenti nella disortografia italiana (classificazione di Tressoldi e Cornoldi, BVSCO). Le **coppie minime con parole vere** evitano di mostrare parole sbagliate. | disortografia | B, C |
-| **Calcolo furbo** (dopo il lancio) | Calcolo a mente con le strategie: doppi, quasi doppi, amici del 10, +9 = +10 −1 | Le strategie aiutano a ricordare i fatti aritmetici più dello "studio a memoria" veloce; la fretta aumenta l'ansia per la matematica (Baroody; Ramirez e colleghi). Riprende la Cornice del 10 e va oltre. | discalculia | B, C |
-| **Parola o no?** (dopo il lancio) | Lettura lessicale: Lu mostra una parola vera o inventata ("tavolo"/"tamolo"), il bambino dice se esiste | Allena la via lessicale, importante in 4ª-5ª quando i testi si allungano. Le parole inventate si mostrano solo in questo gioco, mai negli altri. | dislessia | C |
+| **Calcolatrice che parla** | Sì, molto | Discalculia, 8–11 | È nelle Linee guida e in quasi tutti i PDP. Leggere ad alta voce ogni tasto evita gli errori di trascrizione (69 invece di 96) | Tasti grandi, nessun tasto in più (niente %, √, memoria). Lu legge il numero intero ("trecentoquaranta"), non le cifre una a una. Il risultato resta scritto grande |
+| **Linea dei numeri** | Sì, molto | Discalculia, 6–9 | Strumento base per contare avanti e indietro, fare addizioni e sottrazioni a salti | Da 0–20 (A) a 0–100 e 0–1000 (B, C), con salti di 1, 2, 5, 10. Anche numeri negativi solo in C (es. temperature) |
+| **Tavola pitagorica interattiva** | C'è già | Discalculia, 7–11 | — | Accenderla anche in fascia A (da un adulto). Aggiungere "nascondi i risultati" |
+| **Incolonnare le operazioni** | Sì, molto | Discalculia, disgrafia, 7–11 | Incolonnare male è l'errore più frequente nelle operazioni scritte, anche quando il calcolo è giusto | Colonne colorate h-da-u con le lettere sopra, caselle per riporto e prestito. **Non dà il risultato**: guida un passo alla volta e Lu legge le cifre. Il controllo finale si fa con la calcolatrice |
+| **Formulari e misure** | Sì | Discalculia, 9–11 | Tabella delle misure e formulari sono nei PDP di quarta e quinta | Scala delle misure (km…mm, l, g, €) con le frecce ×10 e :10; formule di perimetro e area delle figure della primaria, ciascuna con disegno |
+| **Foto della pagina letta da Lu (OCR sul dispositivo)** | Sì, **la più utile** | Dislessia, 7–11 | Senza, "Leggi per me" non si usa per i compiti. È ciò che il bambino usa ogni giorno con il libro | Il testo riconosciuto va in "Leggi per me" e nel righello. Funziona bene sul testo stampato, **non sulla scrittura a mano**: va detto. La foto non si salva e non esce dal dispositivo |
+| **Dettatura vocale** | Sì, ma dopo | Disgrafia, disortografia, 9–11 | È compensativo per produrre testi (riassunti, temi), ma nella primaria il bambino deve ancora imparare a scrivere | Solo riconoscimento **sul dispositivo** (vedi §4). I sistemi riconoscono peggio le voci dei bambini: va provato. Proposta: P2, con un adulto che la attiva |
+| **Mappe concettuali semplici** | Sì, per lo studio | Dislessia, 9–11 | Previste dalle Linee guida per studiare storia, geografia, scienze | Versione semplice: un centro e 3–6 rami, con parola + immagine, Lu legge ogni nodo. Niente editor complicato. P2 |
+| **Correttore che segnala senza giudicare** | Sì, ma dopo | Disortografia, 9–11 | È nelle Linee guida (videoscrittura con correttore) | Segna con una linea leggera, mai rosso, mai "errore". Propone di **ascoltare** la parola. Serve un dizionario italiano sul dispositivo (licenza da controllare). P2 |
+| **Agenda dei compiti** | Sì, molto | Tutti, 7–11 | Organizzarsi è una difficoltà frequente con i DSA. Aiuta anche il genitore a non fare da "agenda" | Evoluzione della "La mia lista": materia con icona, giorno, "zaino per domani". Si può scrivere poco o niente (icone, dettatura in futuro). Mai "in ritardo" |
+| **Timer e pause** | Sì | Tutti, 6–11 | Lavorare a blocchi brevi con pause aiuta attenzione e fatica, soprattutto nella lettura | Il bambino sceglie il tempo (10, 15, 20 minuti). Il tempo si vede come un disco che si svuota piano, senza numeri che corrono, senza rosso e senza suoni forti. Alla fine: pausa con Lu (respiro, già esiste) |
+| **Orologio e calendario** | Sì | Discalculia, dislessia, 6–9 | Leggere l'orologio a lancette e ricordare giorni e mesi in ordine sono difficoltà frequenti | Orologio a lancette che si muove con il dito e dice l'ora a parole; giorni, mesi e stagioni in cerchio. Più gioco che strumento |
+| **Alfabetiere e sillabe** | Sì, molto | Dislessia, disortografia, disgrafia, 6–9 | È in quasi tutti i PDP di prima, seconda e terza | Ogni lettera in **stampato maiuscolo, stampato minuscolo, corsivo** (con il verso del tratto), immagine e suono. Una pagina dei **suoni difficili**: gn, gl, sc, ch/gh, ci/gi, qu/cu/cqu, le doppie, h di "ho/ha/hanno" |
+| **Lettere e numeri che si confondono** | Sì, come riferimento | Dislessia, discalculia, 6–9 | Il gioco Specchio allena, ma durante i compiti serve un "promemoria" da guardare | Una carta per coppia (b/d, p/q, 6/9, 2/5, f/v, t/d…) con un trucco visivo. Si unisce all'alfabetiere e alla linea dei numeri |
+| **Problemi di matematica letti e spezzati in passi** | Sì, molto | Dislessia, discalculia, 8–11 | Spesso il bambino sa fare il calcolo ma non capisce il testo del problema | Lu legge il testo (da foto o scritto), colora i **numeri** e la **domanda**, poi guida 5 passi fissi: *Cosa so? Cosa mi chiede? Che operazione? Calcolo. Rispondo con una frase.* **Lu non risolve** il problema e non usa l'AI per farlo. Niente regola "parola chiave = operazione" ("in tutto" = +): sbaglia spesso e la ricerca la sconsiglia. Al passo dell'operazione aiuta un disegno a barre |
 
-Da migliorare nei giochi di oggi (piccolo lavoro, solo testi e item, poi lo approvo io):
-- **Specchio:** aggiungere m/n e u/n come livello nuovo; almeno 30 parole.
-- **Treno delle sillabe:** almeno 25 parole per fascia, con sillabe difficili in B e C.
-- **Cornice del 10:** in C passare a "Salta sulla linea" al posto della Cornice.
+### 2.3 Altri strumenti che propongo io
 
-**Gioco della scrittura a mano (tracciare le lettere con il dito):** per ora **no**. Su uno schermo il tratto è diverso dalla penna sul foglio e non è provato che aiuti la scrittura su carta. Per la disgrafia serve la terapia, non un gioco.
+- **"Tocca e ascolta" ovunque:** in ogni strumento, toccare una parola o un numero lo fa leggere a Lu. Piccolo lavoro, grande utilità.
+- **Lettura con le sillabe colorate** in "Leggi per me": opzione che separa le sillabe con due colori alternati (aiuta in prima e seconda; sillabazione automatica con regole italiane, si può fare sul dispositivo).
+- **Tabella per l'analisi grammaticale** (fascia C): articoli, nomi, verbi con colori e domande guida ("Chi? Che cosa fa?"). È nei PDP di quarta e quinta. P3.
+- **Tabelle da stampare:** molte scuole non lasciano usare il telefono in classe, e nelle verifiche le tabelle servono **di carta**. In "Per i grandi", un bottone "Stampa le tabelle" con PDF A4 già pronti dentro l'app (tavola pitagorica, linea dei numeri, alfabetiere e suoni difficili, misure e formule), nello stesso stile ma ben leggibili in bianco e nero. Costa poco e serve molto.
 
----
+### 2.4 Cosa **non** propongo
 
-## 5. Proposta in ordine di utilità
-
-**Difficoltà:** S = pochi giorni, solo app web; M = 1-2 settimane; L = più di 2 settimane o parti native Android/iOS.
-**Priorità:** P1 = da avere al lancio; P2 = subito dopo il lancio; P3 = più avanti.
-
-| # | Nome | A chi serve | Perché | Difficoltà | Cosa serve | Priorità |
-|---|---|---|---|---|---|---|
-| 1 | **Fotografa e leggi** | dislessia · B, C (A con un grande) | Senza, "Leggi per me" non si usa nei compiti. Fa leggere da solo consegne e testi del libro | **L** | Fotocamera; OCR **sul dispositivo**: su Android Google ML Kit (riconoscimento del testo latino, gira sul telefono), su iOS Apple Vision (italiano supportato); nell'app web un OCR che gira nel browser (es. Tesseract in WebAssembly, alcuni MB, più lento). Plugin Capacitor. La foto non si salva e non esce. Permesso della fotocamera chiesto con un grande | **P1** |
-| 2 | **Leggi per me 2** | dislessia · tutte | Toccare una parola, rileggere una frase, testi recenti per 7 giorni, testo correggibile | S | Solo app. Testi salvati solo sul telefono (7 giorni) | **P1** |
-| 3 | **Calcolatrice che parla** | discalculia · B, C | È nel PDP di quasi tutti; con la voce e il nastro dei passaggi | S | Solo app; frasi dei numeri con voce di Lu o del telefono | **P1** |
-| 4 | **Agenda dei compiti** (sostituisce "La mia lista") | tutti · A con un grande, B, C | Organizzare i compiti è una delle fatiche più grandi; "uno alla volta" riduce l'ansia | M | Solo app; foto del diario o della lavagna salvate solo sul telefono; nuova chiave locale. Le voci della lista **non** vanno nel riepilogo | **P1** |
-| 5 | **Timer e pause** | tutti · A, B, C | Lavorare a pezzi e fare pause vere; c'è già la respirazione | S | Solo app; suono dolce di fine | **P1** |
-| 6 | **Linea dei numeri** | discalculia · A, B, C | Base del calcolo; nel PDP di molti | S-M | Solo app | **P1** |
-| 7 | **Incolonnare le operazioni** | discalculia, disgrafia · B, C | L'errore più frequente nei compiti è la colonna sbagliata | M | Solo app; guida a passi senza dare il risultato | **P1** |
-| 8 | **Alfabetiere, sillabe e lettere gemelle** | dislessia, disortografia, disgrafia · A, B | Nel PDP di 1ª e 2ª; c'è anche il corsivo | S-M | Solo app; un carattere corsivo con licenza libera (es. Playwrite Italia, licenza OFL, da verificare in `docs/librerie-esterne.md`); suoni registrati con la voce di Lu | **P1** |
-| 9 | **Tabelle da stampare** | tutti · A, B, C | A scuola spesso il telefono non si usa; in verifica servono su carta | S | PDF fatti una volta, dentro l'app (niente download da internet) | **P1** |
-| 10 | Gioco **Salta sulla linea** | discalculia · A, B, C | Senso del numero, base scientifica forte; primo gioco vero per la fascia C | M | Solo app; item approvati da Paolo | **P1** |
-| 11 | Gioco **Sillabe difficili** | dislessia · A, B, C | Fluenza in italiano, gruppi gn, gli, sc, ch, gh | M | Item e voce registrata | **P1** |
-| 12 | Gioco **Suoni in fila** | dislessia, disortografia · A, B | Consapevolezza fonologica, la base della lettura | M | Suoni singoli registrati con la voce di Lu (i fonemi sono delicati: vanno registrati, non fatti dalla voce del telefono) | **P1** |
-| 13 | **Rileggi quello che ho scritto** | disortografia, disgrafia · B, C | Sentire subito cosa manca nel testo | S | Solo app (usa "Leggi per me") | **P1** |
-| 14 | **Lo zaino del PDP** | tutti | Il bambino vede che gli strumenti sono suoi per diritto | S | Scelta in "Per i grandi", resta sul telefono | **P1** |
-| 15 | **Dettatura vocale** | disgrafia, disortografia · B, C | Preparare testi e risposte senza la fatica della mano | **L** | Riconoscimento della voce **sul dispositivo**: iOS con l'opzione "solo sul dispositivo"; Android 12+ con il riconoscitore sul dispositivo e il pacchetto italiano scaricato. **Non** la dettatura del browser (manda la voce a Google). Nella versione web non c'è. La voce non si salva. Permesso del microfono chiesto con un grande | **P2** |
-| 16 | **Problemi a passi** | dislessia, discalculia · B, C | Capire il testo del problema è il primo ostacolo | M | Solo app; meglio dopo la foto (#1) | **P2** |
-| 17 | **Formulari e misure** | discalculia · B, C | Nel PDP da 3ª in poi | S | Solo testi, disegni e voce | **P2** |
-| 18 | **Regole di Lu** (ortografia) | disortografia · B, C | Le regole sempre a portata di mano | S | Solo testi e voce | **P2** |
-| 19 | **Tavola pitagorica 2** | discalculia · A (se accesa), B, C | Tabellina in fila, ricerca per le divisioni | S | Solo app | **P2** |
-| 20 | **Orologio e calendario** | dislessia, discalculia · A, B | Leggere l'ora e ricordare le sequenze | M | Solo app | **P2** |
-| 21 | Giochi **Coppie di suoni** e **Calcolo furbo**; item nuovi per Specchio e Treno | disortografia, discalculia, dislessia | Ortografia e calcolo a mente | M ciascuno | Item e voce registrata | **P2** |
-| 22 | **Mappe concettuali semplici** | dislessia · C | Studio di 4ª e 5ª | M-L | Solo app; mappe salvate sul telefono, stampabili | **P3** |
-| 23 | Gioco **Parola o no?** | dislessia · C | Via lessicale per i testi lunghi | M | Item | **P3** |
-| 24 | **Correttore gentile** | disortografia · C | Utile, ma difficile da fare bene in italiano | L | Dizionario italiano sul telefono con licenza compatibile, da verificare | **P3** |
-
-**Regole che valgono per tutte le righe:**
-- Funzionano senza internet (G7). Niente foto, voce o testo del bambino esce dal telefono.
-- Il riepilogo per i genitori riceve solo il codice dell'attività e i minuti (`tool:foto`, `tool:calc`, `game:linea`…), come oggi. Mai il testo fotografato, le voci dell'agenda, i calcoli o gli errori.
-- Ogni strumento nuovo si apre in 2 tocchi dalla Casa (ST6) e ha la sua frase "a cosa serve" per l'app dei grandi (TU1), che scrivo io.
-- Le autorizzazioni per fotocamera e microfono vanno aggiornate nell'inventario privacy (`docs/privacy-inventario.md`) e nell'informativa prima del lancio.
-
-**Quanto pesa il P1:** 14 voci, di cui 1 L (foto), 6 M e 7 S. È tanto. Se il tempo non basta, l'ordine giusto per tagliare è dal fondo della tabella, **ma la #1 (Fotografa e leggi) non si taglia**: è quella che rende l'app utile per i compiti. Se proprio serve, la versione minima della #1 è solo l'app Android e iOS (OCR nativo), con la versione web dopo.
+- **Registratore della lezione:** è nelle Linee guida, ma in classe registra anche insegnanti e compagni (privacy) e nella primaria si usa poco.
+- **Riassunti o risposte fatte dall'AI:** fanno il compito al posto del bambino, e la v1 non usa AI generativa (C1).
+- **Tracciare le lettere con il dito:** il tratto sullo schermo è diverso dalla penna sul foglio e non è provato che aiuti la scrittura su carta. Per la disgrafia serve la terapia, non un gioco.
 
 ---
 
-## 6. Aspetto emotivo ed età (bozza Paolo, da confermare con Elena)
+## 3. Giochi di allenamento da aggiungere
 
-- **Gli strumenti non sono "aiuti per chi non ce la fa".** Molti bambini con DSA si vergognano di usarli davanti ai compagni. Lu ne parla come di attrezzi normali: "Anche i grandi usano la calcolatrice". Lo zaino del PDP (§3.7) va in questa direzione.
-- **Nessuno strumento dà lucciole.** Le lucciole restano dei giochi. Se usare la calcolatrice desse premi, sembrerebbe un gioco o una gara; se non li desse mentre altro li dà, sembrerebbe un ripiego. Meglio fuori dal sistema delle lucciole.
-- **Timer:** è il bambino a sceglierlo, non il genitore; si può fermare quando vuole; mai numeri che corrono, mai "tempo scaduto". La frase di fine è una proposta di pausa, non un ordine.
-- **Agenda:** una lista lunga di compiti mette ansia. Di default si vede un compito alla volta, e quando la giornata è finita Lu lo dice con calma ("Per oggi basta così").
-- **Foto e microfono:** il bambino non deve fotografare persone. Lu lo dice la prima volta ("Fotografa solo le pagine"). Il permesso del sistema si chiede la prima volta con un grande vicino.
-- **Errori dell'OCR e della dettatura:** sono colpa della macchina, mai del bambino. Le frasi lo dicono ("Il telefono non ha capito bene"), mai "hai sbagliato a parlare".
-- **Problemi a passi:** se il bambino sceglie l'operazione sbagliata non c'è un "no", ma una domanda ("Guardiamo il disegno: i pezzi aumentano o diminuiscono?").
-- **Fasce:** in A (6-7 anni) foto, agenda e dettatura si usano con un adulto; gli strumenti A sono soprattutto alfabetiere, linea dei numeri, timer, orologio. In C (10-11) il bambino va trattato da "grande": stile meno infantile negli strumenti di studio (mappe, calcolatrice, formulari).
-- **Emozioni forti durante i compiti** (rabbia, pianto, "sono stupido"): ogni strumento ha il bottone "Parla con Lu" che porta alla chat e, se serve, a un adulto di fiducia, come oggi.
+**Base scientifica, detta con onestà.** In italiano, lingua "trasparente", la dislessia si vede soprattutto nella **lentezza** della lettura più che negli errori (Zoccolotti e colleghi; Tressoldi e colleghi). Le sintesi delle ricerche dicono che gli allenamenti più utili sono quelli su **suoni e lettere** e sulla **lettura di sillabe e parole** (meta-analisi di Galuschka e colleghi, 2014). Per il numero, la **linea dei numeri** e i giochi lineari aiutano il senso del numero (Siegler e Ramani, 2008), e il calcolo migliora con le **strategie** (doppi, amici del 10) più che con la memoria a vuoto. Gli effetti sono **moderati** e non si trasferiscono da soli ai compiti. Quindi: i giochi di Lucciola sono **allenamento e piacere di riuscire**, non riabilitazione né terapia. La riabilitazione resta del logopedista. Questo va scritto anche ai genitori, senza promesse.
 
-## 7. Come si vedono (bozza Paolo, da confermare con Sofia)
+Tutti i giochi nuovi seguono le regole di oggi (GI1–GI6): circa 3 minuti, consegna ascoltabile di massimo 12 parole, aiuti a 3 scalini, nessun timer visibile, nessun punteggio, una lucciola alla fine, sfida più grande proposta e mai imposta.
 
-- **Pagina Strumenti in 4 scaffali** sulla stessa schermata (così restano 2 tocchi): **Leggere** (giallo lucciola), **Scrivere** (salvia), **Contare** (navy chiaro), **Organizzarmi** (crema). In cima, "Nel mio zaino" con gli strumenti del PDP.
-- Ogni strumento ha la **stessa struttura**: titolo, una frase di Lu che spiega, l'area di lavoro grande, in basso "🔊 Ascolta" e "← Strumenti". Niente menu nascosti.
-- **Fotografa e leggi:** schermo della fotocamera con un riquadro da adattare alla consegna; dopo lo scatto si passa diretti al testo con righello e Lu ferma accanto (lu-identita §4: Lu non si muove mentre il bambino legge).
-- **Calcolatrice:** tasti di almeno 64 px, numeri in Lexend, il nastro a destra (o sopra su telefono piccolo).
-- **Incolonnare:** quadretti come il quaderno, colonne colorate tenui (u, da, h, k) con la lettera in alto; riporti in piccolo sopra.
-- **Linea dei numeri:** orizzontale, scorre col dito; i salti sono archi.
-- **Timer:** un disco che si svuota, con Lu accanto che respira piano; niente cifre se il bambino non le chiede.
-- **Tabelle da stampare:** stesso stile dell'app ma in bianco e nero ben leggibile (stampanti di casa), A4.
-- Tutto rispetta "Lettere comode", il calmo/animazioni ridotte e i target di almeno 44 × 44 px.
+| Gioco | Cosa allena | Base | DSA | Età | Come funziona |
+|---|---|---|---|---|---|
+| **Pesca il suono** | Consapevolezza fonologica: fondere e separare i suoni (fonemi) | Allenamento fonologico (Galuschka 2014) | Dislessia, disortografia | A, B | Lu dice "s-o-l-e" a pezzi: il bambino tocca l'immagine giusta. Al contrario: Lu dice "sole", il bambino tocca quanti suoni sente o il primo suono |
+| **Doppie** | Sentire e scrivere le doppie | Discriminazione uditiva; le doppie sono l'errore ortografico più tipico dell'italiano | Disortografia | B, C | Lu dice una parola (pala / palla, nono / nonno): il bambino sceglie con un'immagine, poi con la scritta. Aiuto: Lu la ridice allungando il suono |
+| **Suoni difficili** | gn, gl, sc, ch/gh, qu/cu, h | Ortografia italiana | Disortografia, dislessia | B, C | Lu dice la parola, il bambino sceglie il pezzo che manca (`ba_o` → gn / ni). Una famiglia di suoni per partita |
+| **Sillabe lampo** | Lettura veloce di sillabe e parole frequenti | Allenamento sublessicale (Tressoldi) | Dislessia | B, C | La parola compare per poco e poi si copre; il bambino tocca quella uguale. Il tempo di comparsa si adatta da solo e **non si vede mai**. Se sbaglia, la parola resta di più. **[Elena]**: va controllato che non diventi un gioco "di velocità" che mette ansia |
+| **Salta sulla linea** | Senso del numero: dove sta un numero | Linea dei numeri (Siegler e Ramani 2008) | Discalculia | A, B, C | Lu dice un numero, il bambino lo mette sulla linea (0–10, 0–100, 0–1000). Aiuto: compaiono i punti di riferimento (5, 50, 500) |
+| **Calcolo con i trucchi** | Calcolo a mente con le strategie | Strategie aritmetiche | Discalculia | B, C | Doppi e quasi doppi (6+7 = 6+6+1), passaggio del 10 (8+5 = 8+2+3), tabelline con i trucchi (×5 è metà di ×10, ×9 è ×10 meno uno). Gli aiuti mostrano il trucco con la cornice del 10 |
+| **Che ore sono?** | Leggere l'orologio a lancette | — | Discalculia | B | Lu dice un'ora, il bambino sposta le lancette. P3 |
+| **Specchio e Cornice del 10, nuovi livelli** | — | — | — | C | Specchio: coppie di suoni simili (f/v, t/d). Cornice: fino a 100 con le decine (h-da-u) |
 
 ---
 
-## 8. Cosa non cambia
+## 4. Vincoli tecnici e privacy (cosa resta sul dispositivo)
 
-- Niente AI generativa nei giochi e negli strumenti (C1).
-- Niente dati del bambino fuori dal telefono, tranne il riepilogo di oggi (§0.1.2 della roadmap).
-- Niente diagnosi e niente promesse cliniche: giochi = allenamento, strumenti = compensazione. Il logopedista e la scuola restano il riferimento.
+Regola: **nessun testo, foto o voce del bambino esce dal dispositivo.** Il riepilogo per i genitori conta solo l'uso (`tool:foto` usato 10 minuti), mai il contenuto.
+
+| Cosa | Come si può fare sul dispositivo | Cosa evitare |
+|---|---|---|
+| **OCR (foto della pagina)** | App (Capacitor, `capacitor.config.json` c'è già): iPhone con **Apple Vision**, Android con **ML Kit Text Recognition** (modello latino incluso nell'app). Sito/PWA: **Tesseract.js** con il modello italiano salvato nel progetto (diversi MB, si scarica una volta e poi va offline) | Servizi OCR in cloud (Google Cloud Vision, Azure ecc.) |
+| **Dettatura** | iPhone: riconoscimento vocale con **solo sul dispositivo** obbligatorio. Android: riconoscitore sul dispositivo (Android 12+). Alternativa: modello Whisper piccolo sul dispositivo (pesante) | **Web Speech API nel browser**: su Chrome manda l'audio ai server di Google. Non va usata |
+| **Sintesi vocale** | Già oggi: voci del dispositivo | Le voci "di rete" del browser: scegliere solo voci con `localService` |
+| **Correttore** | Dizionario italiano salvato nel progetto | Dizionari in cloud. Licenza del dizionario da verificare (regola di `docs/librerie-esterne.md`) |
+| **Foto** | Si legge e si cancella subito. Non va nella galleria | Salvare la foto o il testo per "migliorare il servizio" |
+
+Le librerie nuove seguono `docs/librerie-esterne.md`: versione fissata, licenza accanto, nessuna rete, verifica di Davide. Per l'informativa privacy (LUC-156) serve una riga per fotocamera e microfono.
 
 ---
 
-## 9. Riassunto per il Titolare (10 righe)
+## 5. Aspetto emotivo ed età **[Elena]**
 
-1. Oggi ci sono 3 giochi e 5 strumenti: ben fatti, ma per i compiti veri servono poco.
-2. Il problema più grosso: "Leggi per me" chiede di scrivere a mano il testo, cosa che un bambino dislessico non riesce a fare.
-3. La proposta n. 1 è **Fotografa e leggi**: foto della pagina, Lu la legge. Tutto sul telefono, la foto non esce. È il lavoro più grande (L) ma non si taglia.
-4. Per la matematica al lancio: **calcolatrice che parla, linea dei numeri, incolonnare le operazioni** (tutte nei PDP).
-5. Per leggere e scrivere al lancio: **Leggi per me 2, alfabetiere con corsivo e sillabe, rileggi quello che ho scritto**.
-6. Per organizzarsi al lancio: **agenda dei compiti** (uno alla volta) e **timer con pause**.
-7. In più, poco costosi: **tabelle da stampare** per la scuola e **zaino del PDP** scelto dal genitore.
-8. Giochi nuovi al lancio, con base scientifica: **Salta sulla linea, Sillabe difficili, Suoni in fila** (sempre senza voti né timer).
-9. Dopo il lancio: dettatura vocale (solo app, sul dispositivo), problemi a passi, formulari, regole di ortografia, orologio; più avanti mappe e correttore.
-10. Il P1 completo è grande (14 voci): se serve tagliare, si parte dal fondo della tabella §5, tenendo sempre la foto della pagina.
+Punti che propongo io e che Elena deve confermare o correggere:
+
+1. **Gli strumenti non sono "per chi non ce la fa".** Nomi neutri e da grandi ("Calcolatrice", "Foto che parla"), mai "aiutino". Il testo fisso TU6 per i genitori vale anche qui.
+2. **Fascia C (10–11 anni):** il bambino usa gli strumenti anche in classe, davanti ai compagni. Serve un aspetto meno "infantile" negli strumenti (vedi §6), altrimenti non li userà.
+3. **Timer:** lo sceglie il bambino, non mostra secondi, non suona forte, non dice "tempo scaduto". Alla fine propone una pausa, non "sbrigati".
+4. **Agenda:** niente "in ritardo", niente compiti in rosso. Se un compito resta lì, Lu non commenta.
+5. **Correttore:** mai rosso, mai "sbagliato", mai un numero di errori.
+6. **Foto della pagina:** se il riconoscimento non funziona, la colpa è "della foto", mai del bambino ("La foto è un po' scura. Proviamo con più luce?").
+7. **Sillabe lampo:** controllare che non metta ansia da velocità (vedi §3).
+8. **Fascia A (6–7 anni):** strumenti con poche parole, molte immagini e voce. Alcuni strumenti (incolonnare, misure, formule, mappe, correttore) restano nascosti, come oggi la tavola.
+9. **Gli strumenti non accendono lucciole.** Le lucciole restano dei giochi: se la calcolatrice desse premi sembrerebbe una gara, e usarla è un diritto, non un merito.
+10. **Emozioni forti durante i compiti** (rabbia, pianto, "sono stupido"): da ogni strumento si arriva a Lu con un tocco, e Lu fa come oggi: accoglie e indirizza a un adulto di fiducia.
+
+---
+
+## 6. Come si vedono **[Sofia]**
+
+Domande per Sofia, non decisioni:
+
+1. Con più di 12 strumenti la schermata "Strumenti" diventa lunga. Proposta: **4 gruppi** con titolo e colore, sulla stessa pagina (così restano a 2 tocchi, ST6): **Leggere** · **Scrivere** · **Contare** · **Organizzarmi**.
+2. **"I miei strumenti"** in alto: quelli scelti dal bambino o dal genitore (per esempio quelli scritti nel PDP).
+3. Stile un po' più "da grandi" per la fascia C (meno emoji, icone a linea).
+4. Foto della pagina: come mostrare la pagina e il testo riconosciuto insieme (testo sopra, foto piccola sotto?).
+5. Calcolatrice, linea dei numeri e incolonnare: tasti e caselle grandi (almeno 44×44 px), colori h-da-u coerenti in tutti gli strumenti di matematica (stessi colori anche nella Cornice del 10).
+
+---
+
+## 7. Proposta in ordine di utilità
+
+Difficoltà: **S** = pochi giorni · **M** = 1–2 settimane · **L** = più di 2 settimane (stime da confermare con Matteo e Luca).
+Priorità: **P1** = da avere al lancio · **P2** = subito dopo · **P3** = più avanti.
+
+| # | Nome | Tipo | A chi serve | Perché | Difficoltà | Cosa serve | Priorità |
+|---|---|---|---|---|---|---|---|
+| 1 | **Foto che parla** (foto della pagina → Leggi per me + righello) | Strumento | Dislessia, 7–11 | Rende "Leggi per me" utile per i compiti veri: il libro | **L** | OCR **sul dispositivo** (Vision, ML Kit; Tesseract.js per il web), fotocamera, voce per l'informativa | **P1** |
+| 2 | **Calcolatrice che parla** | Strumento | Discalculia, 8–11 | Nelle Linee guida e in quasi ogni PDP | S | Sintesi vocale che c'è già | **P1** |
+| 3 | **Linea dei numeri** | Strumento | Discalculia, 6–9 | Base del calcolo nella primaria | S | Niente di nuovo | **P1** |
+| 4 | **Alfabetiere e suoni difficili** (con lettere gemelle) | Strumento | Dislessia, disortografia, disgrafia, 6–9 | In quasi ogni PDP del primo ciclo | S–M | Corsivo con il verso del tratto (Sofia), audio delle lettere (voce di Lu) | **P1** |
+| 5 | **Incolonnare** | Strumento | Discalculia, disgrafia, 7–11 | Errore più frequente nelle operazioni scritte | M | Niente di nuovo | **P1** |
+| 6 | **Agenda dei compiti** (evoluzione di "La mia lista") | Strumento | Tutti, 7–11 | Organizzarsi; uso ogni giorno | M | Solo sul dispositivo come oggi | **P1** |
+| 7 | **Timer e pause** | Strumento | Tutti, 6–11 | Lavoro a blocchi, meno fatica | S | Respiro con Lu che c'è già | **P1** |
+| 8 | **Misure e formule** | Strumento | Discalculia, 9–11 | Nei PDP di quarta e quinta | S | Disegni delle figure (Sofia) | **P1** |
+| 9 | **Passi del problema** (testo letto, numeri e domanda colorati, 5 passi) | Strumento | Dislessia, discalculia, 8–11 | Capire il testo è spesso il vero ostacolo | M | Meglio con la Foto che parla; senza AI | **P1** |
+| 10 | **Tocca e ascolta** in tutti gli strumenti | Miglioria | Dislessia, 6–11 | Ascoltare una parola o un numero quando serve | S | Niente di nuovo | **P1** |
+| 11 | **Tavola pitagorica**: accendibile in fascia A, "nascondi i risultati" | Miglioria | Discalculia, 7–11 | Le tabelline si iniziano in seconda | S | Interruttore in "Per i grandi" | **P1** |
+| 12 | **Doppie** | Gioco | Disortografia, 8–11 | Errore ortografico più tipico dell'italiano | M | Audio delle parole (voce di Lu, nuovi mp3) | **P1** |
+| 13 | **Pesca il suono** | Gioco | Dislessia, disortografia, 6–8 | Consapevolezza fonologica, base della lettura | M | Audio a pezzi (voce di Lu) | **P1** |
+| 14 | **Salta sulla linea** | Gioco | Discalculia, 6–11 | Senso del numero | M | Riusa la Linea dei numeri | **P1** |
+| 15 | **Calcolo con i trucchi** | Gioco | Discalculia, 8–11 | Calcolo a mente con strategie | M | Riusa la Cornice del 10 | **P1** |
+| 16 | **Suoni difficili** | Gioco | Disortografia, dislessia, 8–11 | gn, gl, sc, qu/cu, h | M | Audio (voce di Lu) | P2 |
+| 17 | **Sillabe lampo** | Gioco | Dislessia, 8–11 | Velocità di lettura | M | Parere di Elena prima di farlo | P2 |
+| 18 | **Dettatura** | Strumento | Disgrafia, disortografia, 9–11 | Produrre testi senza la fatica della scrittura | L | Riconoscimento **sul dispositivo**; mai Web Speech API del browser | P2 |
+| 19 | **Correttore gentile** | Strumento | Disortografia, 9–11 | Videoscrittura con correttore (Linee guida) | M–L | Dizionario italiano sul dispositivo, licenza da verificare | P2 |
+| 20 | **Mappa semplice** | Strumento | Dislessia, 9–11 | Studiare storia, geografia, scienze | L | Niente di nuovo | P2 |
+| 21 | **Sillabe colorate** in Leggi per me | Miglioria | Dislessia, 6–8 | Lettura nei primi anni | S–M | Sillabazione italiana sul dispositivo | P2 |
+| 22 | **Specchio e Cornice, livelli per la fascia C** | Miglioria | Dislessia, discalculia, 10–11 | Oggi in C sono troppo facili | S | Nuovi item approvati da me | P2 |
+| 23 | **Orologio e calendario** (strumento + gioco "Che ore sono?") | Strumento e gioco | Discalculia, dislessia, 6–9 | Tempo e sequenze | M | Niente di nuovo | P3 |
+| 24 | **Tabella dell'analisi grammaticale** | Strumento | Dislessia, disortografia, 9–11 | Nei PDP di quarta e quinta | S | Niente di nuovo | P3 |
+| 25 | **Tabelle da stampare** (§2.3) | Miglioria | Tutti, 6–11 | A scuola spesso il telefono non si usa; in verifica servono su carta | S | PDF dentro l'app, niente download da internet | P2 (si può anticipare: costa poco) |
+
+**Se il P1 è troppo per il lancio**, l'ordine in cui tagliare è dal basso: prima i giochi 13–15 (passano a P2), poi 9 e 8. **Non toglierei mai** 1, 2, 3, 4: sono quello che un genitore cerca quando legge "strumenti compensativi".
+
+**Prima di costruire:** per ogni strumento P1 scrivo la mini-spec didattica (come per i giochi di LUC-5) e gli item (parole, numeri, misure, formule), e li approvo come previsto da GI4 e ST7.
+
+---
+
+## 8. Riassunto per il Titolare (10 righe)
+
+1. Oggi l'app ha 3 giochi e 5 strumenti: fatti bene, ma servono poco per i compiti veri.
+2. Il limite più grande: per farsi leggere un testo il bambino deve prima riscriverlo. Chi ha la dislessia non lo farà.
+3. Proposta n. 1: **foto della pagina letta da Lu**, con riconoscimento del testo **sul telefono**, senza mandare nulla fuori. È il lavoro più lungo (L), ma il più utile.
+4. Proposta n. 2: **pacchetto matematica**: calcolatrice che parla, linea dei numeri, incolonnare, misure e formule, passi del problema. Sono negli strumenti delle Linee guida 2011 e in quasi ogni PDP della primaria.
+5. Proposta n. 3: **scrivere e organizzarsi**: alfabetiere con i suoni difficili, agenda dei compiti, timer con pause.
+6. Giochi nuovi al lancio: **Doppie**, **Pesca il suono**, **Salta sulla linea**, **Calcolo con i trucchi**. Hanno basi scientifiche, ma sono allenamento, non terapia.
+7. Dopo il lancio (P2): dettatura e correttore (solo sul dispositivo), mappe semplici, altri giochi di ortografia e lettura.
+8. In totale al lancio: 9 strumenti nuovi, 2 migliorie e 4 giochi. Se è troppo, si tagliano prima i giochi; calcolatrice, linea, alfabetiere e foto restano.
+9. Regola sempre valida: gli strumenti aiutano a fare, non fanno al posto del bambino; cosa usare lo decide il PDP con la scuola.
+10. Serve la sua scelta su cosa entra nel P1; poi scrivo le mini-spec e gli item, Elena e Sofia rivedono, Matteo e Luca stimano.
