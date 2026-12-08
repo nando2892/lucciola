@@ -338,7 +338,7 @@ Fonte: `piazza-regolamento` (LUC-8), approvato da Psicologo (LUC-18) ed Esperto 
   Per chi ha appena saputo della diagnosi e per chi ha già fatto tanta strada.
   Con regole chiare e senza giudizi.
 - **Riga sotto il lead:**
-  Un'intelligenza artificiale (IA) controlla ogni messaggio prima che esca, giorno e notte. I casi gravi li decide sempre una persona del team. *(LUC-198: sostituisce "Moderata dal team… dalle 8 alle 22")*
+  Controllata 24 ore su 24. Un'intelligenza artificiale (IA) legge ogni messaggio prima che esca. I casi gravi li legge sempre una persona del team. C'è anche uno specialista di riferimento. *(LUC-198, T1 di piazza-regolamento §10: sostituisce "Moderata dal team… dalle 8 alle 22")*
 
 Nota: "Moderato da educatori" si può usare solo quando i moderatori saranno davvero educatori formati (piazza-regolamento §3.1 e note per il Copywriter). Fino ad allora vale la frase sopra.
 

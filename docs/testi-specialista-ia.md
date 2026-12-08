@@ -1,7 +1,7 @@
 # Testi: specialista, Piazza con IA h24, trasparenza IA (LUC-198)
 
 Fonte: decisioni del Titolare dell'8 dicembre in LUC-193 (D3 a e b). Autore dei testi: Giorgio.
-Stato: **bozza.** I testi sensibili (segnati con ⚠) aspettano l'ok di Elena (LUC-194). I testi della Piazza aspettano la lista di Sara (LUC-195): se la sua lista dice altro, vale la sua e io riallineo.
+Stato: **bozza.** I testi sensibili (segnati con ⚠) aspettano l'ok di Elena (LUC-194). I testi della Piazza seguono il regolamento 1.3 di Sara (`docs/piazza-regolamento.md` §1, §9 e la lista T1-T16 del §10, LUC-195).
 
 ## 1. Cosa è già cambiato nei file dei testi
 
@@ -31,23 +31,39 @@ I nomi delle chiavi con `psicologo` restano: sono codice (Luca, LUC-197).
 - `appgen.altro.guide` (in `it.json` e `famiglie.it.json`): Escono solo dopo che uno specialista iscritto all'Albo li ha letti, corretti e approvati.
 - `guide.lead`: Ogni guida esce solo dopo che uno specialista iscritto all'Albo l'ha letta, corretta e firmata.
 
-### Piazza h24
-| Chiave | Testo nuovo |
-|---|---|
-| `piazza.moderazione` | Un'intelligenza artificiale (IA) controlla ogni messaggio prima che esca, giorno e notte. I casi gravi li decide sempre una persona del team. |
-| `appgen.altro.piazza` (`it.json`, `famiglie.it.json`) | … Un'intelligenza artificiale (IA) controlla ogni messaggio prima che esca, giorno e notte. |
-| `reg.noi.1` | … Lo pubblica, lo blocca o lo tiene fermo. |
-| `reg.noi.3` ⚠ | Se un messaggio ci preoccupa, resta fermo e avvisiamo subito una persona del team. Le decisioni sui casi gravi le prende sempre una persona. |
-| `reg.descrizione` | … e come la moderiamo. |
-| `genitori.online.fuorifascia` | Di notte non mostriamo quante persone ci sono. L'IA controlla i messaggi anche adesso. In pericolo chiama il 112. |
-| `piazza.avviso.dati` | … Se lo lasciate, il messaggio non esce subito: prima lo controlliamo. |
-| `piazza.esito.revisione` | Il messaggio non è ancora pubblicato: prima lo legge una persona del team. Può volerci un po' di tempo. |
-| `piazza.esito.revisione.dati` | … il messaggio resta fermo finché una persona del team non lo legge. |
-| `piazza.segnala.grazie` | Abbiamo ricevuto la segnalazione e la controlliamo. |
-| `piazza.segnala.grazie.5` ⚠ | Abbiamo avvisato subito una persona del team. Se c'è un pericolo adesso, non aspettare: chiama il **112**. … |
-| `piazza.modello.M4` ⚠ | … lo specialista del nostro team può scriverti e dirti a chi rivolgerti. |
+### Piazza h24 (lista T1-T15 di Sara, regolamento §10)
+| # | Chiave | Testo nuovo |
+|---|---|---|
+| T1 | `piazza.moderazione` | Controllata 24 ore su 24. Un'intelligenza artificiale (IA) legge ogni messaggio prima che esca. I casi gravi li legge sempre una persona del team. C'è anche uno specialista di riferimento. |
+| T2 | `appgen.altro.piazza` (`it.json`, `famiglie.it.json`) | … Controllata 24 ore su 24: un'IA legge ogni messaggio prima che esca, i casi gravi li legge una persona. |
+| T3 | `reg.noi.1`-`reg.noi.7` | La lista "Cosa facciamo noi" del regolamento §1 (7 punti; aggiunti `reg.noi.5`-`7` e i 3 `<li>` in `regolamento.html`). `reg.descrizione`: "… e come la controlliamo." |
+| T4 | `genitori.online.team` | Un'IA legge ogni messaggio prima che esca. I casi gravi li legge una persona. |
+| T5 ⚠ | `genitori.online.fuorifascia` | La Piazza è aperta. Di notte rispondono meno genitori, ma l'IA controlla i messaggi anche adesso. In pericolo chiama il 112. |
+| T6 | `piazza.segnala.grazie` | Grazie. La legge una persona del team. |
+| T7 ⚠ | `piazza.segnala.grazie.5` | Testo del regolamento §4.1: avviso subito a una persona, 112, 19696, 114. |
+| T8 | `piazza.esito.revisione` | §9.4 A (salvato, lo legge una persona, di solito entro 12 ore). |
+| T8 | `piazza.esito.revisione.dati` | §9.3, motivo "dati di un bambino". |
+| T8 | `piazza.esito.revisione.protetta` | §9.6 (il controllo automatico non funziona, 112, 19696, 114). |
+| T8 ⚠ | `piazza.esito.revisione.rischio` + `piazza.rischio` | §9.5: il riquadro con i numeri (`piazza.rischio`, tolto "leggerà al più presto") e "Il tuo messaggio è importante… Una persona del team ti risponde." |
+| T8 | `piazza.modalita.protetta` | Avviso del §8 A3: "In questo momento i messaggi escono più lentamente…" |
+| T9 | `piazza.avviso.dati` | Ci sembra di vedere un nome, un numero o un link. Lo togli? … Finché c'è, il messaggio non esce: puoi toglierlo o chiedere a una persona. |
+| T10 | `piazza.etichetta.moderatore`, `piazza.cita.nascosto`, `piazza.modificato.moderatore` | Team Lucciola / Messaggio nascosto dal team. / modificato dal team |
+| T11 | `mod.prio.R` | Trattenuti: entro 12 ore |
+| T12 | `mod.piazza.intro`, `piazza.motivo.turno_scoperto`, `piazza.motivo.turno_coperto` | Testo del §8 (IA ferma da 15 minuti, nessun reperibile, sola lettura dopo 12 ore); "nessun reperibile", "reperibile di nuovo raggiungibile". |
+| — | `piazza.email.psicologo.corpo` | "Un moderatore vi ha passato un caso" → "Vi è arrivato un caso della Piazza." |
+| T13 | `docs/copy-sito.md` §5.1 | Come T1. |
+| T14 | `docs/piazza-settimana-01.md` | Premi "Segnala": una persona del team riceve subito un avviso. |
+| T15 | `docs/copy-app-genitori.md` | Nota: niente più "fuori fascia" di moderazione, il testo di notte è T5. |
 
-**Regola usata ovunque:** non scriviamo mai che una persona legge tutto in tempo reale. Legge un'IA; i casi gravi li decide una persona; non promettiamo tempi per la persona. Il 112 resta sempre dove c'era.
+**Regola usata ovunque:** legge un'IA, i casi gravi li legge una persona. Mai "moderato da educatori", mai "una persona ti risponde subito", nessun tempo nei P0. Nei testi per il genitore niente *bloccato, rifiutato, violazione, rischio…* (§9.1). Il 112 resta sempre dove c'era.
+
+**Dove mi sono discostato dalla proposta di Sara:**
+- `reg.noi.2`: Sara scrive "lo legge sempre una persona, a ogni ora". Ho scritto "**avvisiamo subito una persona del team**, a ogni ora": è quello che succede davvero (l'avviso parte subito, come in §4.1). Con la modalità protetta B un P0 può restare fermo finché torna una persona, quindi "lo legge a ogni ora" sarebbe una promessa.
+- `piazza.esito.revisione.protetta`: Sara lo collega al §9.6 (IA ferma). Ma la modalità protetta B (IA attiva, nessun reperibile) usa la stessa chiave e lì "il controllo automatico non funziona" non è vero. Proposta: Luca usa `piazza.esito.iaferma` per A e tiene `revisione.protetta` per B, con il testo del §9.4 A senza "entro 12 ore".
+- T13, riga "si mostra solo quando la Piazza è aperta" (`docs/copy-sito.md` §5.2): non l'ho cambiata. Lì "aperta" vuol dire "lanciata" (versione lista d'attesa), non l'orario.
+- Nei valori delle chiavi già usate dal codice non ho messo il grassetto (`**…**`) del §9: non so se il codice lo mostra. Nelle chiavi nuove c'è.
+
+T16 (codice: `piazza/src/orario.js`, `dal-vivo.js`, commenti con "moderatore in turno" e "8-22") è di Luca (LUC-196).
 
 Anche `docs/copy-sito.md` §5.1 è aggiornato con la riga nuova.
 
@@ -57,7 +73,13 @@ Sono in **`testi/specialista-ia.it.json`**, separati dal codice (G8). Non li ho 
 
 | Gruppo | Chiavi | Per chi |
 |---|---|---|
-| Stati del messaggio: pubblicato, bloccato, fermo, IA non disponibile | `piazza.esito.pubblicato`, `piazza.esito.bloccato`, `piazza.esito.bloccato.dati`, `piazza.esito.bloccato.errore`, `piazza.esito.bloccato.rileggi(.ok)`, `piazza.esito.trattenuto`, `piazza.esito.ia_ferma`, `piazza.ia.ferma.avviso`, `piazza.mio.stato.*` | Luca, Matteo; contenuto da confermare con Sara |
+| Pubblicato (§9.2) | `piazza.esito.pubblicato` | Luca, Matteo |
+| Non uscito, da cambiare (§9.3) | `piazza.esito.blocca.titolo`, `.dati`, `.contatti`, `.parole`, `.pubblicita`, `.nome`, `.comune`, `.nota`, pulsanti `.cambia` e `.chiedi`, `.parte` (lettore di schermo) | Luca, Matteo |
+| Dopo "Chiedi a una persona" (§9.4 B) | `piazza.esito.chiedi` | Luca, Matteo |
+| Trattenuto (§9.4 A) | `piazza.esito.trattenuto`, `.trattenuto.uscito`, `.trattenuto.24h` | Luca, Matteo |
+| IA ferma (§9.6) | `piazza.esito.iaferma`, `.iaferma.dopo`; l'avviso in testa è `piazza.modalita.protetta` | Luca, Matteo |
+| Etichette "Solo tu lo vedi" (§9.1, 9.4, 9.6) | `piazza.etichetta.solotu`, `.solotu.persona`, `.solotu.iaferma` | Luca, Matteo |
+| Motivo nel registro (§8) | `piazza.motivo.ia_ferma` | Luca |
 | Riga breve sotto la Piazza | `piazza.ia.riga` | Matteo |
 | Trasparenza accanto alla firma ⚠ | `guide.firma.ia`, `genitori.app.domande.risposta.ia` | Luca, Matteo; frase finale di Elena (AI Act art. 50) |
 | Chi è lo specialista | `genitori.specialista.chi.titolo`, `.1`-`.4` | Matteo (app genitori) e sito |
@@ -65,18 +87,16 @@ Sono in **`testi/specialista-ia.it.json`**, separati dal codice (G8). Non li ho 
 | Domanda fuori competenza ⚠ | `genitori.app.domande.fuori_competenza` | Luca; regola di Elena |
 
 Note:
-- `piazza.esito.trattenuto` è uguale al nuovo `piazza.esito.revisione`: se il codice tiene la chiave vecchia, quella nuova si può cancellare.
-- `piazza.esito.bloccato.errore` e `…rileggi` servono solo se Sara prevede il "chiedi di rileggerlo". Se no, si cancellano.
+- `piazza.esito.trattenuto` è uguale a `piazza.esito.revisione` (con il grassetto): se il codice tiene la chiave vecchia, quella nuova si può cancellare.
+- Le chiavi sono quelle proposte da Sara in T8. Tolte le mie vecchie `piazza.esito.bloccato*`, `piazza.mio.stato.*`, `piazza.ia.ferma.avviso`: usavano "bloccato" e "non pubblicato", parole che il §9.1 vieta.
+- Per il P0 non servono chiavi nuove: il riquadro è `piazza.rischio`, la frase sotto è `piazza.esito.revisione.rischio`, l'etichetta è `piazza.etichetta.solotu.persona`.
 - `genitori.ia.come.dati` **non si pubblica** finché il legale e il Titolare non scelgono il fornitore (UE, contratto GDPR).
-- "Fermo" al posto di "trattenuto": parola più semplice per i genitori. Nei testi interni dei moderatori resta "in revisione".
+- Nei testi per il genitore la parola è "salvato" e "non è ancora uscito" (§9.1). "Trattenuto" resta solo nei testi interni.
 
 ## 3. Cosa non ho cambiato, e perché
 
 | Cosa | Perché | Chi decide |
 |---|---|---|
-| `mod.prio.R` "In revisione: entro 2 ore dalle 8 alle 22" | Tempi dei moderatori: dipendono dal nuovo regolamento | Sara (LUC-195) |
-| `genitori.online.team` "Oggi c'è un moderatore in turno" | Lo stato "Il team è qui" dipende dagli orari nel codice (`piazza/src/orario.js`) | Sara, Luca |
-| `mod.piazza.intro` (turni, modalità protetta) | Solo "Psicologo" → "Specialista"; i turni li riscrive Sara | Sara |
 | **Spazio psicologia** (`psi.*`, `home.sito.lead`, `home.spazi.famiglia.d`, `piazza.nomedico`, `reg.3.d`…) | È il colloquio di orientamento con uno psicologo, non le Domande. Se lo specialista unico non è psicologo, queste promesse non sono vere | **Chiara / Titolare**: vedi domanda sotto |
 | `genitori.app.report.*.terapista.chi` | Elenco di professioni per il report: resta | — |
 | Nomi di chiavi, commenti nel codice, `psicologo/` e `js/psicologo.js` | Codice | Luca (LUC-197) |
@@ -88,6 +108,7 @@ Note:
 3. `genitori.app.domande.fuori_competenza` e `piazza.modello.M4`: vanno bene con la tua regola sulle domande fuori competenza?
 4. `mod.prio.D` "lo Specialista contatta entro 24 ore": se lo specialista non è psicologo, va bene per i casi delicati?
 5. `genitori.ia.come.*` e `genitori.specialista.chi.*`: niente promesse cliniche?
+6. Piazza (regolamento §9.5, T5, T7): riquadro P0 e frase "Una persona del team ti risponde", conferma del motivo 5, testo di notte (il numero dei connessi resta nascosto?). Sara propone anche "Hai fatto bene a scriverlo." sotto il P0: per me va bene, se sei d'accordo lo aggiungo.
 
 ## 5. Per Chiara / Titolare
 Lo **Spazio psicologia** promette "un colloquio con uno psicologo". Con un solo specialista che può essere logopedista, TNPEE o neuropsichiatra, resta così (con psicologi della rete professionisti) o va cambiato?

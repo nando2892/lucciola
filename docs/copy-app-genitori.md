@@ -45,7 +45,7 @@ Orecchio, pezzetti e rana arrivano dopo la v1: le frasi sono pronte per quando i
 - TU8 → `genitori.bambino.parlane.testo`
 - TU9 → `genitori.bambino.avviso`
 - Frase per il bambino (§0.1) e frase dopo lo scollegamento: citate in `genitori.cosa.bambinolosa` e `genitori.scollega.bambino`.
-- Testi validati da Elena e Paolo nel documento di Sara: avviso del feedback, "Il tuo messaggio è importante…", "La Piazza è aperta", fuori fascia, ritrovo spostato, apertura "Domande allo Psicologo", articolo vecchio, frase prima dei numeri di emergenza negli articoli.
+- Testi validati da Elena e Paolo nel documento di Sara: avviso del feedback, "Il tuo messaggio è importante…", "La Piazza è aperta", fuori fascia (dalla 1.3 del regolamento la Piazza è controllata h24: il testo di notte è `genitori.online.fuorifascia`, T5, LUC-198), ritrovo spostato, apertura "Domande allo Psicologo", articolo vecchio, frase prima dei numeri di emergenza negli articoli.
 
 ## 4. G1: le occorrenze da controllare a mano
 

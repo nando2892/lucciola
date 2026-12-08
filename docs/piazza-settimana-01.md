@@ -119,7 +119,7 @@ Perché C il 3 febbraio (indicazioni dello Psicologo, LUC-100):
 
 1. **Tuo figlio non deve essere riconoscibile.** Niente nome, scuola, città, nomi di insegnanti. Scrivi "mio figlio, 9 anni, quarta elementare".
 2. **Racconta cosa ha funzionato per voi.** Non dire a un altro genitore cosa deve fare suo figlio. Su farmaci e terapie risponde solo lo specialista.
-3. **Ti preoccupa la sicurezza di un bambino? Non aspettare.** Premi "Segnala". La Piazza è moderata ogni giorno dalle 8 alle 22. In pericolo chiama il **112**. Per un bambino in difficoltà: **Telefono Azzurro 19696** o **114 Emergenza Infanzia** (gratis, giorno e notte). Se stai male tu: **Telefono Amico 02 2327 2327** (ogni giorno 9-24).
+3. **Ti preoccupa la sicurezza di un bambino? Non aspettare.** Premi "Segnala": una persona del team riceve subito un avviso. In pericolo chiama il **112**. Per un bambino in difficoltà: **Telefono Azzurro 19696** o **114 Emergenza Infanzia** (gratis, giorno e notte). Se stai male tu: **Telefono Amico 02 2327 2327** (ogni giorno 9-24).
 
 ---
 
