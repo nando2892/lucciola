@@ -253,3 +253,17 @@ Elenco completo nel commento su LUC-194. In breve: base giuridica per mandare da
 ### 11.6 Come ricontrollare
 
 Con la finta IA locale (configurazione di default) la prova di Davide deve vedere **zero** chiamate verso indirizzi esterni dal backend, come in §8 per l'app.
+
+### 11.7 Dal regolamento della Piazza 1.3 (Sara, LUC-195): punti da chiudere con Elena
+
+Riferimento: `docs/piazza-regolamento.md` §3.6, §5.2, §8, §9.
+
+| Punto | Proposta | Stato |
+|---|---|---|
+| **Avviso P0 al reperibile** | Email o SMS dal nostro server (non dall'IA, non dal suo fornitore) con **solo** "C'è un messaggio P0 nella Piazza" e il link alla coda: niente testo, niente nickname, niente dati del bambino | allineato con `docs/bozze-ia-specialista.md` §5.1 punto 5. Il fornitore SMS, se serve, è una terza parte nuova **[legale]** |
+| **Nome visibile** | Lo controlla l'IA all'iscrizione e a ogni cambio, con una chiamata **a parte** che contiene solo il nome, mai insieme ai messaggi | da decidere con Elena: §11.1 oggi dice che il fornitore non riceve mai il nickname. In alternativa lo controlla solo il filtro fisso e, nel dubbio, una persona |
+| **Testo bloccato** | §11.3 propone 30 giorni. Alternativa: non salvarlo (resta nel campo di scrittura del genitore) e salvarlo solo con "Chiedi a una persona"; nel registro esito e motivo senza testo | da decidere con Elena e il legale (DSA art. 17 e 20: motivazione e reclamo) |
+| **P0 cancellato dall'autore** | Sparisce per l'autore e per la Piazza; i reperibili lo vedono finché non hanno chiuso il caso, come per le domande (§10.2) | da confermare con Elena e il legale |
+| **Campione settimanale** | 30 messaggi pubblicati riletti dal reperibile; nel registro solo l'esito | allineato (§11.3) |
+| **IA ferma** | I messaggi restano salvati sul nostro server come trattenuti; quando l'IA torna passano dall'IA in ordine di arrivo. Nessun invio "in coda" presso il fornitore | da scrivere nel contratto: il fornitore non tiene copie dei messaggi rimandati |
+| **Informativa** | Aggiungere ai punti di `docs/bozze-ia-specialista.md` §4: "Se il controllo automatico è fermo, i messaggi aspettano e non escono senza controllo"; "Gli avvisi al team per i casi gravi non contengono il testo del messaggio" | proposta per Giorgio ed Elena |
