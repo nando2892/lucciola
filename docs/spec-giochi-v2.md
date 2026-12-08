@@ -354,6 +354,8 @@ Note per chi genera gli audio:
 
 ### 1.11 Selezione per il primo prototipo (LUC-231)
 
+> **Lista buona: questa (decisione LUC-240).** È l'unica lista del prototipo. Il file `dati/completa-la-parola-prova.json` (LUC-234) è **tolto**: aveva parole fuori da §1.8 (torre, piazza, tetto, mappa, lettera, foglio), aiuti più lunghi di 10 parole, un aiuto che fa dire una frase senza senso («va aveva casa») e un trucco diverso da §1.5 per è/e. Anche gli item provvisori di Matteo in `testi/giochi.it.json` → `ortografia` si sostituiscono con questi 18. Gli aiuti sono quelli di §1.5 (scalino 1 per famiglia), non frasi scritte per item.
+
 Sottoinsieme degli item di §1.8, già approvato, per il prototipo di Matteo: 6 per fascia, una partita per fascia. Divisione chiesta da Chiara: A doppie, B suoni difficili, C h, apostrofo e accenti (nella versione completa B e C hanno anche le doppie, §1.4). `pezzi[0]` è il giusto; `buco` è [inizio, fine) sulle lettere di `parola`; in fascia A si mostra in maiuscolo.
 
 ```json
@@ -501,19 +503,27 @@ Nota sulla riga 5: "lana" fa rima con "rana" e serve proprio a questo (ascoltare
 | # | Lu dice | Figure |
 |---|---|---|
 | 1 | t … r … e … n … o | treno · trono · tetto |
-| 2 | p … r … a … t … o | prato · porta · piatto |
-| 3 | b … r … u … c … o | bruco · barca · bosco |
-| 4 | p … a … l … m … a | palma · pala · lama |
-| 5 | f … i … o … r … e | fiore · fiume · fieno |
+| 2 | t … r … o … m … b … a | tromba · torta · gamba |
+| 3 | b … r … u … c … o | bruco · barca · ruota |
+| 4 | p … a … n … d … a | panda · pane · tenda |
+| 5 | f … i … o … r … e | fiore · fiamma · cuore |
 | 6 | v … o … l … p … e | volpe · vela · polpo |
 | 7 | p … o … l … p … o | polpo · volpe · pollo |
 | 8 | d … r … a … g … o | drago · ragno · trono |
-| 9 | s … p … a … d … a | spada · spago · pala |
-| 10 | c … a … s … c … o | casco · cesto · tasca |
-| 11 | f … r … e … n … o | freno · treno · fieno |
-| 12 | s … t … r … a … d … a | strada · spada · stella |
+| 9 | s … p … a … d … a | spada · spugna · pala |
+| 10 | c … a … s … c … o | casco · cesto · mosca |
+| 11 | f … l … a … u … t … o | flauto · foca · lupo |
+| 12 | s … c … a … r … p … a | scarpa · scala · sciarpa |
 
-Qui le coppie "gemelle" ci sono apposta (volpe/polpo, treno/freno, drago/trono).
+Qui le coppie "gemelle" ci sono apposta (volpe/polpo, drago/trono).
+
+**Figure a rischio (decisione LUC-240, dopo la nota di Sofia).** Qui la figura *è* la risposta. Ho tolto **subito** le parole che un bambino rischia di chiamare in un altro modo: *prato* (erba), *palma* (albero), *freno* (bici), *strada* come risposte giuste, e *bosco, fiume, fieno, spago, tasca, lama* come figure sbagliate. Al loro posto parole che un bambino di 8–9 anni nomina da solo: *tromba, panda, flauto, scarpa* (giuste) e *torta, gamba, ruota, tenda, fiamma, cuore, spugna, mosca, foca, lupo, scala, sciarpa*. Le figure sbagliate tengono la regola di §2.6 (una con lo stesso inizio, una diversa; *cuore/fiore* e *panda/tenda* fanno anche rima, apposta: si ascolta l'inizio).
+
+**Prova delle figure (Sofia, prima di disegnarle tutte).** Si provano le figure giuste di A1, A3, B1 e quelle di A2 e B3 che Sofia segna come incerte (per esempio *sale* = saliera, *botte*, *lana* = gomitolo). Come si fa: un adulto dice la parola intera e il bambino indica la figura tra le 3 dell'item (è proprio quello che fa nel gioco dopo aver unito i suoni). **Passa** se almeno 3 bambini su 4 la indicano subito; se la prova si fa solo con adulti (Paolo, Elena), passa se la indicano tutti senza esitare. **Se non passa:** prima Sofia ridisegna una volta; se ancora non passa, l'item si toglie e, in B1, entra una riserva:
+- R1 · p … i … u … m … a → piuma · piede · puma
+- R2 · t … i … g … r … e → tigre · topo · capra
+
+Riserve e sostituzioni le approvo io (GI4); nessun'altra parola entra senza il mio ok.
 
 **B2 · Quanti suoni?** (niente doppie e niente gn, gl, sc: in quelle parole contare i suoni confonde)
 
@@ -588,12 +598,17 @@ Per chi: discalculia. Fasce **A, B, C**.
 
 ### 3.2 Come si gioca
 
-C'è una linea orizzontale con i numeri agli estremi. Lu dice "Dove sta il 7?". Il bambino tocca un punto: **Lu salta lì** (una lucciola che fa un arco; ferma con il movimento ridotto). Poi compare un segno sul posto giusto.
+C'è una linea orizzontale con i numeri agli estremi. Lu dice "Dove sta il 7?". Il bambino sceglie un punto e **Lu salta lì** (una lucciola che fa un arco; ferma con il movimento ridotto).
 
-- **Dentro la tolleranza:** "Ci sei!" e si passa alla prova dopo.
-- **Fuori:** Lu non dice quanto è lontano (nessun numero di distanza, nessun "sbagliato"): mostra lo scalino di aiuto e il bambino riprova sullo stesso numero.
+- **In A1, B1, B2, C1** (tacche larghe o tolleranza ampia) il tocco fa saltare Lu subito.
+- **In A2, C2, C3** (tacche fitte, una ogni 16 px a 360 px) il tocco mette un **segnaposto senza numero** sulla tacca più vicina; il bambino lo aggiusta con **‹ ›** da 44 px (una tacca per tocco; in C2 mezza tacca, cioè 0,05, così si arriva a 0,25 e 0,75) e conferma con **«Salta qui»**. Solo allora Lu salta. Così il bambino non "sbaglia per la mano" (nota di Sofia, decisione LUC-240).
+- **Con la tastiera**, in tutti i livelli: le frecce muovono il segnaposto, Invio è «Salta qui».
 
-L'area da toccare è **tutta la striscia** della linea, alta almeno 64 px; con le tacche, il tocco va alla tacca più vicina.
+Dopo il salto:
+- **Dentro la tolleranza:** compare il **segno sul posto giusto**, sotto Lu, e "Ci sei!"; si passa alla prova dopo.
+- **Fuori:** Lu resta dove l'ha portata il bambino, **nessun segno sul posto giusto**, nessun commento: parte lo scalino di aiuto e il bambino riprova sullo stesso numero. Lu non dice quanto è lontano (nessun numero di distanza, nessun "sbagliato"). Il segno sul posto giusto compare **solo** quando il bambino ci arriva o allo scalino 3 (G6 di Elena, decisione LUC-240): se ci fosse già, la nuova prova sarebbe solo copiare.
+
+L'area da toccare è **tutta la striscia** della linea, alta almeno 64 px (72 nel disegno di Sofia); con le tacche, il tocco va alla tacca più vicina.
 
 ### 3.3 Fasce e livelli
 
@@ -628,7 +643,7 @@ Tolleranze da **provare con bambini veri** prima del lancio: l'obiettivo è che 
 
 1. **Compare il punto di riferimento** più vicino (5 / 10 / 50 / 500 / 0,5 / 0), con il suo numero scritto, e Lu chiede "prima o dopo?". Il riferimento resta per tutta la prova.
 2. **La parte giusta della linea si illumina** (una fascia larga il doppio della tolleranza, in A e C2-C3 le 3 tacche intorno).
-3. **Lu salta lei**: parte dal riferimento e arriva al numero, a salti (di 1, 10 o 100) se il movimento non è ridotto; si passa alla prova dopo.
+3. **Lu salta lei**: parte dal riferimento e arriva al numero, a salti (di 1, 10 o 100) se il movimento non è ridotto; all'arrivo compare il segno sul posto giusto; si passa alla prova dopo.
 
 ### 3.6 Item
 
@@ -665,6 +680,8 @@ B1 e B2 condividono gli audio degli stessi numeri (il conto sopra conta i numeri
 - [ ] **LI4.** L'area da toccare è alta almeno 64 px e funziona con il dito di un bambino su un telefono di 360 px di larghezza (C1 compreso).
 - [ ] **LI5.** Grafica e lettura dei numeri uguali allo strumento "Linea dei numeri"; migliaia senza segno fino a 9999 (§2.5 di LUC-185).
 - [ ] **LI6.** Aiuti nell'ordine di §3.5; il genitore vede solo "ha giocato a Salta sulla linea"; GI1–GI6 rispettati.
+- [ ] **LI7.** In A2, C2 e C3 il tocco mette il segnaposto senza numero, ‹ › lo spostano di una tacca (in C2 di 0,05) e Lu salta solo con «Salta qui»; in A1, B1, B2 e C1 il tocco fa saltare subito. Con la tastiera si gioca a tutti i livelli (frecce + Invio).
+- [ ] **LI8.** Dopo un salto fuori dalla tolleranza **non** compare il segno sul posto giusto; compare solo dentro la tolleranza o allo scalino 3.
 
 ---
 
@@ -678,7 +695,7 @@ Per chi: discalculia. Fasce **B e C** (in A la Cornice del 10 basta).
 
 ### 4.2 Come si gioca
 
-Compare l'operazione, grande (`8 + 5`), e Lu la legge ("otto più cinque"). Sotto ci sono **3 risultati** da toccare (niente tastiera: scrivere i numeri è un'altra fatica). Giusto: Lu dice l'operazione intera ("otto più cinque fa tredici") e la **cornice mostra il trucco** per un momento, anche quando il bambino ha risposto giusto: così il trucco si vede sempre, non solo dopo un errore.
+Compare l'operazione, grande (`8 + 5`), e Lu la legge ("otto più cinque"). Sotto ci sono **3 risultati** da toccare (niente tastiera: scrivere i numeri è un'altra fatica). Giusto: Lu dice l'operazione intera ("otto più cinque fa tredici") e la **cornice mostra il trucco**, anche quando il bambino ha risposto giusto: così il trucco si vede sempre, non solo dopo un errore. **La cornice con il trucco resta ferma finché il bambino tocca «Avanti»** (pulsante da 64 px sotto le risposte); niente passaggio automatico, niente conto alla rovescia. Vale anche dopo lo scalino 3. Chi capisce e legge più piano guarda il trucco quanto gli serve (nota di Sofia, decisione LUC-240).
 
 **Un trucco per partita.** Lu non dice mai "a mente veloce" né "senza contare": se il bambino conta con le dita va benissimo.
 
@@ -712,7 +729,7 @@ Compare l'operazione, grande (`8 + 5`), e Lu la legge ("otto più cinque"). Sott
 
 1. **Lu dice il trucco** con i numeri dell'item.
 2. **La cornice mostra il trucco**: per 8+5 si riempie la cornice dell'8, 2 pallini dei 5 vanno a completarla (la cornice piena diventa una decina, bordo corallo e "da"), restano 3; per le tabelline si vedono le file (6 file da 5 = metà di 6 file da 10); per +9 si vede +10 e un pallino che torna indietro.
-3. **Lu fa i passi** a voce e la cornice li segue, poi il risultato giusto si accende e si va avanti.
+3. **Lu fa i passi** a voce e la cornice li segue, poi il risultato giusto si accende; la cornice resta fino ad «Avanti».
 
 ### 4.6 Item
 
@@ -844,7 +861,7 @@ Nei testi per la voce i segni si scrivono a parole ("più", "meno", "per"), altr
 
 - [ ] **TR1.** Le risposte sono sempre 3, toccabili (64 px), in ordine che cambia; niente tastiera.
 - [ ] **TR2.** Livelli e item come §4.3 e §4.6; in una partita un solo trucco; in B3 almeno 3 risultati diversi.
-- [ ] **TR3.** La cornice mostra il trucco anche dopo una risposta giusta (breve, ferma con il movimento ridotto).
+- [ ] **TR3.** La cornice mostra il trucco anche dopo una risposta giusta e **resta finché il bambino tocca «Avanti»** (anche dopo lo scalino 3); nessun passaggio automatico. Il movimento della cornice è breve e, con il movimento ridotto, fermo.
 - [ ] **TR4.** Lu non usa mai "veloce", "a mente", "senza contare", "facile"; dice una volta "Puoi contare anche con le dita".
 - [ ] **TR5.** Colori della cornice e lettere "u", "da" come §6.5 di LUC-185; il colore non è mai l'unico segno.
 - [ ] **TR6.** Aiuti nell'ordine di §4.5; il genitore vede solo "ha giocato a Calcolo con i trucchi"; GI1–GI6 rispettati.
@@ -965,3 +982,38 @@ In §3.2 dopo ogni tocco "compare un segno sul posto giusto", ma subito dopo, fu
 ### Figure
 
 **161 figure obbligatorie** (109 Completa la parola + 69 Pesca il suono − 17 in comune), **19 facoltative** (scene di H e AC), 2 sfondi. Salta sulla linea e Calcolo con i trucchi non hanno figure. Stima del mio lavoro: **63–83 ore** per le obbligatorie. Dettaglio, coppie da distinguere e ordine di lavoro in `design/strumenti-v2/immagini-giochi.md`.
+
+---
+
+## Decisioni di Paolo dopo le revisioni (LUC-240)
+
+> Paolo (Esperto DSA), 8 dicembre 2026. Decido i punti **[decidere]** delle Note di Sofia e G6 delle Note di Elena. Le decisioni sono già scritte nei paragrafi indicati: questa sezione è il riassunto per Luca e Matteo.
+
+| # | Punto | Decisione | Dove |
+|---|---|---|---|
+| 3 | Salta sulla linea: tacche fitte | **Sì al segnaposto di Sofia** in A2, C2 e C3: tocco → segnaposto senza numero, ‹ › da 44 px, «Salta qui». In A1, B1, B2, C1 il tocco fa saltare subito. Tastiera in tutti i livelli. In C2 le frecce vanno di 0,05. | §3.2, LI7 |
+| 3 | Salta sulla linea: segno giusto (G6) | **Sì alla proposta di Elena:** il segno sul posto giusto compare solo dentro la tolleranza o allo scalino 3. Fuori, Lu resta dove ha scelto il bambino, senza commenti, e parte lo scalino 1. | §3.2, §3.5, LI8 |
+| 4 | Calcolo con i trucchi: cornice | **La cornice resta fino ad «Avanti»**, anche dopo lo scalino 3. Niente passaggio automatico, nemmeno dopo 4 secondi: un tempo che scade è una fretta, anche se non si vede. | §4.2, §4.5, TR3 |
+| 5 | Pesca il suono: figure a rischio | Tolte **subito** in B1 le risposte *prato, palma, freno, strada* e le figure *bosco, fiume, fieno, spago, tasca, lama*. Regola della prova di Sofia e 2 riserve. | §2.6 (B1) |
+| 6 | Completa la parola: due liste | **Buona §1.11.** Tolto `dati/completa-la-parola-prova.json`; gli item provvisori in `testi/giochi.it.json` → `ortografia` si sostituiscono con i 18 di §1.11. | §1.11 |
+
+I punti 1 e 2 (Incolonnare, Alfabetiere) sono in `docs/spec-strumenti-v2.md`, sezione "Decisioni di Paolo dopo le revisioni (LUC-240)".
+
+### Ascolto di controllo degli audio (§0.1, SU3)
+
+Gli audio dei 4 giochi **non sono ancora generati** (8 dicembre): Luca prima scrive quanti caratteri servono e il Titolare dà l'ok (roadmap §10.1). Quando ci sono, l'ascolto funziona così.
+
+**Cosa mi manda Luca:** i file in `mobile/voce/` con le chiavi di questa spec e un elenco (`gioco.<id>` · chiave · testo mandato a ElevenLabs). Prima i lotti nell'ordine di costruzione: Completa la parola, Salta sulla linea, Calcolo con i trucchi, Pesca il suono.
+
+**Cosa ascolto io, uno per uno, in cuffia e dal telefono:**
+
+| Tipo | Va bene se | Se no |
+|---|---|---|
+| **Suoni isolati** (Pesca il suono A3, B1, B3) | ogni suono si riconosce da solo, senza vocale dopo nei suoni a scoppio ("p", non "pe"); i suoni lunghi sono lunghi ("sss"); la pausa tra i suoni c'è (circa 0,6 s) | una nuova prova (sillaba spezzata più lenta, §2.7); se ancora non va, **l'item si toglie**. Nessun ripiego sulla voce del telefono |
+| Parole e sillabe | accento giusto, nessuna lettera in più o in meno | si rifà |
+| **Parola normale e parola piano** (Completa la parola D) | la doppia si sente (pala ≠ palla, note ≠ notte, anche a velocità normale); nella parola piano la doppia è allungata | si rifà; se la coppia non si distingue, **si tolgono tutte e due** le parole della coppia |
+| Frasi H, AP, AC | tono normale, nessuna enfasi sulla parola del buco; "lago" e "l'ago" dentro la frase | si rifà |
+| Numeri (Linea, Trucchi) | articolo giusto ("l'8", "l'11", "l'80", "l'800"), decimali e negativi letti come in §3.6 | si rifà |
+| Frasi di Lu | parole identiche al testo approvato, voce calma, niente cantilena in B e C | si rifà |
+
+**Esito:** scrivo nel task di Luca l'elenco dei file con **ok / rifare / togliere** e il motivo. Un file "togliere" toglie l'item dai dati; un suono isolato senza ok non entra nell'app (SU3).

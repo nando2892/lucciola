@@ -407,6 +407,7 @@ Tre schede in alto, sempre nello stesso ordine: **Lettere · Suoni difficili · 
 **Lettere.** Griglia delle **21 lettere** italiane in ordine; sotto, separata e con il titolo "Lettere straniere", la riga **j k w x y**. Toccando una lettera si apre la sua carta:
 - la lettera nei **4 caratteri**: stampato maiuscolo, stampato minuscolo, corsivo minuscolo, corsivo maiuscolo (quest'ultimo si può nascondere in Per i grandi);
 - per il corsivo, **frecce numerate ferme** per ogni tratto; l'animazione del tratto parte **solo** se il bambino la tocca (Sofia §6.6);
+- **modello di corsivo (decisione LUC-240): Playwrite IT Moderna**, per tutte le 52 carte. È un corsivo della scuola italiana tutto legato, dritto, con aste corte sopra e sotto e maiuscole semplici: meno anelli e tratti più corti vogliono dire meno fatica per la mano, e per chi ha una disgrafia è la scelta giusta. Il modello "Tradizionale" (Playwrite IT Trad, con le maiuscole più ornate) **non** entra in fase 1: due modelli raddoppierebbero le carte con le frecce e confonderebbero. Se nella prova con le famiglie genitori o maestre dicono che a scuola si usa l'altro, lo propongo come scelta in "Per i grandi" (P2). Condizioni: il carattere si salva nel progetto, **senza CDN** (come Tesseract); la licenza OFL va scritta in `docs/librerie-esterne.md`; prima di fare le 52 carte Sofia confronta le lettere che cambiano di più da scuola a scuola (*b, f, q, r, s, z* e le maiuscole) con 2–3 quaderni veri di prima o seconda e me le fa vedere. Sulla carta resta la frase per i genitori: "il corsivo a scuola può essere un po' diverso" (§8.1);
 - l'immagine e la parola d'esempio;
 - **🔊** Lu dice il **nome** della lettera, poi il **suono**, poi la parola: «Bi. Fa b, come barca.»
 
@@ -459,18 +460,21 @@ Le parole sono frequenti nei libri della primaria e facili da disegnare. Ho evit
 |---|---|---|---|
 | **C dura e C dolce** | ca co cu chi che · ci ce cia cio ciu | casa, cono, cubo, chiodo, oche · cipolla, cena, ciabatta, ciondolo, ciuffo | «Davanti a i ed e, per il suono duro serve l'acca.» |
 | **G dura e G dolce** | ga go gu ghi ghe · gi ge gia gio giu | gatto, gomma, gufo, ghiro, ghepardo · giraffa, gelato, giacca, giostra, giubbotto | «Come per la c: per il suono duro davanti a i ed e serve l'acca.» |
-| **GN** | gna gne gni gno gnu | lavagna, castagne, ragni, gnomo, ognuno | «Dopo gn di solito non si scrive la i.» ⚠ vedi nota 1 |
-| **GLI** | glia glie gli glio gliu | foglia, moglie, figli, coniglio, (nessuna) | «Il suono di foglia si scrive gli.» (gliu non ha parole comuni: la casella resta vuota) |
+| **GN** | gna gne gni gno gnu | lavagna, castagne, ragni, gnomo, gnu | «Dopo gn di solito non si scrive la i.» ⚠ vedi nota 1 |
+| **GLI** | glia glie gli glio gliu | foglia, biglietto, conigli, aglio, (nessuna) | «Il suono di foglia si scrive gli.» (gliu non ha parole comuni: la casella resta vuota) |
 | **SC** | sca sco scu schi sche · sci sce scia scio sciu | scala, scopa, scudo, fischio, maschera · sci, pesce, sciarpa, (nessuna), asciugamano | «Davanti a i ed e, per il suono duro serve l'acca: schi, sche.» |
-| **QU, CU, CQU** | qua que qui quo · cuo · cqua | quaderno, questo, quindici, quota · cuore, cuoco, scuola · acqua | «Di solito si scrive qu. Cuore, cuoco e scuola si scrivono con la c.» «Acqua si scrive con cq.» |
+| **QU, CU, CQU** | qua que qui quo · cuo · cqua | quaderno, quercia, quindici, quota (solo parola) · cuore, cuoco, scuola · acqua | «Di solito si scrive qu. Cuore, cuoco e scuola si scrivono con la c.» «Acqua si scrive con cq.» |
 | **M prima di B e P** | mb · mp | bambino, ombrello · campo, lampada | «Prima di b e di p si scrive m, non n.» |
-| **Doppie** | coppie di parole | pala / palla · nono / nonno · caro / carro · sete / sette · pena / penna · copia / coppia | «Ascolta: nella doppia il suono dura di più.» (Lu dice le due parole, la doppia allungata) |
+| **Doppie** | coppie di parole | pala / palla · note / notte · tori / torri · capello / cappello · casa / cassa · sera / serra | «Ascolta: nella doppia il suono dura di più.» (Lu dice le due parole, la doppia allungata) |
 | **Ho, ha, hanno** | ho / o · hai / ai · ha / a · hanno / anno | Io ho un cane. / Pane o pizza? · Tu hai sete. / Lo dico ai bambini. · Lei ha un libro. / Vado a casa. · Loro hanno fame. / Ho nove anni. | «Se puoi dire avevo, avevi, aveva o avevano, ci vuole l'acca.» |
 | **Accento e apostrofo** (C; acc. B) | è / e · perché, più, città, però · l', un' / un | Il cane è nero. / Il cane e il gatto. · Perché ridi? · l'ape, un'amica, un amico | «Se puoi dire era, ci vuole l'accento.» · «Un' con l'apostrofo solo davanti a parole femminili che cominciano con una vocale.» |
 
 **Nota 1 (GN):** la regola "dopo gn non si mette la i" ha eccezioni vere che a scuola si incontrano (*sogniamo, disegniamo, compagnia*). Per questo il trucco dice **"di solito"**. Non va cambiato in "mai". Nessuna carta mostra la forma sbagliata ("ragnio"): regola di §8.7.
 **Nota 2 (scio, gliu):** le caselle *scio* e *gliu* restano vuote: le parole comuni (*sciopero*) non si disegnano bene per un bambino, e con *gliu* non ce ne sono. Una casella vuota non è un errore della tabella: Sofia la disegna come le altre, senza parola.
-**Nota 3 (GLI):** in *glie* ho scelto *moglie*: è comune e chiara. In alternativa *biglietto*, se Sofia preferisce un oggetto.
+**Nota 3 (parole da disegnare, decisione LUC-240):** in questa tabella la parola è **sempre scritta e si ascolta**: la figura aiuta a ricordare, non è una prova. Per questo la regola è: prima una parola che si disegna e che un bambino conosce; **solo se non c'è**, la casella ha la **sola parola** (stessa cornice, icona ascolta, nessuna figura, testo alternativo = la parola). Cambi rispetto alla prima versione, dopo la nota di Sofia:
+- *ognuno* → **gnu** (l'animale; Lu: «lo gnu»); *moglie* → **biglietto**; *figli* → **conigli** (due conigli; accanto a *coniglio* non serve, quindi *glio* diventa **aglio**, già approvato in S1); *questo* → **quercia** (albero con le ghiande, perché si distingua da "albero");
+- *quota* resta, **solo parola**: con *quo* non c'è una parola comune che si disegna, e *quota* è quella che i bambini trovano nei libri di geografia e nei problemi;
+- **Doppie:** le coppie con una parola non disegnabile (*nono, caro, sete, pena, copia*) diventano coppie con **due parole disegnabili**, molte già approvate nel gioco Completa la parola: *note/notte, tori/torri, capello/cappello, casa/cassa* (cassa del supermercato), *sera/serra*. Ogni coppia ha due figure.
 
 ### 8.6 Item approvati: gemelle
 
@@ -510,6 +514,7 @@ Nulla da salvare. Codice `tool:alfa`.
 - [ ] **AL5.** Gemelle: ci sono le 12 carte di §8.6; nelle carte delle forme le due lettere hanno la stessa grandezza e la stessa linea di base.
 - [ ] **AL6.** Tocca e ascolta su ogni sillaba, parola e trucco.
 - [ ] **AL7.** In nessuna carta compare una parola scritta male.
+- [ ] **AL8.** Le parole di Suoni difficili sono quelle di §8.5 come cambiate in LUC-240 (nota 3); *quota* ha la sola parola, con la stessa cornice delle altre caselle, l'icona ascolta e il testo alternativo "quota". Le carte del corsivo usano Playwrite IT Moderna salvato nel progetto (nessuna richiesta a un server esterno).
 
 ---
 
@@ -549,7 +554,7 @@ B e C ✔; A acc. (in seconda le colonne si fanno già).
 
 | Caso | Cosa fa | Frase |
 |---|---|---|
-| Sottrazione con il numero sotto più grande | Non costruisce lo schema | «Per la colonna, il numero più grande va sopra. Controlliamo i numeri?» (I6) |
+| Sottrazione con il numero sotto più grande | Non costruisce lo schema; pulsante **«Scambia»** (E4 di Elena, accettata in LUC-240) | «In colonna il numero più grande va sopra. Li scambio?» (I6) |
 | Numero più lungo del limite della fascia | Il tastierino non scrive la cifra in più | «Questo numero non ci sta nelle mie colonne.» (I7) |
 | Il bambino scrive due cifre in una casella del risultato | La casella ne tiene una; Lu ricorda I2 (addizione) o niente | — |
 
@@ -559,7 +564,9 @@ B e C ✔; A acc. (in seconda le colonne si fanno già).
 |---|---|---|---|
 | A (acc.) | numeri fino a 99 | — | — |
 | B | fino a 9999 | per una cifra, primo numero fino a 999 | — |
-| C | fino a 999 999 | per una o due cifre, primo numero fino a 9999 | fino a 2 cifre dopo la virgola, in + e − |
+| C | fino a 999 999 | per una o due cifre, primo numero fino a 9999 | fino a 2 cifre dopo la virgola e parte intera fino a 999, in + e − |
+
+**Larghezza delle caselle (decisione LUC-240, nota di Sofia).** Il limite di C **resta 999 999**: un compito di quinta con un numero a 6 cifre deve entrare, altrimenti lo strumento lascia il bambino a metà. Le caselle sono **da 56 px finché le colonne stanno nello schermo** (a 360 px: il segno e 5 colonne). Solo quando l'operazione ha bisogno di più colonne (6 o 7, compresa la colonna nuova del riporto) le caselle di **tutto lo schema** scendono a **44 × 44** (minimo G4), con cifre sempre di almeno 24 px; anche le caselle del riporto e del prestito restano da 44. Lo schema decide una volta, quando il bambino ha scritto i numeri, e non cambia durante i passi. Mai lo scorrimento in orizzontale. Su schermi più larghi si resta a 56 finché si può. Con i decimali la parte intera si ferma a 999, così lo schema non supera 6 colonne di cifre più la colonna stretta della virgola.
 
 ### 9.5 Item di prova (approvati, per Davide)
 
@@ -593,6 +600,7 @@ Nulla si salva; l'operazione sparisce alla chiusura. Si salva solo l'ultima oper
 - [ ] **IC6.** 12,5 + 3,75: virgola sotto virgola, zero leggero dopo 12,5, virgola del risultato già in colonna.
 - [ ] **IC7.** «Controlla con la calcolatrice» c'è solo se l'adulto lo lascia acceso, e apre la calcolatrice con l'operazione scritta.
 - [ ] **IC8.** Caselle 56 px, caselle del riporto e del prestito 44 px con bordo tratteggiato.
+- [ ] **IC9.** A 360 px, 47 + 38 ha caselle da 56; 999 999 + 1 (C) ha 7 colonne con caselle da 44 × 44, cifre di almeno 24 px e **nessuno scorrimento in orizzontale**; la grandezza delle caselle non cambia durante i passi. In C, 1234,5 non si può scrivere con la virgola (parte intera fino a 999) e compare I7.
 
 ---
 
@@ -1123,3 +1131,18 @@ Paolo me l'ha chiesto: **va bene**. È il bambino che sceglie, niente si conta, 
 `icone.svg` (20 icone a linea) · `schermata-strumenti.svg` (4 gruppi + I miei strumenti, fasce A e C) · `calcolatrice.svg` · `linea-numeri.svg` · `incolonnare.svg` · `formule.svg` · `corsivo-frecce.svg` · `foto-che-parla.svg` · `gioco-completa-la-parola.svg` · `immagini-giochi.md` (lista e stima delle figure).
 
 **Ancora da disegnare** (lotti successivi): 52 carte del corsivo, 26 + ~55 figure dell'Alfabetiere, 4 barre dei problemi, monete e banconote, 27 icone dell'Agenda.
+
+---
+
+## Decisioni di Paolo dopo le revisioni (LUC-240)
+
+> Paolo (Esperto DSA), 8 dicembre 2026. Decido i punti **[decidere]** delle Note di Sofia. Le decisioni sono già scritte nei paragrafi indicati: questa sezione è il riassunto per Luca e Matteo. Le decisioni sui giochi sono in fondo a `docs/spec-giochi-v2.md`.
+
+| # | Punto | Decisione | Dove |
+|---|---|---|---|
+| 1 | Incolonnare in C: 7 colonne a 360 px | **Caselle da 44 (proposta di Sofia), limite di C che resta 999 999.** Caselle da 56 finché lo schema ci sta; da 44 × 44 per tutto lo schema solo quando servono 6–7 colonne; cifre sempre ≥ 24 px; mai scorrimento orizzontale. Con i decimali la parte intera arriva a 999. | §9.4, IC9 |
+| 1b | Incolonnare, frase I6 (E4 di Elena, facoltativa) | **Accettata:** pulsante «Scambia» e «In colonna il numero più grande va sopra. Li scambio?». | §9.4 |
+| 2 | Alfabetiere: parole non disegnabili | Parole nuove dove c'è una parola che si disegna (*gnu, biglietto, conigli, aglio, quercia* e 5 coppie di doppie disegnabili); **solo parola** per *quota*. | §8.5, nota 3, AL8 |
+| 2b | Alfabetiere: modello di corsivo | **Playwrite IT Moderna** per tutte le 52 carte, salvato nel progetto; prima Sofia confronta 6 lettere e le maiuscole con 2–3 quaderni veri. Il modello Tradizionale solo come scelta P2, se le famiglie lo chiedono. | §8.3 |
+
+Per Giorgio: le chiavi nuove o cambiate sono la frase I6 e i testi delle caselle di §8.5 (parole cambiate).
