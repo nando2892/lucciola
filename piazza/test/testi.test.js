@@ -4,7 +4,9 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 
 const TESTI = JSON.parse(readFileSync(new URL('../../testi/it.json', import.meta.url), 'utf8'));
-const SRC = readdirSync(new URL('../src/', import.meta.url)).map((f) => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8')).join('\n');
+// Anche le sottocartelle (moderazione-ia/, LUC-196).
+const SRC = readdirSync(new URL('../src/', import.meta.url), { recursive: true }).filter((f) => f.endsWith('.js'))
+  .map((f) => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8')).join('\n');
 
 test('ogni chiave usata dal server esiste in testi/it.json', () => {
   const dirette = [...SRC.matchAll(/\bt\('([a-z0-9_.\-]+)'/g)].map((m) => m[1]);

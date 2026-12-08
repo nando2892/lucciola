@@ -28,6 +28,8 @@ export async function avviaAmbiente(altro = {}) {
     psicologi: ['psicologo@lucciola.test'],
     colloquiEmail: ['professionista@lucciola.test'],
     primiMessaggiInRevisione: 0,
+    // Niente righe di log nelle prove: l'allerta parte per email (memoria). LUC-196.
+    canaliAvviso: ['email'],
     fileCancellazioni: join(tmpdir(), `piazza-cancellazioni-${process.pid}-${Date.now()}.log`),
     ...altro,
   };

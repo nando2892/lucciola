@@ -23,6 +23,13 @@ export function leggiConfig(env = process.env) {
     responsabili: lista(env.RESPONSABILI_EMAIL),
     // Avviso allo Psicologo quando un moderatore gli passa un caso (regolamento §5.2 punto 3). Nessun testo nell'email.
     psicologi: lista(env.PSICOLOGI_EMAIL),
+    // Canali delle allerte (canali-avviso.js): email al reperibile (Titolare o socio) e una riga nel log.
+    canaliAvviso: lista(env.CANALI_AVVISO || 'email,log'),
+    // Moderazione IA prima della pubblicazione (LUC-196): finta (regole locali, per le prove) · spenta (tutto trattenuto).
+    // Il fornitore vero (UE, contratto GDPR) arriva dopo la scelta del legale e del Titolare. Oltre il tempo massimo
+    // il messaggio resta trattenuto.
+    moderazioneIa: env.MODERAZIONE_IA || 'finta',
+    timeoutIaMs: Number(env.TIMEOUT_IA_MS || 10000),
     minutiP0Secondo: Number(env.MINUTI_P0_SECONDO || 30),
     minutiP0Responsabile: Number(env.MINUTI_P0_RESPONSABILE || 60),
     // Richiesta di colloquio (§7): indirizzo del professionista che riceve le richieste. Vuoto = modulo chiuso.

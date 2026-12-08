@@ -127,6 +127,13 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:.9rem;color
 
   <!-- 3. Lavoro -->
   <section id="mLavoro" hidden>
+    <!-- Avvisi (LUC-196): P0 che nessuno ha ancora preso e messaggi trattenuti. La pagina li controlla ogni 30 secondi -->
+    <div class="panel allerte-box" id="mAvvisi" hidden>
+      <div class="status" id="mAvvisiP0" role="alert"></div>
+      <p class="lead" id="mAvvisiTrattenuti" style="margin:0"></p>
+      <p class="lead" id="mAvvisiIa" style="margin:0"></p>
+      <div class="row"><button class="btn primary" type="button" id="mVaiTrattenuti" data-t="mod.avvisi.vai">Vai ai trattenuti</button></div>
+    </div>
     <!-- Allerte: ultima prova giornaliera e allerte non partite (§2 5f) -->
     <div class="panel allerte-box" id="mAllerte" aria-live="polite">
       <div class="status" id="mAllerteAvviso" role="alert"></div>
@@ -150,6 +157,11 @@ footer{border-top:1px solid var(--line);padding-block:24px;font-size:.9rem;color
         <button class="btn" type="button" id="mAggiorna" data-t="mod.aggiorna">Aggiorna</button>
       </div>
       <p class="lead" data-t="mod.coda.ordine">Ordine: P0 rischio, D caso delicato, P1, P2, P3. A parità di priorità, prima chi aspetta da più tempo.</p>
+      <div class="field"><label for="mFiltroCoda" data-t="mod.coda.filtro">Mostra</label>
+        <select id="mFiltroCoda">
+          <option value="tutti" data-t="mod.coda.filtro.tutti">Tutta la coda</option>
+          <option value="trattenuti" data-t="mod.coda.filtro.trattenuti">Solo i messaggi trattenuti</option>
+        </select></div>
       <ul class="coda" id="mCoda" aria-live="off"></ul>
     </section>
 

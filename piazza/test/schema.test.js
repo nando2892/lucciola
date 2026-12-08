@@ -56,6 +56,9 @@ AMMESSE.segnalazione.push('feedback_id');
 AMMESSE.allerta.push('feedback_id', 'domanda_id');
 AMMESSE.segnalazione.push('domanda_id');
 AMMESSE.link_accesso.push('codice_hash', 'tentativi');
+// Moderazione IA (LUC-196): solo codici, mai testo.
+AMMESSE.segnalazione.push('motivo_ia');
+AMMESSE.registro.push('adattatore');
 
 test('B2: solo le tabelle e le colonne ammesse', async () => {
   const url = process.env.TEST_DATABASE_URL ? await schemaDiProva(process.env.TEST_DATABASE_URL) : 'pglite://memoria';

@@ -1,4 +1,5 @@
-// Ora italiana per le regole a orario: Piazza moderata dalle 8 alle 22 (CO1, CO4), nessuna notifica tra le 21 e le 8 (AG6).
+// Ora italiana per le regole a orario: numero dei connessi nascosto di notte (CO1), nessuna notifica tra le 21 e le 8 (AG6).
+// La moderazione non ha più orari: IA h24 e reperibile per i P0 (LUC-196, decisione D3 b del Titolare).
 const FORMATO = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23', weekday: 'short',
 });
@@ -10,10 +11,11 @@ export function orarioItalia(data = new Date()) {
   return { giorno: `${p.year}-${p.month}-${p.day}`, ora: Number(p.hour), settimana: GIORNI[p.weekday] };
 }
 
-// Dalle 8 alle 22 c'è un moderatore in turno (regolamento §3.6).
-export const inTurno = (data) => {
+// Dalle 22 alle 8 il numero di "Adesso nella Piazza" non si mostra (CO1, LUC-113): di notte un genitore in difficoltà
+// non deve pensare che "qualcuno c'è" e affidarsi alla Piazza al posto dei numeri di aiuto.
+export const diNotte = (data) => {
   const { ora } = orarioItalia(data);
-  return ora >= 8 && ora < 22;
+  return ora < 8 || ora >= 22;
 };
 
 // Le notifiche partono solo dalle 8 alle 21.

@@ -2,7 +2,9 @@
    Regole: testo dei messaggi solo con textContent; motivi solo da lista fissa (mai testo libero nel registro);
    i contenuti forti (Lista A) si aprono solo con un clic (LUC-8 §5.5); testi da testi/it.json (G8).
    v1.1 (LUC-29, LUC-31): ruolo Psicologo, "Prendo io" e allerte, discussioni chiuse e fissate, modalità protetta,
-   codici di invito, liste del filtro dal pannello. */
+   codici di invito, liste del filtro dal pannello.
+   LUC-196: avvisi dei P0 non presi e dei messaggi trattenuti dalla moderazione IA, controllati ogni 30 secondi;
+   filtro "solo trattenuti"; sui trattenuti una persona decide: approva e pubblica, tieni nascosto, altre azioni. */
 (()=>{
 const {t}=LuTesti;
 const API=(document.querySelector('meta[name="lu-api"]')?.content||'/api').replace(/\/$/,'');
@@ -72,7 +74,7 @@ function candidaturaDalLink(){
 }
 const dimenticaCandidatura=()=>{try{localStorage.removeItem(CHIAVE_CANDIDATURA)}catch(e){}};
 function entraNelLavoro(){
-  preparaRuolo();mostraPasso('lavoro');caricaAllerte();
+  preparaRuolo();mostraPasso('lavoro');caricaAllerte();avviaAvvisi();
   const id=candidaturaDalLink();
   if(id&&ruolo==='admin'){candidaturaDaAprire=id;scheda('candidature',true);return}
   if(id){dimenticaCandidatura();stato(statoPagina,t('mod.candidature.soloadmin'),true)}
@@ -99,7 +101,7 @@ $('mCodice').addEventListener('submit',async e=>{e.preventDefault();const st=e.t
     if(!ruolo){try{ruolo=(await api('GET','/sessione')).genitore.ruolo}catch(x){}}
     entraNelLavoro()}
   catch(err){stato(st,testoErrore(err),true);$('mOtp').select()}});
-$('mEsci').addEventListener('click',async()=>{try{await api('POST','/esci')}catch(e){}ruolo=null;stato(statoPagina,t('mod.uscito'));mostraPasso('accesso')});
+$('mEsci').addEventListener('click',async()=>{try{await api('POST','/esci')}catch(e){}clearInterval(timerAvvisi);ruolo=null;stato(statoPagina,t('mod.uscito'));mostraPasso('accesso')});
 
 /* ---------- allerte: ultima prova giornaliera e allerte non partite (§2 5f) ---------- */
 async function caricaAllerte(){
@@ -148,19 +150,40 @@ function campoSelect(id,etichetta,opzioni,{vuota}={}){
 const campoMotivo=(id,pred)=>{const c=campoSelect(id,t('mod.campo.motivo'),MOTIVI.map(m=>[m,t('piazza.motivo.'+m)]),{vuota:t('mod.campo.scegli')});if(pred)c.s.value=pred;c.s.required=true;return c};
 const campoLivello=id=>{const c=campoSelect(id,t('mod.campo.livello'),[0,1,2,3,4,5].map(n=>[String(n),t('mod.livello.'+n)]));c.s.value='2';return c};
 
+/* ---------- avvisi (LUC-196): P0 che nessuno ha preso e messaggi trattenuti, ogni 30 secondi ---------- */
+const titoloPagina=document.title;
+let ultimiP0=-1,timerAvvisi=null;
+async function caricaAvvisi(){
+  try{
+    const a=await api('GET','/moderazione/avvisi');
+    $('mAvvisi').hidden=false;
+    const n=a.p0.length;
+    /* il riquadro con role="alert" cambia solo quando cambia il numero: niente annunci ripetuti ogni 30 secondi */
+    if(n!==ultimiP0){ultimiP0=n;stato($('mAvvisiP0'),n?t('mod.avvisi.p0',{n}):'',n>0);document.title=(n?'('+n+' P0) ':'')+titoloPagina}
+    $('mAvvisiTrattenuti').textContent=t('mod.avvisi.trattenuti',{n:a.trattenuti})+(a.ia_ferma?' '+t('mod.avvisi.iaferma',{n:a.ia_ferma}):'');
+    $('mAvvisiIa').textContent=t('mod.avvisi.ia',{nome:a.moderazione_ia});
+  }catch(e){}
+}
+function avviaAvvisi(){caricaAvvisi();clearInterval(timerAvvisi);timerAvvisi=setInterval(caricaAvvisi,30000)}
+$('mVaiTrattenuti').addEventListener('click',()=>{$('mFiltroCoda').value='trattenuti';scheda('coda',true)});
+
 /* ---------- coda ---------- */
 const codaEl=$('mCoda');
+/* trattenuti = messaggi non ancora pubblicati (IA, Lista A, nuovi account, modalità protetta) e tutti i P0 */
+const trattenuto=v=>v.priorita==='P0'||v.messaggio?.stato==='in_revisione';
+$('mFiltroCoda').addEventListener('change',()=>caricaCoda());
 async function caricaCoda(){
   codaEl.setAttribute('aria-busy','true');codaEl.textContent='';
   try{
-    const {coda}=await api('GET','/moderazione/coda');
+    let {coda}=await api('GET','/moderazione/coda');
+    if($('mFiltroCoda').value==='trattenuti')coda=coda.filter(trattenuto);
     if(!coda.length)codaEl.appendChild(el('li','empty',t('mod.coda.vuota')));
     coda.forEach(v=>codaEl.appendChild(voce(v)));
     $('hCoda').textContent=t('mod.coda.titolo.n',{n:coda.length});
   }catch(e){gestisciErrore(e)}
   codaEl.setAttribute('aria-busy','false');
 }
-$('mAggiorna').addEventListener('click',()=>{stato(statoPagina,'');caricaCoda();caricaAllerte()});
+$('mAggiorna').addEventListener('click',()=>{stato(statoPagina,'');caricaCoda();caricaAllerte();caricaAvvisi()});
 
 function testoMessaggio(box,m){
   box.textContent='';
@@ -255,7 +278,8 @@ function voce(v){
   /* segnalazioni */
   const ul=el('ul','segn');
   for(const s of v.segnalazioni){
-    const txt=s.origine==='genitore'?t('mod.segnalazione.genitore',{motivo:t('piazza.segnala.'+s.motivo),chi:s.segnalante||'—'}):t('mod.origine.'+s.origine);
+    const txt=s.origine==='genitore'?t('mod.segnalazione.genitore',{motivo:t('piazza.segnala.'+s.motivo),chi:s.segnalante||'—'})
+      :t('mod.origine.'+s.origine)+(s.motivo_ia?' · '+t('mod.ia.motivo.'+s.motivo_ia):'');
     const r=el('li',null,txt+' · '+ora(s.creata_il));
     if(s.nota){r.appendChild(el('br'));r.appendChild(el('span',null,t('mod.segnalazione.nota')+' '));r.appendChild(el('q',null,s.nota))}
     ul.appendChild(r);
@@ -293,8 +317,9 @@ function voce(v){
       if(azione==='modifica'){corpo.testo=modTesto.value.trim();if(modTitolo)corpo.titolo=modTitolo.value.trim();corpo.pubblica=pub.checked}
       try{await api('POST','/moderazione/messaggi/'+id+'/azione',corpo);stato(st,t('mod.esito.'+azione))}catch(e){gestisciErrore(e,st)}};
     const r=el('div','row');
-    if(m.stato!=='nascosto')r.appendChild(bottone(t('mod.azione.nascondi'),'danger',agisci('nascondi')));
+    /* trattenuto: una persona decide "Approva e pubblica" o "Tieni nascosto" (LUC-196) */
     if(m.stato==='in_revisione')r.appendChild(bottone(t('mod.azione.approva'),null,agisci('approva')));
+    if(m.stato!=='nascosto')r.appendChild(bottone(t(m.stato==='in_revisione'?'mod.azione.tieni_nascosto':'mod.azione.nascondi'),'danger',agisci('nascondi')));
     if(m.stato==='nascosto')r.appendChild(bottone(t('mod.azione.ripristina'),null,agisci('ripristina')));
     d.appendChild(r);
     /* modifica con nota "modificato dal moderatore" */

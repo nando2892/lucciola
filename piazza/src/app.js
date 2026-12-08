@@ -164,9 +164,9 @@ function rotte(p, c, config, x) {
     ['GET', '/api/piazza/discussioni', 'genitore', ({ account, query }) => p.discussioni(account, query.get('argomento'), query.get('dopo'))],
     ['GET', '/api/piazza/discussioni/:id', 'genitore', ({ account, params }) => p.discussione(account, params.id)],
     ['POST', '/api/piazza/discussioni', 'genitore', async ({ account, corpo }) =>
-      creata(await p.pubblica(account, { titolo: corpo.titolo, testo: corpo.testo, argomento: corpo.argomento, firma: corpo.firma }))],
+      creata(await p.pubblica(account, { titolo: corpo.titolo, testo: corpo.testo, argomento: corpo.argomento, firma: corpo.firma, chiedi_persona: corpo.chiedi_persona }))],
     ['POST', '/api/piazza/discussioni/:id/risposte', 'genitore', async ({ account, corpo, params }) =>
-      creata(await p.pubblica(account, { testo: corpo.testo, cita: corpo.cita, discussione_id: params.id, firma: corpo.firma }))],
+      creata(await p.pubblica(account, { testo: corpo.testo, cita: corpo.cita, discussione_id: params.id, firma: corpo.firma, chiedi_persona: corpo.chiedi_persona }))],
     ['PATCH', '/api/piazza/messaggi/:id', 'genitore', ({ account, corpo, params }) => p.modifica(account, params.id, corpo)],
     ['DELETE', '/api/piazza/messaggi/:id', 'genitore', async ({ account, params }) => { await p.cancellaMessaggio(account, params.id); return vuota(); }],
     ['POST', '/api/piazza/messaggi/:id/segnalazioni', 'genitore', async ({ account, corpo, params }) => { await p.segnala(account, params.id, corpo); return creata({}); }],
@@ -194,6 +194,7 @@ function rotte(p, c, config, x) {
     ['GET', '/api/moderazione/inviti', 'admin', () => p.inviti()],
     ['POST', '/api/moderazione/inviti', 'admin', async ({ account, corpo }) => creata(await p.creaInvito(account, corpo))],
     ['GET', '/api/moderazione/allerte', 'team', () => p.statoAllerte()],
+    ['GET', '/api/moderazione/avvisi', 'team', () => p.avvisiAperti()],
     ['POST', '/api/moderazione/allerte/prova', 'staff', () => p.provaAllerte({ forza: true })],
     ['GET', '/api/moderazione/liste', 'team', () => p.liste()],
     ['POST', '/api/moderazione/liste', 'team', ({ account, corpo }) => p.cambiaListe(account, corpo)],

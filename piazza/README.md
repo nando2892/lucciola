@@ -64,7 +64,10 @@ Lo script stampa un indirizzo `otpauth://` da aggiungere a un'app di autenticazi
 | `FIDATI_PROXY` | — | `1` se davanti c'è un reverse proxy che imposta `X-Forwarded-For` |
 | `POSTA` | `file` | `file` (cartella) · `smtp` · `memoria` (test) |
 | `SMTP_URL`, `POSTA_MITTENTE` | — | SMTP del fornitore UE approvato, es. `smtps://utente:password@smtp.esempio.eu:465` |
-| `REPERIBILI_EMAIL` | — | uno o più indirizzi (separati da virgola) per le allerte P0 (Lista A, motivo 5) |
+| `REPERIBILI_EMAIL` | — | uno o più indirizzi (separati da virgola) per le allerte P0 (Lista A, P0 trovato dalla moderazione IA, motivo 5): il Titolare o il socio reperibile (D3 b) |
+| `CANALI_AVVISO` | `email,log` | canali delle allerte (`src/canali-avviso.js`): `email` raggiunge una persona, `log` scrive solo una riga senza dati. L'allerta conta come partita solo se almeno un canale che raggiunge una persona ce l'ha fatta |
+| `MODERAZIONE_IA` | `finta` | moderazione prima della pubblicazione (LUC-196, `src/moderazione-ia/`): `finta` (regole e liste locali, per le prove) · `spenta` (nessuna IA: ogni messaggio resta trattenuto finché lo legge una persona). Il fornitore vero (UE, contratto GDPR) si aggiunge dopo la scelta del legale e del Titolare |
+| `TIMEOUT_IA_MS` | `10000` | tempo massimo per la risposta dell'IA: oltre, il messaggio resta trattenuto |
 | `SECONDI_TURNO_EMAIL` | — | allerta se nessuno preme "Prendo io" su un P0 entro 30 minuti |
 | `RESPONSABILI_EMAIL` | — | responsabile della moderazione: P0 non preso a 30 e a 60 minuti |
 | `PSICOLOGI_EMAIL` | — | avviso (senza testo) quando un moderatore passa un caso allo Psicologo |
@@ -145,10 +148,10 @@ Ogni colonna corrisponde a una riga di `docs/piazza-backend.md` §3. Il test `te
 | `sessione` | hash del token, scadenza, secondo fattore fatto | unico cookie tecnico | 30 giorni genitori, 12 ore staff |
 | `argomento` | id, ordine, solo_team ("Avvisi del Team") | lista fissa di Sara (regolamento §1.1) | — |
 | `messaggio` | titolo, testo, stato, date, citazione, chiusa/fissata (§2 5b), chi del team ha scritto un messaggio firmato "Team Lucciola" | Discussioni e risposte | finché l'autore non le cancella |
-| `segnalazione` | motivo, messaggio, data, chi segnala, nota facoltativa (LUC-8 §4.1), priorità, presa in carico, passata allo Psicologo | Segnalazioni | 12 mesi |
-| `registro` | azione, motivo (**codice fisso**, mai testo), livello, chi ha deciso, revisione | Registro moderazione | 24 mesi |
+| `segnalazione` | motivo, messaggio, data, chi segnala, nota facoltativa (LUC-8 §4.1), priorità, presa in carico, passata allo Psicologo, motivo della moderazione IA (codice) | Segnalazioni | 12 mesi |
+| `registro` | azione, motivo (**codice fisso**, mai testo), livello, chi ha deciso, revisione, quale IA ha deciso (`adattatore`, per blocchi e trattenuti) | Registro moderazione | 24 mesi |
 | `messaggio_privato` | modello M1-M4, Psicologo ed esiti, testo, provvedimento a cui si riferisce (per la revisione dal sito) | canale team → genitore (§2 Moderatore 2, Psicologo 1) | finché l'account esiste |
-| `allerta` | tipo (Lista A, motivo 5, P0 a 30/60 minuti, prova), messaggio, invio, hash del link di conferma, conferma di lettura | notifica al reperibile (§2 5, 5a, 5f) | 30 giorni |
+| `allerta` | tipo (Lista A, P0 della moderazione IA, motivo 5, P0 a 30/60 minuti, prova), messaggio, invio, hash del link di conferma, conferma di lettura | notifica al reperibile (§2 5, 5a, 5f) | 30 giorni |
 | `impostazione` | modalità (normale, protetta, sola lettura), solo con invito, versione delle liste | §2 5d, 5e | — |
 | `invito` | hash del codice, usi, scadenza, chi l'ha creato (nessun legame con gli account) | §2 5e prova chiusa | 30 giorni dopo la scadenza |
 | `lista_filtro` | lista (A/B), voce | Liste A e B modificabili dal pannello (§2) | — |

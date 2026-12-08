@@ -18,7 +18,7 @@ let discussioneId=null;
 let dopo=null;          // messaggio da mostrare dopo un cambio di pagina interno alla Piazza
 
 /* ---------- chiamate ---------- */
-class ErroreApi extends Error{constructor(stato,codice){super(codice);this.stato=stato;this.codice=codice}}
+class ErroreApi extends Error{constructor(stato,codice,motivo,dati){super(codice);this.stato=stato;this.codice=codice;this.motivo=motivo;this.dati=dati}}
 async function api(metodo,percorso,corpo){
   let r;
   try{
@@ -28,10 +28,14 @@ async function api(metodo,percorso,corpo){
   }catch(e){throw new ErroreApi(0,'rete')}
   if(r.status===204)return null;
   let dati=null;try{dati=await r.json()}catch(e){}
-  if(!r.ok)throw new ErroreApi(r.status,dati?.errore||(r.status===401?'non_autenticato':'generico'));
+  if(!r.ok)throw new ErroreApi(r.status,dati?.errore||(r.status===401?'non_autenticato':'generico'),typeof dati?.motivo==='string'?dati.motivo:null,Array.isArray(dati?.dati)?dati.dati:[]);
   return dati;
 }
-const testoErrore=e=>LuTesti.ha('piazza.errore.'+e.codice)?t('piazza.errore.'+e.codice):t('piazza.errore.generico');
+/* messaggio non uscito dopo il controllo automatico (LUC-196, regolamento §9.3): il testo dice cosa cambiare.
+   Dati del bambino: frase diversa se ci sono solo telefono, email o link (motivo "contatti") */
+const motivoErrore=e=>e.motivo==='dati_bambino'&&e.dati&&e.dati.length&&!e.dati.includes('nome')?'contatti':e.motivo;
+const testoErrore=e=>e.motivo&&LuTesti.ha('piazza.errore.'+e.codice+'.'+motivoErrore(e))?t('piazza.errore.'+e.codice+'.'+motivoErrore(e))
+  :LuTesti.ha('piazza.errore.'+e.codice)?t('piazza.errore.'+e.codice):t('piazza.errore.generico');
 
 /* ---------- messaggi di stato ---------- */
 function stato(box,testo,{allarme=false,html=false}={}){
@@ -57,7 +61,8 @@ function riquadroRischio(box){
 function esitoPubblicazione(box,esito,tipo){
   /* Lista A: il messaggio resta in revisione finché una persona non lo legge (LUC-8 §5.2), sotto il riquadro una riga calda */
   if(esito.rischio){riquadroRischio(box);if(esito.stato==='in_revisione')box.appendChild(el('p',null,t('piazza.esito.revisione.rischio')));return}
-  if(esito.stato==='in_revisione'){stato(box,t({dati:'piazza.esito.revisione.dati',protetta:'piazza.esito.revisione.protetta'}[esito.revisione]||'piazza.esito.revisione'));return}
+  if(esito.stato==='in_revisione'){stato(box,t({trattenuto:'piazza.esito.revisione.trattenuto',chiesto:'piazza.esito.revisione.chiesto',
+    ia_ferma:'piazza.esito.revisione.ia_ferma',protetta:'piazza.esito.revisione.protetta'}[esito.revisione]||'piazza.esito.revisione'));return}
   stato(box,t(tipo==='risposta'?'piazza.esito.risposta':'piazza.esito.discussione'));
 }
 
@@ -234,6 +239,15 @@ dlgForm.addEventListener('submit',async e=>{
 });
 
 /* ---------- pubblicazione ---------- */
+/* non uscito (regolamento §9.3): niente rosso, il testo resta nel campo; "Chiedi a una persona" lo rimanda
+   con chiedi_persona:true e il messaggio resta salvato finché una persona lo legge */
+function nonUscito(st,err,rimanda){
+  stato(st,testoErrore(err));
+  st.appendChild(el('p','note',t('piazza.nonuscito.automatico')));
+  const b=el('button','btn btn-ghost btn-small',t('piazza.nonuscito.chiedi'));b.type='button';
+  b.addEventListener('click',async()=>{b.disabled=true;try{await rimanda()}catch(e){stato(st,testoErrore(e),{allarme:true})}});
+  st.appendChild(b);
+}
 $('pzNuova').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,st=f.querySelector('.status'),b=f.querySelector('[type=submit]');
   const corpo={titolo:$('pzTitolo').value.trim(),testo:$('pzTesto').value.trim(),argomento:$('pzArgomento').value};
   if($('pzFirma').checked)corpo.firma='team';
@@ -243,15 +257,20 @@ $('pzNuova').addEventListener('submit',async e=>{e.preventDefault();const f=e.ta
     esitoPubblicazione(st,es,'discussione');
     if(es.stato==='pubblicato'&&!es.rischio)vai(CASA+'/d/'+encodeURIComponent(es.id),t('piazza.esito.discussione'));
     else caricaLista()}
-  catch(err){stato(st,testoErrore(err),{allarme:true})}
+  catch(err){if(err.codice==='messaggio_bloccato')nonUscito(st,err,async()=>{
+      const es=await api('POST','/piazza/discussioni',{...corpo,chiedi_persona:true});f.reset();delete f.dataset.confermato;esitoPubblicazione(st,es,'discussione');caricaLista()});
+    else stato(st,testoErrore(err),{allarme:true})}
   b.disabled=false});
 $('pzRispondi').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,st=f.querySelector('.status'),b=f.querySelector('[type=submit]');
   const testo=$('pzRTesto').value.trim();
   if(!controllaPrima(f,[testo],st))return;
   b.disabled=true;
-  try{const es=await api('POST','/piazza/discussioni/'+encodeURIComponent(discussioneId)+'/risposte',$('pzRFirma').checked?{testo,firma:'team'}:{testo});f.reset();delete f.dataset.confermato;
+  const corpo=$('pzRFirma').checked?{testo,firma:'team'}:{testo},percorso='/piazza/discussioni/'+encodeURIComponent(discussioneId)+'/risposte';
+  try{const es=await api('POST',percorso,corpo);f.reset();delete f.dataset.confermato;
     await apriDiscussione(discussioneId);esitoPubblicazione(st,es,'risposta')}
-  catch(err){stato(st,testoErrore(err),{allarme:true})}
+  catch(err){if(err.codice==='messaggio_bloccato')nonUscito(st,err,async()=>{
+      const es=await api('POST',percorso,{...corpo,chiedi_persona:true});f.reset();delete f.dataset.confermato;await apriDiscussione(discussioneId);esitoPubblicazione(st,es,'risposta')});
+    else stato(st,testoErrore(err),{allarme:true})}
   b.disabled=false});
 /* se il testo cambia dopo l'avviso, il controllo riparte */
 document.addEventListener('input',e=>{const f=e.target.form;if(f)delete f.dataset.confermato});

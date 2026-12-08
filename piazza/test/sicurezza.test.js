@@ -69,7 +69,7 @@ test('CSRF: le richieste che cambiano dati senza X-Lucciola: 1 vengono rifiutate
 test('dati di altri utenti: messaggi in revisione, modifica, cancellazione, export', async () => {
   const a = await amb.iscrivi('vittima@esempio.it', 'Vittima');
   const b = await amb.iscrivi('curioso@esempio.it', 'Curioso');
-  const inRev = await a.post('/api/piazza/discussioni', { argomento: 'compiti', titolo: 'Privato', testo: 'Chiamatemi al 333 123 4567' });
+  const inRev = await a.post('/api/piazza/discussioni', { argomento: 'compiti', titolo: 'Privato', testo: 'Non ce la faccio, vorrei morire' });
   assert.equal(inRev.body.stato, 'in_revisione');
   assert.equal((await b.get(`/api/piazza/discussioni/${inRev.body.id}`)).status, 404);
   const pub = await a.post('/api/piazza/discussioni', { argomento: 'compiti', titolo: 'Pubblico', testo: 'Ciao a tutti' });

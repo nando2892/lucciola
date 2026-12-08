@@ -57,10 +57,10 @@ test('CO1: il numero non compare sotto i 5 connessi né di notte, e non conta il
     await quinto.post('/api/piazza/presenza');
     s = (await genitori[0].get('/api/piazza/presenza')).body;
     assert.equal(s.numero, 5);
-    // Di notte solo l'avviso fuori fascia (in_turno: false), nessun numero.
+    // Di notte nessun numero (CO1); la moderazione è h24 (LUC-196): in_turno resta true.
     adesso = NOTTE;
     s = (await genitori[0].get('/api/piazza/presenza')).body;
-    assert.deepEqual([s.numero, s.in_turno], [null, false]);
+    assert.deepEqual([s.numero, s.in_turno], [null, true]);
     // CO4: in modalità protetta il sito mostra l'avviso di Reg. §8.
     await mod.secondoFattore();
     await mod.post('/api/moderazione/modalita', { modalita: 'protetta' });
@@ -106,14 +106,19 @@ test('CO3 e CO5: le risposte pubblicate arrivano dal vivo; quelle in revisione o
     // Lista A: resta trattenuto e non parte nessun evento.
     const rischio = await a.post(`/api/piazza/discussioni/${d.body.id}/risposte`, { testo: 'non ce la faccio più, vorrei morire' });
     assert.equal(rischio.body.stato, 'in_revisione');
-    // Dati personali: in revisione, nessun evento.
-    const dati = await a.post(`/api/piazza/discussioni/${d.body.id}/risposte`, { testo: 'scrivetemi a mamma@esempio.it' });
-    assert.equal(dati.body.stato, 'in_revisione');
-    assert.equal(await e.aspetta((x) => x.dati?.id === rischio.body.id || x.dati?.id === dati.body.id, 400), null);
-    // Il moderatore approva quello con i dati (dopo averli tolti): ora arriva.
+    // Dati personali: bloccato dalla moderazione (LUC-196), non salvato, nessun evento.
+    const bloccato = await a.post(`/api/piazza/discussioni/${d.body.id}/risposte`, { testo: 'scrivetemi a mamma@esempio.it' });
+    assert.equal(bloccato.status, 422);
+    // Modalità protetta: trattenuto, nessun evento finché una persona non approva.
     const mod = await amb.staff('mod-vivo@lucciola.test');
     await mod.secondoFattore();
-    await mod.post(`/api/moderazione/messaggi/${dati.body.id}/azione`, { azione: 'modifica', testo: 'scrivetemi', motivo: 'dati_da_togliere', pubblica: true });
+    await mod.post('/api/moderazione/modalita', { modalita: 'protetta' });
+    const dati = await a.post(`/api/piazza/discussioni/${d.body.id}/risposte`, { testo: 'Anche noi facciamo così' });
+    assert.equal(dati.body.stato, 'in_revisione');
+    await mod.post('/api/moderazione/modalita', { modalita: 'normale' });
+    assert.equal(await e.aspetta((x) => x.dati?.id === rischio.body.id || x.dati?.id === dati.body.id, 400), null);
+    // Il moderatore lo approva: ora arriva.
+    await mod.post(`/api/moderazione/messaggi/${dati.body.id}/azione`, { azione: 'approva', motivo: 'verificato_ok' });
     assert.ok(await e.aspetta((x) => x.ev === 'risposta' && x.dati.id === dati.body.id));
     assert.equal(e.eventi.some((x) => x.dati?.id === rischio.body.id), false);
     e.chiudi();
