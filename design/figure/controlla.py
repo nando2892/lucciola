@@ -23,7 +23,9 @@ COLORI = {c.upper() for c in (
 COPPIE = [("pala", "palla"), ("note", "notte"), ("torri", "tori"), ("cappello", "capello"),
           ("pesce", "pesche"), ("lago", "ago"), ("volpe", "polpo", "pollo"),
           ("treno", "trono", "freno"), ("vela", "mela", "vaso", "naso"), ("lana", "rana"),
-          ("letto", "tetto"), ("torta", "porta"), ("foto", "moto"), ("palla", "pallone")]
+          ("letto", "tetto"), ("torta", "porta"), ("foto", "moto"), ("palla", "pallone"),
+          ("casa", "cassa"), ("sera", "serra"), ("scala", "scarpa", "sciarpa"), ("spada", "spugna"),
+          ("piuma", "puma")]
 
 
 def controlla(k, alt):

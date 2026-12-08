@@ -7,6 +7,7 @@ Regola: nessuna libreria caricata da altri domini (niente CDN). Ogni file sta ne
 | jsQR (cozmo/jsQR) | 1.4.0 (fissata) | `js/vendor/jsqr-1.4.0.js` | Apache-2.0, testo in `js/vendor/jsqr-1.4.0.LICENSE.txt` | App genitori (`genitori/genitori.js`), "Inquadra il QR" in Il mio bambino | Safari (iPhone) non ha `BarcodeDetector`: senza jsQR non si legge il QR dell'app del bambino |
 | PDFKit (foliojs/pdfkit) | 0.21.0 (fissata) | `js/vendor/pdfkit-0.21.0.standalone.js` | MIT, testo in `js/vendor/pdfkit-0.21.0.LICENSE.txt` | App genitori (`genitori/report.js`), "Report per la scuola o lo specialista" | È l'unica libreria PDF in JavaScript che crea PDF con tag (struttura, Lang, titolo): serve per un PDF accessibile creato sul telefono |
 | Lexend 400 e 700, sottoinsieme latin (@fontsource/lexend) | 5.3.1 | `fonts/lexend-400-latin.woff`, `fonts/lexend-700-latin.woff` | OFL-1.1, testo in `fonts/OFL.txt` | Font incorporato nel PDF del report | PDFKit non legge il font variabile woff2 del sito: servono i due pesi statici |
+| Playwrite IT Moderna (google/fonts, `ofl/playwriteitmoderna`, commit 8dae7cf365bb) | 1.003 | `fonts/playwrite-it-moderna-1.003.ttf` (variabile, wght 100–400) | OFL-1.1, testo in `fonts/playwrite-it-moderna-1.003.OFL.txt` | Modello delle 52 carte del corsivo dell'Alfabetiere (`img/corsivo/`) | Decisione di Paolo, LUC-240 (spec strumenti §8.3): corsivo della scuola italiana tutto legato, dritto, maiuscole semplici |
 
 ## jsQR 1.4.0
 
@@ -25,11 +26,13 @@ Regola: nessuna libreria caricata da altri domini (niente CDN). Ogni file sta ne
 - **Rete:** nessuna chiamata. Nel file non ci sono `fetch`, `XMLHttpRequest`, `sendBeacon`, `WebSocket` né `import()` (controllo in `tools/prova-report.mjs`). Le uniche URL sono nei commenti e negli spazi dei nomi XMP. Nella prova nel browser (`tools/prova-domande-report.mjs`) durante il report non parte nessuna richiesta a `/api` né ad altri domini.
 - **Aggiornare:** come per jsQR: nuovo file con il nuovo numero, nuova riga qui, di nuovo la verifica di Davide.
 
-## Corsivo dell'Alfabetiere: niente font esterno (LUC-238)
+## Playwrite IT Moderna 1.003: modello del corsivo (LUC-238, LUC-240)
 
-- Le 52 carte del corsivo (`img/corsivo/`, `dati/corsivo-frecce.json`) sono **disegnate da noi** con `design/strumenti-v2/corsivo.py`: nessun font, nessuna licenza da aggiungere.
-- **Playwrite IT Moderna** (OFL-1.1, Google Fonts) l'abbiamo solo guardato come confronto e **non è nel progetto**. Motivi: a lettere staccate non ha occhielli e le sue maiuscole sono uguali allo stampato (la carta deve mostrare 4 caratteri diversi); per le frecce e l'animazione servono tratti "a linea centrale", che un font non dà.
-- Se un giorno lo si vuole usare (per esempio per scrivere parole intere in corsivo): file in `fonts/` con la versione nel nome, `OFL.txt` accanto, riga nella tabella qui sopra.
+- **Origine:** repository google/fonts, `ofl/playwriteitmoderna/PlaywriteITModerna[wght].ttf` (commit 8dae7cf365bb, 17 gennaio 2025), senza modifiche. SHA-256 `7ae45caca857ef73a70be1613ad376239ab32931f7ea808b22daab638edf95f4`. Autori: The Playwrite Project Authors (TypeTogether).
+- **Decisione:** Paolo, LUC-240 (spec strumenti §8.3): modello Playwrite IT Moderna per tutte le 52 carte; il modello "Tradizionale" non entra in fase 1.
+- **Come si usa:** il font è il **riferimento delle forme**. Le carte restano SVG con tratti "a linea centrale" (`design/strumenti-v2/corsivo.py`), perché le frecce numerate e l'animazione del tratto hanno bisogno del percorso della penna, che un font non dà. Prima di rifare le 52 carte sulle forme di Playwrite: confronto di *b, f, q, r, s, z* e delle maiuscole con 2–3 quaderni veri (`design/strumenti-v2/corsivo-confronto.html`), da far vedere a Paolo.
+- **Rete:** nessuna. Il file non si carica da altri domini; oggi non è nell'app, solo nelle anteprime di design.
+- **Aggiornare:** nuovo file con il nuovo numero di versione, nuova riga qui.
 
 # Crediti
 
