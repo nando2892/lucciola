@@ -447,9 +447,19 @@ select:focus-visible{border-radius:14px}
 .note{font-size:.88rem;color:var(--muted)}
 .remind{font-size:.9rem;padding:10px 12px;border-radius:12px;background:var(--glow-soft)}
 .err{font-size:.92rem;color:var(--coral-ink);font-weight:600}
+/* campo da sistemare (LUC-149, WCAG 3.3.1): bordo più spesso, segno "!" e testo sotto il campo, non solo il colore */
+:is(input,select,textarea)[aria-invalid=true]{border-width:3px;border-color:var(--coral-ink)}
+input[type=checkbox][aria-invalid=true]{outline:3px solid var(--coral-ink);outline-offset:2px}
+.field-error{display:flex;gap:8px;align-items:baseline;margin-top:8px;font-size:.92rem;color:var(--coral-ink);font-weight:600}
+.field-error:empty{display:none}
+.field-error::before{content:"!";flex:none;display:grid;place-items:center;width:1.3em;height:1.3em;border-radius:50%;border:2px solid currentColor;font-size:.85em;line-height:1;translate:0 .1em}
 .status:empty{display:none}
 .status{padding:14px 16px;border-radius:16px;background:var(--glow-soft);font-size:.95rem;display:grid;gap:10px}
 .status.alert{background:var(--surface);border:2px solid var(--coral-ink)}
+/* Piazza, messaggio salvato che aspetta una persona e riquadro dei numeri (regolamento §9.1): colore neutro, mai rosso */
+.status.salvato{background:var(--surface);border:2px solid var(--leaf)}
+.pz-tel,.pz-azioni{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.pz-tel .btn,.pz-azioni .btn{min-height:44px}
 fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
 legend{font-size:.92rem;font-weight:600;margin-bottom:8px;padding:0}
 dialog{border:2px solid var(--ink);border-radius:24px;padding:24px;max-width:min(520px,calc(100vw - 32px));background:var(--surface);color:var(--ink)}

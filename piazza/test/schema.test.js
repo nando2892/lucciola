@@ -6,7 +6,9 @@ import { schemaDiProva } from './aiuto.js';
 
 // Ogni colonna ammessa, con la riga di §3 (o §4) che la giustifica.
 const AMMESSE = {
-  account: ['id', 'email', 'nome_visibile', 'regione', 'ruolo', 'stato', 'sospeso_fino', 'totp_segreto', 'creato_il'],
+  account: ['id', 'email', 'nome_visibile', 'regione', 'ruolo', 'stato', 'sospeso_fino', 'totp_segreto', 'creato_il',
+    // LUC-197: professione e albo dello specialista, per la firma "Rivisto da"
+    'professione', 'albo'],
   // v1.1 (LUC-31): solo_team = argomento "Avvisi del Team"; chiusa/fissata §2 5b; scritto_da = chi del team firma "Team Lucciola".
   consenso: ['account_id', 'tipo', 'versione', 'dato_il', 'revocato_il'],
   link_accesso: ['token_hash', 'email', 'scopo', 'iscrizione', 'scade_il'],
@@ -46,10 +48,27 @@ const AMMESSE = {
   candidatura: ['id', 'nome', 'professione', 'albo', 'regione', 'email', 'messaggio', 'informativa_versione', 'ricevuta_il', 'stato',
     'verifica_albo', 'verifica_identita', 'accordo_firmato', 'chiusa_il', 'regole_versione'],
   ritrovo: ['id', 'discussione_id', 'inizio', 'fine', 'creato_da', 'aperto_il', 'chiuso_il'],
+  // LUC-163 Domande allo psicologo: collegate all'account del genitore, mai al bambino; conteggio del limite mensile.
+  domanda_psicologo: ['id', 'account_id', 'testo', 'stato', 'contenuto_forte', 'caso_delicato', 'presa_da', 'presa_il', 'risposta',
+    'risposta_da', 'risposta_il', 'motivo_rifiuto', 'letta_il', 'consenso_faq', 'consenso_faq_il', 'creata_il', 'scade_il',
+    'in_ritardo_il', 'promemoria_il', 'sostituto_il',
+    // LUC-197: firma dello specialista, risposta da bozza IA approvata, tema emotivo e invito allo psicologo
+    'tema_emotivo', 'risposta_firma', 'risposta_professione', 'bozza_ia', 'invito_psicologo'],
+  // LUC-197: coda delle bozze IA. Nessun dato del genitore oltre al collegamento alla domanda.
+  bozza_ia: ['id', 'tipo', 'domanda_id', 'argomento', 'titolo', 'testo_ia', 'testo', 'modello', 'stato', 'modificata_da',
+    'modificata_il', 'decisa_da', 'decisa_il', 'firma_nome', 'firma_professione', 'firma_albo', 'motivo_rifiuto', 'creata_il'],
+  // LUC-197: registro delle decisioni sulle bozze, solo numeri (docs/bozze-ia-specialista.md §1.6); stop dell'IA per le risposte.
+  bozza_ia_registro: ['id', 'tipo', 'esito', 'spunta', 'deciso_il'],
+  ia_fermo: ['ambito', 'fermata_il', 'riattivata_il', 'riattivata_da'],
+  domanda_mese: ['account_id', 'mese', 'numero'],
 };
 AMMESSE.segnalazione.push('feedback_id');
-AMMESSE.allerta.push('feedback_id');
+AMMESSE.allerta.push('feedback_id', 'domanda_id');
+AMMESSE.segnalazione.push('domanda_id');
 AMMESSE.link_accesso.push('codice_hash', 'tentativi');
+// Moderazione IA (LUC-196): solo codici, mai testo.
+AMMESSE.segnalazione.push('motivo_ia');
+AMMESSE.registro.push('adattatore');
 
 test('B2: solo le tabelle e le colonne ammesse', async () => {
   const url = process.env.TEST_DATABASE_URL ? await schemaDiProva(process.env.TEST_DATABASE_URL) : 'pglite://memoria';

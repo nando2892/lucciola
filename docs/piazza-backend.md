@@ -86,6 +86,14 @@ Il backend serve **solo alla Piazza** e, se il Titolare lo approva, alla richies
 | Candidature dei professionisti: nome, professione, Albo e numero, regione, email, messaggio facoltativo, versione dell'informativa, data, stato e lista di controllo (Albo, identità, accordo) | PR2-PR3. Mai dati di pazienti | **90 giorni** dopo la chiusura; quelle mai chiuse **12 mesi** (proposta, da confermare con il legale). L'accordo firmato si conserva fuori dal backend |
 | Ritrovo: discussione, inizio, fine, chi l'ha creato, apertura e chiusura | §1.3, CO7 | 12 mesi |
 
+**Dati nuovi delle Domande allo psicologo (LUC-159, LUC-163).** Da aggiungere alla DPIA e a `docs/privacy-inventario.md` (Elena, LUC-160).
+
+| Dato | Perché | Conservazione |
+|---|---|---|
+| Domanda allo psicologo: testo (al massimo 1000 caratteri), stato, esito del filtro, data, **account del genitore** (mai il bambino); risposta, chi l'ha scritta, data; motivo del rifiuto (codice fisso); data di lettura | servizio "Domande allo psicologo" (Lucciola Famiglia). Lista A → via P0 dei moderatori, non la coda dello psicologo. Lo psicologo **non** vede chi ha scritto | **12 mesi** (proposta, da confermare con Elena); cancellabile dal genitore (domanda e risposta); con l'account |
+| Consenso al riuso come domanda frequente **anonima**: sì/no e data | consenso separato, spento di default, revocabile | come la domanda |
+| Numero di domande del mese per account | limite di 2 al mese (`DOMANDE_AL_MESE`) | mese in corso e precedente |
+
 **Non si salvano mai** (v1.2): il riepilogo del bambino in chiaro e la chiave per leggerlo; l'ora di arrivo dei pacchetti, né nel database né nei log (il reverse proxy non deve scrivere log di accesso per `/api/legame`); chi è connesso alla Piazza (la presenza sta solo in memoria, CO2); posizione, CAP, scuola o IP per indovinare la città (NL1).
 
 **Non si salvano:** nome, età, scuola, foto o diagnosi del bambino in nessun campo strutturato; telefono del genitore; dati dell'app; cookie di profilazione; analytics di terze parti. Solo un cookie tecnico di sessione.
@@ -95,7 +103,7 @@ Il testo libero può comunque contenere informazioni sulla salute del figlio (es
 ## 4. Sicurezza minima
 
 - HTTPS ovunque, cookie `Secure`, `HttpOnly`, `SameSite`.
-- Ruoli separati: genitore, moderatore, psicologo, amministratore. Accesso dei moderatori con secondo fattore.
+- Ruoli separati: genitore, moderatore, specialista (prima psicologo, LUC-197), amministratore. Accesso dei moderatori con secondo fattore.
 - Il testo dei messaggi viene mostrato come testo, mai come HTML (niente XSS).
 - Backup cifrati in UE, con cancellazione degli account rimossi anche dai backup entro 30 giorni.
 - Il service worker della PWA **non** mette in cache le risposte della Piazza (vedi LUC-17 §2).
@@ -177,7 +185,7 @@ La prova entra nella coda dei moderatori con tre account. Ognuno ha il suo secon
 |---|---|---|
 | `S1` | `mod@esempio.it` · "Staff uno" | moderatore |
 | `S2` | `mod2@esempio.it` · "Responsabile due" | amministratore |
-| `S3` | `psi@esempio.it` · "Psicologa tre" | psicologo |
+| `S3` | `psi@esempio.it` · "Psicologa tre" | specialista (professione psicologo) |
 
 Email e nomi devono essere **esattamente questi**: la prova li cerca così.
 
@@ -185,10 +193,10 @@ Email e nomi devono essere **esattamente questi**: la prova li cerca così.
 
 ```sh
 cd piazza
-nuovo(){ npm run -s staff -- --email "$1" --nome "$2" --ruolo "$3" | sed -n 's/.*secret=\([A-Z2-7]*\).*/\1/p'; }
+nuovo(){ npm run -s staff -- --email "$1" --nome "$2" --ruolo "$3" ${4:+--professione "$4"} | sed -n 's/.*secret=\([A-Z2-7]*\).*/\1/p'; }
 export S1=$(nuovo mod@esempio.it "Staff uno" moderatore)
 export S2=$(nuovo mod2@esempio.it "Responsabile due" amministratore)
-export S3=$(nuovo psi@esempio.it "Psicologa tre" psicologo)
+export S3=$(nuovo psi@esempio.it "Psicologa tre" specialista psicologo)
 echo "${#S1} ${#S2} ${#S3}"     # deve stampare: 32 32 32
 cd ..
 ```
@@ -219,7 +227,7 @@ Deve scrivere `Piazza in ascolto su http://localhost:8787`. Lasciala aperta.
 | `DATABASE_URL` | `pglite://./var/db` | database locale |
 | `COOKIE_SECURE` | `false` | in locale non c'è HTTPS |
 | `POSTA` | `file` | le email vanno in `piazza/var/posta/*.txt`, non partono |
-| `REPERIBILI_EMAIL`, `SECONDI_TURNO_EMAIL`, `RESPONSABILI_EMAIL`, `PSICOLOGI_EMAIL`, `COLLOQUI_EMAIL` | `reperibile@localhost`, `secondo@localhost`, `responsabile@localhost`, `psicologo@localhost`, `professionista@localhost` | indirizzi finti: la prova legge queste email nella cartella |
+| `REPERIBILI_EMAIL`, `SECONDI_TURNO_EMAIL`, `RESPONSABILI_EMAIL`, `SPECIALISTI_EMAIL`, `COLLOQUI_EMAIL` | `reperibile@localhost`, `secondo@localhost`, `responsabile@localhost`, `psicologo@localhost`, `professionista@localhost` | indirizzi finti: la prova legge queste email nella cartella |
 
 **Finestra 3: sito.** Mette sito e `/api` sulla stessa origine, come farà il reverse proxy in produzione:
 

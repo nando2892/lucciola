@@ -73,6 +73,45 @@ await ok('Piazza dentro l\'app: si apre una discussione con js/piazza.js',async(
   assert.match(await page.evaluate(()=>location.hash),/^#piazza/);
 });
 
+/* LUC-199: cosa vede il genitore quando scrive (regolamento §9), con la finta IA del backend in locale */
+await ok('Piazza h24: la riga "Un\'IA legge ogni messaggio" si vede a ogni ora',async()=>{
+  await page.waitForFunction(()=>/IA legge ogni messaggio/.test(document.querySelector('#pzStato + [data-vivo]')?.innerText||''),{timeout:5000});
+  assert.doesNotMatch(await page.$eval('[data-view="piazza"]',e=>e.innerText),/dalle 8 alle 22/);
+});
+await ok('§9.3: messaggio non uscito, senza rosso, con il motivo, il testo nel campo, Cambia e Chiedi a una persona',async()=>{
+  await vai('#piazza');
+  await page.type('#pzTitolo','Una giornata storta');await page.type('#pzTesto','Siete dei cretini, tutti quanti');
+  await page.click('#pzNuova [type=submit]');
+  await page.waitForFunction(()=>/non è ancora uscito/.test(document.querySelector('#pzNuova .status').innerText),{timeout:5000});
+  const r=await page.$eval('#pzNuova .status',e=>({testo:e.innerText,alert:e.classList.contains('alert'),bottoni:[...e.querySelectorAll('button')].map(b=>b.textContent)}));
+  assert.match(r.testo,/Alcune parole potrebbero ferire[\s\S]*Il tuo testo è ancora qui[\s\S]*sistema automatico e può sbagliare/);
+  assert.equal(r.alert,false);assert.deepEqual(r.bottoni,['Cambia il messaggio','Chiedi a una persona']);
+  assert.doesNotMatch(r.testo,/bloccat|violazion|vietat|segnalat/i);
+  assert.equal(await page.$eval('#pzTesto',e=>e.value),'Siete dei cretini, tutti quanti');
+  await page.click('#pzNuova .status .btn-glow');assert.equal(await page.evaluate(()=>document.activeElement.id),'pzTesto');
+  await page.click('#pzNuova .status .btn-ghost');
+  await page.waitForFunction(()=>/passato a una persona del team/.test(document.querySelector('#pzNuova .status').innerText),{timeout:5000});
+  assert.equal(await page.$eval('#pzNuova .status',e=>e.classList.contains('salvato')),true);
+  /* nell'elenco lo vede solo chi l'ha scritto, con l'etichetta */
+  await page.waitForFunction(()=>/Solo tu lo vedi · lo legge una persona del team/.test(document.querySelector('#pzDiscussioni').innerText),{timeout:5000});
+});
+await ok('§9.5: P0 → riquadro con 112, 19696, 114 e Telefono Amico come pulsanti; resta sul messaggio quando lo riapri',async()=>{
+  await page.$eval('#pzTitolo',e=>{e.value=''});await page.$eval('#pzTesto',e=>{e.value=''});
+  await page.type('#pzTitolo','Non so cosa fare');await page.type('#pzTesto','Mio figlio dice che vuole morire');
+  await page.click('#pzNuova [type=submit]');
+  await page.waitForFunction(()=>document.querySelector('#pzNuova .status a[href="tel:112"]'),{timeout:5000});
+  const tel=await page.$$eval('#pzNuova .status a',as=>as.map(a=>a.getAttribute('href')));
+  assert.deepEqual(tel,['tel:112','tel:19696','tel:114','tel:0223272327']);
+  assert.equal(await page.$eval('#pzNuova .status',e=>e.classList.contains('alert')),false);
+  const h=await page.$$eval('#pzNuova .status a',as=>as.map(a=>a.getBoundingClientRect().height));assert.ok(h.every(x=>x>=44),h.join());
+  /* riaperto: etichetta "Solo tu lo vedi" e di nuovo i numeri sotto il messaggio, senza tempi promessi */
+  const id=await page.evaluate(async()=>(await (await fetch('/api/piazza/discussioni',{cache:'no-store'})).json()).discussioni.find(x=>x.titolo==='Non so cosa fare').id);
+  await vai('#piazza/d/'+id);
+  await page.waitForFunction(()=>document.querySelector('#pzPost a[href="tel:19696"]'),{timeout:5000});
+  const post=await testo('#pzPost');
+  assert.match(post,/Solo tu lo vedi · lo legge una persona del team/);assert.doesNotMatch(post,/12 ore/);
+});
+
 /* AG1: su iPhone il link apre Safari, non l'app installata. Dall'app si entra con il codice di 6 cifre della stessa email */
 await ok('accesso dall\'app con il codice di 6 cifre dell\'email (AG1)',async()=>{
   assert.equal(await page.evaluate(async()=>(await fetch('/api/esci',{method:'POST',headers:{'Content-Type':'application/json','X-Lucciola':'1'}})).status),204);
@@ -132,8 +171,9 @@ await ok('collegamento con il codice breve: 3 figure uguali sui due lati, prova 
 await ok('riepilogo: settimana, prima il perché, niente ore né percentuali, TU5-TU9',async()=>{
   const pacchetti=await page.evaluate(async()=>{
     const L=LuLegame,x=window.__bimbo,iso=k=>{const d=new Date();d.setDate(d.getDate()-k);return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
-    const out=[];
-    for(const k of [1,2,9,80]){const testo=L.serializza({data:iso(k),attivita:[{c:'game:bdpq',min:15,fatte:2,lucciole:2},{c:'tool:read',min:45,fatte:0,lucciole:0}]});
+    /* lunedì e martedì della settimana scorsa, un lunedì di due settimane fa e un giorno di 80 giorni fa: così la prova non dipende dal giorno in cui la lanci (LUC-174) */
+    const dl=(new Date().getDay()+6)%7,out=[];
+    for(const k of [dl+7,dl+6,dl+14,80]){const testo=L.serializza({data:iso(k),attivita:[{c:'game:bdpq',min:15,fatte:2,lucciole:2},{c:'tool:read',min:45,fatte:0,lucciole:0}]});
       out.push({id:crypto.randomUUID(),contenuto:await L.cifra(x.chiave,L.riempi(testo),x.pid)})}
     return out});
   let confermati=null;
@@ -146,7 +186,7 @@ await ok('riepilogo: settimana, prima il perché, niente ore né percentuali, TU
   await page.click('#agAggiorna');await new Promise(r=>setTimeout(r,800));
   page.off('request',finto);await page.setRequestInterception(false);
   assert.equal(confermati?.length,4,'conferma solo dopo aver salvato');
-  await page.click('#agSettPrima');await new Promise(r=>setTimeout(r,300));    // i giorni di prova sono di ieri e l'altro ieri
+  await page.click('#agSettPrima');await new Promise(r=>setTimeout(r,300));    // i primi due giorni di prova sono nella settimana scorsa
   const r=await testo('#agRiepilogo');
   const perche=r.indexOf('Allena a riconoscere'),minuti=r.search(/circa \d+ minuti/);
   assert.ok(perche>=0&&minuti>perche,'il perché deve venire prima dei minuti (TU1)');
@@ -249,15 +289,28 @@ await ok('CO7: la scheda Ritrovo compare solo con un ritrovo di oggi, aperto o i
   const apri=async()=>{await p.goto(SITO+'/genitori/#guide',{waitUntil:'networkidle0'});await p.evaluate(()=>{location.hash='#oggi'});await new Promise(r=>setTimeout(r,600))};
   await apri();assert.equal(await p.$eval('#agRitrovo',e=>e.hidden),true,'spento: niente scheda');
   const tra=m=>new Date(Date.now()+m*60000).toISOString();
-  risposta={acceso:true,ritrovi:[{id:'r1',discussione_id:'d1',titolo:'I compiti delle vacanze',inizio:tra(-10),fine:tra(20),in_corso:true}]};
+  /* aperto da 10 minuti, ma mai prima della mezzanotte di oggi (subito dopo mezzanotte inizia alle 00:00) */
+  const mezzanotte=new Date().setHours(0,0,0,0),inizio=new Date(Math.max(mezzanotte,Date.now()-600000)).toISOString();
+  risposta={acceso:true,ritrovi:[{id:'r1',discussione_id:'d1',titolo:'I compiti delle vacanze',inizio,fine:tra(20),in_corso:true}]};
   await apri();
   assert.equal(await p.$eval('#agRitrovo',e=>e.hidden),false);
   assert.match(await p.$eval('#agRitrovo',e=>e.innerText),/Il tema: I compiti delle vacanze[\s\S]*Il ritrovo è aperto/);
   assert.equal(await p.$eval('#agRitrovoApri',e=>e.getAttribute('href')),'#piazza/d/d1');
+  /* il confine della mezzanotte, a qualunque ora: alle 00:00 di oggi è di oggi, un minuto prima è di ieri */
+  risposta={acceso:true,ritrovi:[{id:'r3',discussione_id:'d3',titolo:'Da mezzanotte',inizio:new Date(mezzanotte).toISOString(),fine:tra(20),in_corso:true}]};
+  await apri();assert.equal(await p.$eval('#agRitrovo',e=>e.hidden),false,'inizia alle 00:00 di oggi: scheda');
+  risposta={acceso:true,ritrovi:[{id:'r4',discussione_id:'d4',titolo:'Da ieri',inizio:new Date(mezzanotte-60000).toISOString(),fine:tra(20),in_corso:true}]};
+  await apri();assert.equal(await p.$eval('#agRitrovo',e=>e.hidden),true,'iniziato ieri: niente scheda');
   /* in arrivo oggi (se mancano meno di 2 minuti a mezzanotte la prova salta questo controllo) */
   if(new Date(Date.now()+120000).getDate()===new Date().getDate()){
     risposta={acceso:true,ritrovi:[{id:'r2',discussione_id:'d2',titolo:'Il sonno',inizio:tra(1),fine:tra(2),in_corso:false}]};
     await apri();assert.match(await p.$eval('#agRitrovoStato',e=>e.innerText),/inizia alle \d{2}:\d{2}/)}
+  /* R-8 (LUC-199): con l'IA ferma o la Piazza protetta il ritrovo in corso finisce qui, quello in arrivo non si mostra */
+  risposta={acceso:true,fermo:true,ritrovi:[{id:'r5',discussione_id:'d5',titolo:'I compiti delle vacanze',inizio,fine:tra(20),in_corso:true}]};
+  await apri();assert.equal(await p.$eval('#agRitrovo',e=>e.hidden),false);
+  assert.match(await p.$eval('#agRitrovoStato',e=>e.innerText),/finisce qui/);assert.equal(await p.$eval('#agRitrovoApri',e=>e.hidden),true);
+  risposta={acceso:true,fermo:true,ritrovi:[{id:'r6',discussione_id:'d6',titolo:'Il sonno',inizio:tra(1),fine:tra(2),in_corso:false}]};
+  await apri();assert.equal(await p.$eval('#agRitrovo',e=>e.hidden),true,'fermo e non ancora iniziato: niente scheda');
   await ctx.close();
 });
 await ok('offline: avviso chiaro',async()=>{

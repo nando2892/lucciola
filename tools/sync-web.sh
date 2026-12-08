@@ -11,6 +11,10 @@ sed 's#href="app\.html#href="app/#g' professionisti.html > web/professionisti.ht
 cp regolamento.html privacy.html web/
 mkdir -p web/moderazione
 cp moderazione/index.html web/moderazione/
+mkdir -p web/specialista web/psicologo
+cp specialista/index.html web/specialista/
+# vecchio indirizzo (LUC-197): rimanda a specialista/
+cp psicologo/index.html web/psicologo/
 mkdir -p web/js web/testi web/dati web/css
 cp js/*.js web/js/
 cp css/*.css web/css/

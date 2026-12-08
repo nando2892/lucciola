@@ -133,18 +133,14 @@ test('paginazione: 20 discussioni per pagina con cursore "dopo"', async () => {
   assert.equal((await a.get('/api/piazza/discussioni?argomento=inventato')).status, 422);
 });
 
-test('filtro privacy: il messaggio va in revisione (revisione "dati") e in coda P1', async () => {
+test('filtro privacy: dati che identificano un bambino → messaggio bloccato, non salvato (LUC-196)', async () => {
   const a = await amb.iscrivi('priv@esempio.it', 'Genitore Privacy');
+  const prima = (await amb.db.query('select count(*)::int as n from messaggio')).rows[0].n;
   const r = await a.post('/api/piazza/discussioni', { argomento: 'scuola-pdp', titolo: 'PDP ignorato', testo: 'La maestra Rossi non usa il PDP' });
-  assert.equal(r.status, 201);
-  assert.deepEqual({ ...r.body, id: undefined }, { id: undefined, stato: 'in_revisione', revisione: 'dati', rischio: false });
-  const altro = await amb.iscrivi('priv2@esempio.it', 'Altro genitore');
-  assert.equal((await altro.get('/api/piazza/discussioni?argomento=scuola-pdp')).body.discussioni.some((x) => x.id === r.body.id), false);
-  assert.equal((await altro.get(`/api/piazza/discussioni/${r.body.id}`)).status, 404);
-  // L'autore lo vede con lo stato "in_revisione".
-  assert.equal((await a.get(`/api/piazza/discussioni/${r.body.id}`)).body.discussione.stato, 'in_revisione');
-  const s = await amb.db.query(`select priorita, origine from segnalazione where messaggio_id = $1`, [r.body.id]);
-  assert.deepEqual(s.rows, [{ priorita: 'P1', origine: 'privacy' }]);
+  assert.equal(r.status, 422);
+  assert.deepEqual(r.body, { errore: 'messaggio_bloccato', motivo: 'dati_bambino', dati: ['nome'] });
+  assert.equal((await amb.db.query('select count(*)::int as n from messaggio')).rows[0].n, prima);
+  assert.equal((await a.get('/api/account/dati')).body.messaggi?.length ?? 0, 0);
 });
 
 test('anti-spam: primi 3 messaggi in revisione e limite di messaggi per ora', async () => {
@@ -275,9 +271,12 @@ test('coda moderatori: secondo fattore, priorità, tempo trascorso, contenuti fo
   assert.equal((await mod.post(`/api/moderazione/messaggi/${forte.messaggio_id}/prendi`)).status, 204);
 
   // Modifica con nota "modificato dal moderatore" e messaggio privato M1.
+  // (LUC-196: un nome con "mia figlia" ora è bloccato prima della pubblicazione; qui un genitore segnala un dettaglio.)
   const genitore = await amb.iscrivi('modificato@esempio.it', 'Genitore M1');
-  const d = await discussione(genitore, { titolo: 'Ciao a tutti', testo: 'Mia figlia Giulia ha 8 anni' });
-  assert.equal(d.revisione, 'dati');
+  const d = await discussione(genitore, { titolo: 'Ciao a tutti', testo: 'Mia figlia ha 8 anni e va alla scuola vicino al parco' });
+  assert.equal(d.stato, 'pubblicato');
+  const segnalante = await amb.iscrivi('segnala-m1@esempio.it', 'Segnala M1');
+  assert.equal((await segnalante.post(`/api/piazza/messaggi/${d.id}/segnalazioni`, { motivo: 1 })).status, 201);
   // Il motivo del registro è un codice fisso, mai testo libero.
   assert.equal((await mod.post(`/api/moderazione/messaggi/${d.id}/azione`, { azione: 'modifica', testo: 'Mia figlia ha 8 anni', motivo: 'tolto il nome Giulia' })).status, 422);
   const az = await mod.post(`/api/moderazione/messaggi/${d.id}/azione`, { azione: 'modifica', testo: 'Mia figlia ha 8 anni', motivo: 'regola_1', livello: 2, pubblica: true });

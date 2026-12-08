@@ -1,9 +1,14 @@
-/* App genitori (LUC-118, docs/roadmap-v1.md §7): guscio, Oggi, Il mio bambino, guide, notizie, feedback, profilo.
+/* App genitori (LUC-118, docs/roadmap-v1.md §7): guscio, Oggi, Il mio bambino, guide, notizie, feedback, profilo,
+   Domande allo specialista e Report per la scuola e lo specialista (LUC-165, piano di LUC-159, design LUC-162).
    La Piazza è js/piazza.js (stesso codice del sito). Abbinamento e cifratura: js/legame.js (LUC-117).
    Regole: testi solo da testi/ (G8); niente tracker; nessuna ora del riepilogo, solo settimane (TU2);
    il riepilogo resta in IndexedDB su questo telefono per 8 settimane (§0.1). Contratto API: docs/piazza-api.md. */
 (()=>{
 const {t,h}=LuTesti,L=LuLegame;
+/* Riga di trasparenza "Scritto con l'aiuto dell'IA. Letto, corretto e approvato da …" (LUC-197, docs/bozze-ia-specialista.md §3.2):
+   solo se c'era una bozza IA, in testo normale (non piccolo né grigio: G4) */
+const professioneDi=p=>LuTesti.ha('piazza.professione.'+p)?t('piazza.professione.'+p):p;
+const trasparenzaIa=ia=>t('trasparenza.ia.firma',{firma:[ia.rivista_da.nome,professioneDi(ia.rivista_da.professione),ia.rivista_da.albo].filter(Boolean).join(', ')});
 const API=(document.querySelector('meta[name="lu-api"]')?.content||'/api').replace(/\/$/,'');
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
@@ -58,7 +63,7 @@ document.addEventListener('lu:link-inviato',({detail:{form,email}})=>{
 });
 
 /* ---------- navigazione ---------- */
-const VISTE=['oggi','bambino','piazza','guide','notizie','feedback','profilo'];
+const VISTE=['oggi','bambino','piazza','guide','notizie','feedback','profilo','domande','report'];
 let vista='';
 /* titolo della scheda dal h1: <br> e a capo diventano uno spazio ("ci è già", non "ci ègià") (LUC-187) */
 function testoTitolo(h){
@@ -77,8 +82,21 @@ function vai(){
   document.title=(nome?nome+' · ':'')+t('genitori.meta.titolo');
   /* js/piazza.js ascolta questo evento, come nel sito */
   document.dispatchEvent(new CustomEvent('lu:vista',{detail:{vista:v,resto}}));
-  ({oggi:apriOggi,bambino:apriBambino,piazza:apriPiazza,guide:apriGuide,notizie:apriNotizie,feedback:apriFeedback,profilo:apriProfilo})[v](resto);
+  if(v!=='report')dimenticaReport();   // note e nome del report non sopravvivono all'uscita (D1)
+  ({oggi:apriOggi,bambino:apriBambino,piazza:apriPiazza,guide:apriGuide,notizie:apriNotizie,feedback:apriFeedback,profilo:apriProfilo,
+    domande:apriDomande,report:apriReport})[v](resto);
 }
+
+/* WCAG 2.4.11/2.4.12 (LUC-169): scroll-padding non basta se l'elemento si vede già in parte (es. "Chiama il 114"):
+   lo si porta tutto sopra .ag-nav, anello del focus compreso (3px + 3px di offset), senza spingerlo sotto .ag-top */
+document.addEventListener('focusin',e=>{
+  const x=e.target,nav=document.querySelector('.ag-nav');
+  if(!nav||!x.closest?.('[data-view]')||nav.contains(x))return;
+  const r=x.getBoundingClientRect(),sotto=r.bottom+8-nav.getBoundingClientRect().top;
+  if(sotto<=0||!r.height)return;
+  const sopra=r.top-8-(document.querySelector('.ag-top')?.getBoundingClientRect().bottom||0);
+  if(sopra>0)window.scrollBy(0,Math.min(sotto,sopra));
+});
 
 /* ---------- offline (AG1) ---------- */
 function rete(){$('agOffline').hidden=navigator.onLine}
@@ -189,6 +207,7 @@ async function apriBambino(){
   $('h-bambino').textContent=nome?t('genitori.bambino.titolo.nome',{nome}):t('genitori.bambino.titolo');
   if(!lg)return;
   $('agNomeCampo').value=nome||'';
+  $('agReportVoceSi').hidden=!famigliaPlus();$('agReportVoceNo').hidden=famigliaPlus();
   await mostraSettimana();
   try{const n=await scarica();
     if(n==='chiuso'){stato($('agBStato'),t('genitori.scollega.chiuso'));return apriBambino()}
@@ -333,10 +352,14 @@ async function ritrovo(){
   const oggi=giornoLocale(new Date()),adesso=Date.now();
   const r=d?.acceso&&(d.ritrovi||[]).filter(x=>giornoLocale(new Date(x.inizio))===oggi)
     .sort((a,b)=>(b.in_corso-a.in_corso)||(new Date(a.inizio)-new Date(b.inizio)))[0];
-  box.hidden=!r;if(!r)return;
+  /* condizione della 0.5 (R-8): con l'IA ferma o la Piazza protetta il ritrovo non parte; se era in corso, finisce qui.
+     Il rinvio lo dice il team negli "Avvisi del Team", senza dire perché (docs/app-genitori-community.md §1.3) */
+  box.hidden=!r||(d.fermo&&!r.in_corso);if(box.hidden)return;
   $('agRitrovoTema').textContent=t('genitori.ritrovo.tema',{tema:r.titolo});
   const st=$('agRitrovoStato');st.textContent='';
-  if(r.in_corso)st.append(el('p',null,t('genitori.ritrovo.aperto')),el('p','note',t('genitori.ritrovo.revisione')));
+  $('agRitrovoApri').hidden=!!d.fermo;
+  if(d.fermo)st.appendChild(el('p',null,t('genitori.ritrovo.chiusoprima')));
+  else if(r.in_corso)st.append(el('p',null,t('genitori.ritrovo.aperto')),el('p','note',t('genitori.ritrovo.revisione')));
   else st.appendChild(el('p',null,new Date(r.fine).getTime()<adesso?t('genitori.ritrovo.finito'):t('genitori.ritrovo.inizia',{ora:ora(r.inizio)})));
   $('agRitrovoApri').href='#piazza/d/'+encodeURIComponent(r.discussione_id);
 }
@@ -347,6 +370,8 @@ async function apriOggi(resto){
   if(resto[0]==='benvenuto'&&s)stato(st,t('piazza.benvenuto',{nome:s.nome}));
   if(resto[0]==='link-scaduto')stato(st,t('piazza.linkscaduto'),true);
   $('agOggiBambino').textContent=await fraseBambino();
+  $('agOggiReport').hidden=!(await legame())||!famigliaPlus();
+  schedaDomande(s);
   scarica().then(async n=>{if(n)$('agOggiBambino').textContent=await fraseBambino()}).catch(()=>{});
   presenza();ritrovo();
   /* discussioni nuove (solo iscritti), guide nuove, notizie */
@@ -367,16 +392,14 @@ async function apriOggi(resto){
 }
 
 /* ============ PIAZZA DAL VIVO (CO1-CO6) ============ */
-/* "Adesso nella Piazza": solo un numero, nascosto sotto i 5 e dalle 22 alle 8 (anche se il server sbagliasse) */
+/* "Adesso nella Piazza": solo un numero, nascosto sotto i 5 e dalle 22 alle 8 (CO1, anche se il server sbagliasse).
+   La moderazione invece è h24 (D3 b, LUC-199): la riga "Un'IA legge ogni messaggio…" si vede sempre, anche di notte */
 async function presenza(){
   const box=[...document.querySelectorAll('[data-vivo]')];
   const ora=new Date().getHours(),diGiorno=ora>=8&&ora<22;
   let d=null;try{d=await api('GET','/piazza/presenza')}catch(e){}
-  const turno=d?d.in_turno&&diGiorno:diGiorno;
-  const riga=d&&diGiorno&&d.numero>=5?t('genitori.online.numero',{n:d.numero}):t('genitori.online.aperta');
-  box.forEach(b=>{b.textContent='';
-    if(diGiorno)b.append(riga,el('small',null,turno?t('genitori.online.team'):t('genitori.online.fuorifascia')));
-    else b.appendChild(el('span',null,t('genitori.online.fuorifascia')))});
+  const riga=diGiorno?d&&d.numero>=5?t('genitori.online.numero',{n:d.numero}):t('genitori.online.aperta'):t('genitori.online.fuorifascia');
+  box.forEach(b=>{b.textContent='';b.append(riga,el('small',null,t('genitori.online.team')))});
 }
 /* un segnale ogni 60 secondi solo se l'app è aperta, visibile e l'utente è iscritto: il server lo tiene solo in memoria */
 setInterval(()=>{if(document.visibilityState==='visible'&&sessione&&navigator.onLine)api('POST','/piazza/presenza').catch(()=>{})},60000);
@@ -440,6 +463,10 @@ async function mostraGuida(id){
   try{g=(await api('GET','/guide/'+encodeURIComponent(id))).guida;ricorda(g)}
   catch(e){g=lette()[id];if(!g){art.appendChild(el('p','empty',e.codice==='rete'?t('guide.offline'):e.stato===404?t('piazza.errore.non_trovato'):t('genitori.app.nonpronto')));return}}
   const h2=el('h2',null,g.titolo);h2.tabIndex=-1;art.appendChild(h2);
+  /* firma sotto il titolo, in testo normale (docs/bozze-ia-specialista.md §3.2, G4): con una bozza IA approvata (LUC-197)
+     la riga di trasparenza al posto di "Rivista da" */
+  if(g.ia?.rivista_da)art.appendChild(el('p','ag-firma',trasparenzaIa(g.ia)));
+  else if(g.rivisto_da)art.appendChild(el('p','ag-firma',t('guide.rivista')+' '+g.rivisto_da.nome+', '+g.rivisto_da.titolo));
   art.appendChild(el('p','ag-guida-meta',t('guide.data',{data:dataBreve(g.pubblicata)})));
   if(g.vecchia)art.appendChild(el('p','fixed-note',t('guide.vecchia',{data:dataBreve(g.riletta||g.pubblicata)})));
   /* "Leggi per me" (BL5) */
@@ -462,8 +489,7 @@ async function mostraGuida(id){
   const sch=el('div','panel');
   sch.appendChild(el('p',null,t('guide.autore')+' '+nomeAutore(g.autore)));
   if(g.autore?.verifica)sch.appendChild(el('p')).appendChild(link(t('guide.albo'),g.autore.verifica));
-  if(g.rivisto_da){sch.appendChild(el('p',null,t('guide.rivista')+' '+g.rivisto_da.nome+', '+g.rivisto_da.titolo));
-    if(g.rivisto_da.verifica)sch.appendChild(el('p')).appendChild(link(t('guide.albo'),g.rivisto_da.verifica))}
+  if(g.rivisto_da?.verifica)sch.appendChild(el('p')).appendChild(link(t('guide.albo'),g.rivisto_da.verifica));
   if(g.conflitto)sch.appendChild(el('p','note',t('guide.conflitto')+': '+g.conflitto));
   if(g.prossima_revisione)sch.appendChild(el('p','note',t('guide.prossima',{data:dataBreve(g.prossima_revisione)})));
   art.appendChild(sch);
@@ -489,7 +515,10 @@ async function apriNotizie(){
     if(d.spenta)stato(st,t('notizie.vuota'));     // NL4
     if(!d.notizie.length)ul.appendChild(el('li','empty',t('notizie.vuota')));
     d.notizie.forEach(n=>{const li=el('li','thread'),box=el('div');
-      box.append(el('h3',null,n.titolo),el('p',null,n.testo));
+      box.appendChild(el('h3',null,n.titolo));
+      /* notizia nata da una bozza IA approvata: la riga di trasparenza sotto il titolo (§3.2) */
+      if(n.ia?.rivista_da)box.appendChild(el('p','ag-firma',trasparenzaIa(n.ia)));
+      box.appendChild(el('p',null,n.testo));
       const m=el('p','meta');m.append(t('notizie.data',{data:dataBreve(n.data)}),' · ',t('notizie.scadenza',{data:dataBreve(n.scadenza)}));box.appendChild(m);
       if(n.fonte?.url)box.appendChild(el('p')).appendChild(link(t('notizie.leggi')+' ('+n.fonte.nome+')',n.fonte.url));
       li.appendChild(box);ul.appendChild(li)})}
@@ -518,6 +547,314 @@ fb.addEventListener('submit',async e=>{e.preventDefault();const st=fb.querySelec
     else stato(st,t('genitori.feedback.grazie'))}
   catch(err){stato(st,err.stato===404?t('genitori.app.nonpronto'):messaggioErrore(err),true)}
   if(b)b.disabled=false});
+
+/* ============ LUCCIOLA FAMIGLIA: interruttori (piano di LUC-159) ============ */
+/* famigliaPlus: nella prova acceso per tutti. Il valore vero arriva dal server (GET /domande/stato) e resta in memoria
+   sul telefono, così il report (che funziona anche offline) lo conosce. domandeSpecialista vale solo lato server. */
+const FAMIGLIA='lu-genitori-famiglia';
+const famigliaPlus=()=>localStorage.getItem(FAMIGLIA)!=='0';
+let statoDomande=null;
+async function leggiStatoDomande(){
+  try{statoDomande=await api('GET','/domande/stato');localStorage.setItem(FAMIGLIA,statoDomande.famiglia_plus===false?'0':'1')}
+  catch(e){if(e.codice!=='rete'&&e.stato!==401)statoDomande=null}
+  return statoDomande;
+}
+
+/* ============ NUMERI DI AIUTO: costante unica (G8) ============ */
+const NUMERI={emergenza:'112',telefonoAzzurro:'19696',emergenzaInfanzia:'114',antiviolenza:'1522',telefonoAmico:'02 2327 2327'};
+const TEL={emergenza:'comune.chiama112',telefonoAzzurro:'comune.chiama19696',emergenzaInfanzia:'comune.chiama114',antiviolenza:'genitori.app.domande.chiama1522',telefonoAmico:'reg.chiama.amico'};
+/* pulsanti-telefono grandi, uno per riga */
+function telefoni(box,quali){box.textContent='';
+  for(const k of quali){const a=el('a',null,t(TEL[k]));a.href='tel:'+NUMERI[k].replace(/\s/g,'');box.appendChild(a)}}
+LuTesti.pronto.then(()=>{
+  $('agDomUrgenzaTesto').innerHTML=h('genitori.app.domande.urgenza',NUMERI);
+  telefoni($('agDomTel'),['emergenza','telefonoAzzurro','emergenzaInfanzia','antiviolenza']);
+});
+
+/* ============ DOMANDE ALLO SPECIALISTA (LUC-197; prima "allo psicologo", LUC-159 §A, rotte di LUC-163 in docs/piazza-api.md) ============ */
+/* Il genitore vede limiti, avviso sui dati e numeri di aiuto prima di Invia. Il testo resta solo in memoria
+   finché non si invia: niente bozze su disco (LUC-162 §1.3). La domanda è dell'account del genitore, mai del bambino. */
+const DOMANDA_MAX=1000;                                // come il backend (POST /domande, 1-1000)
+const K_CONSENSO='genitore:domande:consenso';          // il consenso art. 9 si chiede al primo uso (Elena, LUC-160 §5.5)
+let capito=false;
+const dataDi=iso=>dataBreve(String(iso).slice(0,10));
+const statoDomanda=d=>d.stato==='risposta'?'risposta':d.stato==='rifiutata'?'rifiutata':d.stato==='urgente'?'team':'attesa';
+/* motivi del rifiuto (codici del backend) → frase dell'app. Solo dove i testi di Giorgio hanno il motivo giusto */
+const RIFIUTO={serve_specialista:['valutazione','npia']};
+
+async function schedaDomande(s){
+  const box=$('agOggiDomande');box.hidden=true;
+  if(!s)return;
+  const st=await leggiStatoDomande();
+  if(!st?.disponibile||!famigliaPlus())return;
+  box.hidden=false;
+  try{const d=await api('GET','/domande');$('agOggiDomandeNuova').hidden=!(d.domande||[]).some(x=>x.risposta&&!x.letta_il)}catch(e){}
+}
+
+function mostraParte(id){for(const x of ['agDomElenco','agDomForm','agDomUna'])$(x).hidden=x!==id}
+async function apriDomande(resto){
+  const st=$('agDomStato');
+  const s=await chiSono();
+  $('agDomEntra').hidden=!!s;
+  if(!s){for(const x of ['agDomFamiglia','agDomPausa','agDomElenco','agDomForm','agDomUna'])$(x).hidden=true;return}
+  const stD=await leggiStatoDomande();
+  const famiglia=famigliaPlus(),attive=!!stD?.disponibile&&famiglia;
+  $('agDomFamiglia').hidden=famiglia;
+  $('agDomPausa').hidden=!famiglia||attive||!stD;
+  if(resto[0]==='nuova'){
+    /* a limite raggiunto il modulo non si apre: in #domande c'è già il messaggio (LUC-172) */
+    if(!attive||!(stD.rimaste>0)){location.hash='#domande';return}
+    return apriNuova();
+  }
+  if(resto[0])return apriUna(decodeURIComponent(resto[0]));
+  mostraParte('agDomElenco');
+  /* il contatore arriva dal server: mai un numero scritto a mano */
+  $('agDomNuovaBox').hidden=!attive;
+  if(attive){const n=stD.rimaste;
+    $('agDomRestano').textContent=n>1?t('genitori.app.domande.restano',{n}):n===1?t('genitori.app.domande.restano.una'):t('piazza.errore.limite_domande');
+    $('agDomNuovaVai').hidden=n<1}
+  await elencoDomande();
+}
+async function elencoDomande(){
+  const ul=$('agDomMie');ul.textContent='';
+  let d;try{d=await api('GET','/domande')}catch(e){stato($('agDomStato'),messaggioErrore(e),true);return}
+  const mie=d.domande||[];
+  $('agDomTutte').hidden=!mie.length&&!(await L.leggi(K_CONSENSO));
+  $('agDomCancellaTutte').hidden=!mie.length;
+  if(!mie.length){ul.appendChild(el('li','note',t('genitori.app.domande.mie.nessuna')));return}
+  /* prima le risposte nuove, poi dalla più recente */
+  mie.sort((a,b)=>(!!(b.risposta&&!b.letta_il)-!!(a.risposta&&!a.letta_il))||String(b.creata_il).localeCompare(String(a.creata_il)));
+  for(const x of mie){
+    const li=el('li'),a=el('a');a.href='#domande/'+encodeURIComponent(x.id);
+    const k=statoDomanda(x),nuova=x.risposta&&!x.letta_il;
+    const p=el('p','ag-stato');p.dataset.stato=k;
+    /* simbolo + parola: lo stato non dipende dal colore */
+    p.append(el('span',null,(k==='risposta'?(nuova?'● ':'✓ '):'○ ')),t('genitori.app.domande.mie.voce',{data:dataDi(x.creata_il),stato:t('genitori.app.domande.stato.'+k)}));
+    p.firstChild.setAttribute('aria-hidden','true');
+    a.append(p,el('p',null,x.testo.length>80?x.testo.slice(0,78)+'…':x.testo));
+    /* oltre i 3 giorni (24 ore le delicate) senza risposta: lo diciamo subito, già nell'elenco (LUC-183),
+       a grandezza e colore del testo normale e in grassetto, non come nota piccola e grigia (LUC-202) */
+    if(k==='attesa'&&x.in_ritardo)a.appendChild(el('p','ag-scuse',t('genitori.app.domande.ritardo')));
+    li.appendChild(a);ul.appendChild(li);
+  }
+}
+
+/* ---------- nuova domanda ---------- */
+const domTesto=$('agDomTesto');
+const contaDomanda=()=>{$('agDomConta').textContent=t('genitori.app.domande.campo.conta',{n:domTesto.value.length,max:DOMANDA_MAX})};
+domTesto.addEventListener('input',()=>{contaDomanda();stato($('agDomDato'),'')});
+/* chi risponde (docs/bozze-ia-specialista.md §2.4): se il server sa chi è lo specialista, la prima riga di "Prima di
+   scrivere" dice nome e professione. Con logopedista o TNPEE si aggiunge che su emozioni e ansia dà solo un primo orientamento */
+const FUORI_COMPETENZA_EMOTIVA=['logopedista','tnpee'];
+function rigaChiRisponde(){
+  const sp=statoDomande?.specialista,righe=h('genitori.app.domande.limiti.testo').split('<br>');
+  if(sp?.nome&&sp.professione){
+    righe[0]=h('genitori.app.domande.limiti.chi',{nome:sp.nome,professione:professioneDi(sp.professione)});
+    if(FUORI_COMPETENZA_EMOTIVA.includes(sp.professione))righe.splice(1,0,h('genitori.app.domande.limiti.chi.orientamento'));
+  }
+  $('agDomLimitiTesto').innerHTML=righe.join('<br>');
+}
+async function apriNuova(){
+  mostraParte('agDomForm');
+  rigaChiRisponde();
+  const consenso=await L.leggi(K_CONSENSO);
+  $('agDomConsenso').hidden=!!consenso;$('agDomConsensoSi').checked=false;
+  capito=false;$('agDomCapito').setAttribute('aria-pressed','false');
+  $('agDomAiuto').textContent=t('genitori.app.domande.campo.aiuto',{max:DOMANDA_MAX});
+  contaDomanda();stato($('agDomInvioStato'),'');stato($('agDomDato'),'');
+}
+$('agDomCapito').addEventListener('click',()=>{capito=true;$('agDomCapito').setAttribute('aria-pressed','true');stato($('agDomInvioStato'),'');domTesto.focus()});
+/* uscendo dalla vista la bozza si butta: resta solo in memoria (LUC-162 §1.3) */
+addEventListener('hashchange',()=>{if(location.hash!=='#domande/nuova'){domTesto.value='';$('agDomFaq').checked=false}});
+$('agDomForm').addEventListener('submit',async e=>{e.preventDefault();
+  const st=$('agDomInvioStato'),b=e.submitter;
+  if(!$('agDomConsenso').hidden&&!$('agDomConsensoSi').checked){stato(st,t('genitori.app.consenso.serve'),true);$('agDomConsensoSi').focus();return}
+  if(!capito){stato(st,t('genitori.app.domande.invia.prima'),true);$('agDomCapito').focus();return}
+  const testo=domTesto.value.trim();
+  if(!testo){stato(st,t('genitori.app.domande.campo.vuoto'),true);domTesto.setAttribute('aria-invalid','true');domTesto.focus();return}
+  if(testo.length>DOMANDA_MAX){stato(st,t('genitori.app.domande.campo.troppo'),true);domTesto.focus();return}
+  domTesto.removeAttribute('aria-invalid');
+  if(b)b.disabled=true;
+  try{
+    if(!$('agDomConsenso').hidden)await L.salva(K_CONSENSO,{il:oggiISO()});
+    const r=await api('POST','/domande',{testo,consenso_faq:$('agDomFaq').checked});
+    domTesto.value='';$('agDomFaq').checked=false;
+    /* Lista A: subito il riquadro con i numeri, con il focus; la domanda va al team (via P0), non allo specialista */
+    if(r?.rischio){location.hash='#domande';await new Promise(ok=>setTimeout(ok,0));mostraRischio();}
+    else{location.hash='#domande';stato($('agDomStato'),t('genitori.app.domande.inviata',{tempo:t('genitori.app.domande.tempo')}));}
+  }catch(err){
+    if(err.codice==='domanda_con_dati'){
+      const box=$('agDomDato');stato(box,t('genitori.app.domande.dato'),true);box.appendChild(el('p',null,t('piazza.errore.domanda_con_dati')));
+      const tg=el('button','btn btn-ghost',t('genitori.app.domande.dato.togli'));tg.type='button';tg.addEventListener('click',()=>domTesto.focus());box.appendChild(tg);tg.focus();
+    }else if(err.codice==='limite_domande')stato(st,t('piazza.errore.limite_domande'),true);
+    else if(err.codice==='non_disponibile')stato(st,t('genitori.app.domande.pausa'),true);
+    else stato(st,messaggioErrore(err),true);
+  }
+  if(b)b.disabled=false;
+});
+function mostraRischio(){
+  const st=$('agDomStato');st.classList.add('alert');st.textContent='';
+  const box=el('div');box.setAttribute('role','alert');box.tabIndex=-1;
+  const p=el('div');p.innerHTML=h('genitori.app.domande.rischio',NUMERI);box.appendChild(p);
+  const tel=el('p','ag-tel');telefoni(tel,['emergenza','telefonoAzzurro','emergenzaInfanzia','antiviolenza','telefonoAmico']);box.appendChild(tel);
+  st.appendChild(box);box.focus();
+}
+
+/* ---------- una domanda e la sua risposta ---------- */
+async function apriUna(id){
+  mostraParte('agDomUna');const art=$('agDomUna');art.textContent='';
+  const ind=el('a','back',t('genitori.app.domande.mie.titolo'));ind.href='#domande';art.appendChild(el('p')).appendChild(ind);
+  let d;
+  /* aprirla la segna come letta (GET /domande/:id) */
+  try{d=(await api('GET','/domande/'+encodeURIComponent(id))).domanda}
+  catch(e){art.appendChild(el('p','empty',e.stato===404?t('piazza.errore.non_trovato'):messaggioErrore(e)));return}
+  const k=statoDomanda(d),titolo=el('h2',null,t('genitori.app.domande.campo'));titolo.tabIndex=-1;
+  art.append(titolo,el('p','ag-stato',t('genitori.app.domande.mie.voce',{data:dataDi(d.creata_il),stato:t('genitori.app.domande.stato.'+k)})));
+  art.lastChild.dataset.stato=k;
+  art.appendChild(el('p','panel ag-testo-domanda',d.testo));
+  if(k==='risposta'){
+    /* risposta arrivata dopo la scadenza: ci scusiamo, prima della risposta (LUC-181) */
+    if(d.in_ritardo)art.appendChild(el('p','panel',t('genitori.app.domande.ritardo.risposta')));
+    art.appendChild(el('h3',null,t('genitori.app.domande.risposta.titolo')));
+    /* firma dello specialista con la professione (LUC-197); se la risposta nasce da una bozza IA, la riga di trasparenza */
+    const prof=d.risposta_professione?professioneDi(d.risposta_professione):null;
+    const chi=d.risposta_firma||d.risposta_da;
+    art.appendChild(el('div','ag-risposta',d.risposta));
+    /* in fondo: prima la riga di trasparenza (solo con bozza IA), subito sotto la firma "Risponde …" (§3.2).
+       risposta_firma è "nome · albo" (l'albo con il numero di iscrizione, piazza/src/domande.js) */
+    const [nome,albo]=(chi||'').split(' · ');
+    if(d.bozza_ia&&chi&&prof)art.appendChild(el('p','ag-firma',t('trasparenza.ia.firma',{firma:[nome,prof,albo].filter(Boolean).join(', ')})));
+    if(chi)art.appendChild(el('p','ag-firma',(prof?t(albo?'genitori.app.domande.risposta.firma.albo':'genitori.app.domande.risposta.firma',{nome,professione:prof,albo}):chi)+(d.risposta_il?' · '+dataDi(d.risposta_il):'')));
+    art.appendChild(el('p','fixed-note',t('genitori.app.domande.risposta.chiusura')));
+  }else if(k==='rifiutata'){
+    const m=RIFIUTO[d.motivo_rifiuto];
+    art.appendChild(el('p','panel',m?t('genitori.app.domande.rifiuto',{motivo:t('genitori.app.domande.rifiuto.motivo.'+m[0]),chi:t('genitori.app.domande.rifiuto.chi.'+m[1])}):t('genitori.app.domande.stato.rifiutata')));
+  }else if(k==='attesa')art.appendChild(d.in_ritardo?el('p','panel',t('genitori.app.domande.ritardo')):el('p',null,t('genitori.app.domande.tempo')));
+  /* consenso separato alle domande frequenti: si vede e si ritira qui */
+  const faq=art.appendChild(el('p','note',d.consenso_faq?t('genitori.app.domande.faq.si'):t('genitori.app.domande.faq.no')));
+  const st=el('div','status');st.setAttribute('role','status');
+  if(d.consenso_faq){const r=el('button','btn btn-ghost',t('genitori.app.domande.faq.revoca'));r.type='button';
+    r.addEventListener('click',async()=>{r.disabled=true;
+      try{await api('POST','/domande/'+encodeURIComponent(d.id)+'/consenso',{consenso_faq:false});r.remove();faq.textContent=t('genitori.app.domande.faq.no');stato(st,t('genitori.app.domande.faq.revocata'))}
+      catch(e){r.disabled=false;stato(st,messaggioErrore(e),true)}});
+    art.appendChild(el('p')).appendChild(r)}
+  const c=el('button','btn btn-ghost',t('genitori.app.domande.cancella'));c.type='button';
+  c.setAttribute('aria-label',t('genitori.app.domande.cancella.etichetta',{data:dataDi(d.creata_il)}));
+  c.addEventListener('click',async()=>{
+    if(!confirm(t('genitori.app.domande.cancella.conferma')+(k==='attesa'?'\n\n'+t('genitori.app.domande.cancella.prima'):'')))return;
+    c.disabled=true;
+    try{await api('DELETE','/domande/'+encodeURIComponent(d.id));location.hash='#domande';stato($('agDomStato'),t('genitori.app.domande.cancellata'))}
+    catch(e){c.disabled=false;stato(st,messaggioErrore(e),true)}});
+  art.append(st);art.appendChild(el('p')).appendChild(c);
+  titolo.focus();
+}
+/* cancellare tutto, e ritirare il consenso (che cancella anche le domande): diritti sempre disponibili */
+async function cancellaTutte(){const d=await api('GET','/domande');for(const x of d.domande||[])await api('DELETE','/domande/'+encodeURIComponent(x.id))}
+$('agDomCancellaTutte').addEventListener('click',async()=>{
+  if(!confirm(t('genitori.app.domande.cancella.tutte.conferma')))return;
+  try{await cancellaTutte();await elencoDomande();stato($('agDomStato'),t('genitori.app.domande.cancellate'));$('h-domande').focus()}
+  catch(e){stato($('agDomStato'),messaggioErrore(e),true)}});
+$('agDomRitira').addEventListener('click',async()=>{
+  if(!confirm(t('genitori.app.domande.consenso.ritira.conferma')))return;
+  try{await cancellaTutte();await L.cancellaChiavi([K_CONSENSO]);await elencoDomande();stato($('agDomStato'),t('genitori.app.domande.cancellate'));$('h-domande').focus()}
+  catch(e){stato($('agDomStato'),messaggioErrore(e),true)}});
+
+/* ============ REPORT PER LA SCUOLA E LO SPECIALISTA (LUC-159 §B, genitori/report.js) ============ */
+/* Tutto su questo telefono: i dati del report non passano mai dalla rete (nessuna chiamata a /api qui).
+   Note e nome vivono solo nei campi e in memoria: niente IndexedDB, niente localStorage; uscendo si cancellano (D1, D2).
+   Si condivide solo dall'anteprima, che mostra tutto il PDF (D4). */
+const R=window.LuReport;
+const PDFKIT='../js/vendor/pdfkit-0.21.0.standalone.js',FONT={normale:'../fonts/lexend-400-latin.woff',grassetto:'../fonts/lexend-700-latin.woff'};
+let rep=null;            // {modello, byte, pagine, file}: solo in memoria
+function caricaPdfKit(){
+  if(window.PDFDocument)return Promise.resolve(true);
+  return new Promise(ok=>{const s=document.createElement('script');s.src=PDFKIT;s.onload=()=>ok(!!window.PDFDocument);s.onerror=()=>ok(false);document.head.appendChild(s)});
+}
+/* file statici dell'app (in cache nel service worker): nessun dato esce dal telefono */
+const leggiFont=async u=>new Uint8Array(await (await fetch(u)).arrayBuffer());
+const grezzo=k=>{const d=el('div');d.innerHTML=h(k).replace(/<strong>/g,'**').replace(/<\/strong>/g,'**').replace(/<br>/g,'\n');return d.textContent};
+function dimenticaReport(){
+  rep=null;$('agRepNote').value='';$('agRepNome').value='';$('agRepFoglio').textContent='';stato($('agRepFatto'),'');
+}
+const scelta=nome=>$('agRepForm').querySelector(`[name=${nome}]:checked`).value;
+async function giorniReport(p){
+  const giorni=[];for(const d of R.giorniDel(p)){const g=await L.leggi(giornoKey(d));if(g)giorni.push(g)}
+  return R.riassumi(giorni,p,L.CODICI);
+}
+async function aggiornaPeriodo(){
+  const n=+scelta('periodo'),r=await giorniReport(R.periodo(oggiISO(),n));
+  const par=$('agRepParziale');
+  par.textContent=r.settimaneConGiorni&&r.settimaneConGiorni<n?(r.settimaneConGiorni===1?t('genitori.app.report.periodo.parziale.una',{tot:n}):t('genitori.app.report.periodo.parziale',{n:r.settimaneConGiorni,tot:n})):'';
+  const vuoto=!r.usate.length;$('agRepVuoto').hidden=!vuoto;$('agRepVedi').hidden=vuoto;
+  return r;
+}
+async function apriReport(resto){
+  const lg=await legame(),fam=famigliaPlus();
+  $('agRepFamiglia').hidden=fam;$('agRepCollega').hidden=!fam||!!lg;
+  const anteprima=resto[0]==='anteprima'&&rep&&fam&&lg;
+  $('agRepForm').hidden=!fam||!lg||anteprima;$('agRepAnteprima').hidden=!anteprima;
+  $('h-report').textContent=t(anteprima?'genitori.app.report.anteprima.titolo':'genitori.app.report.titolo');
+  document.title=$('h-report').textContent+' · '+t('genitori.meta.titolo');
+  /* senza anteprima pronta (per esempio dopo un aggiornamento della pagina) si torna alle scelte */
+  if(resto[0]==='anteprima'&&!anteprima){history.replaceState(null,'','#report');}
+  if(!fam||!lg)return;
+  if(anteprima)return mostraAnteprima();
+  const nome=await L.leggi(K.nome),usa=$('agRepNomeUsa');
+  usa.hidden=!nome;if(nome)usa.textContent=t('genitori.app.report.nome.usa',{nome});
+  contaNote();await aggiornaPeriodo();
+}
+$('agRepForm').addEventListener('change',e=>{if(e.target.name==='periodo')aggiornaPeriodo()});
+$('agRepNomeUsa').addEventListener('click',async()=>{$('agRepNome').value=(await L.leggi(K.nome))||'';$('agRepNome').focus()});
+/* contatore: si vede sempre, il lettore di schermo lo sente solo a 100, 50, 20 e 0 caratteri rimasti */
+const note=$('agRepNote');
+function contaNote(){const n=R.NOTE_MAX-note.value.length,x=n===1?t('genitori.app.report.note.contatore.uno'):t('genitori.app.report.note.contatore',{n});
+  $('agRepNoteConta').textContent=x;if([100,50,20,0].includes(n))$('agRepNoteAnnuncio').textContent=x}
+note.addEventListener('input',contaNote);
+$('agRepForm').addEventListener('submit',async e=>{e.preventDefault();
+  const st=$('agRepStato'),b=$('agRepVedi');if(b.disabled)return;
+  b.disabled=true;stato(st,t('genitori.app.report.creo'));
+  try{
+    const r=await aggiornaPeriodo();if(!r.usate.length)throw new Error('vuoto');
+    const modello=R.modello(r,{versione:scelta('versione'),nome:$('agRepNome').value,note:note.value,oggi:oggiISO()},{t,grezzo,tempo:quantoTempo});
+    if(!(await caricaPdfKit()))throw new Error('pdfkit');
+    const font={normale:await leggiFont(FONT.normale),grassetto:await leggiFont(FONT.grassetto)};
+    /* il modello che torna è quello disegnato: note strette se servono per restare in 2 pagine (LUC-180) */
+    const {byte,pagine,modello:disegnato}=await R.pdf(modello,{PDFDocument:window.PDFDocument,font,t});
+    rep={modello:disegnato,byte,pagine,file:modello.file,settimane:r.periodo.n};stato(st,'');
+    location.hash='#report/anteprima';
+  }catch(err){stato(st,t('genitori.app.report.errore'),true)}
+  b.disabled=false;
+});
+function mostraAnteprima(){
+  const m=rep.modello,versione=t('genitori.app.report.versione.'+m.versione),sett=rep.settimane;
+  $('agRepRiassunto').textContent=rep.pagine===1?t('genitori.app.report.anteprima.riassunto.una',{versione,n:sett}):t('genitori.app.report.anteprima.riassunto',{versione,n:sett,pagine:rep.pagine});
+  $('agRepOtto').hidden=sett!==8;
+  const box=$('agRepFoglio');box.textContent='';box.appendChild(R.html(m));
+  $('agRepCondividi').hidden=!puoCondividere();
+  stato($('agRepFatto'),'');
+  $('h-report').focus();
+}
+const filePdf=()=>new File([rep.byte],rep.file,{type:'application/pdf'});
+const puoCondividere=()=>{try{return !!(navigator.canShare&&navigator.canShare({files:[filePdf()]}))}catch(e){return false}};
+function salvaPdf(){
+  const url=URL.createObjectURL(new Blob([rep.byte],{type:'application/pdf'})),a=el('a');a.href=url;a.download=rep.file;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+/* Web Share con il file: il genitore sceglie l'app (posta, messaggi, stampa). Il file non passa da noi */
+async function condividi(){
+  try{await navigator.share({files:[filePdf()],title:rep.modello.titolo});stato($('agRepFatto'),t('genitori.app.report.fatto'))}
+  catch(e){if(e.name!=='AbortError')stato($('agRepFatto'),t('genitori.app.report.errore'),true)}
+}
+$('agRepCondividi').addEventListener('click',()=>{if(rep)condividi()});
+$('agRepSalva').addEventListener('click',()=>{if(!rep)return;salvaPdf();stato($('agRepFatto'),t('genitori.app.report.fatto'))});
+/* un mailto: non può allegare file: con Web Share si usa quello, altrimenti si salva il PDF e si apre la posta */
+$('agRepEmail').addEventListener('click',()=>{if(!rep)return;
+  if(puoCondividere())return condividi();
+  salvaPdf();stato($('agRepFatto'),t('genitori.app.report.email.salvato'));
+  location.href='mailto:?subject='+encodeURIComponent(t('genitori.app.report.email.oggetto'))+'&body='+encodeURIComponent(t('genitori.app.report.email.testo'));
+});
+$('agRepStampa').addEventListener('click',()=>{if(rep)print()});
+$('agRepCambia').addEventListener('click',()=>{location.hash='#report'});
 
 /* ============ PROFILO E PRIVACY ============ */
 const REGIONI=['abruzzo','basilicata','calabria','campania','emilia-romagna','friuli-venezia-giulia','lazio','liguria','lombardia','marche','molise','piemonte','puglia','sardegna','sicilia','toscana','trentino-alto-adige','umbria','valle-d-aosta','veneto'];

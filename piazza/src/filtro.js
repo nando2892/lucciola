@@ -86,13 +86,13 @@ const LINK = /(https?:\/\/|www\.)\S+|\b[a-z0-9][a-z0-9-]*\.(it|com|net|org|eu|in
 const TELEFONO = /(?:\+|00)?\d(?:[\s.\-/]?\d){8,12}/;
 const PAROLE_NON_NOMI = new Set(['primaria', 'elementare', 'elementari', 'media', 'medie', 'secondaria', 'statale',
   'paritaria', 'comprensivo', 'italiano', 'matematica', 'inglese', 'sostegno', 'storia', 'scienze', 'musica', 'religione',
-  'dsa', 'pdp', 'asl', 'npia', 'lu', 'lucciola']);
+  'dsa', 'pdp', 'asl', 'npia', 'lu', 'lucciola', 'prima', 'seconda', 'terza', 'quarta', 'quinta']);
 // Le parole chiave valgono con qualsiasi maiuscola ("Mia figlia", "SCUOLA"); il nome che segue deve iniziare
 // con la maiuscola, quindi il resto dell'espressione non può usare il flag "i".
 const ci = (parole) => parole.split('|').map((p) => [...p].map((c) => (/\p{L}/u.test(c) ? `[${c}${c.toUpperCase()}]` : c)).join('')).join('|');
 const NOME = "(\\p{Lu}[\\p{Ll}'’]+)";
 const SCUOLA_NOME = new RegExp(
-  `(?<![\\p{L}])(?:${ci('scuola|scuole|maestra|maestre|maestro|istituto|plesso|prof|professore|professoressa|insegnante|liceo|comprensivo')})` +
+  `(?<![\\p{L}])(?:${ci('scuola|scuole|maestra|maestre|maestro|istituto|plesso|prof|professore|professoressa|insegnante|liceo|comprensivo|classe|sezione')})` +
   `\\s+(?:(?:${ci('di|del|della|dello|delle|la|il|signora|signor|elementare|media|primaria|statale|comprensivo|paritaria')})\\s+){0,3}${NOME}`, 'gu');
 const FIGLIO_NOME = new RegExp(
   `(?<![\\p{L}])(?:${ci('mio figlio|mia figlia|mio bimbo|mia bimba|mio nipote|mia nipote|si chiama')})\\s+${NOME}`, 'gu');
@@ -140,6 +140,16 @@ export function creaFiltro(liste) {
       listaA: trovaInLista(parole, compatto, listaA),
       listaB: trovaInLista(parole, compatto, listaB),
     };
+  };
+}
+
+// Lista senza tolleranza per gli errori di battitura (insulti e spam della moderazione IA, LUC-196):
+// con un errore ammesso "stupido" troverebbe "stupito". Restituisce (testo) → true se una voce c'è.
+export function creaListaEsatta(voci) {
+  const lista = voci.map((v) => ({ ...compila(v), minimoFuzzy: Infinity }));
+  return (testo) => {
+    const parole = normalizza(testo);
+    return trovaInLista(parole, parole.join(''), lista);
   };
 }
 

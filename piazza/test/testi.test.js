@@ -4,7 +4,9 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 
 const TESTI = JSON.parse(readFileSync(new URL('../../testi/it.json', import.meta.url), 'utf8'));
-const SRC = readdirSync(new URL('../src/', import.meta.url)).map((f) => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8')).join('\n');
+// Anche le sottocartelle (moderazione-ia/, LUC-196).
+const SRC = readdirSync(new URL('../src/', import.meta.url), { recursive: true }).filter((f) => f.endsWith('.js'))
+  .map((f) => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8')).join('\n');
 
 test('ogni chiave usata dal server esiste in testi/it.json', () => {
   const dirette = [...SRC.matchAll(/\bt\('([a-z0-9_.\-]+)'/g)].map((m) => m[1]);
@@ -36,7 +38,11 @@ test('ogni codice di errore dell\'API per i genitori ha un testo nel sito', () =
   codici.add('dati_non_validi');
   codici.add('generico');
   const soloStaff = new Set(['secondo_fattore', 'codice_errato', 'stessa_persona', 'revisione_non_ammessa', 'voce_non_valida', 'gia_chiusa', 'non_pubblicato',
-    'ritrovo_spento', 'non_del_team', 'verifica_incompleta']);
+    'ritrovo_spento', 'non_del_team', 'verifica_incompleta', 'domanda_chiusa',
+    // bozze IA dello specialista (LUC-197)
+    'bozza_chiusa', 'bozza_aperta', 'bozza_non_ammessa', 'ia_non_disponibile', 'non_approvata', 'controlli_mancanti', 'ia_ferma',
+    // firma senza Albo (LUC-204)
+    'albo_mancante']);
   for (const c of codici) if (!soloStaff.has(c)) assert.equal(typeof TESTI[`piazza.errore.${c}`], 'string', c);
   // Gli errori solo per lo staff hanno il loro testo nella pagina dei moderatori.
   for (const c of soloStaff) assert.equal(typeof TESTI[`mod.errore.${c}`], 'string', c);

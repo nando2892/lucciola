@@ -52,6 +52,19 @@
         <p id="agOggiBambino"></p>
         <a class="more" href="#bambino" data-t="genitori.oggi.bambino.apri">Vedi la settimana</a>
       </article>
+      <!-- LUC-165: solo con account, domandeSpecialista e famigliaPlus accesi -->
+      <article class="panel ag-scheda" id="agOggiDomande" hidden>
+        <h2 data-t="genitori.app.domande.titolo">Domande allo specialista</h2>
+        <p id="agOggiDomandeNuova" class="ag-nuova" hidden><span class="ag-luce" aria-hidden="true"></span><span data-t="genitori.app.domande.stato.risposta">Risposta arrivata</span></p>
+        <p data-t="genitori.app.domande.tempo">Rispondiamo entro 3 giorni.</p>
+        <a class="more" href="#domande" data-t="genitori.app.domande.voce">Fai una domanda allo specialista</a>
+      </article>
+      <!-- LUC-165: solo con l'app del bambino collegata -->
+      <article class="panel ag-scheda" id="agOggiReport" hidden>
+        <h2 data-t="genitori.app.report.voce.titolo">Un report per la scuola o lo specialista</h2>
+        <p data-t="genitori.app.report.voce.testo">Un foglio con i giochi e gli strumenti che usa, e a cosa servono. Lo prepari tu e decidi tu a chi darlo.</p>
+        <a class="more" href="#report" data-t="genitori.app.report.voce.pulsante">Prepara il report</a>
+      </article>
       <article class="panel ag-scheda">
         <h2 data-t="genitori.oggi.piazza.titolo">Piazza</h2>
         <p class="ag-vivo" data-vivo></p>
@@ -147,6 +160,17 @@
         <button class="btn btn-ghost btn-small" type="button" id="agSettDopo" data-t="genitori.bambino.settimana.dopo">Settimana dopo</button>
       </div>
       <div id="agRiepilogo"></div>
+      <div class="panel ag-report-voce" id="agReportVoce">
+        <h3 data-t="genitori.app.report.voce.titolo">Un report per la scuola o lo specialista</h3>
+        <div id="agReportVoceSi">
+          <p data-t="genitori.app.report.voce.testo">Un foglio con i giochi e gli strumenti che usa, e a cosa servono. Lo prepari tu e decidi tu a chi darlo.</p>
+          <p><a class="btn btn-glow" href="#report" data-t="genitori.app.report.voce.pulsante">Prepara il report</a></p>
+        </div>
+        <div id="agReportVoceNo" hidden>
+          <p data-t="genitori.app.famiglia.titolo">Questa parte è compresa in Lucciola Famiglia.</p>
+          <p data-t="genitori.app.famiglia.gratis">I giochi e gli strumenti per tuo figlio restano gratis.</p>
+        </div>
+      </div>
       <div class="panel ag-parlane">
         <h3 data-t="genitori.bambino.parlane.titolo">Un'idea per parlarne</h3>
         <p data-t="genitori.bambino.parlane.testo">Chiedi a tuo figlio o a tua figlia quale gioco piace di più, e perché.</p>
@@ -196,7 +220,7 @@ già passato.</h1>
     <p class="lead" data-t="piazza.lead">Uno spazio per parlare tra genitori.
 Per chi ha appena saputo della diagnosi e per chi ha già fatto tanta strada.
 Con regole chiare e senza giudizi.</p>
-    <p class="mod" data-t="piazza.moderazione">Moderata dal team di Lucciola, con uno psicologo di riferimento. Ogni giorno dalle 8 alle 22.</p>
+    <p class="mod" data-t="piazza.moderazione">Controllata 24 ore su 24. Un'intelligenza artificiale (IA) legge ogni messaggio prima che esca. I casi gravi li legge sempre una persona del team. C'è anche uno specialista di riferimento.</p>
   </div>
   <section class="sec tight">
     <div class="wrap forum">
@@ -282,7 +306,7 @@ Con regole chiare e senza giudizi.</p>
         <form class="panel" id="pzIscrizione" hidden>
           <h3 data-t="piazza.iscrizione.titolo">Iscrizione alla Piazza</h3>
           <div><label for="pzEmail" data-t="piazza.campo.email">La vostra email</label><input id="pzEmail" type="email" required autocomplete="email"></div>
-          <div><label for="pzNome" data-t="piazza.campo.nome">Nome visibile</label><input id="pzNome" required maxlength="30" autocomplete="nickname" aria-describedby="pzNomeNota"><p class="note" id="pzNomeNota" data-t="piazza.campo.nome.nota">Meglio un nome di fantasia. Non usate il nome di vostro figlio.</p></div>
+          <div><label for="pzNome" data-t="piazza.campo.nome">Nome visibile</label><input id="pzNome" required minlength="3" maxlength="30" autocomplete="nickname" aria-describedby="pzNomeNota"><p class="note" id="pzNomeNota" data-t="piazza.campo.nome.nota">Meglio un nome di fantasia. Non usate il nome di vostro figlio.</p></div>
           <div id="pzInvitoBox" hidden><label for="pzInvito" data-t="piazza.campo.invito">Codice di invito</label><input id="pzInvito" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="pzInvitoNota"><p class="note" id="pzInvitoNota" data-t="piazza.campo.invito.nota">La Piazza è in prova chiusa: per iscrivervi serve il codice che vi abbiamo mandato.</p></div>
           <div><label for="pzRegione" data-t="piazza.campo.regione">Zona (facoltativa)</label>
             <select id="pzRegione">
@@ -369,7 +393,7 @@ Con regole chiare e senza giudizi.</p>
 <section class="view ag-vista" data-view="guide" aria-labelledby="h-guide">
   <div class="wrap">
     <h1 id="h-guide" tabindex="-1" data-t="guide.titolo">Guide</h1>
-    <p class="lead" data-t="guide.lead">Guide pratiche scritte da professionisti verificati e dal Team Lucciola. Ogni guida è rivista da uno psicologo iscritto all'Albo.</p>
+    <p class="lead" data-t="guide.lead">Guide pratiche di professionisti verificati e del Team Lucciola. Ogni guida esce solo dopo che uno specialista iscritto all'Albo l'ha letta, corretta e firmata.</p>
     <div class="status" id="agGuideStato" role="status"></div>
     <ul class="threads" id="agGuide"></ul>
     <article id="agGuida" class="prose" hidden></article>
@@ -422,6 +446,165 @@ Con regole chiare e senza giudizi.</p>
   </div>
 </section>
 
+<!-- ============ DOMANDE ALLO SPECIALISTA (LUC-159 §A, LUC-165; design LUC-162 §1) ============ -->
+<section class="view ag-vista" data-view="domande" aria-labelledby="h-domande">
+  <div class="wrap">
+    <h1 id="h-domande" tabindex="-1" data-t="genitori.app.domande.titolo">Domande allo specialista</h1>
+    <div class="status" id="agDomStato" role="status"></div>
+    <p class="lead" data-t="genitori.app.domande.intro">Hai un dubbio su scuola, compiti, emozioni, diagnosi o PDP? Scrivi una domanda breve. Ti risponde per iscritto lo specialista di Lucciola.</p>
+
+    <!-- riquadro urgenze: sempre, in ogni stato della vista e prima di Invia (LUC-162 §1.6, D4). Numeri dalla costante unica (G8) -->
+    <div class="alert ag-urgenze" id="agDomUrgenze">
+      <p id="agDomUrgenzaTesto"></p>
+      <p class="ag-tel" id="agDomTel"></p>
+    </div>
+
+    <p id="agDomEntra" hidden><a class="btn btn-glow" href="#piazza" data-t="genitori.app.entra">Entra con la tua email</a></p>
+
+    <!-- famigliaPlus spento: niente prezzi, niente pulsanti bloccati (LUC-162 §4.2) -->
+    <div class="panel" id="agDomFamiglia" hidden>
+      <p data-t="genitori.app.famiglia.titolo">Questa parte è compresa in Lucciola Famiglia.</p>
+      <p data-t="genitori.app.famiglia.gratis">I giochi e gli strumenti per tuo figlio restano gratis.</p>
+      <p data-t="genitori.app.famiglia.riepilogo">Il riepilogo della settimana resta in "Il mio bambino".</p>
+      <p><a href="#bambino" data-t="genitori.app.famiglia.vai">Vai a Il mio bambino</a></p>
+    </div>
+    <!-- domandeSpecialista spento: si leggono e si cancellano le domande già fatte -->
+    <p class="panel" id="agDomPausa" hidden data-t="genitori.app.domande.pausa">In questo periodo non possiamo ricevere domande. Ci scusiamo. Se è urgente, chiama i numeri qui sopra.</p>
+
+    <!-- elenco: #domande -->
+    <div id="agDomElenco" hidden>
+      <div class="panel" id="agDomNuovaBox">
+        <p class="ag-restano" id="agDomRestano"></p>
+        <p id="agDomNuovaVai"><a class="btn btn-glow" href="#domande/nuova" data-t="genitori.app.domande.voce">Fai una domanda allo specialista</a></p>
+      </div>
+      <h2 id="agDomMieTitolo" tabindex="-1" data-t="genitori.app.domande.mie.titolo">Le mie domande</h2>
+      <ul class="ag-domande" id="agDomMie"></ul>
+      <div class="ag-azioni" id="agDomTutte" hidden>
+        <button class="btn btn-ghost" type="button" id="agDomCancellaTutte" data-t="genitori.app.domande.cancella.tutte">Cancella tutte le domande</button>
+        <button class="btn btn-ghost" type="button" id="agDomRitira" data-t="genitori.app.domande.consenso.ritira">Ritira il consenso</button>
+      </div>
+    </div>
+
+    <!-- nuova domanda: #domande/nuova. Ordine: consenso, limiti, privacy, domanda, urgenze, Invia -->
+    <form id="agDomForm" hidden novalidate autocomplete="off">
+      <p><a class="back" href="#domande" data-t="genitori.app.domande.mie.titolo">Le mie domande</a></p>
+      <h2 data-t="genitori.app.domande.voce">Fai una domanda allo specialista</h2>
+      <fieldset class="ag-consenso" id="agDomConsenso" hidden>
+        <legend data-t="genitori.app.domande.consenso.titolo">Prima di iniziare</legend>
+        <p data-t="genitori.app.domande.consenso.testo"></p>
+        <label class="check"><input type="checkbox" id="agDomConsensoSi"><span data-t="genitori.app.domande.consenso.casella">Do il consenso a usare questi dati solo per rispondere alle mie domande.</span></label>
+        <p class="note"><a href="../privacy.html" target="_blank" data-t="genitori.app.domande.consenso.informativa">Leggi l'informativa</a></p>
+      </fieldset>
+      <div class="panel ag-limiti" id="agDomLimiti">
+        <h3 data-t="genitori.app.domande.limiti.titolo">Prima di scrivere</h3>
+        <p id="agDomLimitiTesto" data-t="genitori.app.domande.limiti.testo"></p>
+        <p data-t="genitori.app.domande.tempo">Rispondiamo entro 3 giorni.</p>
+        <p><button class="btn btn-ghost" type="button" id="agDomCapito" aria-pressed="false" data-t="genitori.app.domande.ok">Ho capito</button></p>
+      </div>
+      <p class="remind" id="agDomPrivacy" data-t="genitori.app.domande.privacy">Non scrivere dati che fanno riconoscere tuo figlio: niente nome e cognome, scuola, città, nomi di insegnanti o terapisti, foto o documenti. Puoi scrivere l'età e la classe.</p>
+      <div>
+        <label for="agDomTesto" data-t="genitori.app.domande.campo">La tua domanda</label>
+        <textarea id="agDomTesto" rows="8" maxlength="1000" autocomplete="off" aria-describedby="agDomPrivacy agDomAiuto agDomConta"></textarea>
+        <p class="note" id="agDomAiuto"></p>
+        <p class="note" id="agDomConta"></p>
+      </div>
+      <div class="status" id="agDomDato" role="status"></div>
+      <label class="check"><input type="checkbox" id="agDomFaq" aria-describedby="agDomFaqSpieg"><span data-t="genitori.app.domande.faq.consenso">Potete usare la mia domanda e la risposta come domanda frequente, per aiutare altri genitori. Le riscrivete senza nessun dato.</span></label>
+      <p class="note" id="agDomFaqSpieg" data-t="genitori.app.domande.faq.spiegazione">Se non la spunti, la tua domanda resta solo tua. Puoi cambiare idea quando vuoi in «I miei dati».</p>
+      <div class="status" id="agDomInvioStato" role="status"></div>
+      <p><button class="btn btn-glow ag-largo" type="submit" data-t="genitori.app.domande.invia">Invia la domanda</button></p>
+    </form>
+
+    <!-- una domanda: #domande/<id> -->
+    <article id="agDomUna" hidden></article>
+
+    <!-- chi è lo specialista e come usiamo l'IA (LUC-198, testi approvati da Elena in LUC-203). Gli stessi testi sono nel sito.
+         genitori.ia.come.dati NO finché legale e Titolare non scelgono il fornitore (docs/testi-specialista-ia.md §4) -->
+    <details class="panel ag-cosa">
+      <summary data-t="genitori.specialista.chi.titolo">Chi è lo specialista</summary>
+      <p data-t="genitori.specialista.chi.1">Lo specialista di Lucciola è un professionista iscritto all'Albo: psicologo, logopedista, neuropsicomotricista (TNPEE) o neuropsichiatra infantile.</p>
+      <p data-t="genitori.specialista.chi.2">Accanto al suo nome trovi la professione e il numero di iscrizione, così puoi controllarli.</p>
+      <p data-t="genitori.specialista.chi.3">Legge e approva le guide, le notizie e le risposte alle tue domande. Niente esce senza la sua firma.</p>
+      <p data-t="genitori.specialista.chi.4">Non conosce tuo figlio e non lo visita. Le sue risposte ti aiutano a orientarti: <strong>non sono una diagnosi e non sono una terapia.</strong> Per tuo figlio parlane con il pediatra o con chi lo segue.</p>
+    </details>
+    <details class="panel ag-cosa">
+      <summary data-t="genitori.ia.come.titolo">Come usiamo l'intelligenza artificiale (IA)</summary>
+      <ul><li data-t="genitori.ia.come.1"><strong>Guide, notizie e risposte alle domande.</strong> L'IA prepara una prima versione. Lo specialista la legge, la corregge e decide se pubblicarla. Niente esce senza la sua firma. Quando l'IA ha aiutato, lo scriviamo accanto alla firma.</li><li data-t="genitori.ia.come.2"><strong>La Piazza.</strong> L'IA legge ogni messaggio prima che esca, giorno e notte. Può pubblicarlo, chiederti di cambiarlo o farlo leggere a una persona del team. Il suo compito è fermare insulti, pubblicità e dati che fanno riconoscere un bambino. Può sbagliare: puoi sempre chiedere a una persona.</li><li data-t="genitori.ia.come.3"><strong>I casi gravi.</strong> Se ci sembra che un messaggio parli di un pericolo, non esce e avvisiamo subito una persona del team. Le decisioni sui casi gravi le prende sempre una persona.</li><li data-t="genitori.ia.come.4"><strong>Se l'IA non funziona,</strong> i nuovi messaggi aspettano: escono più tardi, ma mai senza controllo.</li><li data-t="genitori.ia.come.5"><strong>Cosa non fa.</strong> L'IA non conosce tuo figlio, non fa diagnosi e non decide da sola sui casi gravi. Nessuna persona legge ogni messaggio nel momento in cui lo scrivi: per questo, se c'è un pericolo adesso, chiama il <strong>112</strong>.</li></ul>
+    </details>
+
+  </div>
+</section>
+
+<!-- ============ REPORT PER LA SCUOLA E LO SPECIALISTA (LUC-159 §B, LUC-165; design LUC-162 §2) ============ -->
+<!-- tutto sul telefono: nessuna rete. Note e nome solo in memoria finché si resta qui (D1, D2) -->
+<section class="view ag-vista" data-view="report" aria-labelledby="h-report">
+  <div class="wrap">
+    <p><a class="back" href="#bambino" id="agRepIndietro" data-t="genitori.nav.bambino">Il mio bambino</a></p>
+    <h1 id="h-report" tabindex="-1" data-t="genitori.app.report.titolo">Prepara il report</h1>
+    <p class="note" data-t="genitori.app.report.privacy">Il report si crea su questo telefono. Non lo mandiamo a nessuno: decidi tu a chi darlo.</p>
+
+    <div class="panel" id="agRepFamiglia" hidden>
+      <p data-t="genitori.app.famiglia.titolo">Questa parte è compresa in Lucciola Famiglia.</p>
+      <p data-t="genitori.app.famiglia.gratis">I giochi e gli strumenti per tuo figlio restano gratis.</p>
+      <p data-t="genitori.app.famiglia.riepilogo">Il riepilogo della settimana resta in "Il mio bambino".</p>
+      <p><a href="#bambino" data-t="genitori.app.famiglia.vai">Vai a Il mio bambino</a></p>
+    </div>
+    <div class="panel" id="agRepCollega" hidden>
+      <p data-t="genitori.app.report.collega">Per fare il report collega prima l'app di tuo figlio.</p>
+      <p><a class="btn btn-glow" href="#bambino" data-t="genitori.app.report.collega.pulsante">Collega l'app</a></p>
+    </div>
+
+    <form id="agRepForm" hidden novalidate autocomplete="off">
+      <fieldset class="ag-scelte ag-scelte-righe">
+        <legend data-t="genitori.app.report.periodo.domanda">Quale periodo?</legend>
+        <label class="ag-riga"><input type="radio" name="periodo" value="4" checked><span data-t="genitori.app.report.periodo.4">Ultime 4 settimane</span></label>
+        <label class="ag-riga"><input type="radio" name="periodo" value="8"><span data-t="genitori.app.report.periodo.8">Ultime 8 settimane</span></label>
+      </fieldset>
+      <p class="note" data-t="genitori.app.report.periodo.fine">Il periodo finisce domenica scorsa. La settimana di oggi non entra.</p>
+      <p class="note" id="agRepParziale"></p>
+      <fieldset class="ag-scelte ag-scelte-righe">
+        <legend data-t="genitori.app.report.versione.domanda">Per chi è?</legend>
+        <label class="ag-riga"><input type="radio" name="versione" value="scuola" checked><span><span data-t="genitori.app.report.versione.scuola">Per la scuola</span><small data-t="genitori.app.report.versione.scuola.descrizione">Parole semplici e gli strumenti utili per il PDP.</small></span></label>
+        <label class="ag-riga"><input type="radio" name="versione" value="terapista"><span><span data-t="genitori.app.report.versione.terapista">Per lo specialista</span><small data-t="genitori.app.report.versione.terapista.descrizione">Più dettagli su tempi e attività, settimana per settimana.</small><small data-t="genitori.app.report.versione.terapista.chi">Logopedista, neuropsichiatra infantile, neuropsicomotricista, psicologo…</small></span></label>
+      </fieldset>
+      <div>
+        <label for="agRepNote" data-t="genitori.app.report.note.etichetta">Note per chi legge (facoltative)</label>
+        <p class="note" id="agRepNoteAiuto" data-t="genitori.app.report.note.aiuto"></p>
+        <textarea id="agRepNote" rows="5" maxlength="500" autocomplete="off" spellcheck="true" data-t-attr="placeholder=genitori.app.report.note.esempio" placeholder="A casa usa Leggi per me per studiare storia." aria-describedby="agRepNoteAiuto agRepNoteLimite agRepNoteConta"></textarea>
+        <p class="note" id="agRepNoteLimite" data-t="genitori.app.report.note.limite">Massimo 500 caratteri. Le note vanno solo nel PDF. L'app non le salva: se esci da questa pagina, si cancellano.</p>
+        <p class="note" id="agRepNoteConta"></p>
+        <p class="sr-only" id="agRepNoteAnnuncio" aria-live="polite"></p>
+      </div>
+      <div>
+        <label for="agRepNome" data-t="genitori.app.report.nome.etichetta">Nome sul report (facoltativo)</label>
+        <input id="agRepNome" maxlength="30" autocomplete="off" aria-describedby="agRepNomeAiuto">
+        <p class="note" id="agRepNomeAiuto" data-t="genitori.app.report.nome.aiuto">Il nome compare nel titolo e in nessun altro punto. Se lo lasci vuoto, il report non ha nessun nome.</p>
+        <p><button class="btn btn-ghost" type="button" id="agRepNomeUsa" hidden></button></p>
+      </div>
+      <p class="panel" id="agRepVuoto" hidden data-t="genitori.app.report.vuoto">In queste settimane non ci sono giorni da raccontare.</p>
+      <div class="status" id="agRepStato" role="status"></div>
+      <p><button class="btn btn-glow ag-largo" type="submit" id="agRepVedi" data-t="genitori.app.report.vedi">Vedi l'anteprima</button></p>
+    </form>
+
+    <!-- anteprima obbligatoria: si condivide solo da qui, e qui c'è tutto il PDF, anche le settimane 5-8 (D4) -->
+    <div id="agRepAnteprima" hidden>
+      <p class="ag-riassunto" id="agRepRiassunto"></p>
+      <p data-t="genitori.app.report.anteprima.tutto">Questo è il report completo, come lo riceve chi lo legge. Controlla tutto prima di condividerlo.</p>
+      <p class="note" id="agRepOtto" hidden data-t="genitori.app.report.anteprima.otto">Qui ci sono 8 settimane. In "Il mio bambino" vedi solo le ultime 4.</p>
+      <h2 class="sr-only" data-t="genitori.app.report.anteprima.foglio">Il report, come sarà nel PDF</h2>
+      <div id="agRepFoglio"></div>
+      <div class="ag-condividi">
+        <button class="btn btn-glow" type="button" id="agRepCondividi" hidden data-t="genitori.app.report.condividi">Condividi</button>
+        <button class="btn btn-ghost" type="button" id="agRepEmail" data-t="genitori.app.report.email">Email</button>
+        <button class="btn btn-ghost" type="button" id="agRepStampa" data-t="genitori.app.report.stampa">Stampa</button>
+        <button class="btn btn-ghost" type="button" id="agRepSalva" data-t="genitori.app.report.salva">Salva il PDF</button>
+      </div>
+      <div class="status" id="agRepFatto" role="status"></div>
+      <p><button class="btn btn-ghost" type="button" id="agRepCambia" data-t="genitori.app.report.anteprima.indietro">Cambia le scelte</button></p>
+    </div>
+  </div>
+</section>
+
 <!-- ============ PROFILO E PRIVACY ============ -->
 <section class="view ag-vista" data-view="profilo" aria-labelledby="h-profilo">
   <div class="wrap prose">
@@ -467,6 +650,7 @@ Con regole chiare e senza giudizi.</p>
       <p class="note" data-t="genitori.feedback.conservazione">Teniamo il tuo consiglio per 12 mesi. Lo trovi e lo cancelli in "I miei dati".</p>
       <ul class="ag-consigli" id="agConsigli"></ul>
       <div class="status" id="agConsigliStato" role="status"></div>
+      <p><a href="#domande" data-t="genitori.app.domande.mie.titolo">Le mie domande</a></p>
       <h2 data-t="genitori.profilo.cancella.titolo">Cancellare l'account?</h2>
       <p data-t="genitori.profilo.cancella.testo">Il riepilogo su questo telefono si cancella subito e l'app di tuo figlio si scollega. I tuoi dati sul server si cancellano entro 30 giorni, anche dai backup.</p>
       <p data-t="genitori.profilo.cancella.piazza">L'account è lo stesso della Piazza: si cancella anche lì.</p>
@@ -490,6 +674,7 @@ Con regole chiare e senza giudizi.</p>
 
 <script src="../js/testi.js"></script>
 <script src="../js/legame.js"></script>
+<script src="report.js" defer></script>
 <script src="genitori.js" defer></script>
 <script src="../js/piazza.js" defer></script>
 <script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){navigator.serviceWorker.register("sw.js").catch(()=>{})}</script>

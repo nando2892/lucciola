@@ -14,7 +14,7 @@ import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const ROOT=join(dirname(fileURLToPath(import.meta.url)),'..');
-const PAGINE=['index.html','professionisti.html','regolamento.html','moderazione/index.html'];
+const PAGINE=['index.html','professionisti.html','regolamento.html','moderazione/index.html','specialista/index.html'];
 const FILE_TESTI=join(ROOT,'testi','it.json');
 const FILE_PRO=join(ROOT,'testi','pro.it.json');
 const SEGNAPOSTO=/\{(prezzo|email|tempo_risposta|condizioni|criterio)_\w+\}/;

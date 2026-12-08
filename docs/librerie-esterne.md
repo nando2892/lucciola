@@ -5,6 +5,8 @@ Regola: nessuna libreria caricata da altri domini (niente CDN). Ogni file sta ne
 | Libreria | Versione | File | Licenza | Dove si usa | Perché |
 |---|---|---|---|---|---|
 | jsQR (cozmo/jsQR) | 1.4.0 (fissata) | `js/vendor/jsqr-1.4.0.js` | Apache-2.0, testo in `js/vendor/jsqr-1.4.0.LICENSE.txt` | App genitori (`genitori/genitori.js`), "Inquadra il QR" in Il mio bambino | Safari (iPhone) non ha `BarcodeDetector`: senza jsQR non si legge il QR dell'app del bambino |
+| PDFKit (foliojs/pdfkit) | 0.21.0 (fissata) | `js/vendor/pdfkit-0.21.0.standalone.js` | MIT, testo in `js/vendor/pdfkit-0.21.0.LICENSE.txt` | App genitori (`genitori/report.js`), "Report per la scuola o lo specialista" | È l'unica libreria PDF in JavaScript che crea PDF con tag (struttura, Lang, titolo): serve per un PDF accessibile creato sul telefono |
+| Lexend 400 e 700, sottoinsieme latin (@fontsource/lexend) | 5.3.1 | `fonts/lexend-400-latin.woff`, `fonts/lexend-700-latin.woff` | OFL-1.1, testo in `fonts/OFL.txt` | Font incorporato nel PDF del report | PDFKit non legge il font variabile woff2 del sito: servono i due pesi statici |
 
 ## jsQR 1.4.0
 
@@ -14,6 +16,14 @@ Regola: nessuna libreria caricata da altri domini (niente CDN). Ogni file sta ne
 - **Alternativa sempre disponibile:** il codice breve di 10 caratteri con il controllo delle 3 figure (§0.1.1).
 - **Decisione:** Chiara (PM), LUC-118, con 4 condizioni: versione fissata e licenza accanto, caricamento solo con la fotocamera, nessuna rete, codice breve sempre disponibile.
 - **Aggiornare:** cambiare versione = nuovo file con il nuovo numero, nuova riga qui, di nuovo la verifica di Davide.
+
+## PDFKit 0.21.0 e Lexend per il PDF (LUC-165)
+
+- **Origine:** pacchetto npm `pdfkit@0.21.0`, file `js/pdfkit.standalone.js` senza modifiche (contiene già le sue dipendenze: fontkit, linebreak, pako, crypto-js e altre, con licenze MIT o simili). Integrità del pacchetto (npm `dist.integrity`): `sha512-AMqXGfsLVac+x/OwXY7cGcRMbztphIYm1MZ4kIerVUKU9fja6pA2pxOm2bwKisutu7Gg/4YT2thz2OrNNFYmzg==`. SHA-256 del file: `73cc52b76a8dfd06f3782cc09026c09e0177772952f28a3e8ea36cff45595e11`. Circa 1 MB.
+- **Font:** pacchetto npm `@fontsource/lexend@5.3.1` (`sha512-gaHeY5TWiquQA/t7G7fixNChNdzQkUv3/EV9NeqyvvYRMb0b3Bh7SrKFzwDiDV5Ln06a7LlbhMrpNTXo4C/+EA==`), file `files/lexend-latin-400-normal.woff` e `-700-normal.woff` rinominati. SHA-256: `58a869122f3728f254bbfc0dbbf5f5acaeac6c2d3fee6f97143a315883640344` (400), `8195ca0cce2b368e510f402e5d7b654be0a8f6706baebc40a6425c7ccb1ffbc2` (700). Circa 18 KB ciascuno. Sottoinsieme latin: copre l'italiano; i caratteri che il font non ha (per esempio le emoji nelle note) si tolgono, uguali nell'anteprima e nel PDF.
+- **Quando si carica:** la libreria solo quando il genitore tocca "Vedi l'anteprima" nel report. Libreria e font sono nella cache del service worker dell'app genitori (`genitori/sw.js` v3), così il report si crea anche offline.
+- **Rete:** nessuna chiamata. Nel file non ci sono `fetch`, `XMLHttpRequest`, `sendBeacon`, `WebSocket` né `import()` (controllo in `tools/prova-report.mjs`). Le uniche URL sono nei commenti e negli spazi dei nomi XMP. Nella prova nel browser (`tools/prova-domande-report.mjs`) durante il report non parte nessuna richiesta a `/api` né ad altri domini.
+- **Aggiornare:** come per jsQR: nuovo file con il nuovo numero, nuova riga qui, di nuovo la verifica di Davide.
 
 # Crediti
 

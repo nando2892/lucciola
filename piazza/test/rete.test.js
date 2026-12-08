@@ -8,7 +8,10 @@ import { avviaAmbiente, CONSENSI } from './aiuto.js';
 
 test('B5: nel codice nessun indirizzo esterno e nessuna chiamata HTTP in uscita', () => {
   const cartella = new URL('../src/', import.meta.url);
-  for (const f of readdirSync(cartella)) {
+  // Anche le sottocartelle: la moderazione IA (moderazione-ia/) non chiama nessun fornitore (LUC-196).
+  const file = readdirSync(cartella, { recursive: true }).filter((f) => f.endsWith('.js'));
+  assert.ok(file.includes('moderazione-ia/index.js') && file.includes('moderazione-ia/finta.js'));
+  for (const f of file) {
     const src = readFileSync(new URL(f, cartella), 'utf8');
     // Unica eccezione: push.js (web push, R-16). Apre https solo con PUSH_ATTIVE=1 e solo verso i servizi push dei browser.
     if (f === 'push.js') {

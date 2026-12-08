@@ -21,8 +21,16 @@ export function leggiConfig(env = process.env) {
     reperibili: lista(env.REPERIBILI_EMAIL),
     secondiDiTurno: lista(env.SECONDI_TURNO_EMAIL),
     responsabili: lista(env.RESPONSABILI_EMAIL),
-    // Avviso allo Psicologo quando un moderatore gli passa un caso (regolamento §5.2 punto 3). Nessun testo nell'email.
-    psicologi: lista(env.PSICOLOGI_EMAIL),
+    // Avviso allo Specialista quando un moderatore gli passa un caso (regolamento §5.2 punto 3). Nessun testo nell'email.
+    // PSICOLOGI_EMAIL è il nome di prima (LUC-197): vale ancora se SPECIALISTI_EMAIL manca.
+    specialisti: lista(env.SPECIALISTI_EMAIL ?? env.PSICOLOGI_EMAIL),
+    // Canali delle allerte (canali-avviso.js): email al reperibile (Titolare o socio) e una riga nel log.
+    canaliAvviso: lista(env.CANALI_AVVISO || 'email,log'),
+    // Moderazione IA prima della pubblicazione (LUC-196): finta (regole locali, per le prove) · spenta (tutto trattenuto).
+    // Il fornitore vero (UE, contratto GDPR) arriva dopo la scelta del legale e del Titolare. Oltre il tempo massimo
+    // il messaggio resta trattenuto.
+    moderazioneIa: env.MODERAZIONE_IA || 'finta',
+    timeoutIaMs: Number(env.TIMEOUT_IA_MS || 10000),
     minutiP0Secondo: Number(env.MINUTI_P0_SECONDO || 30),
     minutiP0Responsabile: Number(env.MINUTI_P0_RESPONSABILE || 60),
     // Richiesta di colloquio (§7): indirizzo del professionista che riceve le richieste. Vuoto = modulo chiuso.
@@ -55,5 +63,25 @@ export function leggiConfig(env = process.env) {
     push: env.PUSH || 'https', // https · memoria (test)
     vapidChiave: env.VAPID_CHIAVE || '',
     vapidContatto: env.VAPID_CONTATTO || 'mailto:privacy@localhost',
+    // ---- Lucciola Famiglia (LUC-159) ----
+    // famigliaPlus: gli extra per le famiglie. Nella prova attivo per tutti; serve solo a renderli a pagamento più avanti.
+    famigliaPlus: env.FAMIGLIA_PLUS !== '0',
+    // Domande allo specialista: SPENTE finché lo specialista D3(a) non è nominato. `npm run dev` le accende in locale.
+    // DOMANDE_PSICOLOGO è il nome di prima (LUC-197).
+    domandeSpecialista: (env.DOMANDE_SPECIALISTA ?? env.DOMANDE_PSICOLOGO) === '1',
+    domandeAlMese: Number(env.DOMANDE_AL_MESE || 2),
+    // Tempo di risposta (decisione del Titolare, 8 dic: entro 3 giorni). Ore dall'invio; la Lista B (caso delicato) prima.
+    oreRispostaDomande: { normale: Number(env.ORE_RISPOSTA_DOMANDE || 72), delicata: Number(env.ORE_RISPOSTA_DELICATE || 24) },
+    // Per mantenere i 3 giorni (LUC-181): ore dall'invio senza risposta. Promemoria agli specialisti (SPECIALISTI_EMAIL), poi
+    // la domanda passa anche al sostituto, con avviso al responsabile della moderazione. Per le delicate stessa proporzione
+    // sulle loro 24 ore (16 e 20 ore). Nessun testo della domanda nelle email.
+    orePromemoria: Number(env.ORE_PROMEMORIA || 48),
+    oreSostituto: Number(env.ORE_SOSTITUTO || 60),
+    sostitutiSpecialista: lista(env.SOSTITUTI_SPECIALISTA_EMAIL ?? env.SOSTITUTI_PSICOLOGO_EMAIL),
+    // Bozze IA per lo specialista (LUC-197): finta (IA locale di prova, predefinita) o spenta. Nessun fornitore e nessuna
+    // chiave in questa fase: un altro valore ferma l'avvio (ia.js).
+    ia: env.IA || 'finta',
+    // Provvisorio: le regole definitive di conservazione arrivano da Elena (LUC-160).
+    conservazioneDomandeMesi: Number(env.CONSERVAZIONE_DOMANDE_MESI || 12),
   };
 }

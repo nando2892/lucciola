@@ -2,7 +2,9 @@
    Regole: testo dei messaggi solo con textContent; motivi solo da lista fissa (mai testo libero nel registro);
    i contenuti forti (Lista A) si aprono solo con un clic (LUC-8 §5.5); testi da testi/it.json (G8).
    v1.1 (LUC-29, LUC-31): ruolo Psicologo, "Prendo io" e allerte, discussioni chiuse e fissate, modalità protetta,
-   codici di invito, liste del filtro dal pannello. */
+   codici di invito, liste del filtro dal pannello.
+   LUC-196: avvisi dei P0 non presi e dei messaggi trattenuti dalla moderazione IA, controllati ogni 30 secondi;
+   filtro "solo trattenuti"; sui trattenuti una persona decide: approva e pubblica, tieni nascosto, altre azioni. */
 (()=>{
 const {t}=LuTesti;
 const API=(document.querySelector('meta[name="lu-api"]')?.content||'/api').replace(/\/$/,'');
@@ -18,10 +20,10 @@ const MOTIVI=['regola_1','regola_2','regola_3','regola_4','regola_5','regola_6',
 const DATI_MODELLO={M1:['nome','scuola','citta','nascita','punteggi','contatto'],M2:['maestra','insegnante','istituto','professionista'],
   M3:['farmaci','terapie','integratori','diete'],M4:[]};
 
-/* ruolo di chi è entrato: moderatore · admin · psicologo */
+/* ruolo di chi è entrato: moderatore · admin · specialista (prima psicologo, LUC-197) */
 let ruolo=null;
 const staff=()=>ruolo==='moderatore'||ruolo==='admin';
-const puoListe=()=>ruolo==='psicologo'||ruolo==='admin';
+const puoListe=()=>ruolo==='specialista'||ruolo==='admin';
 
 class ErroreApi extends Error{constructor(stato,codice){super(codice);this.stato=stato;this.codice=codice}}
 async function api(metodo,percorso,corpo){
@@ -55,6 +57,8 @@ function preparaRuolo(){
   document.querySelectorAll('[data-scheda]').forEach(b=>{b.hidden=nascoste.includes(b.dataset.scheda)});
   $('mProvaAllerte').hidden=!staff();
   $('mInviti').hidden=ruolo!=='admin';
+  /* Domande allo specialista e bozze IA (LUC-163, LUC-197): pagina a parte, solo per lo Specialista */
+  $('mDomande').hidden=ruolo!=='specialista';
 }
 /* link dell'email al team: /moderazione/#candidatura=<id>. L'id si tiene da parte per un'ora, così vale anche
    dopo l'ingresso con il link via email (che si apre in un'altra scheda del browser). Solo l'id, nessun dato. */
@@ -70,7 +74,7 @@ function candidaturaDalLink(){
 }
 const dimenticaCandidatura=()=>{try{localStorage.removeItem(CHIAVE_CANDIDATURA)}catch(e){}};
 function entraNelLavoro(){
-  preparaRuolo();mostraPasso('lavoro');caricaAllerte();
+  preparaRuolo();mostraPasso('lavoro');caricaAllerte();avviaAvvisi();
   const id=candidaturaDalLink();
   if(id&&ruolo==='admin'){candidaturaDaAprire=id;scheda('candidature',true);return}
   if(id){dimenticaCandidatura();stato(statoPagina,t('mod.candidature.soloadmin'),true)}
@@ -84,7 +88,7 @@ async function avvia(){
   let s;
   try{s=(await api('GET','/sessione')).genitore}
   catch(e){if(e.stato===401){mostraPasso('accesso');return}stato(statoPagina,testoErrore(e),true);return}
-  if(!['moderatore','admin','psicologo'].includes(s.ruolo)){mostraPasso('nessuno');stato(statoPagina,t('mod.solostaff'),true);$('mEsci').hidden=false;return}
+  if(!['moderatore','admin','specialista'].includes(s.ruolo)){mostraPasso('nessuno');stato(statoPagina,t('mod.solostaff'),true);$('mEsci').hidden=false;return}
   ruolo=s.ruolo;
   try{await api('GET','/moderazione/coda');entraNelLavoro()}
   catch(e){if(e.codice==='secondo_fattore')mostraPasso('codice');else stato(statoPagina,testoErrore(e),true)}
@@ -97,7 +101,7 @@ $('mCodice').addEventListener('submit',async e=>{e.preventDefault();const st=e.t
     if(!ruolo){try{ruolo=(await api('GET','/sessione')).genitore.ruolo}catch(x){}}
     entraNelLavoro()}
   catch(err){stato(st,testoErrore(err),true);$('mOtp').select()}});
-$('mEsci').addEventListener('click',async()=>{try{await api('POST','/esci')}catch(e){}ruolo=null;stato(statoPagina,t('mod.uscito'));mostraPasso('accesso')});
+$('mEsci').addEventListener('click',async()=>{try{await api('POST','/esci')}catch(e){}clearInterval(timerAvvisi);ruolo=null;stato(statoPagina,t('mod.uscito'));mostraPasso('accesso')});
 
 /* ---------- allerte: ultima prova giornaliera e allerte non partite (§2 5f) ---------- */
 async function caricaAllerte(){
@@ -146,26 +150,97 @@ function campoSelect(id,etichetta,opzioni,{vuota}={}){
 const campoMotivo=(id,pred)=>{const c=campoSelect(id,t('mod.campo.motivo'),MOTIVI.map(m=>[m,t('piazza.motivo.'+m)]),{vuota:t('mod.campo.scegli')});if(pred)c.s.value=pred;c.s.required=true;return c};
 const campoLivello=id=>{const c=campoSelect(id,t('mod.campo.livello'),[0,1,2,3,4,5].map(n=>[String(n),t('mod.livello.'+n)]));c.s.value='2';return c};
 
+/* ---------- avvisi (LUC-196): P0 che nessuno ha preso e messaggi trattenuti, ogni 30 secondi ---------- */
+const titoloPagina=document.title;
+let ultimiP0=-1,timerAvvisi=null;
+async function caricaAvvisi(){
+  try{
+    const a=await api('GET','/moderazione/avvisi');
+    $('mAvvisi').hidden=false;
+    const n=a.p0.length;
+    /* il riquadro con role="alert" cambia solo quando cambia il numero: niente annunci ripetuti ogni 30 secondi */
+    if(n!==ultimiP0){ultimiP0=n;stato($('mAvvisiP0'),n?t('mod.avvisi.p0',{n}):'',n>0);document.title=(n?'('+n+' P0) ':'')+titoloPagina}
+    $('mAvvisiTrattenuti').textContent=t('mod.avvisi.trattenuti',{n:a.trattenuti})+(a.ia_ferma?' '+t('mod.avvisi.iaferma',{n:a.ia_ferma}):'');
+    $('mAvvisiIa').textContent=t('mod.avvisi.ia',{nome:a.moderazione_ia});
+  }catch(e){}
+}
+function avviaAvvisi(){caricaAvvisi();clearInterval(timerAvvisi);timerAvvisi=setInterval(caricaAvvisi,30000)}
+$('mVaiTrattenuti').addEventListener('click',()=>{$('mFiltroCoda').value='trattenuti';scheda('coda',true)});
+
 /* ---------- coda ---------- */
 const codaEl=$('mCoda');
+/* trattenuti = messaggi non ancora pubblicati (IA, Lista A, nuovi account, modalità protetta) e tutti i P0 */
+const trattenuto=v=>v.priorita==='P0'||v.messaggio?.stato==='in_revisione';
+$('mFiltroCoda').addEventListener('change',()=>caricaCoda());
 async function caricaCoda(){
   codaEl.setAttribute('aria-busy','true');codaEl.textContent='';
   try{
-    const {coda}=await api('GET','/moderazione/coda');
+    let {coda}=await api('GET','/moderazione/coda');
+    if($('mFiltroCoda').value==='trattenuti')coda=coda.filter(trattenuto);
     if(!coda.length)codaEl.appendChild(el('li','empty',t('mod.coda.vuota')));
     coda.forEach(v=>codaEl.appendChild(voce(v)));
     $('hCoda').textContent=t('mod.coda.titolo.n',{n:coda.length});
   }catch(e){gestisciErrore(e)}
   codaEl.setAttribute('aria-busy','false');
 }
-$('mAggiorna').addEventListener('click',()=>{stato(statoPagina,'');caricaCoda();caricaAllerte()});
+$('mAggiorna').addEventListener('click',()=>{stato(statoPagina,'');caricaCoda();caricaAllerte();caricaAvvisi()});
 
 function testoMessaggio(box,m){
   box.textContent='';
   if(m.titolo)box.appendChild(el('h3',null,m.titolo));
   box.appendChild(el('div','txt',m.testo??t('mod.messaggio.vuoto')));
 }
+/* Feedback dei genitori (FB2) e domande allo specialista (LUC-163) della Lista A o B: non sono pubblici, quindi niente
+   azioni sul messaggio. Si prende, si passa allo Psicologo, si chiude; la risposta va sempre in privato al genitore. */
+function vocePrivata(v){
+  const tipo=v.feedback_id?'feedback':'domanda',x=v[tipo],id=v.feedback_id||v.domanda_id,n='p'+id.slice(0,8);
+  const li=el('li','voce '+v.priorita);
+  const testa=el('h3');testa.append(el('span','prio',v.priorita),t('mod.prio.'+v.priorita));li.appendChild(testa);
+  const meta=el('div','meta');
+  meta.append(el('span',null,t('mod.coda.attesa',{minuti:v.minuti_trascorsi})),el('span',null,t('mod.coda.tipo.'+tipo)));
+  if(x.autore)meta.appendChild(el('span',null,t('mod.coda.autore',{nome:x.autore.nome})));
+  meta.appendChild(el('span',null,v.presa_da?t('mod.coda.presada',{nome:v.presa_da}):t('mod.coda.libera')));
+  if(v.passata_psicologo)meta.appendChild(el('span',null,t('mod.coda.passata')));
+  li.appendChild(meta);
+  if(v.allerte&&v.allerte.length){
+    const ua=el('ul','segn');ua.setAttribute('aria-label',t('mod.coda.allerte'));
+    for(const a of v.allerte)ua.appendChild(el('li',null,t('mod.coda.allerta',{tipo:t('piazza.allerta.'+a.tipo),
+      stato:a.confermata_il?t('mod.coda.allerta.letta',{quando:soloOra(a.confermata_il)}):a.inviata_il?t('mod.coda.allerta.inviata',{quando:soloOra(a.inviata_il)}):t('mod.coda.allerta.nonpartita')})));
+    li.appendChild(ua);
+  }
+  const corpo=el('div');li.appendChild(corpo);
+  if(x.contenuto_forte){
+    const f=el('div','forte');f.appendChild(el('p',null,t('mod.forte.avviso')));
+    f.appendChild(bottone(t('mod.forte.apri'),null,async()=>{
+      try{const d=await api('GET','/moderazione/messaggi/'+id);testoMessaggio(corpo,d);corpo.querySelector('.txt').tabIndex=-1;corpo.querySelector('.txt').focus()}
+      catch(e){gestisciErrore(e)}}));
+    corpo.appendChild(f);
+  }else testoMessaggio(corpo,x);
+  li.appendChild(el('p','lead',t('mod.coda.privato')));
+  const st=el('div','status');st.setAttribute('role','status');
+  if(!staff()){
+    if(x.autore)li.appendChild(scriviAlGenitore(x.autore,n,st));
+    li.appendChild(st);
+    return li;
+  }
+  const r=el('div','row');
+  if(!v.presa_da)r.appendChild(bottone(t('mod.prendo'),'primary',async e=>{
+    try{await api('POST','/moderazione/messaggi/'+id+'/prendi');e.target.remove();stato(st,t('mod.prendo.ok'))}catch(err){gestisciErrore(err,st)}}));
+  if((v.priorita==='P0'||v.priorita==='D')&&!v.passata_psicologo)r.appendChild(bottone(t('mod.passa'),null,async e=>{
+    try{await api('POST','/moderazione/messaggi/'+id+'/passa');e.target.remove();stato(st,t('mod.passa.ok'))}catch(err){gestisciErrore(err,st)}}));
+  li.appendChild(r);
+  const c=el('details');c.appendChild(el('summary',null,t('mod.chiudi.titolo')));
+  const cm=campoMotivo(n+'cm','rischio_p0');
+  const cr=el('div','row');
+  const chiudi=esito=>async()=>{try{await api('POST','/moderazione/messaggi/'+id+'/chiudi',esito==='provvedimenti'?{esito,motivo:cm.s.value||'verificato_ok'}:{esito});
+    li.remove();stato(statoPagina,t('mod.chiudi.ok'));$('hCoda').focus();caricaCoda()}catch(e){gestisciErrore(e,st)}};
+  cr.append(bottone(t('mod.chiudi.provvedimenti'),'primary',chiudi('provvedimenti')),bottone(t('mod.chiudi.nessuna'),null,chiudi('nessuna_violazione')));
+  c.append(cm.w,cr);li.appendChild(c);
+  li.appendChild(st);
+  return li;
+}
 function voce(v){
+  if(!v.messaggio_id)return vocePrivata(v);
   const li=el('li','voce '+v.priorita),m=v.messaggio,id=v.messaggio_id,n='m'+id.slice(0,8);
   const radice=!m.discussione_id;
   const testa=el('h3');testa.append(el('span','prio',v.priorita),t('mod.prio.'+v.priorita));li.appendChild(testa);
@@ -203,7 +278,8 @@ function voce(v){
   /* segnalazioni */
   const ul=el('ul','segn');
   for(const s of v.segnalazioni){
-    const txt=s.origine==='genitore'?t('mod.segnalazione.genitore',{motivo:t('piazza.segnala.'+s.motivo),chi:s.segnalante||'—'}):t('mod.origine.'+s.origine);
+    const txt=s.origine==='genitore'?t('mod.segnalazione.genitore',{motivo:t('piazza.segnala.'+s.motivo),chi:s.segnalante||'—'})
+      :t('mod.origine.'+s.origine)+(s.motivo_ia?' · '+t('mod.ia.motivo.'+s.motivo_ia):'');
     const r=el('li',null,txt+' · '+ora(s.creata_il));
     if(s.nota){r.appendChild(el('br'));r.appendChild(el('span',null,t('mod.segnalazione.nota')+' '));r.appendChild(el('q',null,s.nota))}
     ul.appendChild(r);
@@ -241,8 +317,9 @@ function voce(v){
       if(azione==='modifica'){corpo.testo=modTesto.value.trim();if(modTitolo)corpo.titolo=modTitolo.value.trim();corpo.pubblica=pub.checked}
       try{await api('POST','/moderazione/messaggi/'+id+'/azione',corpo);stato(st,t('mod.esito.'+azione))}catch(e){gestisciErrore(e,st)}};
     const r=el('div','row');
-    if(m.stato!=='nascosto')r.appendChild(bottone(t('mod.azione.nascondi'),'danger',agisci('nascondi')));
+    /* trattenuto: una persona decide "Approva e pubblica" o "Tieni nascosto" (LUC-196) */
     if(m.stato==='in_revisione')r.appendChild(bottone(t('mod.azione.approva'),null,agisci('approva')));
+    if(m.stato!=='nascosto')r.appendChild(bottone(t(m.stato==='in_revisione'?'mod.azione.tieni_nascosto':'mod.azione.nascondi'),'danger',agisci('nascondi')));
     if(m.stato==='nascosto')r.appendChild(bottone(t('mod.azione.ripristina'),null,agisci('ripristina')));
     d.appendChild(r);
     /* modifica con nota "modificato dal moderatore" */
@@ -391,6 +468,8 @@ $('mReportForm').addEventListener('submit',async e=>{e.preventDefault();const bo
       for(const [k,v] of righe){const tr=el('tr'),th=el('th',null,k);th.scope='row';tr.append(th,el('td',null,String(v)));tb.appendChild(tr)}
       s.appendChild(tb);return s};
     const col=r.colloqui||{ricevuti:0,con_risposta:0,minuti_medi_risposta:null};
+    const dom=r.domande||{ricevute:0,con_risposta:0,ore_medie_risposta:null,in_ritardo:0,in_ritardo_delicate:0,ore_medie_ritardo:null};
+    const ore=n=>n==null?'—':t('mod.report.ore',{n});
     box.append(
       tabella(t('mod.report.totali'),[[t('mod.report.p0'),r.casi_p0],[t('mod.report.delicati'),r.casi_delicati],[t('mod.report.nuovi'),r.nuovi_account],
         [t('mod.report.p0nonpresi'),r.p0_non_presi_30_minuti??0],[t('mod.report.protetta'),r.modalita_protetta_attivata??0]]),
@@ -400,7 +479,10 @@ $('mReportForm').addEventListener('submit',async e=>{e.preventDefault();const bo
       tabella(t('mod.report.tempi'),r.minuti_medi_presa_in_carico.map(x=>[x.priorita,t('mod.report.minuti',{n:x.minuti})])),
       tabella(t('mod.report.azioni'),r.azioni.map(x=>[t('mod.azione.nome.'+x.azione),x.numero])),
       tabella(t('mod.report.colloqui'),[[t('mod.report.colloqui.ricevuti'),col.ricevuti],[t('mod.report.colloqui.risposta'),col.con_risposta],
-        [t('mod.report.colloqui.minuti'),col.minuti_medi_risposta==null?'—':t('mod.report.minuti',{n:col.minuti_medi_risposta})]]));
+        [t('mod.report.colloqui.minuti'),col.minuti_medi_risposta==null?'—':t('mod.report.minuti',{n:col.minuti_medi_risposta})]]),
+      tabella(t('mod.report.domande'),[[t('mod.report.domande.ricevute'),dom.ricevute],[t('mod.report.domande.risposta'),dom.con_risposta],
+        [t('mod.report.domande.tempo'),ore(dom.ore_medie_risposta)],[t('mod.report.domande.ritardo'),dom.in_ritardo],
+        [t('mod.report.domande.ritardo.delicate'),dom.in_ritardo_delicate],[t('mod.report.domande.ritardo.ore'),ore(dom.ore_medie_ritardo)]]));
   }catch(err){gestisciErrore(err)}});
 
 /* ---------- stato della Piazza: modalità protetta e sola lettura (§2 5d), inviti (§2 5e) ---------- */

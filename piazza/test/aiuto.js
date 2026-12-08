@@ -25,9 +25,11 @@ export async function avviaAmbiente(altro = {}) {
     reperibili: ['reperibile@lucciola.test'],
     secondiDiTurno: ['secondo@lucciola.test'],
     responsabili: ['responsabile@lucciola.test'],
-    psicologi: ['psicologo@lucciola.test'],
+    specialisti: ['psicologo@lucciola.test'],
     colloquiEmail: ['professionista@lucciola.test'],
     primiMessaggiInRevisione: 0,
+    // Niente righe di log nelle prove: l'allerta parte per email (memoria). LUC-196.
+    canaliAvviso: ['email'],
     fileCancellazioni: join(tmpdir(), `piazza-cancellazioni-${process.pid}-${Date.now()}.log`),
     ...altro,
   };
@@ -62,10 +64,12 @@ export async function avviaAmbiente(altro = {}) {
       c.id = (await db.query('select id from account where email = $1', [email.toLowerCase()])).rows[0].id;
       return c;
     },
-    async staff(email, ruolo = 'moderatore', nome = 'Moderatrice') {
+    // Lo specialista (LUC-197) ha sempre professione e Albo (LUC-204): di default psicologo, come il ruolo di prima.
+    async staff(email, ruolo = 'moderatore', nome = 'Moderatrice', { professione = 'psicologo', albo = 'Albo Lazio n. 1' } = {}) {
       const segreto = nuovoSegretoTotp();
-      await db.query(`insert into account (id, email, nome_visibile, ruolo, totp_segreto) values ($1,$2,$3,$4,$5)`,
-        [nuovoId(), email, nome, ruolo, segreto]);
+      const spec = ruolo === 'specialista';
+      await db.query(`insert into account (id, email, nome_visibile, ruolo, totp_segreto, professione, albo) values ($1,$2,$3,$4,$5,$6,$7)`,
+        [nuovoId(), email, nome, ruolo, segreto, spec ? professione : null, spec ? albo : null]);
       const c = ambiente.client();
       await c.post('/api/accesso', { email });
       await ambiente.entra(c, email);

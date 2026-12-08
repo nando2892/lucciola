@@ -3,9 +3,9 @@
 // Gli aggiornamenti dal vivo passano da Server-Sent Events sotto /api/ (mai nella cache del service worker, CO5)
 // e portano solo gli id dei messaggi già pubblicati: un messaggio in revisione o trattenuto per la Lista A
 // non parte finché una persona non lo approva (CO3). Il testo il sito lo legge con le chiamate di sempre.
-import { inTurno } from './orario.js';
+import { diNotte } from './orario.js';
 
-const RUOLI_TEAM = new Set(['moderatore', 'amministratore', 'psicologo', 'team']);
+const RUOLI_TEAM = new Set(['moderatore', 'amministratore', 'specialista', 'team']);
 const MINIMO_VISIBILE = 5; // sotto i 5 connessi il numero direbbe chi c'è (CO1)
 const SEGNALE_MS = 90_000; // la pagina manda un segnale ogni 60 secondi mentre è aperta e visibile
 const MAX_FLUSSI_PER_ACCOUNT = 4;
@@ -52,14 +52,14 @@ export class DalVivo {
     return presenti.size;
   }
 
-  // {numero, in_turno, modalita}. numero = null sotto i 5 connessi e dalle 22 alle 8 (CO1): di notte il sito
-  // mostra solo "La Piazza è moderata dalle 8 alle 22. In pericolo chiama il 112."
+  // {numero, in_turno, modalita}. numero = null sotto i 5 connessi e dalle 22 alle 8 (CO1).
+  // in_turno è sempre true: la moderazione è h24 (IA prima della pubblicazione e reperibile per i P0, LUC-196).
+  // Il campo resta per le app già installate.
   async stato() {
-    const turno = inTurno(this.adesso());
     const n = this.numeroConnessi();
     return {
-      numero: turno && n >= MINIMO_VISIBILE ? n : null,
-      in_turno: turno,
+      numero: !diNotte(this.adesso()) && n >= MINIMO_VISIBILE ? n : null,
+      in_turno: true,
       modalita: await this.piazza.modalita(),
     };
   }
