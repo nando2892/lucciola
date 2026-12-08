@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>fischio</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M88 46C96 30 108 26 112 34C114 42 106 46 100 44" stroke-width="8"/>
+<path d="M88 46C96 30 108 26 112 34C114 42 106 46 100 44" stroke="#F0604A" stroke-width="3"/>
+<circle cx="90" cy="48" r="5" fill="#C3C9D6"/>
+<path d="M10 46Q10 42 14 42H70A28 28 0 1 1 44.7 58H14Q10 58 10 54Z" fill="#C3C9D6"/>
+<path d="M50 42V50H62V42" fill="#1C2340" stroke-width="2"/>
+<path d="M58 84C54 80 52 74 54 68" stroke="#FFFFFF" stroke-width="3"/>
+</g></svg>

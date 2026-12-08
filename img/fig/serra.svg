@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>serra</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 104H112" stroke-width="2"/>
+<path d="M14 104V54L60 22L106 54V104Z" fill="#A8DBF5"/>
+<path d="M37 104V38M60 104V22M83 104V38M14 54H106" stroke-width="2"/>
+<path d="M24 56L32 50M86 50L94 56" stroke="#FFFFFF" stroke-width="3"/>
+<path d="M18 88H34L32 104H20Z M52 88H68L66 104H54Z M86 88H102L100 104H88Z" fill="#F0604A"/>
+<path d="M26 88V72M60 88V64M94 88V74" stroke="#24876F" stroke-width="3"/>
+<path d="M26 78C22 72 16 72 14 74C16 80 22 80 26 78ZM26 76C30 70 36 70 38 72C36 78 30 78 26 76Z" fill="#24876F" stroke-width="2"/>
+<path d="M60 72C56 64 48 64 46 66C48 74 56 74 60 72ZM60 70C64 62 72 62 74 64C72 72 64 72 60 70Z" fill="#24876F" stroke-width="2"/>
+<path d="M94 80C90 74 84 74 82 76C84 82 90 82 94 80ZM94 78C98 72 104 72 106 74C104 80 98 80 94 78Z" fill="#24876F" stroke-width="2"/>
+</g></svg>

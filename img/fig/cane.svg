@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>cane</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M82 100C98 98 104 86 100 76" stroke-width="11"/>
+<path d="M82 100C98 98 104 86 100 76" stroke="#FFF4D6" stroke-width="5"/>
+<path d="M42 70C34 84 32 98 34 106H86C88 98 86 84 78 70Z" fill="#FFF4D6"/>
+<path d="M52 88V106M68 88V106" stroke-width="2"/>
+<path d="M38 48C38 34 48 26 60 26C72 26 82 34 82 48C82 62 72 72 60 72C48 72 38 62 38 48Z" fill="#FFF4D6"/>
+<path d="M43 32C28 34 22 56 28 68C38 66 42 52 46 42Z" fill="#9C6640"/>
+<path d="M77 32C92 34 98 56 92 68C82 66 78 52 74 42Z" fill="#9C6640"/>
+<circle cx="52" cy="46" r="2.8" fill="#1C2340" stroke="none"/>
+<circle cx="68" cy="46" r="2.8" fill="#1C2340" stroke="none"/>
+<path d="M55 56H65L60 61Z" fill="#1C2340" stroke-width="2"/>
+<path d="M44 74C54 79 66 79 76 74" stroke-width="9"/>
+<path d="M44 74C54 79 66 79 76 74" stroke="#E2483B" stroke-width="4"/>
+<circle cx="60" cy="83" r="4" fill="#FFC83D" stroke-width="2"/>
+</g></svg>

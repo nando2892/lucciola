@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>hotel</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M44 30V36M76 30V36" stroke-width="3"/>
+<path d="M24 36H96V108H24Z" fill="#C9D3FF"/>
+<path d="M34 44H46V54H34ZM54 44H66V54H54ZM74 44H86V54H74ZM34 62H46V72H34ZM54 62H66V72H54ZM74 62H86V72H74ZM34 80H46V90H34ZM74 80H86V90H74Z" fill="#A8DBF5" stroke-width="2"/>
+<path d="M52 94H68V108H52Z" fill="#9C6640"/>
+<path d="M48 86H72V94H48Z" fill="#E2483B"/>
+<path d="M28 8H92V30H28Z" fill="#FFC83D"/>
+<path d="M40 26V13M40 22H80V26M53 22V18C53 16 54 15 56 15H76C79 15 80 17 80 20V22" stroke-width="2.5"/>
+<path d="M43 17H50V21H43Z" fill="#FFFFFF" stroke-width="2"/>
+</g></svg>

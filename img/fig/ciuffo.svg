@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>ciuffo</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M22 112C22 94 34 88 48 88H72C86 88 98 94 98 112Z" fill="#9FE3CF"/>
+<circle cx="34" cy="64" r="6" fill="#B97A55"/>
+<circle cx="86" cy="64" r="6" fill="#B97A55"/>
+<circle cx="60" cy="64" r="26" fill="#B97A55"/>
+<path d="M34 60C34 44 46 38 60 38C74 38 86 44 86 60C78 52 70 50 60 50C50 50 42 52 34 60Z" fill="#26305C"/>
+<path d="M50 42C40 30 44 12 60 6C58 16 64 22 78 20C76 30 72 38 70 42Z" fill="#26305C"/>
+<circle cx="51" cy="66" r="2.6" fill="#1C2340" stroke="none"/>
+<circle cx="69" cy="66" r="2.6" fill="#1C2340" stroke="none"/>
+<path d="M55 76C58 79 62 79 65 76" stroke-width="2"/>
+</g></svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>treno</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 34H46V88H14Z" fill="#E2483B"/>
+<path d="M10 28H50V36H10Z" fill="#26305C"/>
+<path d="M22 44H38V58H22Z" fill="#A8DBF5"/>
+<path d="M76 52V36H72V28H92V36H88V52Z" fill="#26305C"/>
+<path d="M46 52H96C102 52 104 58 104 64V88H46Z" fill="#4D6CF0"/>
+<path d="M60 52V88" stroke-width="2"/>
+<circle cx="98" cy="62" r="4" fill="#FFC83D" stroke-width="2"/>
+<path d="M104 80L112 98H100Z" fill="#C3C9D6"/>
+<path d="M10 86H106V94H10Z" fill="#26305C"/>
+<circle cx="30" cy="96" r="13" fill="#FFC83D"/>
+<circle cx="68" cy="100" r="9" fill="#FFC83D"/>
+<circle cx="90" cy="100" r="9" fill="#FFC83D"/>
+<circle cx="30" cy="96" r="3" fill="#1C2340"/>
+<path d="M30 96H90" stroke-width="3"/>
+</g></svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>formica</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M54 66L44 82L36 96M60 70L60 84L54 100M66 66L78 80L86 96"/>
+<path d="M90 44C92 30 98 24 108 22M84 42C82 30 86 22 92 14" />
+<ellipse cx="30" cy="68" rx="20" ry="15" fill="#E2483B"/>
+<path d="M48 66H52" stroke-width="5"/>
+<ellipse cx="62" cy="64" rx="12" ry="8" fill="#E2483B"/>
+<circle cx="86" cy="54" r="13" fill="#E2483B"/>
+<circle cx="90" cy="52" r="2.8" fill="#1C2340" stroke="none"/>
+</g></svg>

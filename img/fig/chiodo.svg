@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>chiodo</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(35 60 60)">
+<ellipse cx="60" cy="18" rx="20" ry="6" fill="#C3C9D6"/>
+<path d="M54 24H66V92L60 108L54 92Z" fill="#C3C9D6"/>
+<path d="M54 30H66M54 35H66" stroke-width="2"/>
+<path d="M58 44V84" stroke="#FFFFFF" stroke-width="2.5"/>
+</g>
+</g></svg>

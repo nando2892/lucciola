@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>panda</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="36" cy="22" r="10" fill="#26305C"/><circle cx="84" cy="22" r="10" fill="#26305C"/>
+<ellipse cx="60" cy="88" rx="32" ry="22" fill="#FFFFFF"/>
+<path d="M28 74C40 64 80 64 92 74L94 90C88 96 80 92 78 84C66 78 54 78 42 84C40 92 32 96 26 90Z" fill="#26305C"/>
+<ellipse cx="40" cy="106" rx="12" ry="8" fill="#26305C"/><ellipse cx="80" cy="106" rx="12" ry="8" fill="#26305C"/>
+<circle cx="60" cy="44" r="28" fill="#FFFFFF"/>
+<ellipse cx="48" cy="46" rx="7" ry="10" transform="rotate(35 48 46)" fill="#26305C" stroke-width="2"/>
+<ellipse cx="72" cy="46" rx="7" ry="10" transform="rotate(-35 72 46)" fill="#26305C" stroke-width="2"/>
+<circle cx="49" cy="45" r="2.6" fill="#FFFFFF" stroke="none"/><circle cx="71" cy="45" r="2.6" fill="#FFFFFF" stroke="none"/>
+<ellipse cx="60" cy="58" rx="5" ry="3.5" fill="#1C2340" stroke="none"/>
+</g></svg>

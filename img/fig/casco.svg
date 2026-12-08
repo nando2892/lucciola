@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>casco</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M30 80L56 102M90 80L64 102" stroke-width="8"/>
+<path d="M30 80L56 102M90 80L64 102" stroke="#5B6280" stroke-width="3"/>
+<rect x="54" y="96" width="12" height="9" rx="2" fill="#FFC83D" stroke-width="2"/>
+<path d="M12 76C12 46 34 26 62 26C88 26 108 46 108 70C108 74 106 76 102 76H16C14 76 12 76 12 76Z" fill="#4D6CF0"/>
+<path d="M10 76C10 72 12 70 16 70H104C108 70 110 72 110 76C110 80 108 82 104 82H16C12 82 10 80 10 76Z" fill="#FFC83D"/>
+<path d="M32 50C38 42 44 38 50 36M60 34V54M70 36C78 38 84 42 88 50" stroke="#1C2340" stroke-width="9"/>
+<path d="M32 50C38 42 44 38 50 36M60 34V54M70 36C78 38 84 42 88 50" stroke="#26305C" stroke-width="4"/>
+</g></svg>

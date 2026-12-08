@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>biglietto</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-8 60 60)">
+<path d="M10 36H74A6 6 0 0 0 86 36H110V84H86A6 6 0 0 0 74 84H10Z" fill="#FFEDB5"/>
+<path d="M80 44V76" stroke-width="2" stroke-dasharray="2 6"/>
+<path d="M20 46H66M20 54H56M88 50H100M88 58H100M88 66H96" stroke-width="2"/>
+<rect x="20" y="61" width="32" height="13" rx="3" fill="#4D6CF0" stroke-width="2"/>
+<rect x="25" y="64" width="8" height="5" fill="#FFFFFF" stroke-width="1.5"/>
+<rect x="38" y="64" width="8" height="5" fill="#FFFFFF" stroke-width="1.5"/>
+<circle cx="27" cy="76" r="2.5" fill="#1C2340" stroke="none"/>
+<circle cx="45" cy="76" r="2.5" fill="#1C2340" stroke="none"/>
+</g>
+</g></svg>

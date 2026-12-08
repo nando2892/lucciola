@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>mucca</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M102 52C110 58 110 70 108 80" stroke-width="9"/>
+<path d="M102 52C110 58 110 70 108 80" stroke="#FFFFFF" stroke-width="4"/>
+<path d="M104 80C100 84 104 90 110 86Z" fill="#26305C" stroke-width="2"/>
+<path d="M34 76H44V104H34ZM48 76H58V104H48ZM78 76H88V104H78ZM92 76H102V104H92Z" fill="#FFFFFF"/>
+<path d="M64 80C62 92 76 92 76 80Z" fill="#FFB4A6"/>
+<path d="M32 44H94C100 44 104 50 104 56V72C104 78 100 82 94 82H36C30 82 26 78 26 72V54C26 48 28 44 32 44Z" fill="#FFFFFF"/>
+<path d="M58 45C68 44 76 52 72 60C66 66 56 60 54 52Z" fill="#26305C" stroke-width="2"/>
+<path d="M84 62C92 58 100 64 98 72C92 78 82 72 84 62Z" fill="#26305C" stroke-width="2"/>
+<path d="M16 26C12 22 12 16 15 12M40 26C44 22 44 16 41 12" stroke-width="9"/>
+<path d="M16 26C12 22 12 16 15 12M40 26C44 22 44 16 41 12" stroke="#FFF4D6" stroke-width="4"/>
+<path d="M12 32C4 30 2 36 6 40C10 40 12 36 12 34ZM44 32C52 30 54 36 50 40C46 40 44 36 44 34Z" fill="#FFFFFF"/>
+<path d="M10 34C10 26 16 22 24 22H32C40 22 46 26 46 34V52C46 60 40 64 32 64H24C16 64 10 60 10 52Z" fill="#FFFFFF"/>
+<path d="M11 48H45V53C45 60 40 64 32 64H24C16 64 11 60 11 53Z" fill="#FFB4A6" stroke-width="2"/>
+<circle cx="22" cy="56" r="2" fill="#1C2340" stroke="none"/><circle cx="34" cy="56" r="2" fill="#1C2340" stroke="none"/>
+<circle cx="21" cy="37" r="2.8" fill="#1C2340" stroke="none"/><circle cx="35" cy="37" r="2.8" fill="#1C2340" stroke="none"/>
+</g></svg>

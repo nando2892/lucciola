@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>vela</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 108C16 104 22 104 30 108C38 112 44 112 52 108C60 104 66 104 74 108C82 112 88 112 96 108C104 104 108 104 112 106" stroke="#4D6CF0" stroke-width="3"/>
+<path d="M60 8V84"/>
+<path d="M60 10L74 15L60 20Z" fill="#F0604A"/>
+<path d="M56 20V76H18Z" fill="#FFFFFF"/>
+<path d="M64 26V76H96Z" fill="#FFFFFF"/>
+<path d="M12 82H108L94 100H26Z" fill="#E2483B"/>
+<path d="M18 90H102" stroke="#FFFFFF" stroke-width="3"/>
+</g></svg>

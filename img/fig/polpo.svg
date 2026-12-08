@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>polpo</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M38 58C24 62 12 66 10 78C8 88 18 92 22 84" stroke-width="12"/>
+<path d="M38 58C24 62 12 66 10 78C8 88 18 92 22 84" stroke="#FFB4A6" stroke-width="6"/>
+<path d="M44 64C34 76 22 86 24 98C26 106 36 104 34 96" stroke-width="12"/>
+<path d="M44 64C34 76 22 86 24 98C26 106 36 104 34 96" stroke="#FFB4A6" stroke-width="6"/>
+<path d="M54 66C52 82 48 96 56 104C62 108 66 100 60 98" stroke-width="12"/>
+<path d="M54 66C52 82 48 96 56 104C62 108 66 100 60 98" stroke="#FFB4A6" stroke-width="6"/>
+<path d="M66 66C68 82 72 96 64 104C58 108 54 100 60 98" stroke-width="12"/>
+<path d="M66 66C68 82 72 96 64 104C58 108 54 100 60 98" stroke="#FFB4A6" stroke-width="6"/>
+<path d="M76 64C86 76 98 86 96 98C94 106 84 104 86 96" stroke-width="12"/>
+<path d="M76 64C86 76 98 86 96 98C94 106 84 104 86 96" stroke="#FFB4A6" stroke-width="6"/>
+<path d="M82 58C96 62 108 66 110 78C112 88 102 92 98 84" stroke-width="12"/>
+<path d="M82 58C96 62 108 66 110 78C112 88 102 92 98 84" stroke="#FFB4A6" stroke-width="6"/>
+<path d="M30 60C22 30 40 8 60 8C80 8 98 30 90 60C82 70 38 70 30 60Z" fill="#FFB4A6"/>
+<circle cx="50" cy="44" r="3" fill="#1C2340" stroke="none"/>
+<circle cx="70" cy="44" r="3" fill="#1C2340" stroke="none"/>
+<path d="M42 24C46 19 51 16 56 15" stroke="#FFFFFF" stroke-width="4"/>
+</g></svg>

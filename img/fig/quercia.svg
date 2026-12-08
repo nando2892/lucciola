@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>quercia</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<defs><g id="g"><path d="M-6 0H6C6 8 3 13 0 15C-3 13 -6 8 -6 0Z" fill="#D49A6A" stroke-width="2"/><path d="M-8 1C-8 -7 8 -7 8 1Z" fill="#9C6640" stroke-width="2"/><path d="M0 -5V-9" stroke-width="2"/></g></defs>
+<path d="M48 112C52 104 52 84 50 72H70C68 84 68 104 72 112Z" fill="#9C6640"/>
+<path d="M60 82L50 70M60 78L74 66" stroke-width="2"/>
+<path d="M24 76C8 76 4 58 14 50C8 38 18 24 32 26C34 12 52 6 62 14C72 6 90 10 92 24C106 22 116 36 108 48C118 56 112 76 96 76C90 84 74 84 68 78C60 84 46 84 40 78C34 82 26 80 24 76Z" fill="#24876F"/>
+<path d="M30 40C34 46 40 48 44 46M74 32C78 38 84 40 88 38M58 54C62 58 68 60 72 58" stroke="#9FE3CF" stroke-width="2"/>
+<use href="#g" transform="translate(30 58) scale(1.2)"/>
+<use href="#g" transform="translate(52 34) scale(1.2)"/>
+<use href="#g" transform="translate(86 52) scale(1.2)"/>
+<use href="#g" transform="translate(68 66) scale(1.2)"/>
+<use href="#g" transform="translate(94 30) scale(1.2)"/>
+<path d="M30 112H90" stroke-width="2"/>
+</g></svg>

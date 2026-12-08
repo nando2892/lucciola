@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>moto</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 84L52 80" stroke-width="10"/>
+<path d="M28 84L52 80" stroke="#C3C9D6" stroke-width="4"/>
+<path d="M92 84L82 44" stroke-width="10"/>
+<path d="M92 84L82 44" stroke="#C3C9D6" stroke-width="4"/>
+<path d="M74 40H90" stroke-width="10"/>
+<path d="M74 40H90" stroke="#26305C" stroke-width="4"/>
+<circle cx="28" cy="84" r="18" fill="#26305C"/><circle cx="92" cy="84" r="18" fill="#26305C"/>
+<circle cx="28" cy="84" r="7" fill="#C3C9D6"/><circle cx="92" cy="84" r="7" fill="#C3C9D6"/>
+<rect x="48" y="64" width="26" height="18" rx="3" fill="#C3C9D6"/>
+<path d="M20 58H48C52 58 52 66 48 66H24C18 66 16 58 20 58Z" fill="#26305C"/>
+<path d="M46 60C50 50 60 48 72 50L86 54L82 66H50C46 66 44 64 46 60Z" fill="#E2483B"/>
+<path d="M8 76C12 62 32 58 42 66H8Z" fill="#E2483B"/>
+<circle cx="94" cy="52" r="5" fill="#FFC83D"/>
+</g></svg>

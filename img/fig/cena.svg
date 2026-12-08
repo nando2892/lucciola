@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>cena</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M100 8C88 10 84 26 94 34C100 38 108 36 112 30C102 32 94 22 100 8Z" fill="#FFC83D"/>
+<circle cx="74" cy="14" r="2.5" fill="#FFC83D" stroke-width="2"/>
+<circle cx="84" cy="34" r="2" fill="#FFC83D" stroke-width="2"/>
+<path d="M18 100V112M102 100V112" stroke-width="8"/>
+<path d="M18 100V112M102 100V112" stroke="#9C6640" stroke-width="3"/>
+<path d="M16 60H104L112 84H8Z" fill="#FFF4D6"/>
+<path d="M8 84H112V98C100 104 20 104 8 98Z" fill="#F0604A"/>
+<path d="M30 86V100M50 86V102M70 86V102M90 86V100" stroke="#FFFFFF" stroke-width="3"/>
+<ellipse cx="25" cy="64" rx="9" ry="3" fill="#FFC83D"/>
+<rect x="21" y="34" width="8" height="30" rx="1" fill="#FFFFFF"/>
+<path d="M25 18C20 24 20 30 25 30C30 30 30 24 25 18Z" fill="#FFC83D"/>
+<ellipse cx="60" cy="72" rx="22" ry="7" fill="#FFFFFF"/>
+<path d="M48 71C50 62 70 62 72 71C66 74 54 74 48 71Z" fill="#FFC83D" stroke-width="2"/>
+<path d="M33 66L31 80M87 66L89 80" stroke-width="3"/>
+<path d="M92 42H106L104 66H94Z" fill="#A8DBF5"/>
+</g></svg>

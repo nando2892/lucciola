@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>sci</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M82 14L102 108M102 14L82 108" stroke-width="7"/>
+<path d="M82 14L102 108M102 14L82 108" stroke="#C3C9D6" stroke-width="2"/>
+<path d="M80 12L84 24M104 12L100 24" stroke-width="7"/>
+<ellipse cx="99" cy="96" rx="6" ry="2" stroke-width="2.5"/>
+<ellipse cx="85" cy="96" rx="6" ry="2" stroke-width="2.5"/>
+<g transform="rotate(-8 50 60)">
+<path d="M22 108V32C22 18 26 10 30 8C34 10 38 18 38 32V108C38 112 22 112 22 108Z" fill="#E2483B"/>
+<path d="M48 108V32C48 18 52 10 56 8C60 10 64 18 64 32V108C64 112 48 112 48 108Z" fill="#E2483B"/>
+<path d="M30 24V100M56 24V100" stroke="#FFFFFF" stroke-width="2.5"/>
+<rect x="19" y="58" width="22" height="16" rx="3" fill="#26305C"/>
+<rect x="45" y="58" width="22" height="16" rx="3" fill="#26305C"/>
+</g>
+</g></svg>
