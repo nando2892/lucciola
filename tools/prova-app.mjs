@@ -149,6 +149,11 @@ await sleep(500);await click('#aaBtn');await sleep(100);await click('#fLegge');a
 await pg.evaluate(()=>location.hash='casa');await sleep(200);
 await pg.click('.scr.on [data-breathe]');await sleep(50);
 check(/Segui la luce/.test(await voce()),'respira con Lu: dopo il tocco Lu spiega a voce (LUC-208)');
+check(await pg.$eval('#bVoce',e=>{const r=e.getBoundingClientRect();return e.getAttribute('aria-label')==='Ferma Lu'&&r.width>=44&&r.height>=44}),'respira con Lu: mentre Lu accompagna c\'è "Ferma Lu" (≥44px) dentro l\'esercizio (LUC-248)');
+await click('#bVoce');n0=await nVoce();await sleep(8600);
+check(await pg.evaluate(n=>__voce.slice(n).every(x=>x==='|')&&__mp3.every(a=>a.paused),n0)&&await pg.$eval('#bVoce',e=>e.getAttribute('aria-label')!=='Ferma Lu')&&await pg.$eval('#breath',e=>e.classList.contains('on')),'respira con Lu: dopo "Ferma Lu" due cicli senza voce, l\'esercizio continua (LUC-248)');
+await click('#bVoce');await sleep(50);
+check(/Inspira|Espira/.test(await voce())&&await pg.$eval('#bVoce',e=>e.getAttribute('aria-label')==='Ferma Lu'),'respira con Lu: toccato di nuovo, Lu riprende a dire Inspira/Espira (LUC-248)');
 await click('#bEsci');await sleep(50);
 await pg.evaluate(()=>location.hash='lu');await sleep(200);
 await pg.click('.tabs a[href="#casa"]');await sleep(100);

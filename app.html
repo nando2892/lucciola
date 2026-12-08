@@ -221,6 +221,8 @@ textarea{width:100%;min-height:110px;font:inherit;letter-spacing:inherit;word-sp
 @keyframes breathe{0%,100%{transform:scale(.6)}50%{transform:scale(1.4)}}
 .breath h2{font-size:1.8rem}
 .breath .btn{color:var(--ink)}
+.breath .spk{width:48px;height:48px;margin:0 auto 6px;background:#fff;color:var(--ink)}
+.breath .spk svg{width:22px;height:22px}
 .sheet{background:rgba(16,22,58,.5);justify-content:flex-end;padding:0}
 .sheet .panel{background:var(--bg);width:100%;border-radius:28px 28px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom,0px));display:grid;gap:16px}
 .preview{background:var(--card);border-radius:18px;padding:14px;font-size:1.05em;line-height:1.8}
@@ -629,6 +631,7 @@ div.legato-frase{flex-wrap:wrap}
   <div class="ov breath" id="breath" role="dialog" aria-modal="true" data-t-attr="aria-label=respiro.aria" aria-label="Respira con Lu" aria-describedby="bDesc bOcchi" tabindex="-1">
     <div class="orb" id="orb" aria-hidden="true"></div>
     <h2 id="bTxt" data-t="respiro.dentro">Inspira…</h2>
+    <button class="spk" type="button" id="bVoce" data-t-attr="aria-label=app.ascolta.aria" aria-label="Ascolta"><svg><use href="#spk"/></svg></button>
     <p id="bDesc" style="opacity:.85;max-width:26ch" data-t="respiro.spiega">Segui la luce: si gonfia quando inspiri, si sgonfia quando espiri.</p>
     <div class="bLu"><!-- LU:respiro --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" class="lu lu--calma" aria-hidden="true" focusable="false" id="luRespiro"><defs>
 <radialGradient id="raura"><stop offset="0" stop-color="#FFC83D" stop-opacity=".55"/><stop offset=".45" stop-color="#FFC83D" stop-opacity=".22"/><stop offset="1" stop-color="#FFC83D" stop-opacity="0"/></radialGradient>
@@ -1143,9 +1146,13 @@ let bt;function breathe(){const s=fascia==='a'?3:4,orb=$('#orb');openDlg($('#bre
   orb.style.animation='none';void orb.offsetWidth;orb.style.animation='';orb.style.animationDuration=(2*s)+'s';
   /* Lu calma respira con la sfera: stesso ciclo, ripartono insieme */
   const lr=$('#luRespiro');lr.style.setProperty('--lu-ciclo',(2*s)+'s');lr.style.setProperty('--lu-bagliore',(2*s)+'s');lr.classList.remove('lu');void lr.getBoundingClientRect();lr.classList.add('lu');
-  /* LUC-208: Lu spiega e poi accompagna "Inspira… Espira…" a voce, senza parlare sopra se stessa */
-  speak(t('respiro.spiega'));
-  clearInterval(bt);bt=setInterval(()=>{inh=!inh;const f=t(inh?'respiro.dentro':'respiro.fuori');$('#bTxt').textContent=f;if(!parla())speak(f)},s*1000)}
+  /* LUC-208: Lu spiega e poi accompagna "Inspira… Espira…" a voce, senza parlare sopra se stessa.
+     LUC-248: il 🔊 resta "Ferma Lu" finché Lu accompagna (anche nelle pause); toccato, Lu tace ma la sfera e Lu continuano a respirare */
+  bVoce=leggeDaSola;bDi(t('respiro.spiega'));
+  clearInterval(bt);bt=setInterval(()=>{inh=!inh;const f=t(inh?'respiro.dentro':'respiro.fuori');$('#bTxt').textContent=f;if(!parla())bDi(f)},s*1000)}
+let bVoce=true;
+function bDi(f){const b=$('#bVoce');if(bVoce&&speak(f,{tocco:true})&&btnOra!==b)segnaBtn(b)}
+$('#bVoce').onclick=e=>{const b=e.currentTarget;if(btnOra===b){bVoce=false;zitto()}else{bVoce=true;bDi($('#bTxt').textContent)}};
 $$('[data-breathe]').forEach(b=>b.onclick=breathe);
 /* V4: "Mi sento meglio" chiude e basta (nessun premio per le emozioni). "Ho ancora bisogno di aiuto" è gestito con la chat, più sotto */
 $('#bClose').onclick=()=>closeDlg();$('#bEsci').onclick=()=>closeDlg();
