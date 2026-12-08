@@ -129,7 +129,7 @@ function riquadroBozza(d,li,st,n){
   const fr=el('div','row');
   fr.appendChild(bottone(t('mod.dom.bozza.rifiuta'),'danger',async()=>{
     if(!sel.value){stato(st,t('mod.dom.rifiuta.vuoto'),true);sel.focus();return}
-    try{await api('POST','/specialista/bozze/'+b.id+'/rifiuta',{motivo:sel.value});stato(statoPagina,t('mod.dom.bozza.rifiutata'));caricaDomande()}
+    try{await api('POST','/specialista/bozze/'+b.id+'/rifiuta',{motivo:sel.value});stato(statoPagina,t('mod.dom.bozza.rifiutata'));$('hDomande').focus();caricaDomande()}
     catch(e){gestisciErrore(e,st)}}));
   fd.append(fl,sel,fr);box.appendChild(fd);
   return box;
@@ -232,7 +232,7 @@ function voceBozza(b){
   const fr=el('div','row');
   fr.appendChild(bottone(t('mod.dom.bozza.rifiuta'),'danger',async()=>{
     if(!sel.value){stato(st,t('mod.dom.rifiuta.vuoto'),true);sel.focus();return}
-    try{await api('POST','/specialista/bozze/'+b.id+'/rifiuta',{motivo:sel.value});caricaBozze()}catch(e){gestisciErrore(e,st)}}));
+    try{await api('POST','/specialista/bozze/'+b.id+'/rifiuta',{motivo:sel.value});stato(statoPagina,t('mod.bozze.rifiutata'));$('hBozze').focus();caricaBozze()}catch(e){gestisciErrore(e,st)}}));
   fd.append(fl,sel,fr);
   li.append(lt,ti,lx,ta,fs,r,fd,st);
   return li;
