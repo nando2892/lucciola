@@ -67,7 +67,8 @@ function riquadroRischio(box){
 const ESITO_TRATTENUTO={chiesto:'piazza.esito.chiedi',ia_ferma:'piazza.esito.iaferma'};
 function esitoPubblicazione(box,esito){
   stato(box,'');
-  if(esito.rischio){riquadroRischio(box);return}
+  /* P0: come FB2 dell'app genitori, il riquadro ha role="alert" e prende il focus, così lo screen reader legge subito i numeri (LUC-215) */
+  if(esito.rischio){box.classList.add('salvato');const a=el('div');a.setAttribute('role','alert');a.tabIndex=-1;box.appendChild(a);riquadroRischio(a);a.focus();return}
   if(esito.stato!=='in_revisione'){stato(box,t('piazza.esito.pubblicato'));return}
   if(esito.revisione==='protetta')stato(box,t('piazza.esito.revisione.protetta'));
   else stato(box,h(ESITO_TRATTENUTO[esito.revisione]||'piazza.esito.trattenuto'),{html:true});
