@@ -146,7 +146,7 @@ Rischio **D** (non immediato: crisi prima dei compiti, rifiuto della scuola, gen
 - Solo uno **psicologo iscritto all'Albo**, con esperienza sui DSA, con nome, numero di iscrizione e regione verificabili sul sito dell'Ordine (Y5). Più un **sostituto** con gli stessi requisiti (Reg. §5.3).
 - **Accordo scritto** con Lucciola (Y6): ruoli privacy, tempi, queste regole, riservatezza, nessun compenso legato al numero di risposte.
 - **D3 (a) non è ancora nominato.** Fino ad allora l'interruttore `domandePsicologo` resta **spento in produzione**. In locale si prova con l'account psicologo di test, che **non** risponde a domande vere.
-- **Nessun agente AI scrive, suggerisce o completa le risposte.** Gli agenti possono ordinare la coda e far girare il filtro; la risposta la scrive e la firma una persona. Il testo delle domande non va a nessun servizio di IA, interno o esterno.
+- **Bozze IA (D3 a, 8 dicembre 2026):** un'IA può preparare una bozza; lo specialista la corregge, la approva e la firma. Regole in `docs/bozze-ia-specialista.md` §1-2. Le risposte ai **P0** le scrive sempre e solo una persona, e le domande P0 non vanno mai all'IA.
 - **Copertura dei 3 giorni.** Psicologo e sostituto si dividono i giorni in modo che ogni domanda abbia una risposta entro 72 ore, anche nei fine settimana, nei festivi e in agosto. Il turno è scritto nell'accordo (Y6).
 - Se né lo psicologo né il sostituto possono rispettare i 3 giorni (ferie insieme, malattia): **prima** che succeda, le nuove domande si chiudono con un messaggio onesto ("In questo periodo non possiamo ricevere domande. Se è urgente: [numeri]."). Le domande in attesa ricevono l'avviso di ritardo di §2 e non contano nel limite. Meglio chiudere che promettere 3 giorni e non mantenerli.
 

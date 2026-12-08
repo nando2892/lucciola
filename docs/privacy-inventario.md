@@ -1,6 +1,6 @@
 # Inventario dati e terze parti – Lucciola v1
 
-Stato: **verifica tecnica del codice al 2 dicembre 2026** (LUC-17). Aggiunto il §9 il 7 dicembre 2026 (LUC-108, decisione del Titolare: riepilogo per l'app genitori, non ancora implementato). Aggiornato il §4 il 7 dicembre 2026 (LUC-156: voce di Lu registrata con ElevenLabs, LUC-155). Aggiunto il §10 il 7 dicembre 2026 (LUC-160: "Domande allo psicologo" e report per scuola e terapista, LUC-159; non ancora implementati). Non è un parere legale.
+Stato: **verifica tecnica del codice al 2 dicembre 2026** (LUC-17). Aggiunto il §9 il 7 dicembre 2026 (LUC-108, decisione del Titolare: riepilogo per l'app genitori, non ancora implementato). Aggiornato il §4 il 7 dicembre 2026 (LUC-156: voce di Lu registrata con ElevenLabs, LUC-155). Aggiunto il §10 il 7 dicembre 2026 (LUC-160: "Domande allo psicologo" e report per scuola e terapista, LUC-159; non ancora implementati). Aggiunto il §11 l'8 dicembre 2026 (LUC-194: IA di moderazione e bozze IA, decisioni D3 a e b; non ancora attivi). Non è un parere legale.
 File controllati: `index.html`, `app.html`, `web/index.html`, `web/app/index.html`, `web/app/sw.js`, `mobile/index.html`, `mobile/sw.js`, i due `manifest.webmanifest`, `capacitor.config.json`, `package.json`, `.github/workflows/`.
 
 ## Obiettivo v1
@@ -179,7 +179,7 @@ Regole complete in `docs/domande-psicologo.md`. Qui solo i dati. **Niente di que
 
 **Non si salvano mai:** nome e cognome del bambino (nessun campo); il testo originale prima della copertura dei dati; file, foto, referti, punteggi (nessun caricamento); dati d'uso dell'app del bambino o del riepilogo (§9): lo psicologo **non** li vede e il server non collega le domande all'abbinamento.
 
-**Nessuna terza parte nuova.** Il testo non va a servizi di IA né per email: l'avviso dice solo "C'è una risposta per te nell'app" (fornitore email UE già previsto, Brevo). Lo psicologo risponde dentro il backend; non esporta le domande.
+**Nessuna terza parte nuova** (fino a D3 a: con l'IA per le bozze vale il §11). Il testo non va per email: l'avviso dice solo "C'è una risposta per te nell'app" (fornitore email UE già previsto, Brevo). Lo psicologo risponde dentro il backend; non esporta le domande.
 
 **Lista A:** la domanda entra nella coda P0 dei moderatori come i feedback (`docs/app-genitori-community.md` §2.1). La vedono solo moderatori di turno, reperibile, responsabile della moderazione e psicologo con sostituto. Nel registro nessun dato del bambino.
 
@@ -206,3 +206,50 @@ Da aggiungere a: DPIA (estensione del §9.6), informativa dell'app genitori, `do
 - Lo condivide il genitore (condividi, email, stampa): da quel momento il PDF è nelle mani di chi lo riceve. Nell'informativa: "Quando condividi il report, decidi tu chi lo riceve."
 - Il PDF contiene il nome che il genitore dà al profilo (può lasciarlo vuoto). Parole vietate e frase "non è una valutazione": `docs/domande-psicologo.md` §6.
 - Controllo: durante la creazione del PDF **nessuna richiesta di rete** (prova come §8).
+
+## 11. IA di moderazione e bozze IA (D3 a, D3 b, LUC-193, LUC-194)
+
+Regole complete in `docs/bozze-ia-specialista.md`. **Niente di questo è attivo oggi.** Il fornitore lo scelgono il legale e il Titolare; finché manca c'è solo una **finta IA locale** dietro un adattatore neutro (P9): nessun account, nessuna chiave, **nessun testo esce dal server**.
+
+### 11.1 Cosa riceve il fornitore dell'IA
+
+| Servizio | Cosa riceve | Cosa non riceve mai | Categoria |
+|---|---|---|---|
+| Moderazione della Piazza | titolo e testo di **ogni** messaggio, prima della pubblicazione; un identificativo casuale per la singola chiamata | nickname, email, account, IP, data e ora, altri messaggi della stessa persona | dati comuni; spesso **dati relativi alla salute** del figlio (DSA, emozioni) e talvolta dati che lo identificano (è proprio quello che l'IA deve trovare) |
+| Bozze delle risposte alle Domande allo specialista | testo della domanda **con i dati già coperti** dal filtro (§10.1); età e classe se scritte | testo originale, account, data, stato della coda; domande P0 (non vanno mai all'IA) | **dati relativi alla salute di un minore** (art. 9) |
+| Bozze di guide, articoli e notizie | argomento, scaletta, fonti pubbliche | nessun dato personale | nessun dato personale |
+
+L'app del bambino e la chat con Lu **non** usano l'IA e non le mandano nulla (§3, §9.2).
+
+### 11.2 Condizioni per il fornitore (da contratto)
+
+- **Contratto GDPR** (DPA, art. 28) con la SRL del Titolare; elenco dei sub-responsabili.
+- **Server e trattamento in UE**, anche per i backup e il supporto tecnico.
+- **Nessun addestramento** dei modelli con i nostri testi.
+- **Conservazione presso il fornitore: zero**, o il minimo per la sicurezza (proposta: al massimo 30 giorni), scritto nel contratto.
+- Nessun uso dei testi per altri scopi; cancellazione a fine contratto.
+
+### 11.3 Cosa salviamo noi
+
+| Dato | Perché | Per quanto |
+|---|---|---|
+| Esito dell'IA per ogni messaggio (pubblica / blocca / trattieni / P0), categoria, versione del modello, data | registro, controllo degli errori, report | 12 mesi, come le segnalazioni; **senza testo** |
+| Messaggio trattenuto | lo legge una persona | finché una persona decide; poi come ogni messaggio (`docs/piazza-backend.md` §3) |
+| Messaggio bloccato (non pubblicato) | l'autore può correggerlo o chiedere una revisione umana | **30 giorni** (proposta), salvo prove nei casi di livello 5 **[legale]** |
+| Bozza IA di una risposta al genitore | lo specialista la corregge | si **cancella** quando lo specialista approva o rifiuta |
+| Bozza IA di guide, articoli e notizie, con testo finale e chi ha approvato | dimostrare la revisione umana (AI Act art. 50) | finché il contenuto è pubblicato, più 12 mesi (proposta) |
+| Campione settimanale di messaggi pubblicati riletti dal reperibile | trovare i P0 sfuggiti | solo l'esito nel registro, senza testo |
+
+### 11.4 Cosa cambia nei testi
+
+- **Informativa** (Piazza e app genitori): punti 1–6 di `docs/bozze-ia-specialista.md` §4.
+- **Consenso** delle Domande allo specialista (§10.3): dice che un'IA prepara la bozza con il testo coperto e che lo specialista la corregge e la firma.
+- §10.1 "Nessuna terza parte nuova… Il testo non va a servizi di IA": **non vale più** per le domande dal momento in cui si accende l'IA. Resta vero per i P0, per il report (§10.4) e per l'app del bambino.
+
+### 11.5 Da verificare **[legale, D3 (c)]**
+
+Elenco completo nel commento su LUC-194. In breve: base giuridica per mandare dati sulla salute di minori al fornitore (art. 9); DPIA (controllo sistematico di tutti i messaggi, minori, nuova tecnologia); decisioni automatiche (art. 22 GDPR) per i blocchi; obblighi del DSA sulla moderazione automatica (art. 14 e 17); lettura dell'art. 50 dell'AI Act e formazione sull'IA per lo staff (art. 4); fornitore UE di un gruppo extra-UE.
+
+### 11.6 Come ricontrollare
+
+Con la finta IA locale (configurazione di default) la prova di Davide deve vedere **zero** chiamate verso indirizzi esterni dal backend, come in §8 per l'app.
