@@ -117,7 +117,7 @@ await ok('invio: conferma con il tempo di risposta, contatore a 1',async()=>{
   await page.$eval('#agDomTesto',e=>{e.value=''});await page.type('#agDomTesto',DOMANDA);
   await tocca('#agDomForm [type=submit]');await pausa(1000);
   assert.equal(await page.evaluate(()=>location.hash),'#domande');
-  assert.match(await testo('#agDomStato'),/Abbiamo ricevuto la tua domanda\. Di solito rispondiamo entro qualche giorno/);
+  assert.match(await testo('#agDomStato'),/Abbiamo ricevuto la tua domanda\. Rispondiamo entro 3 giorni/);
   assert.match(await testo('#agDomMie'),/In attesa di risposta/);
   assert.match(await testo('#agDomRestano'),/ancora 1 domanda/);
 });
