@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>lavagna</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M30 86L20 110M90 86L100 110" stroke-width="9"/>
+<path d="M30 86L20 110M90 86L100 110" stroke="#9C6640" stroke-width="3"/>
+<rect x="12" y="14" width="96" height="70" rx="4" fill="#9C6640"/>
+<rect x="20" y="22" width="80" height="54" rx="2" fill="#24876F"/>
+<path d="M30 36H66M30 48H84M30 60H58" stroke="#FFFFFF" stroke-width="3"/>
+<path d="M10 86H110" stroke-width="5"/>
+<rect x="74" y="78" width="14" height="5" rx="2" fill="#FFFFFF" stroke-width="2"/>
+</g></svg>

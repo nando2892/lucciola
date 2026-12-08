@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>mosca</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 46L34 38L26 26M48 52L30 54L20 62M50 58L36 70L32 84M70 46L86 38L94 26M72 52L90 54L100 62M70 58L84 70L88 84"/>
+<ellipse cx="60" cy="80" rx="13" ry="22" fill="#5B6280"/>
+<path d="M50 78H70M50 88H70" stroke-width="2"/>
+<ellipse cx="60" cy="52" rx="14" ry="12" fill="#5B6280"/>
+<path d="M54 58C40 66 28 84 32 100C36 108 46 104 52 94C58 82 58 70 54 58Z" fill="#FFFFFF"/>
+<path d="M66 58C80 66 92 84 88 100C84 108 74 104 68 94C62 82 62 70 66 58Z" fill="#FFFFFF"/>
+<path d="M50 72L40 94M70 72L80 94" stroke-width="2"/>
+<circle cx="60" cy="34" r="10" fill="#5B6280"/>
+<circle cx="51" cy="31" r="7" fill="#E2483B"/><circle cx="69" cy="31" r="7" fill="#E2483B"/>
+</g></svg>

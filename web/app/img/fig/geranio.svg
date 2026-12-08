@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>geranio</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M60 76V54M60 60C56 50 50 46 42 44M60 60C64 50 70 46 78 44" stroke="#24876F" stroke-width="3"/>
+<path d="M30 70C30 60 42 58 46 66C46 74 36 78 30 70Z" fill="#24876F"/>
+<path d="M90 70C90 60 78 58 74 66C74 74 84 78 90 70Z" fill="#24876F"/>
+<g fill="#E2483B" stroke-width="2.5">
+<circle cx="36" cy="38" r="7"/><circle cx="46" cy="34" r="7"/><circle cx="42" cy="46" r="7"/><circle cx="32" cy="48" r="6"/>
+<circle cx="74" cy="38" r="7"/><circle cx="84" cy="36" r="7"/><circle cx="80" cy="47" r="7"/><circle cx="88" cy="46" r="6"/>
+<circle cx="54" cy="22" r="7"/><circle cx="64" cy="20" r="7"/><circle cx="60" cy="30" r="7"/></g>
+<g fill="#FFC83D" stroke="none"><circle cx="40" cy="42" r="2.5"/><circle cx="80" cy="41" r="2.5"/><circle cx="59" cy="24" r="2.5"/></g>
+<path d="M34 80H86L80 108H40Z" fill="#D49A6A"/>
+<rect x="30" y="74" width="60" height="10" rx="3" fill="#D49A6A"/>
+</g></svg>

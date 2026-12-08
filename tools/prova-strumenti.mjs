@@ -150,8 +150,8 @@ if(!process.argv.includes('--senza-browser')){
   await pg.evaluate(()=>location.hash='strumenti');await sleep(150);
 
   /* D: pagina a gruppi, fascia A */
-  check(JSON.stringify(await vede())==='["read","foto","ruler","linea","lista","timer"]','SC2: fascia A, dispositivo nuovo: Leggi per me, Foto che parla, Righello, Linea dei numeri (0–20), Agenda, Timer (la tavola non c\'è) '+JSON.stringify(await vede()));
-  check(JSON.stringify(await pg.$$eval('#stNav button',x=>x.map(e=>e.textContent)))==='["Leggere","Contare","Organizzarmi"]','R10: pulsanti solo dei gruppi con strumenti');
+  check(JSON.stringify(await vede())==='["read","foto","ruler","alfa","linea","lista","timer"]','SC2: fascia A, dispositivo nuovo: Leggi per me, Foto che parla, Righello, Alfabetiere, Linea dei numeri (0–20), Agenda, Timer (la tavola non c\'è) '+JSON.stringify(await vede()));
+  check(JSON.stringify(await pg.$$eval('#stNav button',x=>x.map(e=>e.textContent)))==='["Leggere","Scrivere","Contare","Organizzarmi"]','R10: pulsanti solo dei gruppi con strumenti');
   check(await pg.$eval('#stMiei',e=>e.hidden),'R12: I miei strumenti vuota non si vede');
   check(!(await pg.$('[data-open-tool="font"]')),'R10: niente Lettere comode nella pagina');
   check(await pg.$$eval('#stGruppi .stT',x=>x.every(t=>t.querySelectorAll('button').length===2&&t.querySelector('.stAsc').getAttribute('aria-label').startsWith('Ascolta'))),'TA2: ogni tessera ha «ascolta» separato, con un nome');

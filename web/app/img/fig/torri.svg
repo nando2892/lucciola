@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>torri</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M30 28V8M90 28V8" stroke-width="3"/>
+<path d="M30 9L44 14L30 19ZM90 9L104 14L90 19Z" fill="#E2483B"/>
+<path d="M46 112V54H52V60H57V54H63V60H68V54H74V112Z" fill="#C3C9D6"/>
+<path d="M52 112V88C52 78 68 78 68 88V112Z" fill="#9C6640"/>
+<path d="M14 112V28H21V36H26V28H34V36H39V28H46V112Z" fill="#C3C9D6"/>
+<path d="M74 112V28H81V36H86V28H94V36H99V28H106V112Z" fill="#C3C9D6"/>
+<rect x="27" y="52" width="6" height="16" rx="3" fill="#26305C" stroke-width="2"/>
+<rect x="87" y="52" width="6" height="16" rx="3" fill="#26305C" stroke-width="2"/>
+<path d="M14 82H46M74 82H106M20 96H40M80 96H100" stroke-width="2"/>
+</g></svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>tromba</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M30 64V78C30 86 36 88 44 88H66C72 88 74 84 74 78V64" stroke-width="11"/>
+<path d="M30 64V78C30 86 36 88 44 88H66C72 88 74 84 74 78V64" stroke="#FFC83D" stroke-width="5"/>
+<path d="M14 64H82" stroke-width="11"/>
+<path d="M14 64H82" stroke="#FFC83D" stroke-width="5"/>
+<path d="M6 59L16 61V67L6 69Z" fill="#FFC83D"/>
+<path d="M40 44H48V64H40ZM51 44H59V64H51ZM62 44H70V64H62Z" fill="#FFC83D"/>
+<path d="M38 38H50V44H38ZM49 38H61V44H49ZM60 38H72V44H60Z" fill="#FFEDB5"/>
+<path d="M78 58C92 56 100 48 106 38V90C100 80 92 72 78 70Z" fill="#FFC83D"/>
+<ellipse cx="106" cy="64" rx="6" ry="26" fill="#FFEDB5"/>
+</g></svg>

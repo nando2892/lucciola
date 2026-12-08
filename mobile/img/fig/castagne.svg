@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>castagne</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 74C12 58 18 32 36 30C44 30 50 40 52 56Z" fill="#9FE3CF"/>
+<path d="M94 74C108 58 102 32 84 30C76 30 70 40 68 56Z" fill="#9FE3CF"/>
+<path d="M60 40C52 28 52 16 60 10C68 16 68 28 60 40Z" fill="#9FE3CF"/>
+<g stroke-width="6.7" transform="translate(20 34) scale(.45)"><path d="M60 20C76 34 96 56 94 78C92 96 76 104 60 104C44 104 28 96 26 78C24 56 44 34 60 20Z" fill="#9C6640"/><path d="M28 84C42 92 78 92 92 84C90 98 76 104 60 104C44 104 30 98 28 84Z" fill="#D49A6A"/></g>
+<g stroke-width="6.7" transform="translate(46 34) scale(.45)"><path d="M60 20C76 34 96 56 94 78C92 96 76 104 60 104C44 104 28 96 26 78C24 56 44 34 60 20Z" fill="#9C6640"/><path d="M28 84C42 92 78 92 92 84C90 98 76 104 60 104C44 104 30 98 28 84Z" fill="#D49A6A"/></g>
+<g stroke-width="6.7" transform="translate(33 24) scale(.45)"><path d="M60 20C76 34 96 56 94 78C92 96 76 104 60 104C44 104 28 96 26 78C24 56 44 34 60 20Z" fill="#9C6640"/><path d="M28 84C42 92 78 92 92 84C90 98 76 104 60 104C44 104 30 98 28 84Z" fill="#D49A6A"/><path d="M42 52C44 44 48 38 54 33" stroke="#FFFFFF"/></g>
+<path d="M14 72C20 104 100 104 106 72C88 84 32 84 14 72Z" fill="#9FE3CF"/>
+<path d="M14 72L6 70M18 86L10 90M28 96L22 104M44 101L42 110M60 102V112M76 101L78 110M92 96L98 104M102 86L110 90M106 72L114 70M18 56L8 54M20 40L12 34M32 30L28 22M88 30L92 22M100 40L108 34M102 56L112 54M56 18L50 12M64 18L70 12" stroke-width="2"/>
+</g></svg>

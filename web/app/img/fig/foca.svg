@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>foca</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 96L6 86L8 108Z" fill="#C3C9D6"/>
+<path d="M14 98C22 88 36 86 48 80C60 72 66 58 70 46C74 36 82 30 90 30C100 32 106 40 104 48C102 54 96 58 90 60C90 78 86 96 72 104C56 112 30 108 14 98Z" fill="#C3C9D6"/>
+<path d="M70 92C76 100 86 104 94 106C92 96 84 90 76 86Z" fill="#C3C9D6"/>
+<circle cx="88" cy="40" r="2.8" fill="#1C2340" stroke="none"/>
+<circle cx="103" cy="45" r="3" fill="#1C2340" stroke="none"/>
+<path d="M98 50L112 48M98 53L110 56" stroke-width="2"/>
+</g></svg>

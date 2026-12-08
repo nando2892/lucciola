@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>flauto</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(38 60 60)">
+<path d="M54 6H66L68 32H52Z" fill="#FFF4D6"/>
+<path d="M56 18H64V24H56Z" fill="#1C2340" stroke-width="2"/>
+<path d="M54 38H66V96H54Z" fill="#FFF4D6"/>
+<path d="M51 32H69V38H51ZM52 92H68V98H52Z" fill="#D49A6A" stroke-width="2"/>
+<path d="M53 98H67L72 114H48Z" fill="#FFF4D6"/>
+<circle cx="60" cy="46" r="2.4" fill="#1C2340" stroke="none"/><circle cx="60" cy="55" r="2.4" fill="#1C2340" stroke="none"/><circle cx="60" cy="64" r="2.4" fill="#1C2340" stroke="none"/><circle cx="60" cy="73" r="2.4" fill="#1C2340" stroke="none"/><circle cx="60" cy="82" r="2.4" fill="#1C2340" stroke="none"/>
+</g>
+</g></svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>stazione</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 48L60 20L112 48Z" fill="#F0604A"/>
+<rect x="16" y="48" width="88" height="40" fill="#FFB4A6"/>
+<circle cx="60" cy="38" r="10" fill="#FFFFFF"/>
+<path d="M60 38V32M60 38H65" stroke-width="2"/>
+<path d="M26 88V64C26 58 38 58 38 64V88M82 88V64C82 58 94 58 94 64V88" fill="#FFFFFF" stroke-width="2"/>
+<path d="M8 78H96C104 78 110 84 110 92V102H8Z" fill="#4D6CF0"/>
+<rect x="16" y="84" width="16" height="10" rx="2" fill="#FFFFFF" stroke-width="2"/>
+<rect x="40" y="84" width="16" height="10" rx="2" fill="#FFFFFF" stroke-width="2"/>
+<rect x="64" y="84" width="16" height="10" rx="2" fill="#FFFFFF" stroke-width="2"/>
+<rect x="88" y="84" width="14" height="10" rx="2" fill="#A8DBF5" stroke-width="2"/>
+<circle cx="26" cy="106" r="5" fill="#C3C9D6"/>
+<circle cx="92" cy="106" r="5" fill="#C3C9D6"/>
+<path d="M4 112H116" stroke-width="2"/>
+</g></svg>

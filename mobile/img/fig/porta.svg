@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>porta</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 112V8H96V112Z" fill="#9C6640"/>
+<path d="M32 112V16H88V112Z" fill="#D49A6A"/>
+<rect x="40" y="24" width="40" height="30" rx="2" stroke-width="2"/>
+<rect x="40" y="64" width="40" height="38" rx="2" stroke-width="2"/>
+<circle cx="80" cy="60" r="4.5" fill="#FFC83D"/>
+<path d="M10 112H110" stroke-width="2"/>
+</g></svg>

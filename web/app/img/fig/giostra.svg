@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>giostra</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M34 44V98M60 44V98M86 44V98" stroke-width="8"/>
+<path d="M34 44V98M60 44V98M86 44V98" stroke="#FFC83D" stroke-width="3"/>
+<path d="M10 40L60 12L110 40Z" fill="#F0604A"/>
+<path d="M60 12L28 40H44Z M60 12L76 40H92Z" fill="#FFFFFF"/>
+<path d="M10 40H110"/>
+<path d="M10 40Q18 52 26 40Q35 52 43 40Q51 52 60 40Q69 52 77 40Q85 52 94 40Q102 52 110 40Z" fill="#FFC83D"/>
+<circle cx="60" cy="9" r="3.5" fill="#FFC83D"/>
+<rect x="8" y="96" width="104" height="11" rx="3" fill="#4D6CF0"/>
+<g id="c">
+<path d="M21 70C15 70 12 78 14 84" stroke-width="7"/>
+<path d="M21 70C15 70 12 78 14 84" stroke="#26305C" stroke-width="3"/>
+<path d="M44 78L50 84L48 90M40 79V90M26 78L22 88M30 79V90" stroke-width="3"/>
+<path d="M20 70C20 64 28 64 38 66L42 56C44 50 50 48 54 52L58 58C59 61 56 63 54 61L50 58L48 70C48 78 42 80 34 80C24 80 20 76 20 70Z" fill="#FFFFFF"/>
+<path d="M45 52L46 46L49 51" fill="#FFFFFF" stroke-width="2"/>
+<path d="M43 55L39 65" stroke="#26305C" stroke-width="3"/>
+<circle cx="50" cy="55" r="1.8" fill="#1C2340" stroke="none"/>
+<path d="M27 66C29 62 36 62 38 67Z" fill="#E2483B" stroke-width="2"/>
+</g>
+<use href="#c" transform="translate(120 0) scale(-1 1)"/>
+</g></svg>

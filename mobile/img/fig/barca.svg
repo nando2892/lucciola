@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>barca</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 64H110L98 90C96 94 92 96 88 96H32C28 96 24 94 22 90Z" fill="#9C6640"/>
+<path d="M10 64H110L107 72H13Z" fill="#D49A6A" stroke-width="2.5"/>
+<path d="M17 81H103" stroke-width="2"/>
+<path d="M40 56L12 90M80 56L108 90" stroke-width="9"/>
+<path d="M40 56L12 90M80 56L108 90" stroke="#D49A6A" stroke-width="4"/>
+<path d="M16 84L4 92C2 94 4 98 8 97L22 92Z" fill="#D49A6A"/>
+<path d="M104 84L116 92C118 94 116 98 112 97L98 92Z" fill="#D49A6A"/>
+<path d="M6 92C18 86 28 98 40 92C52 86 62 98 74 92C86 86 96 98 114 92V108H6Z" fill="#A8DBF5"/>
+</g></svg>

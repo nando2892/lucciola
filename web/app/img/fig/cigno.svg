@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>cigno</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M34 78C26 62 22 44 28 30C32 22 44 22 46 30C48 38 40 42 37 50C34 58 40 68 46 74Z" fill="#FFFFFF"/>
+<path d="M30 80C30 68 44 62 62 64C78 66 92 66 102 56C104 74 92 92 64 92C44 92 30 90 30 80Z" fill="#FFFFFF"/>
+<path d="M28 27L14 33L28 36Z" fill="#FFC83D"/>
+<circle cx="36" cy="29" r="2.6" fill="#1C2340" stroke="none"/>
+<path d="M54 72C66 68 80 70 92 64" stroke-width="2"/>
+<path d="M6 90C18 84 28 96 40 90C52 84 62 96 74 90C86 84 96 96 114 90V106H6Z" fill="#A8DBF5"/>
+</g></svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>sciarpa</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M30 46H52V100H30Z" fill="#F0604A"/>
+<path d="M56 46H76V90H56Z" fill="#F0604A" transform="rotate(-8 66 46)"/>
+<path d="M30 62H52V72H30ZM30 82H52V92H30Z" fill="#FFC83D" stroke-width="2"/>
+<path d="M34 100V108M41 100V108M48 100V108" stroke-width="2"/>
+<path d="M16 26C36 38 84 38 104 26L104 44C84 58 36 58 16 44Z" fill="#F0604A"/>
+<path d="M40 38V54M64 38V54M88 34V50" stroke="#FFC83D" stroke-width="5"/>
+<path d="M16 26C36 38 84 38 104 26L104 44C84 58 36 58 16 44Z"/>
+</g></svg>

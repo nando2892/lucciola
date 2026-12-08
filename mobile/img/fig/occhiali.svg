@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>occhiali</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M18 56L8 46M102 56L112 46"/>
+<path d="M53 58C57 52 63 52 67 58" stroke-width="4"/>
+<circle cx="35" cy="62" r="19" fill="#A8DBF5" stroke-width="4"/>
+<circle cx="85" cy="62" r="19" fill="#A8DBF5" stroke-width="4"/>
+<path d="M26 56C28 51 32 48 36 47M76 56C78 51 82 48 86 47" stroke="#FFFFFF" stroke-width="3"/>
+</g></svg>

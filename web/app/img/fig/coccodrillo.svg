@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>coccodrillo</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M34 74V86H44V74M78 74V86H88V74" fill="#24876F"/>
+<path d="M58 55L62 47L66 55M72 54L76 46L80 54M86 56L90 48L94 57" fill="#24876F"/>
+<path d="M6 72C6 64 12 62 20 62L34 60C36 50 46 48 52 56C62 52 82 52 94 56C102 58 110 62 116 70C106 72 98 74 90 78H20C12 80 6 78 6 72Z" fill="#24876F"/>
+<path d="M9 71H36" stroke-width="2"/>
+<circle cx="43" cy="55" r="2.8" fill="#1C2340" stroke="none"/>
+<circle cx="13" cy="66" r="1.8" fill="#1C2340" stroke="none"/>
+<path d="M36 70C52 74 74 74 90 70" stroke="#9FE3CF" stroke-width="3"/>
+</g></svg>

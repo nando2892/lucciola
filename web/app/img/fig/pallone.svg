@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>pallone</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<clipPath id="c"><circle cx="60" cy="60" r="48"/></clipPath>
+<circle cx="60" cy="60" r="48" fill="#FFFFFF"/>
+<g clip-path="url(#c)" fill="#26305C">
+<path d="M60 46L73 56L68 71H52L47 56Z"/>
+<path d="M78 36L73 20L86 10L99 20L94 36Z"/>
+<path d="M89 69L102 60L115 69L110 85H94Z"/>
+<path d="M60 90L73 100L68 115H52L47 100Z"/>
+<path d="M31 69L26 85H10L5 69L18 60Z"/>
+<path d="M42 36H26L21 20L34 10L47 20Z"/>
+<path d="M60 46V29L47 20M60 29L73 20M73 56L89 50L94 36M89 50L102 60M68 71L78 85L94 85M78 85L73 100M52 71L42 85L47 100M42 85H26M47 56L31 50L26 36M31 50L18 60" stroke-width="2.5" fill="none"/>
+</g>
+<circle cx="60" cy="60" r="48"/>
+</g></svg>

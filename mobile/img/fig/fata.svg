@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>fata</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 58C32 38 14 44 18 60C20 72 34 74 50 64Z" fill="#A8DBF5"/>
+<path d="M50 64C36 70 26 84 34 90C42 92 48 80 52 70Z" fill="#A8DBF5"/>
+<path d="M54 58C72 38 90 44 86 60C84 72 70 74 54 64Z" fill="#A8DBF5"/>
+<path d="M54 64C68 70 78 84 70 90C62 92 56 80 52 70Z" fill="#A8DBF5"/>
+<path d="M47 100V110M57 100V110" stroke-width="8"/>
+<path d="M47 100V110M57 100V110" stroke="#B97A55" stroke-width="3"/>
+<path d="M44 58L34 76M60 58L78 46" stroke-width="9"/>
+<path d="M44 58L34 76M60 58L78 46" stroke="#B97A55" stroke-width="4"/>
+<path d="M80 46L90 24" stroke-width="3"/>
+<path d="M92 8L95 15L102 16L97 21L98 28L92 25L86 28L87 21L82 16L89 15Z" fill="#FFC83D" stroke-width="2.5"/>
+<path d="M104 32V38M101 35H107M76 22V28M73 25H79" stroke-width="2"/>
+<path d="M52 44C46 44 44 48 42 56L32 100C44 106 60 106 72 100L62 56C60 48 58 44 52 44Z" fill="#FFB4A6"/>
+<path d="M38 82C46 86 58 86 66 82" stroke-width="2"/>
+<circle cx="52" cy="30" r="13" fill="#B97A55"/>
+<path d="M38 32C36 18 44 12 52 12C60 12 68 18 66 32C62 26 56 22 52 22C46 24 42 28 38 32Z" fill="#26305C"/>
+<circle cx="47" cy="32" r="2.2" fill="#1C2340" stroke="none"/><circle cx="57" cy="32" r="2.2" fill="#1C2340" stroke="none"/>
+<path d="M48 37C50 39 54 39 56 37" stroke-width="2"/>
+</g></svg>

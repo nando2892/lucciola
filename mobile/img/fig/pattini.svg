@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>pattini</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 18H58V58C58 64 62 68 70 68H90C98 68 102 74 102 80V84H22V24C22 20 24 18 28 18Z" fill="#F0604A"/>
+<path d="M34 28H50M34 38H50M34 48H50" stroke="#FFFFFF" stroke-width="3"/>
+<path d="M22 70H102" stroke-width="2"/>
+<rect x="18" y="84" width="88" height="8" rx="3" fill="#C3C9D6"/>
+<circle cx="34" cy="100" r="9" fill="#FFC83D"/>
+<circle cx="90" cy="100" r="9" fill="#FFC83D"/>
+<circle cx="34" cy="100" r="2.5" fill="#1C2340" stroke="none"/>
+<circle cx="90" cy="100" r="2.5" fill="#1C2340" stroke="none"/>
+</g></svg>

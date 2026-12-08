@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>scuola</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<rect x="10" y="56" width="100" height="50" fill="#FFB4A6"/>
+<path d="M36 56L60 28L84 56Z" fill="#F0604A"/>
+<rect x="38" y="56" width="44" height="50" fill="#FFF4D6"/>
+<circle cx="60" cy="46" r="6" fill="#FFFFFF" stroke-width="2"/>
+<path d="M60 46V42M60 46H63" stroke-width="2"/>
+<path d="M52 106V86C52 80 68 80 68 86V106" fill="#9C6640"/>
+<rect x="16" y="66" width="14" height="14" fill="#A8DBF5" stroke-width="2"/>
+<rect x="16" y="86" width="14" height="14" fill="#A8DBF5" stroke-width="2"/>
+<rect x="90" y="66" width="14" height="14" fill="#A8DBF5" stroke-width="2"/>
+<rect x="90" y="86" width="14" height="14" fill="#A8DBF5" stroke-width="2"/>
+<rect x="44" y="64" width="10" height="12" fill="#A8DBF5" stroke-width="2"/>
+<rect x="66" y="64" width="10" height="12" fill="#A8DBF5" stroke-width="2"/>
+<path d="M98 56V20" stroke-width="3"/>
+<path d="M98 20H108V28H98Z" fill="#24876F" stroke-width="2"/>
+<path d="M6 106H114" stroke-width="2"/>
+</g></svg>

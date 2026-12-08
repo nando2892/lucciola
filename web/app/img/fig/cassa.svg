@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>cassa</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M92 40V30" stroke-width="3"/>
+<rect x="78" y="12" width="28" height="20" rx="3" fill="#A8DBF5"/>
+<path d="M84 19H100M84 25H94" stroke-width="2"/>
+<rect x="8" y="66" width="104" height="38" rx="4" fill="#C3C9D6"/>
+<path d="M24 78H56V94H24Z" fill="#FFFFFF" stroke-width="2"/>
+<path d="M76 66V44C76 42 78 40 80 40H104C106 40 108 42 108 44V66Z" fill="#F0604A"/>
+<path d="M84 50H100M84 57H100" stroke-width="2"/>
+<rect x="10" y="56" width="64" height="12" rx="6" fill="#5B6280"/>
+<path d="M24 58V66M36 58V66M48 58V66M60 58V66" stroke="#C3C9D6" stroke-width="2"/>
+<rect x="18" y="36" width="20" height="20" rx="2" fill="#FFC83D"/>
+<path d="M18 44H38" stroke-width="2"/>
+<path d="M50 56V40C50 36 52 34 54 32V26H60V32C62 34 64 36 64 40V56Z" fill="#9FE3CF"/>
+<path d="M10 104H110" stroke-width="2"/>
+</g></svg>

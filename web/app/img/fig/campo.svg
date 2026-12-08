@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>campo</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 54C24 34 46 32 60 42C74 30 98 34 110 54Z" fill="#24876F"/>
+<circle cx="96" cy="20" r="9" fill="#FFC83D"/>
+<path d="M36 52H84L112 110H8Z" fill="#9FE3CF"/>
+<path d="M44 52H52L43 110H25Z M60 52H68L95 110H77Z" fill="#D49A6A" stroke-width="2"/>
+<path d="M36 52H84L112 110H8Z"/>
+<path d="M38 70L36 66M36 92L33 86M58 70V65M60 92V86M80 70L82 66M86 92L89 86" stroke="#24876F" stroke-width="2.5"/>
+</g></svg>

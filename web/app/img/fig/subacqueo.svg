@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>subacqueo</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="100" cy="30" r="4" stroke-width="2"/>
+<circle cx="106" cy="18" r="3" stroke-width="2"/>
+<path d="M22 62L6 50V74Z" fill="#FFC83D"/>
+<path d="M22 70L8 80L12 92Z" fill="#FFC83D"/>
+<rect x="34" y="40" width="34" height="12" rx="6" fill="#C3C9D6"/>
+<path d="M20 62C20 54 28 50 36 50H76C84 50 88 56 88 62C88 70 82 74 74 74H36C28 74 20 70 20 62Z" fill="#26305C"/>
+<path d="M58 74L66 88" stroke-width="9"/>
+<path d="M58 74L66 88" stroke="#26305C" stroke-width="3"/>
+<circle cx="68" cy="90" r="4.5" fill="#B97A55" stroke-width="2"/>
+<circle cx="94" cy="58" r="14" fill="#B97A55"/>
+<path d="M82 52C82 42 104 40 108 52Z" fill="#26305C"/>
+<rect x="88" y="52" width="20" height="12" rx="5" fill="#A8DBF5"/>
+<circle cx="94" cy="58" r="2" fill="#1C2340" stroke="none"/>
+<circle cx="102" cy="58" r="2" fill="#1C2340" stroke="none"/>
+<path d="M86 52V34C86 30 90 30 90 34" stroke-width="3"/>
+<path d="M14 100C30 94 46 104 62 98C78 92 94 102 110 96" stroke="#A8DBF5" stroke-width="3"/>
+</g></svg>

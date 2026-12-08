@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>spaghetti</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="60" cy="84" rx="52" ry="22" fill="#FFFFFF"/>
+<ellipse cx="60" cy="82" rx="36" ry="13" stroke-width="2"/>
+<path d="M28 80C30 60 90 60 92 80C80 90 40 90 28 80Z" fill="#FFC83D"/>
+<path d="M36 76C42 70 48 82 54 74C60 68 66 82 72 74C78 68 84 78 86 76M38 82C46 78 52 86 60 80C68 76 74 86 82 80" stroke-width="2"/>
+<path d="M46 66C50 58 70 58 74 66C68 72 52 72 46 66Z" fill="#F0604A"/>
+<g transform="rotate(20 80 40)">
+<path d="M77 40H83V70H77Z" fill="#C3C9D6"/>
+<path d="M70 8H74V26H78V8H82V26H86V8H90V30C90 36 86 40 80 40C74 40 70 36 70 30Z" fill="#C3C9D6"/>
+</g>
+</g></svg>

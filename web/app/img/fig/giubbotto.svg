@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>giubbotto</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M42 18L24 26C16 30 14 38 14 46L12 96C12 101 28 101 28 96L32 56L32 104C32 109 88 109 88 104L88 56L92 96C92 101 108 101 108 96L106 46C106 38 104 30 96 26L78 18Z" fill="#FFC83D"/>
+<path d="M32 40C50 45 70 45 88 40M32 60C50 65 70 65 88 60M32 82C50 87 70 87 88 82M14 60C20 63 26 63 30 60M106 60C100 63 94 63 90 60M13 78C19 81 25 81 29 78M107 78C101 81 95 81 91 78" stroke-width="2"/>
+<path d="M42 10H78L80 24C68 30 52 30 40 24Z" fill="#FFC83D"/>
+<path d="M60 26V108" stroke-width="3"/>
+<rect x="62" y="32" width="5" height="10" rx="2" fill="#C3C9D6" stroke-width="2"/>
+<path d="M12 94C18 97 24 97 28 94M108 94C102 97 96 97 92 94" stroke-width="2"/>
+</g></svg>

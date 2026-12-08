@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>cavallo</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M92 54C104 58 106 76 100 88" stroke-width="11"/>
+<path d="M92 54C104 58 106 76 100 88" stroke="#9C6640" stroke-width="5"/>
+<path d="M42 70H50V104H42ZM56 72H64V104H56ZM74 72H82V104H74ZM86 70H94V104H86Z" fill="#9C6640"/>
+<path d="M40 52C40 46 44 44 50 44H84C92 44 96 50 96 58C96 70 90 76 82 76H50C44 76 40 72 40 66Z" fill="#D49A6A"/>
+<path d="M50 50L42 30C40 26 38 24 34 22L20 30C16 32 14 36 16 40C18 44 22 46 26 44L36 40L44 62Z" fill="#D49A6A"/>
+<path d="M34 22L38 12L42 22" fill="#D49A6A"/>
+<path d="M40 22C46 24 52 36 56 46L48 50C46 40 42 30 38 26Z" fill="#9C6640"/>
+<circle cx="31" cy="30" r="2.6" fill="#1C2340" stroke="none"/>
+<path d="M20 38H22" stroke-width="2"/>
+</g></svg>

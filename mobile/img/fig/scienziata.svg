@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>scienziata</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M80 104V86H104V104" fill="#C3C9D6"/>
+<path d="M84 86L92 50L100 52L94 80" fill="#C3C9D6"/>
+<rect x="86" y="40" width="10" height="16" rx="3" transform="rotate(14 91 48)" fill="#4D6CF0"/>
+<path d="M76 104H108" stroke-width="3"/>
+<path d="M22 104V64C22 56 28 52 36 52H54C62 52 68 56 68 64V104Z" fill="#FFFFFF"/>
+<path d="M45 52V104" stroke-width="2"/>
+<path d="M38 52L45 64L52 52" fill="#9FE3CF" stroke-width="2"/>
+<path d="M66 66L86 72" stroke-width="9"/>
+<path d="M66 66L86 72" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="88" cy="73" r="5" fill="#F7CDAE" stroke-width="2"/>
+<path d="M26 30C24 16 34 10 45 10C56 10 66 16 64 30C64 40 66 46 62 50H28C24 46 26 40 26 30Z" fill="#9C6640"/>
+<circle cx="45" cy="32" r="14" fill="#F7CDAE"/>
+<path d="M31 28C34 20 44 18 52 20C56 22 58 26 59 28C50 28 40 26 31 28Z" fill="#9C6640"/>
+<circle cx="40" cy="33" r="5" stroke-width="2"/>
+<circle cx="51" cy="33" r="5" stroke-width="2"/>
+<path d="M45 33H46" stroke-width="2"/>
+<circle cx="40" cy="33" r="1.6" fill="#1C2340" stroke="none"/>
+<circle cx="51" cy="33" r="1.6" fill="#1C2340" stroke="none"/>
+<path d="M41 40C43 42 47 42 49 40" stroke-width="2"/>
+<path d="M16 104H70" stroke-width="3"/>
+</g></svg>

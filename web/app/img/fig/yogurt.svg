@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>yogurt</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M70 40L98 10" stroke-width="10"/>
+<path d="M70 40L98 10" stroke="#C3C9D6" stroke-width="4"/>
+<path d="M28 40L38 106H82L92 40Z" fill="#FFFFFF"/>
+<path d="M31 60H89L86 84H34Z" fill="#FFB4A6" stroke-width="2"/>
+<path d="M60 66C56 62 50 66 54 72L60 78L66 72C70 66 64 62 60 66Z" fill="#E2483B" stroke-width="2"/>
+<ellipse cx="60" cy="40" rx="32" ry="8" fill="#FFF4D6"/>
+<path d="M66 40C70 36 76 36 78 40" stroke-width="2"/>
+<path d="M40 92L42 100" stroke="#C3C9D6" stroke-width="3"/>
+</g></svg>

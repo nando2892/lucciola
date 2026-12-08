@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>rana</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="24" cy="94" rx="16" ry="11" fill="#24876F"/><ellipse cx="96" cy="94" rx="16" ry="11" fill="#24876F"/>
+<path d="M32 62C24 80 30 102 60 104C90 102 96 80 88 62Z" fill="#24876F"/>
+<ellipse cx="60" cy="84" rx="16" ry="14" fill="#9FE3CF" stroke-width="2"/>
+<path d="M38 110L46 100L54 110ZM66 110L74 100L82 110Z" fill="#24876F"/>
+<circle cx="40" cy="36" r="12" fill="#24876F"/><circle cx="80" cy="36" r="12" fill="#24876F"/>
+<ellipse cx="60" cy="54" rx="36" ry="20" fill="#24876F"/>
+<path d="M28 46C30 36 50 36 52 46M68 46C70 36 90 36 92 46" fill="#24876F" stroke="none"/>
+<circle cx="40" cy="36" r="6.5" fill="#FFFFFF" stroke-width="2"/><circle cx="80" cy="36" r="6.5" fill="#FFFFFF" stroke-width="2"/>
+<circle cx="40" cy="36" r="2.8" fill="#1C2340" stroke="none"/>
+<circle cx="80" cy="36" r="2.8" fill="#1C2340" stroke="none"/>
+<path d="M46 60C54 64 66 64 74 60" stroke-width="2"/>
+</g></svg>

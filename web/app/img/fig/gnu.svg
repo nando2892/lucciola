@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>gnu</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 60C16 64 14 72 16 82" stroke-width="8"/>
+<path d="M24 60C16 64 14 72 16 82" stroke="#5B6280" stroke-width="3"/>
+<path d="M16 80L10 94H22Z" fill="#26305C" stroke-width="2"/>
+<path d="M36 74L34 106M28 72L24 104M76 72L78 106M68 74L66 106" stroke-width="10"/>
+<path d="M36 74L34 106M28 72L24 104M76 72L78 106M68 74L66 106" stroke="#5B6280" stroke-width="4"/>
+<path d="M26 58C32 50 50 46 62 42C72 36 84 36 88 46L88 72C70 78 42 80 28 76C20 70 20 64 26 58Z" fill="#5B6280"/>
+<path d="M58 44L54 34L62 38L64 28L70 34L74 26L78 34L84 32" fill="#26305C" stroke-width="2.5"/>
+<path d="M40 54V66M48 52V64M56 50V62" stroke="#C3C9D6" stroke-width="2.5"/>
+<path d="M88 64L82 92L90 86L94 94L98 82L100 66Z" fill="#26305C"/>
+<path d="M82 42C88 34 98 36 102 46L108 70C110 78 100 80 98 74L86 58Z" fill="#5B6280"/>
+<path d="M88 40C80 46 70 42 72 30M96 40C104 46 114 40 110 30" stroke-width="8"/>
+<path d="M88 40C80 46 70 42 72 30M96 40C104 46 114 40 110 30" stroke="#FFF4D6" stroke-width="3"/>
+<circle cx="97" cy="50" r="3" fill="#FFFFFF" stroke="none"/>
+<circle cx="97" cy="50" r="1.8" fill="#1C2340" stroke="none"/>
+</g></svg>

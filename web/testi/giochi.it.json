@@ -91,5 +91,53 @@
       {"id": "accento", "nome": "Accento e apostrofo", "fascia": "C", "esempi": ["Il cane è nero.", "Il cane e il gatto.", "Perché ridi?", "l'ape", "un'amica", "un amico"],
        "trucco": ["Se puoi dire era, ci vuole l'accento.", "Un' con l'apostrofo solo davanti a parole femminili che cominciano con una vocale."]}
     ]
+  },
+  "alfa_lettere": {
+    "_nota": "Alfabetiere, Lettere (spec-strumenti-v2 §8.4). nome = come Lu dice la lettera; parola d'esempio con la figura img/fig/<parola>.svg; nota = riga della carta (strumento.alfa.nota.*); straniera = riga separata j k w x y.",
+    "lettere": [
+      {"l": "a", "nome": "a", "parola": "ape"},
+      {"l": "b", "nome": "bi", "parola": "barca"},
+      {"l": "c", "nome": "ci", "parola": "casa", "nota": "dolce"},
+      {"l": "d", "nome": "di", "parola": "dado"},
+      {"l": "e", "nome": "e", "parola": "erba"},
+      {"l": "f", "nome": "effe", "parola": "foca"},
+      {"l": "g", "nome": "gi", "parola": "gufo", "nota": "dolce"},
+      {"l": "h", "nome": "acca", "parola": "hotel", "nota": "acca"},
+      {"l": "i", "nome": "i", "parola": "isola"},
+      {"l": "l", "nome": "elle", "parola": "luna"},
+      {"l": "m", "nome": "emme", "parola": "mela"},
+      {"l": "n", "nome": "enne", "parola": "nave"},
+      {"l": "o", "nome": "o", "parola": "oca"},
+      {"l": "p", "nome": "pi", "parola": "pera"},
+      {"l": "q", "nome": "cu", "parola": "quadro", "nota": "q"},
+      {"l": "r", "nome": "erre", "parola": "rana"},
+      {"l": "s", "nome": "esse", "parola": "sole"},
+      {"l": "t", "nome": "ti", "parola": "topo"},
+      {"l": "u", "nome": "u", "parola": "uva"},
+      {"l": "v", "nome": "vu", "parola": "vaso"},
+      {"l": "z", "nome": "zeta", "parola": "zaino"},
+      {"l": "j", "nome": "i lunga", "parola": "jeans", "straniera": true},
+      {"l": "k", "nome": "cappa", "parola": "koala", "straniera": true},
+      {"l": "w", "nome": "doppia vu", "parola": "wafer", "nota": "w", "straniera": true},
+      {"l": "x", "nome": "ics", "parola": "xilofono", "straniera": true},
+      {"l": "y", "nome": "ipsilon", "parola": "yogurt", "straniera": true}
+    ]
+  },
+  "alfa_gemelle": {
+    "_nota": "Alfabetiere, Gemelle (spec-strumenti-v2 §8.6): una carta per coppia, le due lettere (o numeri) grandi, il trucco e due parole d'esempio. Niente esercizi. linea = la carta rimanda alla Linea dei numeri.",
+    "coppie": [
+      {"id": "b-d", "a": "b", "b": "d", "tipo": "forma", "trucco": "b: prima la stanghetta, poi la pancia. d: prima la pancia, poi la stanghetta.", "parole": ["barca", "dado"]},
+      {"id": "p-q", "a": "p", "b": "q", "tipo": "forma", "trucco": "p: prima la stanghetta, poi la pancia. q: prima la pancia. Dopo la q c'è la u.", "parole": ["pera", "quadro"]},
+      {"id": "b-p", "a": "b", "b": "p", "tipo": "forma", "trucco": "b: la stanghetta va in alto. p: la stanghetta va in basso.", "parole": ["barca", "pera"]},
+      {"id": "n-u", "a": "n", "b": "u", "tipo": "forma", "trucco": "n: il ponte è in alto. u: la coppa è aperta in alto.", "parole": ["nave", "uva"]},
+      {"id": "p-b", "a": "p", "b": "b", "tipo": "suono", "trucco": "Mano sulla gola: con la b trema, con la p no.", "parole": ["palla", "balla"]},
+      {"id": "t-d", "a": "t", "b": "d", "tipo": "suono", "trucco": "Mano sulla gola: con la d trema, con la t no.", "parole": ["tue", "due"]},
+      {"id": "f-v", "a": "f", "b": "v", "tipo": "suono", "trucco": "Mano sulla gola: con la v trema, con la f no.", "parole": ["fino", "vino"]},
+      {"id": "c-g", "a": "c", "b": "g", "tipo": "suono", "trucco": "Mano sulla gola: con la g trema, con la c no.", "parole": ["cola", "gola"]},
+      {"id": "m-n", "a": "m", "b": "n", "tipo": "suono", "trucco": "m: le labbra si chiudono. n: la lingua tocca dietro i denti.", "parole": ["mano", "nano"]},
+      {"id": "6-9", "a": "6", "b": "9", "tipo": "numeri", "trucco": "6: la pancia è in basso. 9: la pancia è in alto."},
+      {"id": "2-5", "a": "2", "b": "5", "tipo": "numeri", "trucco": "2: la riga dritta è in basso. 5: la riga dritta è in alto."},
+      {"id": "12-21", "a": "12", "b": "21", "tipo": "numeri", "trucco": "Prima le decine, poi le unità. 12 è dieci e due.", "linea": true}
+    ]
   }
 }

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>gatto</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M82 100C100 100 104 84 96 74" stroke-width="11"/>
+<path d="M82 100C100 100 104 84 96 74" stroke="#D49A6A" stroke-width="5"/>
+<path d="M44 56C34 72 32 92 36 104H84C88 92 86 72 76 56Z" fill="#D49A6A"/>
+<path d="M52 84V104M68 84V104" stroke-width="2"/>
+<path d="M40 36L38 14L54 26C58 25 62 25 66 26L82 14L80 36C84 44 82 54 76 58C70 63 50 63 44 58C38 54 36 44 40 36Z" fill="#D49A6A"/>
+<circle cx="51" cy="42" r="2.8" fill="#1C2340" stroke="none"/>
+<circle cx="69" cy="42" r="2.8" fill="#1C2340" stroke="none"/>
+<path d="M56 49H64L60 53Z" fill="#FFB4A6" stroke-width="2"/>
+<path d="M45 50H34M45 54L35 57M75 50H86M75 54L85 57" stroke-width="2"/>
+</g></svg>

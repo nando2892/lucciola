@@ -1,4 +1,4 @@
-/* Prova degli strumenti v2 di Luca (LUC-237, spec-strumenti-v2): Tocca e ascolta e modo silenzioso §14.1 (TA1-TA6), Tavola pitagorica §14.2 (TP1-TP4), Calcolatrice §6 (CA1-CA8; il motore è in prova-calc.mjs), Linea dei numeri §7 (LN1-LN7; il modello è in prova-linea.mjs), Incolonnare §9, Misure e formule §12, Passi del problema §13 (PP1-PP9; il modello è in prova-problema.mjs).
+/* Prova degli strumenti v2 di Luca (LUC-237, spec-strumenti-v2): Tocca e ascolta e modo silenzioso §14.1 (TA1-TA6), Tavola pitagorica §14.2 (TP1-TP4), Calcolatrice §6 (CA1-CA8; il motore è in prova-calc.mjs), Linea dei numeri §7 (LN1-LN7; il modello è in prova-linea.mjs), Alfabetiere §8 (AL1-AL8; i dati in prova-alfa.mjs), Incolonnare §9, Misure e formule §12, Passi del problema §13 (PP1-PP9; il modello è in prova-problema.mjs).
    Serve Chrome e puppeteer-core, come tools/prova-app.mjs.
    1. PORTA=8099 node tools/server-locale.mjs     2. node tools/prova-strumenti2.mjs [url dell'app] */
 import puppeteer from 'puppeteer-core';
@@ -499,6 +499,61 @@ check(await pg.$eval('#ppTesto',e=>e.hidden)&&await testo('#ppMsg')===PT.p1v,'§
   await carica(1);await c3('#ppAvanti');await c3('#ppAvanti');await c3('#ppAvanti');await c3('#ppBarre [data-barra="confronto"]');await sleep(20);
   check(await p3.evaluate(()=>document.documentElement.scrollWidth<=360&&new Set([...document.querySelectorAll('#ppCerchi button')].map(e=>Math.round(e.getBoundingClientRect().top))).size===1),'Sofia: a 360 px i 5 cerchi stanno in una riga e niente esce di lato');
   await p3.close()}
+/* ---- Alfabetiere (§8, AL1–AL6; i dati parola per parola sono in prova-alfa.mjs) ---- */
+await pg.evaluate(()=>{LuApp.tool('list')});await sleep(30);
+let nA=await voci();await click('[data-open-tool="alfa"]');await sleep(150);
+check(await pg.evaluate(n=>__voce.filter(x=>x!=='|').slice(n).some(x=>x==='Qui trovi tutte le lettere e i suoni difficili.'||/mp3:/.test(x)),nA)&&await testo('#alSchede')==='LettereSuoni difficiliGemelle','§8.3: A1 alla prima apertura; schede Lettere · Suoni difficili · Gemelle');
+check(await pg.$$eval('#alItaliane .alLett',x=>x.map(e=>e.dataset.l).join(''))==='abcdefghilmnopqrstuvz'&&await pg.$$eval('#alStraniere .alLett',x=>x.map(e=>e.dataset.l).join(''))==='jkwxy','AL1: 21 lettere in ordine e la riga separata j k w x y');
+const carte=[];for(const l of 'abcdefghilmnopqrstuvzjkwxy'){await pg.$eval(`#alGriglie [data-l="${l}"]`,e=>e.click());await sleep(5);
+  carte.push(await pg.evaluate(()=>({n:document.querySelectorAll('#alCarta .alCar').length,cors:document.querySelectorAll('#alCarta .alCorsivo').length,img:document.querySelector('#alCarta .alImg')?.getAttribute('src'),
+    numeri:[...document.querySelectorAll('#alCarta .alCorsivo')].every(s=>s.querySelectorAll('.frecce text').length===s.querySelectorAll('.tratto').length&&s.querySelectorAll('.tratto').length>0)})));
+  await pg.$eval('#alCarta [data-torna]',e=>e.click())}
+check(carte.every(c=>c.n===4&&c.cors===2&&c.numeri&&/^img\/fig\/[a-z]+\.svg$/.test(c.img)),'AL1, AL3: 26 carte con 4 caratteri, immagine e parola; ogni tratto del corsivo ha il suo numero');
+await click('#alGriglie [data-l="b"]');await sleep(20);
+check(await pg.$$eval('#alCarta .alCar figcaption',x=>x.map(e=>e.textContent).join('|'))==='Stampato maiuscolo|Stampato minuscolo|Corsivo minuscolo|Corsivo maiuscolo'&&await testo('#alCarta .alPar')==='barca'&&await pg.$eval('#alCarta .alImg',e=>e.complete&&e.naturalWidth>0),'AL1: carta della B, 4 caratteri, barca con la figura');
+check(await pg.$eval('#alCarta .alCar .alGlifo',e=>/Atkinson/.test(getComputedStyle(e).fontFamily)),'Sofia punto 8: lettere in Atkinson Hyperlegible');
+await sleep(60);await click('#alCarta .alAscolta');await sleep(40);
+check(await ultima()==='Bi, come barca.','AL2: senza il suono registrato Lu dice nome e parola, «Bi, come barca.»');
+check(await pg.$$eval('#alCarta button,#alCarta p,#alCarta h3',x=>!x.some(e=>/\p{Extended_Pictographic}/u.test(e.textContent))),'SC10: nella carta niente emoji');
+check(await pg.$$eval('#alCarta .alCorsivo',x=>x.every(s=>s.getAnimations({subtree:true}).length===0)),'AL3: le frecce e la lettera sono ferme');
+await click('#alCarta .alGuarda');await sleep(100);
+check(await pg.$$eval('#alCarta .alCorsivo .tratto',x=>x.some(e=>e.getAnimations().length>0)),'AL3: «Guarda come si scrive» fa partire il tratto');
+await click('#alCarta [data-torna]');await pg.evaluate(()=>LuApp.root.classList.add('calmo'));await click('#alGriglie [data-l="b"]');await sleep(20);
+check(!(await pg.$('#alCarta .alGuarda')),'AL3: con movimento ridotto l\'animazione non c\'è');
+await pg.evaluate(()=>LuApp.root.classList.remove('calmo'));await click('#alCarta [data-torna]');
+await click('#alGriglie [data-l="h"]');await sleep(60);await click('#alCarta .alAscolta');await sleep(40);
+check(await ultima()==='Acca, come hotel. L\'acca non ha suono. Si scrive ma non si sente.'&&await testo('#alCarta .alNota')==='Guarda anche: ho, ha, hanno.','§8.4: H con A2 e il rimando a «Ho, ha, hanno»');
+await click('#alCarta .alVai');await sleep(20);
+check(await pg.$eval('#alFamiglia',e=>!e.hidden)&&await testo('#alFamiglia h3')==='Ho, ha, hanno','§8.4: dalla H si va a «Ho, ha, hanno»');
+await pg.evaluate(()=>localStorage.setItem('lu-alfa-corsivo-maiuscolo','false'));await click('#alSchede [data-scheda="lettere"]');await click('#alGriglie [data-l="a"]');await sleep(20);
+check(await pg.$$eval('#alCarta .alCar',x=>x.length)===3&&!(await testo('#alCarta')).includes('Corsivo maiuscolo'),'AL1: il corsivo maiuscolo sparisce se l\'adulto lo spegne');
+await pg.evaluate(()=>localStorage.removeItem('lu-alfa-corsivo-maiuscolo'));
+/* Suoni difficili */
+await click('#alSchede [data-scheda="suoni"]');await sleep(20);
+check(await pg.$$eval('#alFamiglie .alFam',x=>x.map(e=>e.dataset.f).join())==='c,g,gn,gli,sc,qu,mbp,doppie,acca','AL4: in B «Accento e apostrofo» è spento');
+await pg.evaluate(()=>localStorage.setItem('lu-alfa-accento','true'));await click('#alSchede [data-scheda="suoni"]');await sleep(20);
+check(await pg.$$eval('#alFamiglie .alFam',x=>x.length)===10,'AL4: in B si accende da Per i grandi');
+await pg.evaluate(()=>localStorage.removeItem('lu-alfa-accento'));
+await click('#alFamiglie [data-f="c"]');await sleep(80);
+check(await pg.$$eval('#alFamiglia .alCasella',x=>x.length===10&&x.every(c=>{const i=c.querySelector('.alImg');return i&&i.complete&&i.naturalWidth>0})),'AL4: C dura e C dolce, 10 caselle con la figura');
+await sleep(60);await pg.$$eval('#alFamiglia .alSill',x=>x[7].click());await sleep(40);const sil=await ultima();
+await sleep(60);await pg.$eval('#alFamiglia .alTrucco p',e=>e.click());await sleep(40);
+check(sil==='cia'&&await ultima()==='Davanti a i ed e, per il suono duro serve l\'acca.','AL6: Tocca e ascolta su sillaba e trucco');
+await click('#alFamiglia [data-torna]');await click('#alFamiglie [data-f="qu"]');await sleep(20);
+check(await pg.$$eval('#alFamiglia .alCasella',x=>{const q=x.find(c=>c.querySelector('.alPar')?.textContent==='quota');return !!q&&!q.querySelector('img')&&q.querySelector('.alSolo').getAttribute('aria-label')==='quota'&&q.querySelector('.alSolo use').getAttribute('href')==='#ico-ascolta'}),'AL8: quota sola parola, stessa cornice, icona ascolta, testo alternativo «quota»');
+await click('#alFamiglia [data-torna]');await click('#alFamiglie [data-f="sc"]');await sleep(20);
+check(await pg.$$eval('#alFamiglia .alCasella.vuota',x=>x.length===1&&x[0].textContent.includes('scio')&&x[0].querySelector('.sr').textContent==='nessuna parola comune'),'§8.5 nota 2: scio vuota, il lettore di schermo dice «nessuna parola comune»');
+await click('#alFamiglia [data-torna]');await click('#alFamiglie [data-f="gn"]');await sleep(60);await pg.$$eval('#alFamiglia .alPar',x=>x[4].click());await sleep(40);
+check(await ultima()==='lo gnu','§8.5 nota 3: Lu dice «lo gnu»');
+/* Gemelle */
+await click('#alSchede [data-scheda="gemelle"]');await sleep(20);
+check(await pg.$$eval('#alCoppie .alCoppia',x=>x.length)===12,'AL5: 12 carte delle gemelle');
+await click('#alCoppie [data-c="b-d"]');await sleep(20);
+check(await pg.$$eval('#alGemella .alDue span',x=>x.length===2&&getComputedStyle(x[0]).fontSize===getComputedStyle(x[1]).fontSize&&Math.abs(x[0].getBoundingClientRect().bottom-x[1].getBoundingClientRect().bottom)<1&&/Atkinson/.test(getComputedStyle(x[0]).fontFamily)),'AL5: le due lettere hanno la stessa grandezza e la stessa linea di base, in Atkinson');
+check(await testo('#alGemella .alTrucco p')==='b: prima la stanghetta, poi la pancia. d: prima la pancia, poi la stanghetta.','AL5: trucco b / d');
+await click('#alGemella [data-torna]');await click('#alCoppie [data-c="12-21"]');await sleep(20);await click('#alGemella .alLinea');await sleep(40);
+check(await pg.$eval('[data-tool="linea"]',e=>!e.hidden),'§8.6: 12 / 21 rimanda alla Linea dei numeri');
+check(await pg.evaluate(()=>LuStrumenti.codice('alfa'))==='tool:alfa'&&await pg.evaluate(()=>!Object.keys(localStorage).some(k=>/alfa-(scheda|lettera|famiglia)/.test(k))),'§8.8: codice tool:alfa, nulla da salvare');
 {const p2=await b.newPage();await p2.setViewport({width:390,height:844,isMobile:true,hasTouch:true});p2.on('pageerror',e=>errs.push(e.message));
   await p2.evaluateOnNewDocument(()=>{localStorage.setItem('lu-fascia','"b"');localStorage.setItem('lu-cuffie-chieste','true');
     window.__cuffie=null;window.Capacitor={Plugins:{LucciolaNativo:{cuffie:()=>Promise.resolve({cuffie:false}),addListener:(n,f)=>{if(n==='cuffie')window.__cuffie=f}}}}});

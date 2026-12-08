@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>tazza</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M80 50C98 48 98 80 80 78" stroke-width="12"/>
+<path d="M80 50C98 48 98 80 80 78" stroke="#C9D3FF" stroke-width="6"/>
+<path d="M18 98C30 104 90 104 102 98C102 92 18 92 18 98Z" fill="#FFFFFF"/>
+<path d="M28 36H84V82C84 92 76 98 66 98H46C36 98 28 92 28 82Z" fill="#C9D3FF"/>
+<path d="M28 52H84" stroke-width="2"/>
+<path d="M28 60H84" stroke-width="2"/>
+<path d="M28 36C28 42 84 42 84 36" stroke-width="2"/>
+</g></svg>

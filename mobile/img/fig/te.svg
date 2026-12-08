@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>tè</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 24V48" stroke-width="2"/>
+<rect x="40" y="10" width="20" height="16" rx="2" fill="#FFC83D" stroke-width="2"/>
+<path d="M45 16H55M45 20H52" stroke-width="2"/>
+<path d="M82 52C98 50 98 80 82 78" stroke-width="12"/>
+<path d="M82 52C98 50 98 80 82 78" stroke="#FFFFFF" stroke-width="6"/>
+<path d="M14 100C26 106 96 106 108 100C108 94 14 94 14 100Z" fill="#FFFFFF"/>
+<path d="M28 42H86V82C86 92 78 98 68 98H46C36 98 28 92 28 82Z" fill="#FFFFFF"/>
+<path d="M28 42C28 48 86 48 86 42C86 36 28 36 28 42Z" fill="#D49A6A"/>
+<path d="M50 44V60" stroke-width="2"/>
+<path d="M28 64H86" stroke="#24876F" stroke-width="3"/>
+</g></svg>

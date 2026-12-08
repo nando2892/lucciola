@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>lago</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 56L30 26L48 50L66 22L94 56Z" fill="#C3C9D6"/>
+<path d="M24 34L30 26L36 34M60 30L66 22L72 30" stroke="#FFFFFF" stroke-width="3"/>
+<path d="M6 60H114V100C114 104 110 108 106 108H14C10 108 6 104 6 100Z" fill="#9FE3CF"/>
+<path d="M16 82C16 70 40 66 60 66C82 66 104 70 104 82C104 94 82 100 60 100C38 100 16 94 16 82Z" fill="#A8DBF5"/>
+<path d="M40 78H56M64 88H82M50 92H58" stroke="#FFFFFF" stroke-width="3"/>
+<path d="M98 104V86M104 104V82M92 104V90" stroke="#24876F" stroke-width="3"/>
+<path d="M6 60H114" stroke-width="2"/>
+</g></svg>

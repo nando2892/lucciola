@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>squadra</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 104V70C12 64 16 60 22 60H34C40 60 44 64 44 70V104Z" fill="#4D6CF0"/>
+<path d="M76 104V70C76 64 80 60 86 60H98C104 60 108 64 108 70V104Z" fill="#4D6CF0"/>
+<path d="M18 74H38M82 74H102" stroke="#FFFFFF" stroke-width="4"/>
+<circle cx="28" cy="44" r="12" fill="#B97A55"/>
+<path d="M16 42C16 32 40 30 40 42C34 38 22 38 16 42Z" fill="#26305C"/>
+<circle cx="92" cy="44" r="12" fill="#F7CDAE"/>
+<path d="M80 42C80 30 104 30 104 42C98 36 86 36 80 42Z" fill="#9C6640"/>
+<path d="M42 106V66C42 60 46 56 52 56H68C74 56 78 60 78 66V106Z" fill="#4D6CF0"/>
+<path d="M48 72H72" stroke="#FFFFFF" stroke-width="4"/>
+<circle cx="60" cy="38" r="13" fill="#F7CDAE"/>
+<path d="M47 36C46 26 74 24 73 36C66 30 54 30 47 36Z" fill="#FFC83D"/>
+<circle cx="24" cy="45" r="2" fill="#1C2340" stroke="none"/><circle cx="32" cy="45" r="2" fill="#1C2340" stroke="none"/>
+<circle cx="56" cy="39" r="2" fill="#1C2340" stroke="none"/><circle cx="64" cy="39" r="2" fill="#1C2340" stroke="none"/>
+<circle cx="88" cy="45" r="2" fill="#1C2340" stroke="none"/><circle cx="96" cy="45" r="2" fill="#1C2340" stroke="none"/>
+<path d="M25 50C27 52 29 52 31 50M57 44C59 46 61 46 63 44M89 50C91 52 93 52 95 50" stroke-width="2"/>
+</g></svg>

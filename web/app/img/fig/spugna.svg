@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>spugna</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 58L30 44H106L90 58Z" fill="#24876F"/>
+<path d="M14 58H90V68H14Z" fill="#24876F"/>
+<path d="M90 58L106 44V54L90 68Z" fill="#24876F"/>
+<path d="M90 68L106 54V88C106 92 104 94 100 96L94 100C92 101 90 100 90 98Z" fill="#FFC83D"/>
+<path d="M14 68H90V98C90 101 88 102 86 102H18C16 102 14 101 14 98Z" fill="#FFC83D"/>
+<g fill="#D49A6A" stroke-width="2"><circle cx="28" cy="80" r="4"/><circle cx="46" cy="90" r="3"/><circle cx="56" cy="78" r="5"/><circle cx="76" cy="90" r="4"/><circle cx="78" cy="76" r="2.5"/><circle cx="98" cy="76" r="2.5"/><circle cx="32" cy="94" r="2.5"/></g>
+<circle cx="50" cy="30" r="10" fill="#FFFFFF"/>
+<circle cx="70" cy="22" r="7" fill="#FFFFFF"/>
+<circle cx="32" cy="26" r="6" fill="#FFFFFF"/>
+<path d="M45 28C46 25 48 24 51 24" stroke-width="2"/>
+</g></svg>

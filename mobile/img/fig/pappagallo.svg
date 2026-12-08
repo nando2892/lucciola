@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>pappagallo</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 86H104" stroke-width="10"/>
+<path d="M14 86H104" stroke="#9C6640" stroke-width="4"/>
+<path d="M52 84L44 114H58L64 84Z" fill="#4D6CF0"/>
+<path d="M40 48C40 30 52 20 66 22C80 24 86 36 84 50C82 66 76 80 64 90H50C42 80 40 64 40 48Z" fill="#F0604A"/>
+<path d="M80 30C92 28 98 38 94 50C92 46 88 44 82 46Z" fill="#FFF4D6"/>
+<circle cx="70" cy="34" r="6" fill="#FFFFFF" stroke-width="2"/>
+<circle cx="70" cy="34" r="2.5" fill="#1C2340" stroke="none"/>
+<path d="M46 50C60 48 70 60 66 80C56 82 46 72 44 60Z" fill="#4D6CF0"/>
+<path d="M50 60L62 62M50 68L62 72" stroke-width="2"/>
+<path d="M60 86V92M70 86V92" stroke-width="3"/>
+</g></svg>

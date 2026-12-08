@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>piscina</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 46H114V106H6Z" fill="#FFFFFF"/>
+<path d="M14 54H106V98H14Z" fill="#A8DBF5"/>
+<path d="M22 66C28 62 34 70 40 66M60 84C66 80 72 88 78 84" stroke="#FFFFFF" stroke-width="3"/>
+<path d="M14 76H106" stroke="#F0604A" stroke-width="3" stroke-dasharray="6 6"/>
+<path d="M80 70V32C80 22 92 22 92 32M94 70V32C94 22 106 22 106 32" stroke-width="9"/>
+<path d="M80 70V32C80 22 92 22 92 32M94 70V32C94 22 106 22 106 32" stroke="#C3C9D6" stroke-width="3"/>
+<path d="M80 60H94" stroke-width="3"/>
+</g></svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>medaglia</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M36 10H54L66 50H48Z" fill="#4D6CF0"/>
+<path d="M84 10H66L54 50H72Z" fill="#F0604A"/>
+<circle cx="60" cy="76" r="28" fill="#FFC83D"/>
+<circle cx="60" cy="76" r="20" stroke-width="2"/>
+<path d="M60 63L64 72L73 72L66 78L69 87L60 82L51 87L54 78L47 72L56 72Z" fill="#FFEDB5" stroke-width="2"/>
+</g></svg>

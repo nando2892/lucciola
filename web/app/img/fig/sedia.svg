@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>sedia</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M92 58H98V98H92Z" fill="#9C6640"/>
+<path d="M42 12H48V54H42ZM92 12H98V54H92Z" fill="#D49A6A"/>
+<path d="M42 12H98V24H42Z" fill="#D49A6A"/>
+<path d="M48 34H92" stroke-width="2"/>
+<path d="M26 64L42 52H98L82 64Z" fill="#D49A6A"/>
+<path d="M26 64H82V72H26Z" fill="#9C6640"/>
+<path d="M26 72H34V108H26ZM74 72H82V108H74Z" fill="#D49A6A"/>
+</g></svg>

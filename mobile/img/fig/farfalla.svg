@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>farfalla</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M58 30C54 20 48 16 42 14M62 30C66 20 72 16 78 14" stroke-width="2"/>
+<circle cx="42" cy="14" r="3" fill="#1C2340" stroke="none"/><circle cx="78" cy="14" r="3" fill="#1C2340" stroke="none"/>
+<path d="M60 56C50 30 30 18 18 26C10 34 16 56 60 62Z" fill="#FFC83D"/>
+<path d="M60 56C70 30 90 18 102 26C110 34 104 56 60 62Z" fill="#FFC83D"/>
+<path d="M60 60C40 60 24 72 28 88C34 100 52 92 60 68Z" fill="#F0604A"/>
+<path d="M60 60C80 60 96 72 92 88C86 100 68 92 60 68Z" fill="#F0604A"/>
+<circle cx="34" cy="36" r="6" fill="#FFFFFF" stroke-width="2"/><circle cx="86" cy="36" r="6" fill="#FFFFFF" stroke-width="2"/>
+<circle cx="42" cy="80" r="5" fill="#FFC83D" stroke-width="2"/><circle cx="78" cy="80" r="5" fill="#FFC83D" stroke-width="2"/>
+<path d="M56 42C56 36 64 36 64 42V88C64 94 56 94 56 88Z" fill="#26305C"/>
+<circle cx="60" cy="34" r="5.5" fill="#26305C"/>
+</g></svg>

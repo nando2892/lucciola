@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>sale</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M38 50H82L78 104C78 107 76 108 74 108H46C44 108 42 107 42 104Z" fill="#A8DBF5"/>
+<path d="M39 66H81L78 104C78 107 76 108 74 108H46C44 108 42 107 42 104Z" fill="#FFFFFF"/>
+<path d="M50 74H52M62 82H64M54 92H56M68 96H70" stroke="#C3C9D6" stroke-width="3"/>
+<path d="M34 52C34 28 86 28 86 52Z" fill="#C3C9D6"/>
+<path d="M33 50H87V56H33Z" fill="#C3C9D6"/>
+<circle cx="50" cy="42" r="2.5" fill="#1C2340" stroke="none"/>
+<circle cx="60" cy="38" r="2.5" fill="#1C2340" stroke="none"/>
+<circle cx="70" cy="42" r="2.5" fill="#1C2340" stroke="none"/>
+<path d="M45 62V96" stroke="#FFFFFF" stroke-width="3"/>
+</g></svg>

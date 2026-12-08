@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>isola</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M22 96C28 72 92 72 98 96Z" fill="#FFEDB5"/>
+<path d="M54 84C56 66 60 46 68 30" stroke-width="12"/>
+<path d="M54 84C56 66 60 46 68 30" stroke="#9C6640" stroke-width="6"/>
+<path d="M6 94C16 90 22 90 32 94C42 98 48 98 58 94C68 90 74 90 84 94C94 98 100 98 114 92V110H6Z" fill="#A8DBF5"/>
+<circle cx="62" cy="36" r="4.5" fill="#9C6640"/>
+<circle cx="72" cy="38" r="4.5" fill="#9C6640"/>
+<g fill="#24876F">
+<path d="M68 30C56 16 36 16 24 30C40 26 54 28 68 30Z"/>
+<path d="M68 30C52 30 40 40 36 56C46 44 56 36 68 30Z"/>
+<path d="M68 30C80 16 100 18 108 32C94 26 80 28 68 30Z"/>
+<path d="M68 30C84 30 96 40 98 56C88 44 78 36 68 30Z"/>
+<path d="M68 30C64 18 68 10 80 6C76 16 74 24 68 30Z"/>
+</g>
+</g></svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>botte</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M30 16H90C98 42 98 80 90 106H30C22 80 22 42 30 16Z" fill="#D49A6A"/>
+<path d="M46 18C42 42 42 80 46 104M60 18V104M74 18C78 42 78 80 74 104" stroke-width="2"/>
+<path d="M26 28C48 32 72 32 94 28V36C72 40 48 40 26 36Z" fill="#5B6280"/>
+<path d="M26 86C48 90 72 90 94 86V94C72 98 48 98 26 94Z" fill="#5B6280"/>
+<path d="M30 16C30 8 90 8 90 16C90 22 30 22 30 16Z" fill="#9C6640"/>
+<path d="M30 106C40 110 80 110 90 106" stroke-width="3"/>
+</g></svg>

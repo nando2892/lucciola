@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>ce l'ho fatta</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 112C30 104 44 78 60 74C76 78 90 104 116 112Z" fill="#9FE3CF"/>
+<path d="M50 74L48 58H72L70 74" fill="#4D6CF0"/>
+<path d="M52 76V58M68 76V58" stroke-width="2"/>
+<path d="M50 60C50 46 70 46 70 60Z" fill="#FFC83D"/>
+<path d="M52 50L40 32M68 50L80 32" stroke-width="9"/>
+<path d="M52 50L40 32M68 50L80 32" stroke="#B97A55" stroke-width="3"/>
+<circle cx="39" cy="30" r="4.5" fill="#B97A55" stroke-width="2"/>
+<circle cx="81" cy="30" r="4.5" fill="#B97A55" stroke-width="2"/>
+<circle cx="60" cy="34" r="11" fill="#B97A55"/>
+<path d="M49 32C49 22 71 22 71 32C66 28 54 28 49 32Z" fill="#26305C"/>
+<circle cx="56" cy="35" r="2" fill="#1C2340" stroke="none"/><circle cx="64" cy="35" r="2" fill="#1C2340" stroke="none"/>
+<path d="M56 40C58 42 62 42 64 40" stroke-width="2"/>
+<path d="M20 100L28 96M94 98L100 102" stroke="#24876F" stroke-width="2"/>
+</g></svg>

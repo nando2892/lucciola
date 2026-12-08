@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>cuscino</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M18 32C40 26 80 26 102 32C96 50 96 72 102 90C80 96 40 96 18 90C24 72 24 50 18 32Z" fill="#C9D3FF"/>
+<path d="M18 32L28 40M102 32L92 40M18 90L28 82M102 90L92 82" stroke-width="2"/>
+<path d="M36 46C46 54 74 54 84 46" stroke-width="2"/>
+<circle cx="60" cy="62" r="4" fill="#FFC83D" stroke-width="2"/>
+</g></svg>

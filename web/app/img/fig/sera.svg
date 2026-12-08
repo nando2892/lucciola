@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>sera</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<rect x="8" y="8" width="104" height="104" rx="14" fill="#FFB4A6"/>
+<path d="M8 22C8 14 14 8 22 8H98C106 8 112 14 112 22V36H8Z" fill="#F7CDAE" stroke="none"/>
+<path d="M30 78A30 30 0 0 1 90 78Z" fill="#FFC83D"/>
+<path d="M60 38V28M34 50L27 43M86 50L93 43M22 68H14M98 68H106" stroke="#F0604A" stroke-width="4"/>
+<path d="M8 78H112V98C112 106 106 112 98 112H22C14 112 8 106 8 98Z" fill="#5B6280"/>
+<path d="M24 92H52M68 100H96" stroke="#FFB4A6" stroke-width="3"/>
+<path d="M70 26L75 30L80 26M84 34L88 37L92 34" stroke-width="2"/>
+<rect x="8" y="8" width="104" height="104" rx="14"/>
+</g></svg>

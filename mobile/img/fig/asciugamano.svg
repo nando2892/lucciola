@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>asciugamano</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 74H104C108 74 110 78 110 82V100C110 104 108 106 104 106H10C6 106 6 102 6 98V82C6 76 8 74 10 74Z" fill="#4D6CF0"/>
+<path d="M90 74V106M96 74V106" stroke="#FFFFFF" stroke-width="3"/>
+<path d="M6 90H110" stroke-width="2"/>
+<path d="M20 44H100C104 44 106 48 106 52V68C106 72 104 74 100 74H20C16 74 14 70 14 66V52C14 46 16 44 20 44Z" fill="#9FE3CF"/>
+<path d="M86 44V74M92 44V74" stroke="#F0604A" stroke-width="3"/>
+<path d="M14 59H106" stroke-width="2"/>
+<path d="M30 20H90C94 20 96 24 96 28V40C96 44 94 44 90 44H30C26 44 24 42 24 38V28C24 22 26 20 30 20Z" fill="#FFC83D"/>
+<path d="M80 20V44M86 20V44" stroke="#FFFFFF" stroke-width="3"/>
+<path d="M24 32H96" stroke-width="2"/>
+</g></svg>

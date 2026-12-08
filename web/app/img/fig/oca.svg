@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>oca</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M52 90V106M66 90V106" stroke-width="9"/>
+<path d="M52 90V106M66 90V106" stroke="#F0604A" stroke-width="4"/>
+<path d="M44 108L52 104L58 108ZM58 108L66 104L72 108Z" fill="#F0604A" stroke-width="2"/>
+<path d="M10 56L26 62C34 54 52 54 66 60C70 62 72 64 72 66C76 52 70 40 72 30C74 20 82 16 90 18C98 20 100 28 96 34C88 42 84 52 86 64C90 82 80 94 60 94H44C28 94 16 80 10 56Z" fill="#FFFFFF"/>
+<path d="M96 24L112 30L96 34Z" fill="#F0604A"/>
+<path d="M32 70C44 62 62 64 70 74C60 84 42 84 32 70Z" fill="#FFFFFF" stroke-width="2"/>
+<circle cx="88" cy="26" r="2.8" fill="#1C2340" stroke="none"/>
+</g></svg>

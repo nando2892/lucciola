@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>pollo</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 98V110M64 98V110" stroke-width="9"/>
+<path d="M50 98V110M64 98V110" stroke="#F0604A" stroke-width="4"/>
+<path d="M42 112L50 108L56 112ZM58 112L64 108L70 112Z" fill="#F0604A" stroke-width="2"/>
+<path d="M26 68L10 50L22 54L20 38L32 54Z" fill="#FFC83D"/>
+<ellipse cx="56" cy="74" rx="34" ry="28" fill="#FFC83D"/>
+<path d="M64 22C62 12 70 10 72 18C74 10 82 10 82 20C88 16 92 22 86 26Z" fill="#E2483B"/>
+<circle cx="76" cy="38" r="18" fill="#FFC83D"/>
+<path d="M93 34L106 39L93 44Z" fill="#F0604A"/>
+<path d="M90 46C94 50 92 56 88 54C86 52 86 48 90 46Z" fill="#E2483B" stroke-width="2"/>
+<path d="M38 72C46 62 64 64 70 74C62 86 46 86 38 72Z" fill="#FFC83D" stroke-width="2"/>
+<circle cx="82" cy="34" r="2.8" fill="#1C2340" stroke="none"/>
+</g></svg>

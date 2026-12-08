@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>limone</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-20 60 62)">
+<path d="M14 62C14 56 18 54 24 50C38 34 82 34 96 50C102 54 106 56 106 62C106 68 102 70 96 74C82 90 38 90 24 74C18 70 14 68 14 62Z" fill="#FFC83D"/>
+<path d="M34 54C38 48 44 45 50 44" stroke="#FFFFFF" stroke-width="4"/>
+</g>
+<path d="M96 40C98 28 106 22 114 22C114 32 106 40 96 40Z" fill="#24876F"/>
+</g></svg>

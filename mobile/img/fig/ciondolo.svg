@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>ciondolo</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 10C18 50 36 78 56 84M94 10C102 50 84 78 64 84" stroke-width="8"/>
+<path d="M26 10C18 50 36 78 56 84M94 10C102 50 84 78 64 84" stroke="#FFC83D" stroke-width="3"/>
+<circle cx="60" cy="85" r="5" fill="#FFC83D"/>
+<path d="M60 90C70 96 76 102 72 108C68 113 52 113 48 108C44 102 50 96 60 90Z" fill="#4D6CF0"/>
+<path d="M54 102C54 100 55 98 57 97" stroke="#FFFFFF" stroke-width="2.5"/>
+</g></svg>

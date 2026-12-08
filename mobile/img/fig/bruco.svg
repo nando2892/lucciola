@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>bruco</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M18 98V104M34 92V100M50 96V104M66 92V100M82 86V94" stroke-width="3"/>
+<circle cx="20" cy="86" r="12" fill="#9FE3CF"/>
+<circle cx="36" cy="80" r="13" fill="#9FE3CF"/>
+<circle cx="52" cy="84" r="13" fill="#9FE3CF"/>
+<circle cx="68" cy="80" r="13" fill="#9FE3CF"/>
+<circle cx="82" cy="72" r="13" fill="#9FE3CF"/>
+<path d="M88 42L84 28M100 42L104 28" stroke-width="2.5"/>
+<circle cx="84" cy="27" r="3.5" fill="#FFC83D" stroke-width="2"/><circle cx="104" cy="27" r="3.5" fill="#FFC83D" stroke-width="2"/>
+<circle cx="94" cy="56" r="16" fill="#24876F"/>
+<circle cx="101" cy="52" r="2.8" fill="#1C2340" stroke="none"/>
+<circle cx="36" cy="74" r="3" fill="#FFC83D" stroke="none"/><circle cx="52" cy="78" r="3" fill="#FFC83D" stroke="none"/><circle cx="68" cy="74" r="3" fill="#FFC83D" stroke="none"/><circle cx="20" cy="80" r="3" fill="#FFC83D" stroke="none"/>
+</g></svg>

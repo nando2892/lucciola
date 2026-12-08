@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>quindici</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<rect x="13" y="16" width="95" height="38" fill="#FFFFFF"/>
+<path d="M32 16V54M51 16V54M70 16V54M89 16V54M13 35H108" stroke-width="2"/>
+<rect x="13" y="70" width="95" height="19" fill="#FFFFFF"/>
+<path d="M32 70V89M51 70V89M70 70V89M89 70V89" stroke-width="2"/>
+<g fill="#FFC83D" stroke-width="2">
+<circle cx="22.5" cy="25.5" r="6.5"/><circle cx="41.5" cy="25.5" r="6.5"/><circle cx="60.5" cy="25.5" r="6.5"/><circle cx="79.5" cy="25.5" r="6.5"/><circle cx="98.5" cy="25.5" r="6.5"/>
+<circle cx="22.5" cy="44.5" r="6.5"/><circle cx="41.5" cy="44.5" r="6.5"/><circle cx="60.5" cy="44.5" r="6.5"/><circle cx="79.5" cy="44.5" r="6.5"/><circle cx="98.5" cy="44.5" r="6.5"/>
+<circle cx="22.5" cy="79.5" r="6.5"/><circle cx="41.5" cy="79.5" r="6.5"/><circle cx="60.5" cy="79.5" r="6.5"/><circle cx="79.5" cy="79.5" r="6.5"/><circle cx="98.5" cy="79.5" r="6.5"/>
+</g>
+</g></svg>

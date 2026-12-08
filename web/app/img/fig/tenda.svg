@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>tenda</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 102H112" stroke-width="2"/>
+<path d="M46 28L94 36L112 100H78Z" fill="#24876F"/>
+<path d="M14 100L46 28L78 100Z" fill="#9FE3CF"/>
+<path d="M46 46L32 100H60Z" fill="#26305C"/>
+<path d="M46 46L60 100L70 92Z" fill="#9FE3CF" stroke-width="2"/>
+<path d="M46 28V16M94 36V26" stroke-width="3"/>
+</g></svg>

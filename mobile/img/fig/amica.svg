@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>amica</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 108V74C14 66 20 62 28 62H40C48 62 52 66 52 74L56 108Z" fill="#FFB4A6"/>
+<path d="M48 66L52 38" stroke-width="9"/>
+<path d="M48 66L52 38" stroke="#F7CDAE" stroke-width="3"/>
+<circle cx="52" cy="34" r="5" fill="#F7CDAE" stroke-width="2"/>
+<path d="M18 30C14 18 22 10 32 10C42 10 50 18 46 30L48 52H16Z" fill="#9C6640"/>
+<circle cx="32" cy="38" r="14" fill="#F7CDAE"/>
+<path d="M18 34C20 24 30 20 46 28C38 28 26 30 18 34Z" fill="#9C6640"/>
+<circle cx="31" cy="39" r="2.3" fill="#1C2340" stroke="none"/><circle cx="40" cy="39" r="2.3" fill="#1C2340" stroke="none"/>
+<path d="M32 46C34 48 37 48 39 46" stroke-width="2"/>
+<path d="M106 108V74C106 66 100 62 92 62H80C72 62 68 66 68 74L64 108Z" fill="#9FE3CF"/>
+<path d="M72 66L68 38" stroke-width="9"/>
+<path d="M72 66L68 38" stroke="#B97A55" stroke-width="3"/>
+<circle cx="68" cy="34" r="5" fill="#B97A55" stroke-width="2"/>
+<circle cx="88" cy="38" r="14" fill="#B97A55"/>
+<path d="M74 36C72 22 104 22 102 36C96 30 82 28 74 36Z" fill="#26305C"/>
+<circle cx="104" cy="30" r="7" fill="#26305C"/>
+<circle cx="80" cy="39" r="2.3" fill="#1C2340" stroke="none"/><circle cx="89" cy="39" r="2.3" fill="#1C2340" stroke="none"/>
+<path d="M81 46C83 48 86 48 88 46" stroke-width="2"/>
+<path d="M44 26L40 22M48 22L46 17M76 26L80 22M72 22L74 17" stroke-width="2"/>
+</g></svg>

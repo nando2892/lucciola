@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>letto</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<rect x="10" y="28" width="14" height="84" rx="4" fill="#9C6640"/>
+<rect x="96" y="56" width="14" height="56" rx="4" fill="#9C6640"/>
+<rect x="24" y="84" width="72" height="10" fill="#D49A6A"/>
+<rect x="24" y="70" width="72" height="14" fill="#FFFFFF"/>
+<path d="M28 60C28 52 32 50 38 50H46C52 50 54 54 54 60C54 66 50 70 44 70H36C30 70 28 66 28 60Z" fill="#FFFFFF"/>
+<path d="M50 62C64 60 84 60 96 62V92H50Z" fill="#4D6CF0"/>
+<path d="M50 70H96" stroke-width="2"/>
+</g></svg>

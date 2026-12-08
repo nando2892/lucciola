@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>mozzarella</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="60" cy="86" rx="52" ry="16" fill="#C9D3FF"/>
+<ellipse cx="60" cy="84" rx="38" ry="9" stroke-width="2"/>
+<path d="M52 40C50 30 70 30 68 40" fill="#FFFFFF"/>
+<path d="M28 78C26 54 42 40 60 40C78 40 94 54 92 78C80 88 40 88 28 78Z" fill="#FFFFFF"/>
+<path d="M78 48C86 40 98 40 104 44C98 54 86 56 78 48Z" fill="#24876F"/>
+<path d="M38 58C40 52 44 48 50 46" stroke="#C9D3FF" stroke-width="3"/>
+</g></svg>

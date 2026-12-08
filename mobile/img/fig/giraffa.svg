@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>giraffa</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 80H36V110H28ZM40 80H48V110H40ZM70 80H78V110H70ZM82 80H90V110H82Z" fill="#FFC83D"/>
+<path d="M22 66C16 70 14 78 16 84" stroke-width="3"/>
+<path d="M22 66C22 58 28 54 36 54H78C86 54 90 60 90 68C90 76 84 82 76 82H34C26 82 22 74 22 66Z" fill="#FFC83D"/>
+<path d="M74 58L82 22H94L90 60Z" fill="#FFC83D"/>
+<path d="M84 13V6M92 13V6" stroke-width="2"/>
+<circle cx="84" cy="5" r="2.5" fill="#9C6640" stroke-width="2"/>
+<circle cx="92" cy="5" r="2.5" fill="#9C6640" stroke-width="2"/>
+<path d="M80 22C80 14 88 10 96 12L108 18C113 21 112 28 106 29L92 32C86 32 80 28 80 22Z" fill="#FFC83D"/>
+<path d="M80 18L72 14L78 22" fill="#FFC83D" stroke-width="2"/>
+<circle cx="93" cy="20" r="2.6" fill="#1C2340" stroke="none"/>
+<path d="M34 60H44V68H34ZM52 64H62V74H52ZM68 58H76V66H68ZM40 72H48V78H40ZM82 36H88V44H82ZM78 50H86V56H78Z" fill="#D49A6A" stroke-width="2"/>
+</g></svg>

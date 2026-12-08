@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>pesce</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M88 60L108 42V78Z" fill="#4D6CF0"/>
+<path d="M16 60C32 32 74 30 92 60C74 90 32 88 16 60Z" fill="#A8DBF5"/>
+<path d="M50 38C56 30 66 28 72 34" fill="#4D6CF0"/>
+<path d="M44 46C50 56 50 66 44 74" stroke-width="2"/>
+<path d="M58 54L66 60L58 66M70 52L78 60L70 68" stroke-width="2"/>
+<circle cx="31" cy="56" r="3" fill="#1C2340" stroke="none"/>
+</g></svg>

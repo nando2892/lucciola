@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>quaderno</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 30C28 24 50 26 58 32V104C50 98 28 96 8 102Z" fill="#FFFFFF"/>
+<path d="M112 30C92 24 70 26 62 32V104C70 98 92 96 112 102Z" fill="#FFFFFF"/>
+<path d="M16 44C28 40 42 40 50 44M16 56C28 52 42 52 50 56M16 68C28 64 42 64 50 68M16 80C28 76 42 76 50 80M70 44C78 40 92 40 104 44M70 56C78 52 92 52 104 56M70 68C78 64 92 64 104 68M70 80C78 76 92 76 104 80" stroke="#4D6CF0" stroke-width="2"/>
+<path d="M60 36V100" stroke-width="2"/>
+<path d="M56 40C56 36 64 36 64 40M56 54C56 50 64 50 64 54M56 68C56 64 64 64 64 68M56 82C56 78 64 78 64 82M56 96C56 92 64 92 64 96" stroke-width="2"/>
+</g></svg>

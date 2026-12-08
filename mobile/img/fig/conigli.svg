@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>conigli</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<g stroke-width="4.3" transform="translate(-13 33) scale(.7)">
+<path d="M48 40C40 22 40 6 48 6C56 6 58 22 56 40Z" fill="#C3C9D6"/>
+<path d="M64 40C62 22 64 6 72 6C80 6 80 22 72 40Z" fill="#C3C9D6"/>
+<path d="M40 66C30 80 30 98 36 104H84C90 98 90 80 80 66Z" fill="#C3C9D6"/>
+<path d="M48 78C46 88 48 98 52 104H68C72 98 74 88 72 78C66 74 54 74 48 78Z" fill="#FFFFFF" stroke-width="2.9"/>
+<circle cx="60" cy="54" r="20" fill="#C3C9D6"/>
+<circle cx="52" cy="50" r="4" fill="#1C2340" stroke="none"/><circle cx="68" cy="50" r="4" fill="#1C2340" stroke="none"/>
+<path d="M56 58H64L60 62Z" fill="#FFB4A6" stroke-width="2.9"/>
+<ellipse cx="44" cy="104" rx="10" ry="5" fill="#FFFFFF"/><ellipse cx="76" cy="104" rx="10" ry="5" fill="#FFFFFF"/>
+</g>
+<g stroke-width="4.3" transform="translate(46 38) scale(.65)">
+<path d="M48 40C40 22 40 6 48 6C56 6 58 22 56 40Z" fill="#D49A6A"/>
+<path d="M64 40C70 24 80 14 86 18C90 24 80 34 72 42Z" fill="#D49A6A"/>
+<path d="M40 66C30 80 30 98 36 104H84C90 98 90 80 80 66Z" fill="#D49A6A"/>
+<path d="M48 78C46 88 48 98 52 104H68C72 98 74 88 72 78C66 74 54 74 48 78Z" fill="#FFFFFF" stroke-width="3"/>
+<circle cx="60" cy="54" r="20" fill="#D49A6A"/>
+<circle cx="52" cy="50" r="4.2" fill="#1C2340" stroke="none"/><circle cx="68" cy="50" r="4.2" fill="#1C2340" stroke="none"/>
+<path d="M56 58H64L60 62Z" fill="#FFB4A6" stroke-width="3"/>
+<ellipse cx="44" cy="104" rx="10" ry="5" fill="#FFFFFF"/><ellipse cx="76" cy="104" rx="10" ry="5" fill="#FFFFFF"/>
+</g>
+</g></svg>
