@@ -364,210 +364,6 @@
   "testo": "Contiamo insieme:"
  },
  {
-  "id": "avv.apertura",
-  "testo": "Il Professor Pasticcio ha combinato un pasticcio a Borgo Scintilla! Ci serve un supereroe. Creiamo il tuo?"
- },
- {
-  "id": "avv.crea.nome",
-  "testo": "Scegli il nome"
- },
- {
-  "id": "avv.mappa.voce",
-  "testo": "Questa è Borgo Scintilla. Oggi andiamo al giornale!"
- },
- {
-  "id": "avv.t3.pasticcio",
-  "testo": "Il Professor Pasticcio ha bucato il giornale con un'invenzione pasticciona!"
- },
- {
-  "id": "avv.t3.tartaruga.1",
-  "testo": "Ciao! Sono Tartaruga Turbo. Piano piano, ma ci arrivo."
- },
- {
-  "id": "avv.t3.tartaruga.2",
-  "testo": "Quando un titolo è difficile, uso Leggi per me."
- },
- {
-  "id": "avv.t3.consegna",
-  "testo": "Quale pezzo manca? Ascolta e scegli."
- },
- {
-  "id": "avv.t3.offerta",
-  "testo": "Vuoi Leggi per me? Ce l'ha anche Tartaruga."
- },
- {
-  "id": "avv.aiuto2",
-  "testo": "Guarda: il pezzo giusto si accende."
- },
- {
-  "id": "avv.aiuto3",
-  "testo": "Eccolo, lo metto io. Poi continui tu."
- },
- {
-  "id": "avv.t3.fine",
-  "testo": "Il giornale è di nuovo intero! Ecco il gettone IN."
- },
- {
-  "id": "avv.t3.fine.scintilla",
-  "testo": "La tua scintilla è cresciuta: hai riparato il giornale."
- },
- {
-  "id": "avv.mantello.bosco",
-  "testo": "Verde"
- },
- {
-  "id": "avv.mantello.cielo",
-  "testo": "Azzurro"
- },
- {
-  "id": "avv.mantello.corallo",
-  "testo": "Corallo"
- },
- {
-  "id": "avv.mantello.giallo",
-  "testo": "Giallo"
- },
- {
-  "id": "avv.mantello.lilla",
-  "testo": "Lilla"
- },
- {
-  "id": "avv.mantello.menta",
-  "testo": "Menta"
- },
- {
-  "id": "avv.nome.1",
-  "testo": "Fulmine Gentile"
- },
- {
-  "id": "avv.nome.2",
-  "testo": "Stella Coraggiosa"
- },
- {
-  "id": "avv.nome.3",
-  "testo": "Foglia Luminosa"
- },
- {
-  "id": "avv.nome.4",
-  "testo": "Onda Allegra"
- },
- {
-  "id": "avv.nome.5",
-  "testo": "Cometa Curiosa"
- },
- {
-  "id": "avv.nome.6",
-  "testo": "Raggio di Sole"
- },
- {
-  "id": "avv.nome.7",
-  "testo": "Luce del Bosco"
- },
- {
-  "id": "avv.nome.8",
-  "testo": "Vento Amico"
- },
- {
-  "id": "avv.simbolo.cuore",
-  "testo": "Cuore"
- },
- {
-  "id": "avv.simbolo.foglia",
-  "testo": "Foglia"
- },
- {
-  "id": "avv.simbolo.fulmine",
-  "testo": "Fulmine"
- },
- {
-  "id": "avv.simbolo.goccia",
-  "testo": "Goccia"
- },
- {
-  "id": "avv.simbolo.luna",
-  "testo": "Luna"
- },
- {
-  "id": "avv.simbolo.stella",
-  "testo": "Stella"
- },
- {
-  "id": "avv.crea.benvenuto.1",
-  "testo": "Che forza"
- },
- {
-  "id": "avv.crea.benvenuto.2",
-  "testo": "Adesso fai parte della Squadra Scintilla."
- },
- {
-  "id": "avv.giusto.1",
-  "testo": "Sì"
- },
- {
-  "id": "parola.gatto",
-  "testo": "gatto"
- },
- {
-  "id": "parola.mela",
-  "testo": "mela"
- },
- {
-  "id": "parola.palla",
-  "testo": "palla"
- },
- {
-  "id": "parola.tazza",
-  "testo": "tazza"
- },
- {
-  "id": "parola.mucca",
-  "testo": "mucca"
- },
- {
-  "id": "parola.bagno",
-  "testo": "bagno"
- },
- {
-  "id": "parola.mago",
-  "testo": "mago"
- },
- {
-  "id": "parola.chiave",
-  "testo": "chiave"
- },
- {
-  "id": "parola.funghi",
-  "testo": "funghi"
- },
- {
-  "id": "parola.scimmia",
-  "testo": "scimmia"
- },
- {
-  "id": "parola.tartaruga_ha_un_giornale",
-  "testo": "Tartaruga ha un giornale"
- },
- {
-  "id": "parola.io_ho_un_cane",
-  "testo": "Io ho un cane"
- },
- {
-  "id": "parola.vado_a_casa",
-  "testo": "Vado a casa"
- },
- {
-  "id": "parola.l_ape",
-  "testo": "l'ape"
- },
- {
-  "id": "parola.città",
-  "testo": "città"
- },
- {
-  "id": "parola.caffè",
-  "testo": "caffè"
- },
- {
   "id": "parola.bocca",
   "testo": "bocca"
  },
@@ -636,8 +432,16 @@
   "testo": "casa"
  },
  {
+  "id": "parola.luna",
+  "testo": "luna"
+ },
+ {
   "id": "parola.topo",
   "testo": "topo"
+ },
+ {
+  "id": "parola.mela",
+  "testo": "mela"
  },
  {
   "id": "parola.sole",
@@ -660,6 +464,10 @@
   "testo": "pizza"
  },
  {
+  "id": "parola.gatto",
+  "testo": "gatto"
+ },
+ {
   "id": "parola.farfalla",
   "testo": "farfalla"
  },
@@ -678,6 +486,10 @@
  {
   "id": "parola.coniglio",
   "testo": "coniglio"
+ },
+ {
+  "id": "parola.scimmia",
+  "testo": "scimmia"
  },
  {
   "id": "parola.cavallo",
@@ -1026,6 +838,278 @@
  {
   "id": "sillaba.ro",
   "testo": "ro"
+ },
+ {
+  "id": "avv.apertura",
+  "testo": "Il Professor Pasticcio ha combinato un pasticcio a Borgo Scintilla! Ci serve un supereroe. Creiamo il tuo?"
+ },
+ {
+  "id": "avv.crea.nome",
+  "testo": "Scegli il nome"
+ },
+ {
+  "id": "avv.mappa.voce",
+  "testo": "Questa è Borgo Scintilla. Oggi andiamo al giornale!"
+ },
+ {
+  "id": "avv.t3.pasticcio",
+  "testo": "Il Professor Pasticcio ha bucato il giornale con un'invenzione pasticciona!"
+ },
+ {
+  "id": "avv.t3.tartaruga.1",
+  "testo": "Ciao! Sono Tartaruga Turbo. Piano piano, ma ci arrivo."
+ },
+ {
+  "id": "avv.t3.tartaruga.2",
+  "testo": "Quando un titolo è difficile, uso Leggi per me."
+ },
+ {
+  "id": "avv.t3.consegna",
+  "testo": "Quale pezzo manca? Ascolta e scegli."
+ },
+ {
+  "id": "avv.t3.offerta",
+  "testo": "Vuoi Leggi per me? Ce l'ha anche Tartaruga."
+ },
+ {
+  "id": "avv.aiuto2",
+  "testo": "Guarda: il pezzo giusto si accende."
+ },
+ {
+  "id": "avv.aiuto3",
+  "testo": "Eccolo, lo metto io. Poi continui tu."
+ },
+ {
+  "id": "avv.t3.fine",
+  "testo": "Il giornale è di nuovo intero! Ecco il gettone IN."
+ },
+ {
+  "id": "avv.t3.fine.scintilla",
+  "testo": "La tua scintilla è cresciuta: hai riparato il giornale."
+ },
+ {
+  "id": "avv.mantello.bosco",
+  "testo": "Verde"
+ },
+ {
+  "id": "avv.mantello.cielo",
+  "testo": "Azzurro"
+ },
+ {
+  "id": "avv.mantello.corallo",
+  "testo": "Corallo"
+ },
+ {
+  "id": "avv.mantello.giallo",
+  "testo": "Giallo"
+ },
+ {
+  "id": "avv.mantello.lilla",
+  "testo": "Lilla"
+ },
+ {
+  "id": "avv.mantello.menta",
+  "testo": "Menta"
+ },
+ {
+  "id": "avv.nome.1",
+  "testo": "Fulmine Gentile"
+ },
+ {
+  "id": "avv.nome.2",
+  "testo": "Stella Coraggiosa"
+ },
+ {
+  "id": "avv.nome.3",
+  "testo": "Foglia Luminosa"
+ },
+ {
+  "id": "avv.nome.4",
+  "testo": "Onda Allegra"
+ },
+ {
+  "id": "avv.nome.5",
+  "testo": "Cometa Curiosa"
+ },
+ {
+  "id": "avv.nome.6",
+  "testo": "Raggio di Sole"
+ },
+ {
+  "id": "avv.nome.7",
+  "testo": "Luce del Bosco"
+ },
+ {
+  "id": "avv.nome.8",
+  "testo": "Vento Amico"
+ },
+ {
+  "id": "avv.simbolo.cuore",
+  "testo": "Cuore"
+ },
+ {
+  "id": "avv.simbolo.foglia",
+  "testo": "Foglia"
+ },
+ {
+  "id": "avv.simbolo.fulmine",
+  "testo": "Fulmine"
+ },
+ {
+  "id": "avv.simbolo.goccia",
+  "testo": "Goccia"
+ },
+ {
+  "id": "avv.simbolo.stella",
+  "testo": "Stella"
+ },
+ {
+  "id": "avv.crea.benvenuto.1",
+  "testo": "Che forza"
+ },
+ {
+  "id": "avv.crea.benvenuto.2",
+  "testo": "Adesso fai parte della Squadra Scintilla."
+ },
+ {
+  "id": "avv.giusto.1",
+  "testo": "Sì"
+ },
+ {
+  "id": "ortografia.aiuto1.A1",
+  "testo": "Ascolta piano: gat... to. La T si ferma un attimo. Gat-to."
+ },
+ {
+  "id": "parola.torre",
+  "testo": "torre"
+ },
+ {
+  "id": "ortografia.aiuto1.A2",
+  "testo": "Ascolta piano: tor... re. La R fa un rullo lungo. Tor-re."
+ },
+ {
+  "id": "parola.piazza",
+  "testo": "piazza"
+ },
+ {
+  "id": "ortografia.aiuto1.A3",
+  "testo": "Ascolta piano: piaz... za. La Z si sente forte e lunga. Piaz-za."
+ },
+ {
+  "id": "parola.tetto",
+  "testo": "tetto"
+ },
+ {
+  "id": "ortografia.aiuto1.A4",
+  "testo": "Ascolta piano: tet... to. La T si ferma un attimo. Tet-to."
+ },
+ {
+  "id": "parola.mappa",
+  "testo": "mappa"
+ },
+ {
+  "id": "ortografia.aiuto1.A5",
+  "testo": "Ascolta piano: map... pa. La P si ferma un attimo. Map-pa."
+ },
+ {
+  "id": "parola.lettera",
+  "testo": "lettera"
+ },
+ {
+  "id": "ortografia.aiuto1.A6",
+  "testo": "Ascolta piano: let... te... ra. La T si ferma un attimo. Let-te-ra."
+ },
+ {
+  "id": "parola.cigno",
+  "testo": "cigno"
+ },
+ {
+  "id": "ortografia.aiuto1.B1",
+  "testo": "Ascolta piano: ci... gno. Gno è un suono solo, morbido. Ci-gno."
+ },
+ {
+  "id": "parola.foglio",
+  "testo": "foglio"
+ },
+ {
+  "id": "ortografia.aiuto1.B2",
+  "testo": "Ascolta piano: fo... glio. Glio è un suono solo, morbido. Fo-glio."
+ },
+ {
+  "id": "parola.chiave",
+  "testo": "chiave"
+ },
+ {
+  "id": "ortografia.aiuto1.B3",
+  "testo": "Ascolta piano: chia... ve. Chi suona duro, come in casa. Chia-ve."
+ },
+ {
+  "id": "parola.spaghetti",
+  "testo": "spaghetti"
+ },
+ {
+  "id": "ortografia.aiuto1.B4",
+  "testo": "Ascolta piano: spa... ghet... ti. Ghe suona duro, come in gatto. Spa-ghet-ti."
+ },
+ {
+  "id": "ortografia.aiuto1.B5",
+  "testo": "Ascolta piano: pe... sce. Sce è un suono solo, come quando dici sssh piano. Pe-sce."
+ },
+ {
+  "id": "parola.scuola",
+  "testo": "scuola"
+ },
+ {
+  "id": "ortografia.aiuto1.B6",
+  "testo": "Ascolta piano: scuo... la. Scuola si scrive con la C. Scuo-la."
+ },
+ {
+  "id": "parola.il_robot_ha_vinto_la_gara",
+  "testo": "Il robot ha vinto la gara."
+ },
+ {
+  "id": "ortografia.aiuto1.C1",
+  "testo": "Ascolta piano: il robot ha vinto. Prova a dire: il robot aveva vinto. Funziona? Allora è il verbo avere."
+ },
+ {
+  "id": "parola.gatta_eco_va_a_casa",
+  "testo": "Gatta Eco va a casa."
+ },
+ {
+  "id": "ortografia.aiuto1.C2",
+  "testo": "Ascolta piano: va a casa. Prova a dire: va aveva casa. Non funziona? Allora non è il verbo avere."
+ },
+ {
+  "id": "parola.robot_ruggine_ripara_l_orologio",
+  "testo": "Robot Ruggine ripara l'orologio."
+ },
+ {
+  "id": "ortografia.aiuto1.C3",
+  "testo": "Ascolta piano: l'orologio. Lo e orologio si toccano. Al posto della O che sparisce va l'apostrofo."
+ },
+ {
+  "id": "parola.in_piazza_c_è_la_festa",
+  "testo": "In piazza c'è la festa."
+ },
+ {
+  "id": "ortografia.aiuto1.C4",
+  "testo": "Ascolta piano: c'è la festa. Ci ed è si toccano. Al posto della I che sparisce va l'apostrofo."
+ },
+ {
+  "id": "parola.città",
+  "testo": "città"
+ },
+ {
+  "id": "ortografia.aiuto1.C5",
+  "testo": "Ascolta piano: cit... tà. La voce batte forte alla fine. Lì ci va l'accento."
+ },
+ {
+  "id": "parola.il_gatto_è_sul_tetto",
+  "testo": "Il gatto è sul tetto."
+ },
+ {
+  "id": "ortografia.aiuto1.C6",
+  "testo": "Ascolta piano: il gatto è sul tetto. Prova a dire: il gatto sta sul tetto. Funziona? Allora è il verbo essere, con l'accento."
  },
  {
   "id": "numero.1",

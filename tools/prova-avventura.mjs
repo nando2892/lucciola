@@ -28,7 +28,7 @@ const daMp3=async()=>{const u=await ultima();return u.length>0&&u.every(x=>x.sta
 const aspetta=(fn,ms,...a)=>pg.waitForFunction(fn,{timeout:ms,polling:20},...a).then(()=>true,()=>false);
 const stato=()=>pg.evaluate(()=>({f:document.querySelector('#avvFig').textContent,p:document.querySelector('#avvTitolo').firstChild?.textContent??'',
   vuoto:document.querySelector('#avvTitolo .vuoto')?.textContent,pieno:!!document.querySelector('#avvTitolo .pieno'),pezzi:[...document.querySelectorAll('#avvPezzi .chip')].map(c=>c.dataset.v)}));
-const item=(f,s)=>G[f].find(x=>x.f===s.f&&x.p===s.p);
+const item=(f,s)=>G[f].find(x=>(x.f||'')===s.f&&x.p===s.p);
 const tocca=v=>pg.evaluate(v=>[...document.querySelectorAll('#avvPezzi .chip')].find(c=>c.dataset.v===v).click(),v);
 
 await pg.evaluateOnNewDocument(()=>{if(!sessionStorage.getItem('pronto')){localStorage.clear();localStorage.setItem('lu-fascia','"b"');sessionStorage.setItem('pronto','1')}});
@@ -79,16 +79,15 @@ for(const f of ['a','b','c']){
   for(let i=0;i<L.length;i++){
     await aspetta(()=>document.querySelector('#avvTitolo .vuoto:not(.pieno)'),8000);
     const s=await stato(),it=item(f,s);if(!it){check(false,`fascia ${f}: item sconosciuto ${s.f} ${s.p}`);break}
-    check(JSON.stringify([...s.pezzi].sort())===JSON.stringify([...it.s].sort())&&s.pezzi.length>=2&&s.pezzi.length<=3,`fascia ${f}: ${(it.p+it.b+it.d).trim()} con 2–3 pezzi`);
-    if(primo){check((await voce()).startsWith(norm(T['avv.t3.consegna']+' '+it.p+it.b+it.d)),`fascia ${f}: Lu legge consegna e parola`)}
+    check(JSON.stringify([...s.pezzi].sort())===JSON.stringify([...it.s].sort())&&s.pezzi.length>=2&&s.pezzi.length<=3,`fascia ${f}: ${it.leggi} con 2–3 pezzi`);
+    if(primo){check((await voce()).startsWith(norm(T['avv.t3.consegna']+' '+it.leggi)),`fascia ${f}: Lu legge consegna e parola`)}
     else{if(!(await daMp3()))parolaMp3=false}
     if(primo){
       /* primo item: 3 errori → aiuto 1 (Lu legge piano), 2 (il pezzo si accende), 3 (lo mette Lu) */
       const sb=it.s.find(x=>x!==it.b);
       await tocca(sb);await sleep(60);
       if((await stato()).vuoto.trim())maiSbagliata=false;
-      check(await pg.$eval('#avvHint',e=>e.textContent)===T['gioco.syl.aiuto1'],`fascia ${f}: aiuto 1 dopo il primo errore`);
-      await aspetta(()=>__voce.slice(-2).some(x=>/^mp3:parola\./.test(x)),2000);
+      check(await pg.$eval('#avvHint',e=>e.textContent)===it.a1&&await voce()===norm(it.a1)&&await daMp3(),`fascia ${f}: aiuto 1 di Paolo dopo il primo errore, con la voce di Carlotta`);
       await tocca(sb);await sleep(60);
       check(await pg.$eval('#avvHint',e=>e.textContent)===T['avv.aiuto2']&&await pg.evaluate(b=>[...document.querySelectorAll('#avvPezzi .chip')].find(c=>c.dataset.v===b).classList.contains('show'),it.b),`fascia ${f}: aiuto 2, il pezzo giusto si accende`);
       await tocca(sb);await sleep(60);
@@ -97,7 +96,7 @@ for(const f of ['a','b','c']){
       primo=false;
     }else{
       await pg.click('#avvLeggi');await sleep(40);
-      if(await voce()!==norm(it.p+it.b+it.d)||!(await daMp3()))parolaMp3=false;
+      if(await voce()!==norm(it.leggi)||!(await daMp3()))parolaMp3=false;
       await tocca(it.b);await sleep(60);
       check((await stato()).vuoto===it.b.trim(),`fascia ${f}: pezzo giusto nel buco`);
     }
