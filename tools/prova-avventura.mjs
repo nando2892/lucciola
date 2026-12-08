@@ -36,10 +36,13 @@ await pg.goto(URL_APP+'#avventura-prova',{waitUntil:'networkidle0'});await sleep
 check(await pg.$eval('[data-s="avventura-prova"]',e=>e.classList.contains('on')),'#avventura-prova apre il prototipo');
 check(await pg.evaluate(()=>!document.querySelector('a[href="#avventura-prova"],[data-open="avventura-prova"]')),'il prototipo non è nel menu né nella Casa');
 check(await pg.$eval('[data-avv="inizio"]',e=>!e.hidden),'senza eroe si parte dalla schermata d\'avvio');
-check(await pg.$eval('#avvApertura',e=>e.textContent)===T['avv.apertura'],'avvio: la frase di apertura di Lu');
+const APERTURA=T['avv.apertura.1']+' '+T['avv.apertura.2'];
+check(await pg.$eval('#avvApertura',e=>e.textContent)===APERTURA,'avvio: l\'apertura di Lu (testi di Giorgio)');
 check(!(await pg.evaluate(()=>__voce.filter(x=>x!=='|').length)),'niente voce prima di un tocco');
 await pg.click('[data-say="#avvApertura"]');await sleep(60);
-check(await daMp3()&&await voce()===norm(T['avv.apertura']),'🔊 apertura con la voce di Carlotta');
+check(await voce()===norm(APERTURA),'🔊 Lu legge l\'apertura (voce del telefono finché non c\'è l\'mp3)');
+await pg.click('#avvNonOra');await sleep(60);
+check(await pg.$eval('#avvNonOraTxt',e=>!e.hidden)&&await voce()===norm(T['avv.nonora.risposta']),'"Non ora": "La squadra è qui quando vuoi."');
 check(await pg.evaluate(()=>[...document.querySelectorAll('[data-s="avventura-prova"] .avvPers svg')].length>=1),'avvio: c\'è il Professor Pasticcio');
 
 /* creazione dell'eroe: solo liste, nessun campo di testo, nessuna domanda sulle difficoltà (SC23, SC25) */
@@ -47,15 +50,17 @@ await pg.click('#avvCrea');await sleep(150);
 check(await pg.$eval('[data-avv="crea"]',e=>!e.hidden&&!e.querySelector('input,textarea')),'creazione: niente campi di testo');
 check(await pg.$eval('#avvPronto',e=>e.disabled),'creazione: "Si parte!" aspetta il nome');
 const nomi=await pg.$$eval('#avvNomi button',l=>l.map(x=>x.textContent));
-check(nomi.length>=6&&!nomi.some(n=>/rapid|turbo|lampo|genio|cervell/i.test(n)),'nomi da lista, senza velocità né intelligenza (SC24): '+nomi.join(', '));
+check(nomi.length===30&&nomi.includes('Vela Coraggiosa')&&!nomi.includes('Arcobaleno Tenace')&&!nomi.some(n=>/rapid|turbo|lampo|genio|cervell/i.test(n)),'nomi da lista, senza velocità né intelligenza (SC24): '+nomi.join(', '));
 await pg.click('#avvNomi button:nth-child(2)');await sleep(60);
-check(await daMp3()&&await voce()===norm(nomi[1]),'toccando un nome Lu lo legge');
+check(await voce()===norm(nomi[1]),'toccando un nome Lu lo legge');
 await pg.click('#avvMantelli [data-k="cielo"]');await pg.click('#avvSimboli [data-k="luna"]');await sleep(60);
-check(await pg.$eval('#avvEroe',e=>e.querySelector('[fill="#C9D3FF"]')&&e.querySelector('use[href="#sim-luna"]')),'l\'eroe mostra mantello e simbolo scelti');
+check(await pg.$eval('#avvEroe',e=>[...e.querySelectorAll('.sc-mantello')].every(x=>x.getAttribute('fill')==='#4D6CF0')&&e.querySelector('.sc-simbolo path').getAttribute('d').startsWith('M15.5 2.5')),'l\'eroe di Sofia mostra mantello e simbolo scelti');
+check(await pg.evaluate(()=>{const ids=[...document.querySelectorAll('[data-s="avventura-prova"] [id]')].map(x=>x.id);return ids.length===new Set(ids).size}),'nessun id ripetuto tra le copie dei personaggi');
+check(!(await pg.evaluate(()=>/fulmine/i.test(document.querySelector('#avvSimboli').textContent))),'niente fulmine tra i simboli (diritti, Sofia)');
 await pg.click('#avvPronto');await sleep(150);
 const salvato=await pg.evaluate(()=>JSON.parse(localStorage.getItem('lu-avventura')));
 check(JSON.stringify(salvato)==='{"eroe":{"nome":2,"mantello":"cielo","simbolo":"luna"}}','eroe salvato solo sul dispositivo in lu-avventura, solo scelte da lista');
-check(await voce()===norm(T['avv.crea.benvenuto'].replace('{nome}',nomi[1]))&&await daMp3(),'benvenuto con il nome dell\'eroe, voce di Carlotta a pezzi');
+check(await voce()===norm(T['avv.crea.benvenuto'].replace('{nome}',nomi[1])),'benvenuto con il nome dell\'eroe, voce di Carlotta a pezzi');
 
 /* mappa */
 check(await pg.$eval('[data-avv="mappa"]',e=>!e.hidden),'dopo la creazione si va alla mappa');
@@ -72,27 +77,28 @@ for(const f of ['a','b','c']){
   await pg.evaluate(f=>{localStorage.setItem('lu-fascia',JSON.stringify(f))},f);await pg.reload({waitUntil:'networkidle0'});
   await pg.evaluate(()=>{location.hash='avventura-prova'});await sleep(200);
   await pg.click('#avvMappa [data-tappa="3"]');await sleep(100);
-  check(await pg.$eval('#avvIntro',e=>!e.hidden&&e.querySelector('[data-pers="tartaruga"] svg')&&e.querySelector('[data-pers="pasticcio"] svg')),`fascia ${f}: Tartaruga Turbo e il Pasticcio nell'introduzione`);
-  if(f==='a')check(await voce()===norm([T['avv.t3.pasticcio'],T['avv.t3.tartaruga.1'],T['avv.t3.tartaruga.2']].join(' '))&&await daMp3(),'introduzione letta da Lu con la voce di Carlotta');
+  check(await pg.$eval('#avvIntro',e=>!e.hidden&&e.querySelector('[data-pers="tartaruga"] svg')&&/Torchio/.test(e.textContent)&&!/Turbo|piano piano|bucat/i.test(e.textContent)),`fascia ${f}: Tartaruga Torchio nell'introduzione`);
+  if(f==='a')check(await voce()===norm(T['avv.t3.arrivo']+' '+T['avv.t3.torchio']),'introduzione letta da Lu: macchina dei coriandoli e Tartaruga Torchio');
   await pg.click('#avvVia');await sleep(150);
   const L=G[f];let giocati=0,parolaMp3=true,maiSbagliata=true,primo=true;
   for(let i=0;i<L.length;i++){
     await aspetta(()=>document.querySelector('#avvTitolo .vuoto:not(.pieno)'),8000);
     const s=await stato(),it=item(f,s);if(!it){check(false,`fascia ${f}: item sconosciuto ${s.f} ${s.p}`);break}
     check(JSON.stringify([...s.pezzi].sort())===JSON.stringify([...it.s].sort())&&s.pezzi.length>=2&&s.pezzi.length<=3,`fascia ${f}: ${it.leggi} con 2–3 pezzi`);
-    if(primo){check((await voce()).startsWith(norm(T['avv.t3.consegna']+' '+it.leggi)),`fascia ${f}: Lu legge consegna e parola`)}
+    if(primo){check((await voce()).startsWith(norm(T[it.frase?'avv.t3.consegna.frase':'avv.t3.consegna']+' '+it.leggi)),`fascia ${f}: Lu legge consegna e parola`)}
     else{if(!(await daMp3()))parolaMp3=false}
     if(primo){
       /* primo item: 3 errori → aiuto 1 (Lu legge piano), 2 (il pezzo si accende), 3 (lo mette Lu) */
       const sb=it.s.find(x=>x!==it.b);
       await tocca(sb);await sleep(60);
       if((await stato()).vuoto.trim())maiSbagliata=false;
-      check(await pg.$eval('#avvHint',e=>e.textContent)===it.a1&&await voce()===norm(it.a1)&&await daMp3(),`fascia ${f}: aiuto 1 di Paolo dopo il primo errore, con la voce di Carlotta`);
+      const a1=T['gioco.parola.aiuto1.'+it.fam];check(await pg.$eval('#avvHint',e=>e.textContent)===a1&&await voce()===norm(a1),`fascia ${f}: aiuto 1 di Paolo per la famiglia ${it.fam}`);
+      if(it.fam==='D'||it.fam==='S')check(await aspetta(w=>__voce.slice(-1)[0]?.includes(w),2000,it.leggi.toLowerCase()==='luna'?'parola.luna':'parola.'),`fascia ${f}: dopo l'aiuto 1 Lu ridice la parola piano`);
       await tocca(sb);await sleep(60);
       check(await pg.$eval('#avvHint',e=>e.textContent)===T['avv.aiuto2']&&await pg.evaluate(b=>[...document.querySelectorAll('#avvPezzi .chip')].find(c=>c.dataset.v===b).classList.contains('show'),it.b),`fascia ${f}: aiuto 2, il pezzo giusto si accende`);
       await tocca(sb);await sleep(60);
       const d=await stato();
-      check(d.pieno&&d.vuoto===it.b.trim()&&await pg.$eval('#avvHint',e=>e.textContent)===T['avv.aiuto3'],`fascia ${f}: aiuto 3, il pezzo lo mette Lu`);
+      check(d.pieno&&d.vuoto===it.b.trim()&&await pg.$eval('#avvHint',e=>e.textContent)===T['gioco.parola.aiuto3'].replace('{parola}',it.leggi),`fascia ${f}: aiuto 3, il pezzo lo mette Lu`);
       primo=false;
     }else{
       await pg.click('#avvLeggi');await sleep(40);

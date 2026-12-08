@@ -115,21 +115,23 @@ def frasi():
         for it in G['syl'][liv]:
             for s in it[1:]:
                 add('sillaba.' + s, s)
-    # Squadra Scintilla, prototipo (LUC-231), dopo le parole dei giochi così gli mp3 che già c'erano tengono il loro nome: frasi di Lu, nomi da supereroe, mantelli, simboli, parole del giornale
-    for k in ['avv.apertura', 'avv.crea.nome', 'avv.mappa.voce', 'avv.t3.pasticcio', 'avv.t3.tartaruga.1',
-              'avv.t3.tartaruga.2', 'avv.t3.consegna', 'avv.t3.offerta', 'avv.aiuto2', 'avv.aiuto3',
-              'avv.t3.fine', 'avv.t3.fine.scintilla']:
+    # Squadra Scintilla, prototipo (LUC-231), dopo le parole dei giochi così gli mp3 che già c'erano tengono il loro nome.
+    # Tetto del task: 3.000 caratteri nuovi. Hanno l'mp3 le parole e le frasi degli item e i pezzi che Lu dice a ogni parola;
+    # apertura di Giorgio, arrivo e Tartaruga Torchio, consegne, trucchi di h/apostrofo/accenti e i nomi nuovi restano alla voce del telefono
+    for k in ['avv.crea.nome', 'avv.mappa.voce', 'avv.t3.offerta', 'avv.aiuto2', 'avv.nome.1',
+              'avv.mantello.menta', 'avv.simbolo.stella', 'avv.simbolo.cuore', 'avv.simbolo.foglia', 'avv.simbolo.goccia']:
         add(k, T[k])
-    for k in sorted(k for k in T if re.match(r'avv\.(nome|mantello|simbolo)\.', k)):
-        add(k, T[k])
-    # "Che forza, {nome}! Adesso fai parte…" e "Sì! {parola}": pezzo fisso + nome o parola
-    for k in ['avv.crea.benvenuto', 'avv.giusto']:
-        for i, pezzo in enumerate(T[k].split('{')[0:1] + T[k].split('}')[1:]):
-            add('%s.%d' % (k, i + 1), pezzo.strip(' ,!'))
+    # "Che forza, {nome}! Adesso fai parte…", "Sì! Ascolta: {parola}.", "Ci sei: {parola}.", "Lo metto io. Ascolta con me: {parola}.",
+    # "C'è un suono lungo? Ascolta piano:" + parola: pezzo fisso + nome o parola
+    for k, id in [('avv.crea.benvenuto', 'avv.crea.benvenuto'), ('gioco.parola.giusto.1', 'avv.giusto'),
+                  ('gioco.parola.giusto.2', 'gioco.parola.giusto.2'), ('gioco.parola.aiuto3', 'gioco.parola.aiuto3'),
+                  ('gioco.parola.aiuto1.D', 'gioco.parola.aiuto1.D')]:
+        for i, pezzo in enumerate(re.split(r'[!:]?\s*\{\w+\}[.!]?\s*', T[k])):
+            for j, p in enumerate(re.split(r'(?<=!)\s+', pezzo.strip(' ,!')) if k == 'gioco.parola.giusto.1' else [pezzo.strip(' ,!:')]):
+                add('%s.%d' % (id, i + j + 1), p.strip(' ,!:'))
     for liv in 'abc':
         for it in G['ortografia'][liv]:
             add('parola.' + chiave_norm(it['leggi']).replace(' ', '_'), it['leggi'])
-            add('ortografia.aiuto1.' + it['id'], it['a1'])
     # numeri da soli (Cornice, Tavola): in lettere, così Carlotta non li legge come cifre
     for n in range(1, 21):
         add('numero.%d' % n, str(n), NUMERI[n - 1])

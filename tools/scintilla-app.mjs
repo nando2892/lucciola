@@ -8,7 +8,8 @@ import {fileURLToPath} from 'node:url';
 
 const ROOT=join(dirname(fileURLToPath(import.meta.url)),'..'),DIR=join(ROOT,'design/avventure/scintilla');
 const PERS={tartaruga:'tartaruga-turbo.svg',eroe:'eroe-base.svg',pasticcio:'professor-pasticcio.svg'};
-/* nell'app i personaggi sono decorativi (il testo accanto dice chi parla): niente role/aria-label, niente commenti */
+/* Tartaruga Torchio usa il disegno tartaruga-turbo.svg di Sofia (decisione di Chiara ed Elena, LUC-231: nome e frasi cambiano, il disegno resta).
+   nell'app i personaggi sono decorativi (il testo accanto dice chi parla): niente role/aria-label, niente commenti */
 const pulisci=s=>s.replace(/<\?xml[^>]*>|<!--[\s\S]*?-->/g,'').replace(/\s(role|aria-label)="[^"]*"/g,'')
   .replace('<svg ','<svg aria-hidden="true" focusable="false" ').replace(/>\s+</g,'><').trim();
 const tpl=Object.entries(PERS).map(([k,f])=>`<template id="pers-${k}">${pulisci(readFileSync(join(DIR,f),'utf8'))}</template>`).join('\n');
