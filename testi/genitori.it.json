@@ -143,7 +143,7 @@
   "genitori.online.numero": "{n} genitori nella Piazza adesso",
   "genitori.online.aperta": "La Piazza è aperta",
   "genitori.online.team": "Un'IA legge ogni messaggio prima che esca. I casi gravi li legge una persona.",
-  "genitori.online.fuorifascia": "La Piazza è aperta. Di notte rispondono meno genitori, ma l'IA controlla i messaggi anche adesso. In pericolo chiama il 112.",
+  "genitori.online.fuorifascia": "La Piazza è aperta. Di notte rispondono meno genitori e il team può metterci di più a leggere. In pericolo chiama il 112.",
   "genitori.online.nuove": "Mostra {n} nuove risposte",
   "genitori.online.nuova": "Mostra una nuova risposta",
   "genitori.ritrovo.titolo": "Ritrovo",

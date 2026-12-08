@@ -1,7 +1,7 @@
 # Testi: specialista, Piazza con IA h24, trasparenza IA (LUC-198)
 
 Fonte: decisioni del Titolare dell'8 dicembre in LUC-193 (D3 a e b). Autore dei testi: Giorgio.
-Stato: **bozza.** I testi sensibili (segnati con ⚠) aspettano l'ok di Elena (LUC-194). I testi della Piazza seguono il regolamento 1.3 di Sara (`docs/piazza-regolamento.md` §1, §9 e la lista T1-T16 del §10, LUC-195).
+Stato: **pronto per Luca e Matteo.** I testi sensibili (segnati con ⚠) hanno l'ok di Elena (LUC-203, 8 dicembre), con le sue correzioni già applicate. I testi della Piazza seguono il regolamento 1.3 di Sara (`docs/piazza-regolamento.md` §1, §9 e la lista T1-T16 del §10, LUC-195).
 
 ## 1. Cosa è già cambiato nei file dei testi
 
@@ -104,13 +104,22 @@ Note:
 | Nomi di chiavi, commenti nel codice, `psicologo/` e `js/psicologo.js` | Codice | Luca (LUC-197) |
 | `docs/piazza-regolamento.md`, `docs/privacy-inventario.md`, `docs/roadmap-v1.md` | Documenti di Sara, Elena e Chiara | loro |
 
-## 4. Per Elena (ok sui testi ⚠)
-1. `genitori.app.domande.consenso.testo`: riscritto con il tuo §4 punto 4. "Copriamo i nomi e gli altri dati" va bene per "dati coperti"?
-2. ✅ Riga di trasparenza: presa uguale dal tuo §3.2 (`trasparenza.ia.firma`).
-3. `genitori.app.domande.competenza`: ho solo spiegato la sigla NPIA. `piazza.modello.M4` va bene con la tua regola?
-4. `mod.prio.D` "lo Specialista contatta entro 24 ore": se lo specialista non è psicologo, va bene per i casi delicati?
-5. `genitori.ia.come.*` e `genitori.specialista.chi.*`: niente promesse cliniche?
-6. Piazza (regolamento §9.5, T5, T7): riquadro P0 e frase "Una persona del team ti risponde", conferma del motivo 5, testo di notte (il numero dei connessi resta nascosto?). Sara propone anche "Hai fatto bene a scriverlo." sotto il P0: per me va bene, se sei d'accordo lo aggiungo.
+## 4. Verdetto di Elena (LUC-203) e cosa resta per chi collega i testi
+
+Elena ha detto ok a tutti i testi ⚠. Le sue 4 correzioni sono già nei file:
+- **Regola:** un testo per il genitore non dice mai che l'IA trova *sempre* il pericolo. Si scrive "se ci sembra che…" (consenso delle Domande, `genitori.ia.come.3`).
+- `genitori.ia.come.2`: "Il suo compito è fermare insulti…" al posto di "Non fa uscire…".
+- `piazza.esito.revisione.rischio`: "Il tuo messaggio è importante. Hai fatto bene a scriverlo. Prima di pubblicarlo lo legge una persona del team, che poi ti risponde."
+- `genitori.online.fuorifascia`: "La Piazza è aperta. Di notte rispondono meno genitori e il team può metterci di più a leggere. In pericolo chiama il 112." Di notte il numero dei connessi **resta nascosto**.
+- `piazza.esito.revisione.protetta`: ora è il testo per la modalità B (IA attiva, nessun reperibile), senza "il controllo automatico non funziona". Per la modalità A (IA ferma) c'è `piazza.esito.iaferma`.
+- `piazza.modello.M4`: tolto "Non sei solo" (facoltativo per Elena, così il testo non sceglie il genere).
+
+**Vincoli per chi collega i testi**
+- **Consenso delle Domande e `genitori.ia.come.dati`: non si pubblicano** finché il legale e il Titolare non scelgono un fornitore di IA con server nell'UE ("Teniamo i dati in Europa" deve valere anche per l'IA).
+- **Luca:** dopo `genitori.app.domande.competenza` il codice aggiunge sempre la frase calma e i numeri, come per ogni tema emotivo (Elena §2.3).
+- **Matteo:** `genitori.app.domande.limiti.chi.orientamento` compare **solo** con logopedista o TNPEE, mai con psicologo o neuropsichiatra infantile.
+- **Luca:** `piazza.esito.iaferma` per la modalità A, `piazza.esito.revisione.protetta` per la B.
+- Le chiavi già usate dal codice passano da `t()`, che non mostra il grassetto: lì il testo è senza `**`.
 
 ## 5. Per Chiara / Titolare
 Lo **Spazio psicologia** promette "un colloquio con uno psicologo". Con un solo specialista che può essere logopedista, TNPEE o neuropsichiatra, resta così (con psicologi della rete professionisti) o va cambiato?
