@@ -637,8 +637,20 @@ async function elencoDomande(){
 const domTesto=$('agDomTesto');
 const contaDomanda=()=>{$('agDomConta').textContent=t('genitori.app.domande.campo.conta',{n:domTesto.value.length,max:DOMANDA_MAX})};
 domTesto.addEventListener('input',()=>{contaDomanda();stato($('agDomDato'),'')});
+/* chi risponde (docs/bozze-ia-specialista.md §2.4): se il server sa chi è lo specialista, la prima riga di "Prima di
+   scrivere" dice nome e professione. Con logopedista o TNPEE si aggiunge che su emozioni e ansia dà solo un primo orientamento */
+const FUORI_COMPETENZA_EMOTIVA=['logopedista','tnpee'];
+function rigaChiRisponde(){
+  const sp=statoDomande?.specialista,righe=h('genitori.app.domande.limiti.testo').split('<br>');
+  if(sp?.nome&&sp.professione){
+    righe[0]=h('genitori.app.domande.limiti.chi',{nome:sp.nome,professione:professioneDi(sp.professione)});
+    if(FUORI_COMPETENZA_EMOTIVA.includes(sp.professione))righe.splice(1,0,h('genitori.app.domande.limiti.chi.orientamento'));
+  }
+  $('agDomLimitiTesto').innerHTML=righe.join('<br>');
+}
 async function apriNuova(){
   mostraParte('agDomForm');
+  rigaChiRisponde();
   const consenso=await L.leggi(K_CONSENSO);
   $('agDomConsenso').hidden=!!consenso;$('agDomConsensoSi').checked=false;
   capito=false;$('agDomCapito').setAttribute('aria-pressed','false');

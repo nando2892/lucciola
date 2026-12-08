@@ -306,7 +306,7 @@ Con regole chiare e senza giudizi.</p>
         <form class="panel" id="pzIscrizione" hidden>
           <h3 data-t="piazza.iscrizione.titolo">Iscrizione alla Piazza</h3>
           <div><label for="pzEmail" data-t="piazza.campo.email">La vostra email</label><input id="pzEmail" type="email" required autocomplete="email"></div>
-          <div><label for="pzNome" data-t="piazza.campo.nome">Nome visibile</label><input id="pzNome" required maxlength="30" autocomplete="nickname" aria-describedby="pzNomeNota"><p class="note" id="pzNomeNota" data-t="piazza.campo.nome.nota">Meglio un nome di fantasia. Non usate il nome di vostro figlio.</p></div>
+          <div><label for="pzNome" data-t="piazza.campo.nome">Nome visibile</label><input id="pzNome" required minlength="3" maxlength="30" autocomplete="nickname" aria-describedby="pzNomeNota"><p class="note" id="pzNomeNota" data-t="piazza.campo.nome.nota">Meglio un nome di fantasia. Non usate il nome di vostro figlio.</p></div>
           <div id="pzInvitoBox" hidden><label for="pzInvito" data-t="piazza.campo.invito">Codice di invito</label><input id="pzInvito" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="pzInvitoNota"><p class="note" id="pzInvitoNota" data-t="piazza.campo.invito.nota">La Piazza è in prova chiusa: per iscrivervi serve il codice che vi abbiamo mandato.</p></div>
           <div><label for="pzRegione" data-t="piazza.campo.regione">Zona (facoltativa)</label>
             <select id="pzRegione">
@@ -497,7 +497,7 @@ Con regole chiare e senza giudizi.</p>
       </fieldset>
       <div class="panel ag-limiti" id="agDomLimiti">
         <h3 data-t="genitori.app.domande.limiti.titolo">Prima di scrivere</h3>
-        <p data-t="genitori.app.domande.limiti.testo"></p>
+        <p id="agDomLimitiTesto" data-t="genitori.app.domande.limiti.testo"></p>
         <p data-t="genitori.app.domande.tempo">Rispondiamo entro 3 giorni.</p>
         <p><button class="btn btn-ghost" type="button" id="agDomCapito" aria-pressed="false" data-t="genitori.app.domande.ok">Ho capito</button></p>
       </div>
@@ -517,6 +517,20 @@ Con regole chiare e senza giudizi.</p>
 
     <!-- una domanda: #domande/<id> -->
     <article id="agDomUna" hidden></article>
+
+    <!-- chi è lo specialista e come usiamo l'IA (LUC-198, testi approvati da Elena in LUC-203). Gli stessi testi sono nel sito.
+         genitori.ia.come.dati NO finché legale e Titolare non scelgono il fornitore (docs/testi-specialista-ia.md §4) -->
+    <details class="panel ag-cosa">
+      <summary data-t="genitori.specialista.chi.titolo">Chi è lo specialista</summary>
+      <p data-t="genitori.specialista.chi.1">Lo specialista di Lucciola è un professionista iscritto all'Albo: psicologo, logopedista, neuropsicomotricista (TNPEE) o neuropsichiatra infantile.</p>
+      <p data-t="genitori.specialista.chi.2">Accanto al suo nome trovi la professione e il numero di iscrizione, così puoi controllarli.</p>
+      <p data-t="genitori.specialista.chi.3">Legge e approva le guide, le notizie e le risposte alle tue domande. Niente esce senza la sua firma.</p>
+      <p data-t="genitori.specialista.chi.4">Non conosce tuo figlio e non lo visita. Le sue risposte ti aiutano a orientarti: <strong>non sono una diagnosi e non sono una terapia.</strong> Per tuo figlio parlane con il pediatra o con chi lo segue.</p>
+    </details>
+    <details class="panel ag-cosa">
+      <summary data-t="genitori.ia.come.titolo">Come usiamo l'intelligenza artificiale (IA)</summary>
+      <ul><li data-t="genitori.ia.come.1"><strong>Guide, notizie e risposte alle domande.</strong> L'IA prepara una prima versione. Lo specialista la legge, la corregge e decide se pubblicarla. Niente esce senza la sua firma. Quando l'IA ha aiutato, lo scriviamo accanto alla firma.</li><li data-t="genitori.ia.come.2"><strong>La Piazza.</strong> L'IA legge ogni messaggio prima che esca, giorno e notte. Può pubblicarlo, chiederti di cambiarlo o farlo leggere a una persona del team. Il suo compito è fermare insulti, pubblicità e dati che fanno riconoscere un bambino. Può sbagliare: puoi sempre chiedere a una persona.</li><li data-t="genitori.ia.come.3"><strong>I casi gravi.</strong> Se ci sembra che un messaggio parli di un pericolo, non esce e avvisiamo subito una persona del team. Le decisioni sui casi gravi le prende sempre una persona.</li><li data-t="genitori.ia.come.4"><strong>Se l'IA non funziona,</strong> i nuovi messaggi aspettano: escono più tardi, ma mai senza controllo.</li><li data-t="genitori.ia.come.5"><strong>Cosa non fa.</strong> L'IA non conosce tuo figlio, non fa diagnosi e non decide da sola sui casi gravi. Nessuna persona legge ogni messaggio nel momento in cui lo scrivi: per questo, se c'è un pericolo adesso, chiama il <strong>112</strong>.</li></ul>
+    </details>
 
   </div>
 </section>

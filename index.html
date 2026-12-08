@@ -799,6 +799,11 @@ Lucciola non fa diagnosi. Offre giochi e strumenti per tutti i giorni.</p>
         <li><a href="#tutor" data-go><b data-t="metodo.pilastri.lu.t">Lu, l'amica tutor</b><span data-t="metodo.pilastri.lu.d">Una lucciola che ti fa vedere la strada, senza darti la risposta.</span><span class="go" data-t="metodo.pilastri.lu.go">Conosci Lu →</span></a></li>
         <li><div class="pill"><b data-t="metodo.pilastri.genitori.t">Aiuto per i genitori</b><span data-t="metodo.pilastri.genitori.d">La Piazza e lo Spazio psicologia.</span><span class="go"><a href="#genitori" data-go data-t="metodo.pilastri.genitori.go">La Piazza →</a> · <a href="#psicologia" data-go data-t="metodo.pilastri.psicologia.go">Lo Spazio psicologia →</a></span></div></li>
       </ul>
+      <!-- come lavoriamo con l'IA (docs/bozze-ia-specialista.md §3.2, LUC-198) -->
+      <div class="law">
+        <h3 data-t="genitori.ia.come.titolo">Come usiamo l'intelligenza artificiale (IA)</h3>
+        <p data-t="come.lavoriamo.ia">Per alcune guide e risposte usiamo l'intelligenza artificiale (IA) per preparare una prima versione. Poi la legge uno specialista iscritto all'Albo: la corregge, la approva e la firma. Niente esce senza la sua firma. Nella Piazza un'IA legge i messaggi prima che vengano pubblicati. I casi gravi li decide sempre una persona.</p>
+      </div>
     </div>
   </section>
   <section class="sec" aria-labelledby="h-momento">
@@ -1006,7 +1011,7 @@ Con regole chiare e senza giudizi.</p>
         <form class="panel" id="pzIscrizione" hidden>
           <h3 data-t="piazza.iscrizione.titolo">Iscrizione alla Piazza</h3>
           <div><label for="pzEmail" data-t="piazza.campo.email">La vostra email</label><input id="pzEmail" type="email" required autocomplete="email"></div>
-          <div><label for="pzNome" data-t="piazza.campo.nome">Nome visibile</label><input id="pzNome" required maxlength="30" autocomplete="nickname" aria-describedby="pzNomeNota"><p class="note" id="pzNomeNota" data-t="piazza.campo.nome.nota">Meglio un nome di fantasia. Non usate il nome di vostro figlio.</p></div>
+          <div><label for="pzNome" data-t="piazza.campo.nome">Nome visibile</label><input id="pzNome" required minlength="3" maxlength="30" autocomplete="nickname" aria-describedby="pzNomeNota"><p class="note" id="pzNomeNota" data-t="piazza.campo.nome.nota">Meglio un nome di fantasia. Non usate il nome di vostro figlio.</p></div>
           <div id="pzInvitoBox" hidden><label for="pzInvito" data-t="piazza.campo.invito">Codice di invito</label><input id="pzInvito" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="pzInvitoNota"><p class="note" id="pzInvitoNota" data-t="piazza.campo.invito.nota">La Piazza è in prova chiusa: per iscrivervi serve il codice che vi abbiamo mandato.</p></div>
           <div><label for="pzRegione" data-t="piazza.campo.regione">Zona (facoltativa)</label>
             <select id="pzRegione">
@@ -1344,6 +1349,22 @@ non controllare.</h1>
         <li><p data-t="appgen.qr.3">Non puoi usare la fotocamera? Sotto il QR c'è un codice breve da scrivere a mano.</p></li>
       </ol>
       <div class="prose" style="margin-top:24px"><p data-t="appgen.qr.cifrato">Il riepilogo viaggia chiuso a chiave da un telefono all'altro. Il nostro server lo passa ma non può leggerlo. Sul tuo telefono resta 8 settimane.</p><p data-t="appgen.qr.nessuno">Non lo vedono altri genitori, i professionisti, né il team di Lucciola.</p><p data-t="appgen.qr.distanza">L'app per i genitori non manda niente al telefono di tuo figlio: niente blocchi, niente limiti di tempo, niente messaggi.</p><p data-t="appgen.qr.scollega">Puoi scollegare e cancellare tutto quando vuoi. Si fa dalla tua app o da quella di tuo figlio.</p></div>
+    </div>
+  </section>
+  <!-- chi è lo specialista e come usiamo l'IA (LUC-198, testi approvati da Elena in LUC-203). Gli stessi testi sono nell'app -->
+  <section class="sec flush" aria-labelledby="h-ag-specialista">
+    <div class="wrap cols2">
+      <div class="prose">
+        <h2 class="h2s" id="h-ag-specialista" data-t="genitori.specialista.chi.titolo">Chi è lo specialista</h2>
+        <p data-t="genitori.specialista.chi.1">Lo specialista di Lucciola è un professionista iscritto all'Albo: psicologo, logopedista, neuropsicomotricista (TNPEE) o neuropsichiatra infantile.</p>
+        <p data-t="genitori.specialista.chi.2">Accanto al suo nome trovi la professione e il numero di iscrizione, così puoi controllarli.</p>
+        <p data-t="genitori.specialista.chi.3">Legge e approva le guide, le notizie e le risposte alle tue domande. Niente esce senza la sua firma.</p>
+        <p data-t="genitori.specialista.chi.4">Non conosce tuo figlio e non lo visita. Le sue risposte ti aiutano a orientarti: <strong>non sono una diagnosi e non sono una terapia.</strong> Per tuo figlio parlane con il pediatra o con chi lo segue.</p>
+      </div>
+      <div class="prose">
+        <h2 class="h2s" id="h-ag-ia" data-t="genitori.ia.come.titolo">Come usiamo l'intelligenza artificiale (IA)</h2>
+        <ul><li data-t="genitori.ia.come.1"><strong>Guide, notizie e risposte alle domande.</strong> L'IA prepara una prima versione. Lo specialista la legge, la corregge e decide se pubblicarla. Niente esce senza la sua firma. Quando l'IA ha aiutato, lo scriviamo accanto alla firma.</li><li data-t="genitori.ia.come.2"><strong>La Piazza.</strong> L'IA legge ogni messaggio prima che esca, giorno e notte. Può pubblicarlo, chiederti di cambiarlo o farlo leggere a una persona del team. Il suo compito è fermare insulti, pubblicità e dati che fanno riconoscere un bambino. Può sbagliare: puoi sempre chiedere a una persona.</li><li data-t="genitori.ia.come.3"><strong>I casi gravi.</strong> Se ci sembra che un messaggio parli di un pericolo, non esce e avvisiamo subito una persona del team. Le decisioni sui casi gravi le prende sempre una persona.</li><li data-t="genitori.ia.come.4"><strong>Se l'IA non funziona,</strong> i nuovi messaggi aspettano: escono più tardi, ma mai senza controllo.</li><li data-t="genitori.ia.come.5"><strong>Cosa non fa.</strong> L'IA non conosce tuo figlio, non fa diagnosi e non decide da sola sui casi gravi. Nessuna persona legge ogni messaggio nel momento in cui lo scrivi: per questo, se c'è un pericolo adesso, chiama il <strong>112</strong>.</li></ul>
+      </div>
     </div>
   </section>
   <section class="sec" aria-labelledby="h-ag-altro">

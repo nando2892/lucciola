@@ -20,7 +20,7 @@ test('invio: la domanda va nella coda dello psicologo, che la vede senza sapere 
   try {
     const g = await amb.iscrivi('dom-invio@esempio.it', 'Genitore Dom');
     assert.deepEqual((await g.get('/api/domande/stato')).body,
-      { disponibile: true, famiglia_plus: true, limite: 2, usate: 0, rimaste: 2, rinnovo: '2027-01-01' });
+      { disponibile: true, famiglia_plus: true, limite: 2, usate: 0, rimaste: 2, rinnovo: '2027-01-01', specialista: null });
     const r = await g.post('/api/domande', { testo: 'Come posso aiutare mio figlio a fare i compiti senza litigare?' });
     assert.equal(r.status, 201);
     assert.deepEqual([r.body.stato, r.body.rischio], ['in_attesa', false]);
@@ -36,6 +36,10 @@ test('invio: la domanda va nella coda dello psicologo, che la vede senza sapere 
     assert.deepEqual([mie[0].stato, mie[0].consenso_faq, mie[0].risposta], ['in_attesa', false, null]);
 
     const p = await psicologo(amb);
+    // Chi risponde (LUC-207, docs/bozze-ia-specialista.md §2.4): solo uno specialista attivo con l'Albo, solo nome e professione.
+    assert.equal((await g.get('/api/domande/stato')).body.specialista, null);
+    await amb.db.query(`update account set albo = 'Ordine degli Psicologi del Lazio n. 12345' where email = 'psi-dom@lucciola.test'`);
+    assert.deepEqual((await g.get('/api/domande/stato')).body.specialista, { nome: 'Psicologa', professione: 'psicologo' });
     const coda = (await p.get('/api/specialista/domande')).body.domande;
     assert.equal(coda.length, 1);
     assert.equal(coda[0].testo, 'Come posso aiutare mio figlio a fare i compiti senza litigare?');

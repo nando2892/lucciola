@@ -199,8 +199,12 @@ export class Piazza {
     if (typeof nome !== 'string') throw errore(422, 'nome_non_valido');
     const n = nome.trim();
     if (n.length < 3 || n.length > 30) throw errore(422, 'nome_non_valido');
-    if (analizza(n).privacy.length || /\d{4,}/.test(n) || haNomeDelBambino(n) || sembraNomeECognome(n)
-        || /lucciola|team|moderat|psicolog|specialist|staff/i.test(n)) throw errore(422, 'nome_non_valido');
+    // Nome che può far riconoscere il genitore o il figlio: motivo "riconoscibile", il sito mostra la frase del regolamento
+    // §9.3 (piazza.esito.blocca.nome, LUC-207). Lunghezza e parole riservate restano con la frase generica.
+    if (analizza(n).privacy.length || /\d{4,}/.test(n) || haNomeDelBambino(n) || sembraNomeECognome(n)) {
+      throw new ErroreApi(422, 'nome_non_valido', { motivo: 'riconoscibile' });
+    }
+    if (/lucciola|team|moderat|psicolog|specialist|staff/i.test(n)) throw errore(422, 'nome_non_valido');
     return n;
   }
 
@@ -1355,16 +1359,21 @@ export class Piazza {
                stato = case when $4 then 'pubblicato' else stato end where id = $1`;
       parametri = [this.#validaTesto(dati.testo), m.discussione_id ? null : this.#validaTitolo(dati.titolo ?? m.titolo), dati.pubblica === true];
     } else throw datiNonValidi();
+    const visibile = dati.azione === 'approva' || dati.azione === 'ripristina' || (dati.azione === 'modifica' && dati.pubblica === true);
     const registroId = await this.db.transazione(async (tx) => {
       await tx.query(sql, [id, ...parametri]);
       const rid = await this.#registra(tx, { azione: dati.azione, motivo, livello, messaggioId: id, accountId: m.autore_id, decisoDa: mod.id });
+      // Regolamento §9.4 (LUC-207): al genitore avevamo detto "quando esce, te lo diciamo". In revisione ci va solo un
+      // messaggio trattenuto all'invio, quindi in_revisione → pubblicato vuol dire che una persona del team l'ha fatto uscire.
+      if (visibile && m.stato === 'in_revisione' && m.autore_id) {
+        await this.#privato(tx, m.autore_id, 'uscito', t('piazza.esito.trattenuto.uscito'), mod.id, rid);
+      }
       // Rimozione (livello 3): l'autore lo sa sempre e può chiedere la revisione dal suo account.
       if (dati.azione === 'nascondi' && LIVELLI_REVISIONE.includes(livello) && m.autore_id) {
         await this.#privato(tx, m.autore_id, 'rimozione', t('piazza.modello.rimozione', { motivo: t(`piazza.motivo.${motivo}`) }), mod.id, rid);
       }
       return rid;
     });
-    const visibile = dati.azione === 'approva' || dati.azione === 'ripristina' || (dati.azione === 'modifica' && dati.pubblica === true);
     if (visibile && m.stato !== 'pubblicato') this.eventi.emit('pubblicato', { id, discussione_id: m.discussione_id });
     return { registro_id: registroId };
   }

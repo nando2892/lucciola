@@ -179,7 +179,7 @@ test('regola 2 di Elena: su emozioni, ansia o scuola logopedista e TNPEE propong
     await logo.post(`/api/specialista/bozze/${b.id}/approva`, { testo: 'Provate a ripassare insieme con calma la sera prima.', ...CONTROLLI });
     const r1 = (await g.get(`/api/domande/${ansia}`)).body.domanda;
     assert.equal(r1.risposta, `Provate a ripassare insieme con calma la sera prima.\n\n${competenza('logopedista')}`);
-    assert.match(r1.risposta, /Sono logopedista\. .*uno psicologo\. Puoi chiedere al pediatra, alla NPIA/);
+    assert.match(r1.risposta, /Sono logopedista\. .*uno psicologo\. Puoi chiedere al pediatra, alla neuropsichiatria infantile \(NPIA\)/);
     assert.equal(r1.invito_psicologo, true);
 
     // TNPEE con risposta a mano che contiene già la frase: non si ripete.

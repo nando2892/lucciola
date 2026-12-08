@@ -115,7 +115,16 @@ export class Domande {
     if (!this.#accese) return { disponibile: false, famiglia_plus: this.config.famigliaPlus === true, limite, usate: 0, rimaste: 0, rinnovo: null };
     await this.#segnaRitardi();
     const usate = await this.#usate(account.id);
-    return { disponibile: true, famiglia_plus: true, limite, usate, rimaste: Math.max(limite - usate, 0), rinnovo: this.#prossimoMese() };
+    return { disponibile: true, famiglia_plus: true, limite, usate, rimaste: Math.max(limite - usate, 0), rinnovo: this.#prossimoMese(),
+      specialista: await this.#chiRisponde() };
+  }
+
+  // Chi risponde, per il riquadro "Prima di scrivere" (docs/bozze-ia-specialista.md §2.4): nome e professione solo se lo
+  // specialista attivo con l'Albo è uno. Se sono di più non sappiamo chi risponderà: null, e l'app lascia la frase generica.
+  async #chiRisponde() {
+    const { rows } = await this.db.query(
+      `select nome_visibile, professione from account where ruolo = 'specialista' and stato = 'attivo' and albo is not null limit 2`);
+    return rows.length === 1 ? { nome: rows[0].nome_visibile, professione: rows[0].professione } : null;
   }
 
   // Corpo: {testo, consenso_faq?: false}. Risposta 201 {id, stato, rischio}.

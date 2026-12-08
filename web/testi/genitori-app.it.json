@@ -97,6 +97,8 @@
   "genitori.app.domande.consenso.ritira.conferma": "Se ritiri il consenso, non puoi più mandare domande e cancelliamo le tue domande e le risposte. Non si può tornare indietro.",
   "genitori.app.domande.limiti.titolo": "Prima di scrivere",
   "genitori.app.domande.limiti.testo": "Qui ti risponde per iscritto lo specialista di Lucciola, iscritto all'Albo della sua professione.\nÈ un aiuto per orientarti. **Non è una terapia e non è una diagnosi.**\nNon sostituisce il pediatra, il terapista o chi segue già tuo figlio.\nNon chiedere di farmaci: per quelli parla con il medico.",
+  "genitori.app.domande.limiti.chi": "Qui ti risponde per iscritto {nome}, {professione}, con iscrizione all'Albo.",
+  "genitori.app.domande.limiti.chi.orientamento": "Su emozioni e ansia può darti solo un primo orientamento e dirti a chi rivolgerti.",
   "genitori.app.domande.tempo": "Rispondiamo entro 3 giorni.",
   "genitori.app.domande.urgenza": "**Se è urgente, non scrivere qui: chiama.**\nPericolo adesso: **{emergenza}**.\nUn bambino in difficoltà: **Telefono Azzurro {telefonoAzzurro}** o **{emergenzaInfanzia} Emergenza Infanzia**.\nViolenza in famiglia: **{antiviolenza}**.\nSono gratis, giorno e notte.",
   "genitori.app.domande.privacy": "Non scrivere dati che fanno riconoscere tuo figlio: niente nome e cognome, scuola, città, nomi di insegnanti o terapisti, foto o documenti. Puoi scrivere l'età e la classe.",

@@ -215,6 +215,9 @@ test('P0: trattenuto, avviso subito al reperibile senza testo, notifica nello st
   assert.equal((await mod.get('/api/moderazione/avvisi')).body.p0.some((x) => x.messaggio_id === r.body.id), false);
   assert.equal((await mod.post(`/api/moderazione/messaggi/${r.body.id}/azione`, { azione: 'approva', motivo: 'verificato_ok' })).status, 200);
   assert.ok(await visibile(b, r.body.id));
+  // Regolamento §9.4 (LUC-207): l'autore riceve "Il tuo messaggio è uscito nella Piazza." nei messaggi privati.
+  const privati = (await a.get('/api/account/messaggi')).body.messaggi.filter((x) => x.modello === 'uscito');
+  assert.deepEqual(privati.map((x) => x.testo), ['Il tuo messaggio è uscito nella Piazza.']);
   // Gli avvisi sono solo per il team.
   assert.equal((await b.get('/api/moderazione/avvisi')).status, 403);
 });

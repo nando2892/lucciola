@@ -31,7 +31,8 @@ async function api(metodo,percorso,corpo){
   if(!r.ok)throw new ErroreApi(r.status,dati?.errore||(r.status===401?'non_autenticato':'generico'),typeof dati?.motivo==='string'?dati.motivo:null,Array.isArray(dati?.dati)?dati.dati:[]);
   return dati;
 }
-const testoErrore=e=>LuTesti.ha('piazza.errore.'+e.codice)?t('piazza.errore.'+e.codice):t('piazza.errore.generico');
+/* nome visibile che fa riconoscere qualcuno: la frase del regolamento §9.3 (ultima riga), che dice cosa fare */
+const testoErrore=e=>e.codice==='nome_non_valido'&&e.motivo==='riconoscibile'?t('piazza.esito.blocca.nome'):LuTesti.ha('piazza.errore.'+e.codice)?t('piazza.errore.'+e.codice):t('piazza.errore.generico');
 /* messaggio non uscito dopo il controllo automatico (LUC-196, regolamento §9.3): la frase dice cosa cambiare.
    Dati del bambino: frase diversa se ci sono solo telefono, email o link */
 const MOTIVO_BLOCCO={insulti:'piazza.esito.blocca.parole',spam:'piazza.esito.blocca.pubblicita',dati_bambino:'piazza.esito.blocca.dati'};
@@ -259,14 +260,24 @@ dlgForm.addEventListener('submit',async e=>{
 /* non uscito (regolamento §9.3): niente rosso, il testo resta nel campo. Titolo, frase del motivo, cosa si può fare,
    poi [Cambia il messaggio] [Chiedi a una persona] e la nota sul controllo automatico.
    "Chiedi a una persona" lo rimanda con chiedi_persona:true: il messaggio resta salvato finché una persona lo legge */
+/* dove sta il dato da togliere (§9.3): il backend dice solo che tipo di dato è, la posizione la cerca il telefono con le
+   stesse regole del controllo prima dell'invio. Si mostra sottolineata con l'etichetta "Parte da togliere"; "Cambia il
+   messaggio" la seleziona nel campo. Il genitore la toglie da solo: niente viene riscritto */
+function parteDaTogliere(err,testo){
+  if(err.motivo!=='dati_bambino')return null;
+  for(const r of sospetti){const m=r.exec(testo);if(m)return {inizio:m.index,fine:m.index+m[0].length,testo:m[0].trim()}}
+  return null;
+}
 function nonUscito(st,err,campo,rimanda){
   stato(st,'');
   const tit=el('p');tit.appendChild(el('strong',null,t('piazza.esito.blocca.titolo')));st.appendChild(tit);
   const k=motivoBlocco(err);if(k)st.appendChild(el('p',null,t(k)));
+  const parte=parteDaTogliere(err,campo.value);
+  if(parte){const p=el('p');p.append(t('piazza.esito.blocca.parte')+': ',el('u',null,parte.testo));st.appendChild(p)}
   st.appendChild(el('p',null,t('piazza.esito.blocca.comune')));
   const row=el('p','pz-azioni');
   const cambia=el('button','btn btn-glow btn-small',t('piazza.esito.blocca.cambia'));cambia.type='button';
-  cambia.addEventListener('click',()=>campo.focus());
+  cambia.addEventListener('click',()=>{campo.focus();if(parte&&campo.value.slice(parte.inizio,parte.fine).trim()===parte.testo)campo.setSelectionRange(parte.inizio,parte.fine)});
   const chiedi=el('button','btn btn-ghost btn-small',t('piazza.esito.blocca.chiedi'));chiedi.type='button';
   chiedi.addEventListener('click',async()=>{chiedi.disabled=true;try{await rimanda()}catch(e){chiedi.disabled=false;stato(st,testoErrore(e),{allarme:true})}});
   row.append(cambia,' ',chiedi);st.appendChild(row);
