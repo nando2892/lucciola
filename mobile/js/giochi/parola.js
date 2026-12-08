@@ -23,77 +23,31 @@ const parola={
   items:(dati,liv)=>(dati&&dati.item&&dati.item[liv])||[]};
 g.LuParola=parola;if(typeof module==='object'&&module.exports){module.exports=parola;return}
 
-(window.LuModuli=window.LuModuli||[]).push(A=>{const {$,$$,t}=A;
+(window.LuModuli=window.LuModuli||[]).push(A=>{const {$$,t}=A;
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const motore=A.motore.crea(A.store);
-  let D=null,P=null,it=null,scelta=null,dopo=null,ultima={testo:'',chiavi:null},primo=true;
-  const v=document.createElement('div');v.className='subview';v.dataset.sub='parola';v.hidden=true;
-  v.innerHTML=`<button class="back" type="button" data-t="app.indietro.giochi">${esc(t('app.indietro.giochi'))}</button>
-    <div class="stage paStage" data-gioco>
-      <div class="ghead"><h2 id="paTit">${esc(t('gioco.parola.nome'))}</h2><span class="prog" aria-hidden="true"></span></div>
-      <p class="sr prova" aria-live="polite"></p>
-      <div class="paBarra">
-        <button class="btn w paFamBtn" type="button" aria-expanded="false" aria-controls="paFam"></button>
-        <button class="btn w paRiascolta" type="button"><svg class="ico" aria-hidden="true"><use href="#ico-ascolta"/></svg><span>${esc(t('gioco.comune.riascolta').replace(/^\S*\s/,''))}</span></button>
-      </div>
-      <div class="paFam card" id="paFam" hidden></div>
-      <div class="paToste card" role="group" aria-labelledby="paTosteTxt" hidden>
-        <p id="paTosteTxt" tabindex="-1">${esc(t('gioco.comune.toste'))}</p>
-        <div class="paTosteBtn"><button class="btn s" type="button" data-toste="pausa">${esc(t('gioco.comune.toste.pausa'))}</button>
-          <button class="btn w" type="button" data-toste="cambia">${esc(t('gioco.comune.toste.cambia'))}</button>
-          <button class="btn y" type="button" data-toste="continuo">${esc(t('gioco.comune.toste.continuo'))}</button></div>
-      </div>
-      <div class="paGioco">
-        <div class="paFig"></div>
-        <p class="paParola" lang="it"></p>
-        <div class="paPezzi" role="group" aria-labelledby="paTit"></div>
-        <div class="luHint"><span class="luPosto" aria-hidden="true"></span><p class="hintbox paHint" role="status" aria-live="polite"></p></div>
-      </div>
-    </div>`;
-  $('[data-s="giochi"]').appendChild(v);
-  const q=s=>v.querySelector(s),pezziBox=q('.paPezzi'),hintEl=q('.paHint');
-  q('.back').onclick=()=>A.sub('list');
-
+  let D=null,P=null,it=null,scelta=null,primo=true;
   /* nomi delle famiglie per il bambino: D3 e S3 solo "Doppie" e "Suoni difficili" (G4 di Elena) */
   const SOTTO=['D1','D2','S1','S2'],nomeLiv=l=>t('gioco.parola.famiglia.'+l.replace(/\d$/,''))+(SOTTO.includes(l)?' · '+t('gioco.parola.liv.'+l):'');
+  const S=A.schermoGioco({id:'parola',def:()=>D.livelli,nomeLiv,scegliTit:t('gioco.parola.famiglia.scegli'),
+    sceltaLiv:l=>{scelta=l;avvia()},riprendi:()=>mostra(),
+    riascolta:b=>{if(it)A.ascolta(parola.leggi(it),b,A.voceHa(parola.voce(it))?{chiavi:[parola.voce(it)],testi:[parola.leggi(it)]}:{})}});
+  const v=S.v,q=S.q,hint=S.hint,parla=S.parla;
+  S.gioco.innerHTML=`<div class="paFig"></div><p class="paParola" lang="it"></p><div class="paPezzi" role="group" aria-labelledby="parolaTit"></div>`;
+  const pezziBox=q('.paPezzi');
   const fisso=()=>{const x=A.store.get('parola-famiglia','');const {propri}=A.motore.livelliDi(D.livelli,A.fascia());return propri.includes(x)?x:null};
-
-  /* Lu parla: con i file della voce di Lu se ci sono tutti, se no con la voce del telefono (§0.1) */
-  function parla(testo,chiavi,opt={}){ultima={testo,chiavi};
-    const ok=A.speak(testo,{...opt,...(chiavi&&chiavi.every(A.voceHa)?{chiavi,testi:[testo]}:{})});return ok}
-  const hint=x=>A.hint('.paHint',x);
-
-  function famiglie(){const box=q('#paFam'),{propri,ripasso}=A.motore.livelliDi(D.livelli,A.fascia());
-    const btn=l=>`<button class="btn w" type="button" data-liv="${l}" aria-pressed="${P&&P.livello===l}">${esc(nomeLiv(l))}</button>`;
-    box.innerHTML=`<p class="muted" id="paFamTit">${esc(t('gioco.parola.famiglia.scegli'))}</p><div class="paFamLista" role="group" aria-labelledby="paFamTit">${propri.map(btn).join('')}</div>`+
-      (ripasso.length?`<p class="muted" id="paRipTit">${esc(t('gioco.comune.ripasso'))}</p><div class="paFamLista" role="group" aria-labelledby="paRipTit">${ripasso.map(btn).join('')}</div>`:'')}
-  q('.paFamBtn').onclick=e=>{const b=e.currentTarget,apri=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',apri);q('#paFam').hidden=!apri;
-    if(apri){famiglie();(q('#paFam [aria-pressed="true"]')||q('#paFam button')).focus()}};
-  q('#paFam').onclick=e=>{const b=e.target.closest('[data-liv]');if(!b)return;scelta=b.dataset.liv;A.zitto();avvia()};
-
-  q('.paToste').onclick=e=>{const b=e.target.closest('[data-toste]');if(!b)return;const k=b.dataset.toste;A.zitto();q('.paToste').hidden=true;
-    if(k==='pausa'){q('.paGioco').hidden=false;mostra();A.respira()}
-    else if(k==='cambia')A.sub('list');
-    else{q('.paGioco').hidden=false;mostra()}};
-  q('.paRiascolta').onclick=e=>{if(it)A.ascolta(parola.leggi(it),e.currentTarget,A.voceHa(parola.voce(it))?{chiavi:[parola.voce(it)],testi:[parola.leggi(it)]}:{})};
 
   /* una partita nuova: famiglia fissata dal grande, scelta dal bambino o proposta dal motore */
   function avvia(){A.item().then(I=>{D=I.parola;if(!D)return;const f=fisso();
     P=motore.partita({id:'parola',fascia:A.fascia(),def:D.livelli,fisso:f,livello:f?null:scelta,items:l=>parola.items(D,l),semplice:parola.semplice});
-    const b=q('.paFamBtn');b.hidden=!!f;b.textContent=nomeLiv(P.livello);b.setAttribute('aria-expanded','false');q('#paFam').hidden=true;
-    q('.paToste').hidden=true;q('.paGioco').hidden=false;primo=true;prossima()})}
+    S.inizio(P,f);primo=true;prossima()})}
 
-  function prossima(){clearTimeout(dopo);it=P.prossima();
-    if(!it){const p=P,r=p.chiudi();P=null;
-      return A.fineGioco({g:'parola',testo:t('gioco.parola.fine'),sfida:r.sfida,ultimaOk:r.ultima==='giusta',sfidaSi:p.sfidaSi,sfidaNo:p.sfidaNo})}
-    /* G1 di Elena: dopo 3 prove di fila chiuse da Lu, una proposta sola (pausa, cambio gioco o si continua) */
-    if(P.proponi){q('.paGioco').hidden=true;const x=q('.paToste');x.hidden=false;q('#paTosteTxt').focus();parla(t('gioco.comune.toste'),['gioco.comune.toste']);return}
-    mostra()}
+  function prossima(){it=P.prossima();
+    if(!it){const p=P;P=null;return S.fine(p,t('gioco.parola.fine'))}
+    if(!S.toste(P))mostra()}
 
-  function mostra(){const box=v,n=P.n;A.luPosa(q('.luPosto'),'base');
-    box.querySelector('.prog').innerHTML=[...Array(P.tot)].map((_,i)=>`<i class="${i<n?'ok':''}"></i>`).join('');
-    box.querySelector('.prova').textContent=t('gioco.comune.prova.aria',{n:n+1,totale:P.tot});
-    v.classList.toggle('paFrase',!!it.frase);q('.paGioco').dataset.item=it.id;
+  function mostra(){S.progresso(P);
+    v.classList.toggle('paFrase',!!it.frase);S.gioco.dataset.item=it.id;
     /* figura: testo alternativo = la parola giusta (nota di Sofia); nelle frasi senza figura non c'è il riquadro */
     const fig=q('.paFig');fig.hidden=!it.fig;fig.innerHTML=it.fig?`<img src="img/fig/${esc(it.fig)}.svg" alt="${esc(parola.leggi(it).replace(/[.!?]$/,''))}" width="120" height="120">`:'';
     const [pre,post]=parola.parti(it);
@@ -118,18 +72,13 @@ g.LuParola=parola;if(typeof module==='object'&&module.exports){module.exports=pa
   function metti(daLu){const b=q('.paBuco');b.textContent=it.pezzi[0];b.classList.add('pieno');b.style.width='';b.removeAttribute('role');b.removeAttribute('aria-label');
     $$('.paPezzo',v).forEach(x=>{x.disabled=true;if(x.dataset.v===it.pezzi[0])x.classList.add('usato')});
     const k=daLu?'gioco.parola.aiuto3':'gioco.parola.giusto.'+(P.giuste%2?1:2),testo=t(k,{parola:parola.leggi(it).replace(/[.!?]$/,'')});
-    hint(testo);A.luPosa(q('.luPosto'),daLu?'pensa':'felice');
-    /* si va avanti quando Lu ha finito; se il bambino è uscito dai giochi, quando ci torna */
-    let via=false;const vai=()=>{if(via||!P||v.hidden)return;
-      if(!v.closest('.scr').classList.contains('on')){addEventListener('hashchange',function h(){if(!v.closest('.scr').classList.contains('on'))return;removeEventListener('hashchange',h);setTimeout(vai,500)});return}
-      via=true;prossima()};
-    const parlo=parla(testo,[k,parola.voce(it)],{onend:()=>{clearTimeout(dopo);dopo=setTimeout(vai,700)}});
-    dopo=setTimeout(vai,parlo?9000:2200)}
+    hint(testo);S.lu(daLu?'pensa':'felice');
+    let fatto=null;const parlo=parla(testo,[k,parola.voce(it)],{onend:()=>fatto&&fatto()});fatto=S.poi(()=>{if(P)prossima()},parlo)}
 
   function scegli(b){if(!it||!P||P.chiusa||b.disabled)return;const x=b.dataset.v;
     if(parola.entra(it,x)){P.giusta();return metti(false)}
     /* G3: il pezzo resta dov'è (o torna giù), niente scossa, niente suono, niente colore; parte lo scalino */
-    const n=P.sbaglio();A.luPosa(q('.luPosto'),n>1?'pensa':'incoraggia');
+    const n=P.sbaglio();S.lu(n>1?'pensa':'incoraggia');
     if(n===1){const a=t('gioco.parola.aiuto1.'+it.aiuto);hint(a);const pi=parola.piano(it);
       if(pi){const ch=['gioco.parola.aiuto1.'+it.aiuto,pi];
         if(ch.every(A.voceHa))A.speak(a,{chiavi:ch,testi:[a,parola.giusta(it)]});
@@ -159,7 +108,7 @@ g.LuParola=parola;if(typeof module==='object'&&module.exports){module.exports=pa
     setTimeout(()=>{if(tr&&tr.b===b)tr=null},50)};
   addEventListener('pointerup',lascia);addEventListener('pointercancel',lascia);
 
-  A.gioco({id:'parola',avvia,lascia:()=>{clearTimeout(dopo);P=null;it=null;scelta=null},
+  A.gioco({id:'parola',avvia,lascia:()=>{S.ferma();P=null;it=null;scelta=null},
     /* "Per i grandi" (§1.3): fissare la famiglia che si fa a scuola; solo le famiglie della fascia */
     impostazioni:(el,app)=>{const f=app.fascia(),l=(D||{}).livelli;const fai=ll=>{el.innerHTML='';
       app.sceltaGrandi(el,t('grandi.giochi.parola.famiglia'),'parola-famiglia',[['',t('grandi.giochi.parola.famiglia.libera')]].concat(ll[f].map(x=>[x,nomeLiv(x)])),'');

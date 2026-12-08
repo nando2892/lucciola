@@ -58,8 +58,8 @@ async function apri(fascia,prima,indice){const pg=await b.newPage();await pg.set
     class U{constructor(t){this.text=t}}window.SpeechSynthesisUtterance=U;
     Object.defineProperty(window,'speechSynthesis',{value:{speaking:false,cancel(){},getVoices(){return[{lang:'it-IT',localService:true}]},speak(u){window.__voce.push({t:u.text,r:u.rate});setTimeout(()=>u.onend&&u.onend(),20)}}})},fascia,prima,indice||{});
   await pg.goto(URL_APP+'#giochi',{waitUntil:'networkidle0'});await pg.mouse.click(5,5);pg.errs=errs;return pg}
-const stato=pg=>pg.evaluate(()=>{const v=document.querySelector('[data-sub="parola"]'),g=v.querySelector('.paGioco');return{id:g.dataset.item,parola:v.querySelector('.paParola').textContent,buco:v.querySelector('.paBuco').textContent,
-  hint:v.querySelector('.paHint').textContent,visibile:!v.hidden,toste:!v.querySelector('.paToste').hidden,fine:!document.querySelector('[data-sub="fine"]').hidden}});
+const stato=pg=>pg.evaluate(()=>{const v=document.querySelector('[data-sub="parola"]'),g=v.querySelector('.gsGioco');return{id:g.dataset.item,parola:v.querySelector('.paParola').textContent,buco:v.querySelector('.paBuco').textContent,
+  hint:v.querySelector('.gsHint').textContent,visibile:!v.hidden,toste:!v.querySelector('.gsToste').hidden,fine:!document.querySelector('[data-sub="fine"]').hidden}});
 const item=(id)=>tutti.find(x=>x.id===id);
 const tocca=(pg,v)=>pg.evaluate(v=>[...document.querySelectorAll('.paPezzo')].find(b=>b.dataset.v===v).click(),v);
 const aspettaNuova=async(pg,prima)=>{for(let i=0;i<60;i++){await sleep(50);const s=await stato(pg);if(s.fine||s.toste||s.id!==prima)return s}return stato(pg)};
@@ -68,10 +68,10 @@ const aspettaNuova=async(pg,prima)=>{for(let i=0;i<60;i++){await sleep(50);const
 {const pg=await apri('a');await pg.$eval('[data-game="parola"]',e=>e.click());await sleep(300);
   let s=await stato(pg),viste=[],mai=true,senzaSegni=true,ordine=true,nProve=0;const famiglie=new Set();
   check(s.visibile&&/^(D1|D2)-/.test(s.id),'PA4: in fascia A parte una famiglia di doppie');
-  check(await pg.$eval('.paFamBtn',e=>e.textContent)==='Doppie · parole corte','famiglia proposta: Doppie · parole corte');
+  check(await pg.$eval('[data-sub="parola"] .gsLivBtn',e=>e.textContent)==='Doppie · parole corte','famiglia proposta: Doppie · parole corte');
   check((await pg.evaluate(()=>__voce.map(x=>x.t)))[0]===T['gioco.parola.consegna']+' '+item(s.id).parola,'§1.3: alla prima prova Lu dice la consegna e la parola intera');
   while(!s.fine&&!s.toste){const it=item(s.id);nProve++;famiglie.add(it.liv);
-    for(let k=1;k<=3;k++){const sb=it.pezzi[1],prima=(await stato(pg)).hint;await tocca(pg,sb);let x;for(let w=0;w<20;w++){await sleep(50);x=await stato(pg);if(x.hint&&x.hint!==prima)break}viste.push(x.parola);
+    for(let k=1;k<=3;k++){const sb=it.pezzi[1],prima=(await stato(pg)).hint;await tocca(pg,sb);let x;for(let w=0;w<20;w++){await sleep(50);x=await stato(pg);if(x.hint&&x.hint!==prima&&!/^Ascolta la/.test(x.hint))break}viste.push(x.parola);
       if(k<3&&(x.buco!==''||x.parola!==PA.parti(it).join('')))mai=false;
       if(k===3&&x.parola!==PA.giusta(it))mai=false;
       const cls=await pg.$$eval('.paPezzo',bs=>bs.map(b=>b.className+'|'+getComputedStyle(b).backgroundColor));
@@ -86,9 +86,9 @@ const aspettaNuova=async(pg,prima)=>{for(let i=0;i<60;i++){await sleep(50);const
   check(ordine,'PA5: scalino 1 (trucco o «ascolta piano»), 2 (il pezzo giusto si accende), 3 (Lu lo mette e rilegge)');
   check(famiglie.size===1,'PA3: una famiglia per partita');
   /* G1: dopo 3 prove di fila chiuse dallo scalino 3, Lu propone una volta (pausa, cambia gioco, continuo) */
-  check(s.toste&&nProve===3&&await pg.evaluate(()=>document.activeElement.id)==='paTosteTxt','G1: dopo 3 prove chiuse da Lu compare «Queste oggi sono toste» con il fuoco');
-  check(await pg.$$eval('.paToste [data-toste]',x=>x.map(b=>b.textContent).join('|'))==='Pausa|Cambia gioco|Continuo','G1: pulsanti Pausa · Cambia gioco · Continuo');
-  await pg.$eval('[data-toste="continuo"]',e=>e.click());await sleep(80);s=await stato(pg);
+  check(s.toste&&nProve===3&&await pg.evaluate(()=>document.activeElement.id)==='parolaToste','G1: dopo 3 prove chiuse da Lu compare «Queste oggi sono toste» con il fuoco');
+  check(await pg.$$eval('[data-sub="parola"] .gsToste [data-toste]',x=>x.map(b=>b.textContent).join('|'))==='Pausa|Cambia gioco|Continuo','G1: pulsanti Pausa · Cambia gioco · Continuo');
+  await pg.$eval('[data-sub="parola"] [data-toste="continuo"]',e=>e.click());await sleep(80);s=await stato(pg);
   check(!s.toste&&s.id&&s.buco==='','G1: con «Continuo» la partita va avanti');
   while(!s.fine){const it=item(s.id);await tocca(pg,it.pezzi[1]);await tocca(pg,it.pezzi[1]);await tocca(pg,it.pezzi[1]);s=await aspettaNuova(pg,s.id);
     if(s.toste)ko.push('G1: la proposta compare una volta sola');nProve++}
@@ -117,13 +117,13 @@ const aspettaNuova=async(pg,prima)=>{for(let i=0;i<60;i++){await sleep(50);const
   check(voceOk,'§1.3: giusto → il pezzo entra sottolineato (4 px) e Lu rilegge la parola giusta');
   check(sfida,'§0.6: dopo 2 partite buone Lu propone la sfida');
   await pg.$eval('#sfidaSi',e=>e.click());await sleep(250);
-  check(await pg.$eval('.paFamBtn',e=>e.textContent)==='Suoni difficili · gn, gl, sc','sfida: si passa alla famiglia dopo (S1)');
+  check(await pg.$eval('[data-sub="parola"] .gsLivBtn',e=>e.textContent)==='Suoni difficili · gn, gl, sc','sfida: si passa alla famiglia dopo (S1)');
   /* PA4: lista delle famiglie in B, con il Ripasso */
-  await pg.$eval('.paFamBtn',e=>e.click());await sleep(30);
-  check(await pg.$$eval('#paFam [data-liv]',x=>x.map(b=>b.dataset.liv).join())==='D2,S1,S2,D1'&&/Ripasso/.test(await pg.$eval('#paFam',e=>e.textContent)),'PA4: in B D2, S1, S2 e Ripasso D1; niente famiglie della C');
+  await pg.$eval('[data-sub="parola"] .gsLivBtn',e=>e.click());await sleep(30);
+  check(await pg.$$eval('#parolaLiv [data-liv]',x=>x.map(b=>b.dataset.liv).join())==='D2,S1,S2,D1'&&/Ripasso/.test(await pg.$eval('#parolaLiv',e=>e.textContent)),'PA4: in B D2, S1, S2 e Ripasso D1; niente famiglie della C');
   check(await pg.evaluate(()=>document.activeElement.dataset.liv)==='S1','la lista si apre sulla famiglia di adesso');
-  await pg.$eval('#paFam [data-liv="D1"]',e=>e.click());await sleep(200);
-  check(/^D1-/.test((await stato(pg)).id)&&await pg.$eval('#paFam',e=>e.hidden),'Ripasso: il bambino sceglie D1, la partita riparte');
+  await pg.$eval('#parolaLiv [data-liv="D1"]',e=>e.click());await sleep(200);
+  check(/^D1-/.test((await stato(pg)).id)&&await pg.$eval('#parolaLiv',e=>e.hidden),'Ripasso: il bambino sceglie D1, la partita riparte');
   /* PA1 nel trascinamento: il pezzo non giusto resta sopra il dito e non entra; torna giù */
   let s=await stato(pg);const it=item(s.id);
   const bx=await pg.$eval(`.paPezzo[data-v="${it.pezzi[1]}"]`,e=>{const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}});
@@ -143,7 +143,7 @@ const aspettaNuova=async(pg,prima)=>{for(let i=0;i<60;i++){await sleep(50);const
 
 /* fascia C: frasi, figura facoltativa, il buco attaccato alla parola dopo; "Per i grandi" fissa la famiglia */
 {const pg=await apri('c',{'lu-parola-famiglia':'AP'});await pg.$eval('[data-game="parola"]',e=>e.click());await sleep(300);
-  let s=await stato(pg);check(/^AP-/.test(s.id)&&await pg.$eval('.paFamBtn',e=>e.hidden),'§1.3: famiglia fissata dal grande (Apostrofo), il bambino non vede la lista');
+  let s=await stato(pg);check(/^AP-/.test(s.id)&&await pg.$eval('[data-sub="parola"] .gsLivBtn',e=>e.hidden),'§1.3: famiglia fissata dal grande (Apostrofo), il bambino non vede la lista');
   const fis=new Set();let n=0;while(!s.fine){fis.add(item(s.id).liv);n++;await tocca(pg,item(s.id).pezzi[0]);s=await aspettaNuova(pg,s.id)}
   check(n===8&&fis.size===1&&[...fis][0]==='AP','PA3: 8 prove in fascia C, tutte di Apostrofo');
   check(await pg.$eval('#sfida',e=>e.hidden),'con la famiglia fissata Lu non propone la sfida');

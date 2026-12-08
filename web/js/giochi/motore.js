@@ -37,7 +37,7 @@ function crea(store){
   function sali(id,def,f){const s=leggi(),k=chiave(id,f),x=s[k]||{},l=def[f]||[];x.liv=Math.min((x.liv||0)+1,l.length-1);x.serie=0;s[k]=x;scrivi(s)}
   function noSfida(id,f){const s=leggi(),k=chiave(id,f);if(s[k]){s[k].serie=0;scrivi(s)}}
 
-  /* una partita. opt: {id, fascia, def (livelli per fascia), livello (scelto dal bambino), fisso (dal grande), items, semplice, tema, r} */
+  /* una partita. opt: {id, fascia, def (livelli per fascia), livello (scelto dal bambino), fisso (dal grande), items, semplice, scegli, tema, r} */
   function partita(opt){const f=opt.fascia,tot=PROVE[f]||6,def=opt.def||{},{propri,ripasso}=livelliDi(def,f);
     const fisso=opt.fisso||null; /* famiglia fissata dal grande in "Per i grandi" (§1.3) */
     let liv=opt.livello||fisso||livello(opt.id,def,f);
@@ -47,7 +47,8 @@ function crea(store){
     let lista=typeof opt.items==='function'?opt.items(liv):(opt.items||[]);
     if(opt.tema&&opt.tema.items)lista=lista.filter(opt.tema.items);
     const s=leggi(),k=chiave(opt.id,f),ultimi=(s[k]&&s[k].ultimi&&s[k].ultimi[liv])||[];
-    const prove=scegli(lista,tot,{semplice:opt.semplice,ultimi,r:opt.r});
+    /* un gioco può scegliere da sé (Salta sulla linea: mai due numeri vicini di fila, mai lo stesso numero due volte) */
+    const prove=(opt.scegli||scegli)(lista,tot,{semplice:opt.semplice,ultimi,r:opt.r});
     const P={id:opt.id,fascia:f,livello:liv,ripasso:inRipasso,tot,prove,n:-1,giuste:0,scalino:0,difila3:0,proposta:false,proponi:false,finita:false,tema:opt.tema||null};
     /* passa alla prova dopo; restituisce l'item o null a fine partita */
     P.prossima=()=>{if(P.n>=0&&!P.chiusa)throw new Error('prova non chiusa');

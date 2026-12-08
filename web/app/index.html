@@ -120,14 +120,14 @@ a.tile{text-decoration:none;color:inherit}
    pezzi 120 × 88 (100 × 88 se sono 3), scalino 2 giallo 6 px + filo navy 2 px + stellina ferma, giusto sottolineato navy 4 px */
 [data-sub="parola"]{--lc-f-letter:"Atkinson Hyperlegible","Verdana",sans-serif}
 html:not([data-carattere="lexend"]) [data-sub="parola"]{--lc-f-letter:var(--f-read)}
-.paBarra{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}
-.paBarra .btn{min-height:44px;display:inline-flex;align-items:center;gap:6px}
-.paBarra .ico{width:22px;height:22px}
-.paFam,.paToste{width:100%;display:grid;gap:8px;text-align:left}
-.paFam[hidden],.paToste[hidden],.paGioco[hidden],.paFig[hidden]{display:none}
-.paFamLista{display:grid;gap:8px}.paFamLista [aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--ink)}
-.paTosteBtn{display:flex;flex-wrap:wrap;gap:8px}.paTosteBtn .btn{flex:1 1 30%;min-height:48px}
-.paGioco{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%}
+.gsBarra{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}
+.gsBarra .btn{min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.gsBarra .ico{width:22px;height:22px}
+.gsLiv,.gsToste{width:100%;display:grid;gap:8px;text-align:left}
+.gsLiv[hidden],.gsToste[hidden],.gsGioco[hidden],.gsLivBtn[hidden],.paFig[hidden]{display:none}
+.gsLivLista{display:grid;gap:8px}.gsLivLista [aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--ink)}
+.gsTosteBtn{display:flex;flex-wrap:wrap;gap:8px}.gsTosteBtn .btn{flex:1 1 30%;min-height:48px}
+.gsGioco{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%}
 .paFig{width:200px;height:200px;border:2px solid var(--ink);border-radius:20px;background:#fff;display:grid;place-items:center;flex:none}
 .paFig img{width:88%;height:88%}
 html:not([data-fascia="a"]) .paFig{width:140px;height:140px}
@@ -137,6 +137,23 @@ html:not([data-fascia="a"]) .paParola{font-size:32px}
 .paBuco{display:inline-block;height:1.1em;vertical-align:-.15em;border:3px dashed var(--ink);border-radius:10px;box-sizing:border-box;text-align:center;line-height:1}
 .paBuco.pieno{border:0;border-radius:0;height:auto;vertical-align:baseline;line-height:inherit;text-decoration:underline 4px var(--ink);text-underline-offset:.18em}
 .paUnito{white-space:nowrap}
+/* Salta sulla linea (LUC-237): stessa grafica della Linea dei numeri; striscia toccabile alta più di 72 px a 360 px (LI4) */
+[data-sub="linea"]{--lc-f-letter:"Atkinson Hyperlegible","Verdana",sans-serif}
+.slConsegna{margin:0;font-family:var(--lc-f-letter);font-weight:700;font-size:2rem;line-height:1.3;color:var(--ink)}
+.slLinea{width:100%;max-width:420px;height:auto;touch-action:manipulation;border-radius:16px;cursor:pointer}
+.slLinea:focus{outline:none}.slLinea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.slLinea .lNum{font-family:var(--lc-f-letter)}
+.slTocca{fill:transparent}
+.slBanda{fill:#FFF4C7;stroke:var(--ink);stroke-width:2;stroke-dasharray:6 4}
+.slRif{stroke:var(--leaf);stroke-width:4;stroke-linecap:round}
+.slRifNum{fill:var(--leaf);font-weight:700}
+.slSegno{fill:none;stroke:var(--ink);stroke-width:3}
+.slSegnoNum{font-weight:700}
+.slLuce{fill:#FFC83D;stroke:var(--ink);stroke-width:2}.slTesta{fill:var(--body)}.slAla{fill:#fff;stroke:#9AA8E8;stroke-width:1.5}
+.slComandi{display:flex;gap:10px;justify-content:center;align-items:center}
+.slComandi[hidden]{display:none}
+.slMeno,.slPiu{min-width:56px;min-height:48px;font-size:1.6rem;font-weight:800}
+.slSalta{min-height:48px}
 .paMisura{position:absolute;visibility:hidden;white-space:pre}
 .paPezzi{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .paPezzo{position:relative;width:120px;height:88px;border-radius:18px;background:var(--glow);box-shadow:var(--press);font-family:var(--lc-f-letter);font-weight:700;font-size:2rem;letter-spacing:.08em;color:var(--ink);touch-action:none;transition:transform .25s ease-out}
@@ -943,6 +960,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
         <button class="tile m" type="button" data-game="syl"><span class="em" aria-hidden="true">🚂</span><span><b data-t="gioco.syl.nome">Treno delle sillabe</b><small data-t="gioco.syl.descrizione">Rimetti in fila i pezzi della parola</small></span></button>
         <button class="tile c" type="button" data-game="ten"><span class="em" aria-hidden="true">●●</span><span><b data-t="gioco.ten.nome">Cornice del 10</b><small data-t="gioco.ten.descrizione">Quanti pallini vedi?</small></span></button>
         <button class="tile m" type="button" data-game="parola"><span class="em" aria-hidden="true">Aa</span><span><b data-t="gioco.parola.nome">Completa la parola</b><small data-t="gioco.parola.descrizione">Ascolta e scegli il pezzo che manca.</small></span></button>
+        <button class="tile c" type="button" data-game="linea"><span class="em" aria-hidden="true">0–10</span><span><b data-t="gioco.linea.nome">Salta sulla linea</b><small data-t="gioco.linea.descrizione">Dove sta il numero?</small></span></button>
         <a class="tile s" href="#avventura-prova"><span class="em" aria-hidden="true">🦸</span><span><b data-t="giochi.avventura.nome">Squadra Scintilla</b><small data-t="giochi.avventura.descrizione">Nuova avventura in prova: crea il tuo supereroe</small></span></a>
       </div>
       <div class="subview" data-sub="bdpq" hidden>
@@ -1427,7 +1445,9 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 <script src="../js/strumenti/elenco.js"></script>
 <script src="../js/numeri.js"></script>
 <script src="../js/giochi/motore.js"></script>
+<script src="../js/giochi/schermo.js"></script>
 <script src="../js/giochi/parola.js"></script>
+<script src="../js/giochi/linea.js"></script>
 <script src="../js/strumenti/pita.js"></script>
 <script src="../js/strumenti/calc.js"></script>
 <script src="../js/strumenti/linea.js"></script>
