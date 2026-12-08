@@ -64,8 +64,8 @@ export async function avviaAmbiente(altro = {}) {
       c.id = (await db.query('select id from account where email = $1', [email.toLowerCase()])).rows[0].id;
       return c;
     },
-    // Lo specialista (LUC-197) ha sempre una professione: di default psicologo, come il ruolo di prima.
-    async staff(email, ruolo = 'moderatore', nome = 'Moderatrice', { professione = 'psicologo', albo = null } = {}) {
+    // Lo specialista (LUC-197) ha sempre professione e Albo (LUC-204): di default psicologo, come il ruolo di prima.
+    async staff(email, ruolo = 'moderatore', nome = 'Moderatrice', { professione = 'psicologo', albo = 'Albo Lazio n. 1' } = {}) {
       const segreto = nuovoSegretoTotp();
       const spec = ruolo === 'specialista';
       await db.query(`insert into account (id, email, nome_visibile, ruolo, totp_segreto, professione, albo) values ($1,$2,$3,$4,$5,$6,$7)`,

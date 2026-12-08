@@ -45,10 +45,10 @@ In locale le email **non partono**: finiscono in `piazza/var/posta/*.txt` (link 
 
 ```sh
 npm run staff -- --email moderatrice@esempio.it --nome "Sara · Moderatrice" --ruolo moderatore
-npm run staff -- --email specialista@esempio.it --nome "Anna Rossi" --ruolo specialista --professione psicologo --albo "Ordine degli Psicologi del Lazio n. 12345"
+npm run staff -- --email specialista@esempio.it --nome "Anna Rossi" --ruolo specialista --professione psicologo --albo "Albo Lazio n. 12345"
 ```
 
-Ruoli: `moderatore`, `amministratore` (responsabile della moderazione: inviti, iscrizioni, liste) e `specialista` (prima `psicologo`, LUC-197; professione `psicologo`, `logopedista`, `tnpee` o `npi`, obbligatoria; vede solo i casi passati da un moderatore, scrive al genitore, chiede la chiusura di una discussione, cambia le liste del filtro, risponde alle Domande e approva con la sua firma le bozze IA). L'account ufficiale **"Team Lucciola"** (ruolo `team`, email `team@piazza.invalid`) si crea da solo la prima volta che qualcuno del team pubblica con `"firma":"team"`; non può entrare.
+Ruoli: `moderatore`, `amministratore` (responsabile della moderazione: inviti, iscrizioni, liste) e `specialista` (prima `psicologo`, LUC-197; professione `psicologo`, `logopedista`, `tnpee` o `npi` e `--albo`, obbligatori (LUC-204); vede solo i casi passati da un moderatore, scrive al genitore, chiede la chiusura di una discussione, cambia le liste del filtro, risponde alle Domande e approva con la sua firma le bozze IA). L'account ufficiale **"Team Lucciola"** (ruolo `team`, email `team@piazza.invalid`) si crea da solo la prima volta che qualcuno del team pubblica con `"firma":"team"`; non può entrare.
 
 Lo script stampa un indirizzo `otpauth://` da aggiungere a un'app di autenticazione open source (FreeOTP, Aegis). Poi si entra con il link via email e si manda il codice a `POST /api/moderazione/secondo-fattore`.
 

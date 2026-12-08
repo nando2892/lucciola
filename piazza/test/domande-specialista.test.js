@@ -175,7 +175,7 @@ test('risposta dello psicologo: prendi, rispondi, il genitore legge; rifiuto con
     assert.equal((await p.post(`/api/specialista/domande/${d2}/rifiuta`, { motivo: 'fuori_ambito' })).status, 204);
 
     const letta = (await g.get(`/api/domande/${d1}`)).body.domanda;
-    assert.deepEqual([letta.stato, letta.risposta, letta.risposta_da], ['risposta', 'Potete chiedere un incontro con il team docenti.', 'Psicologa']);
+    assert.deepEqual([letta.stato, letta.risposta, letta.risposta_da], ['risposta', 'Potete chiedere un incontro con il team docenti.', 'Psicologa · Albo Lazio n. 1']);
     assert.ok(letta.letta_il);
     const rif = (await g.get(`/api/domande/${d2}`)).body.domanda;
     assert.deepEqual([rif.stato, rif.motivo_rifiuto, rif.risposta], ['rifiutata', 'fuori_ambito', null]);

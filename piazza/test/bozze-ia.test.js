@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { avviaAmbiente } from './aiuto.js';
 import { apriDatabase } from '../src/db.js';
 import { creaIa } from '../src/ia.js';
@@ -19,7 +20,7 @@ const DICEMBRE = () => new Date('2026-12-15T10:00:00Z');
 const CONTROLLI = { controlli: SPUNTE };
 const competenza = (p) => t('genitori.app.domande.competenza', { professione: t(`piazza.professione.${p}`) });
 
-async function specialista(amb, email, professione = 'psicologo', nome = 'Anna Specialista', albo = null) {
+async function specialista(amb, email, professione = 'psicologo', nome = 'Anna Specialista', albo = 'Albo Lazio n. 1') {
   const s = await amb.staff(email, 'specialista', nome, { professione, albo });
   await s.secondoFattore();
   return s;
@@ -127,7 +128,7 @@ test('bozza rifiutata: la domanda resta in coda e il genitore non vede niente; n
       [{ esito: 'rifiutata', spunta: 'tono' }, { esito: 'riscritta', spunta: null }]);
     const letta = (await g.get(`/api/domande/${id}`)).body.domanda;
     assert.deepEqual([letta.risposta, letta.bozza_ia, letta.risposta_firma, letta.risposta_professione],
-      ['Potete chiedere un incontro con il team.', false, 'Anna Specialista', 'psicologo']);
+      ['Potete chiedere un incontro con il team.', false, 'Anna Specialista · Albo Lazio n. 1', 'psicologo']);
     assert.equal((await s.post(`/api/specialista/bozze/${b2.body.bozza.id}/approva`, CONTROLLI)).status, 404);
     // Rifiuto per il tono: l'IA non si ferma (si ferma solo per promesse o sicurezza).
     assert.equal((await s.get('/api/specialista/bozze')).body.ia_ferma_risposte, false);
@@ -323,6 +324,51 @@ test('guide, articoli e notizie: bozza IA → modifica → approvazione con firm
   }
 });
 
+test('senza Albo lo specialista non firma: niente approvazione, niente risposta a mano, il genitore non vede niente (LUC-204)', async () => {
+  const amb = await avviaAmbiente({ ...ACCESE, adesso: DICEMBRE });
+  try {
+    // Il database non accetta uno specialista nuovo senza Albo.
+    await assert.rejects(amb.db.query(`insert into account (id, email, nome_visibile, ruolo, professione)
+      values (gen_random_uuid(), 'no-albo@x.it', 'P', 'specialista', 'psicologo')`));
+    // Un account di prima di LUC-204 senza Albo (il vincolo "not valid" lo lascia stare): il server lo ferma lo stesso.
+    await amb.db.esegui('alter table account drop constraint account_specialista_albo');
+    const s = await specialista(amb, 'senza-albo@lucciola.test', 'psicologo', 'Anna', null);
+    assert.equal((await s.get('/api/sessione')).body.genitore.albo, null);
+    const g = await amb.iscrivi('albo-gen@esempio.it', 'Genitore Albo');
+    const inviata = await g.post('/api/domande', { testo: 'Come posso aiutare mio figlio con le tabelline?' });
+    assert.equal(inviata.status, 201);
+    const d = (await s.get('/api/specialista/domande')).body.domande.find((x) => x.id === inviata.body.id);
+    assert.ok(d.bozza, 'la domanda ha la sua bozza');
+
+    const approva = await s.post(`/api/specialista/bozze/${d.bozza.id}/approva`, CONTROLLI);
+    assert.deepEqual([approva.status, approva.body.errore], [403, 'albo_mancante']);
+    const aMano = await s.post(`/api/specialista/domande/${d.id}/risposta`, { testo: 'Provate con le tabelline cantate.' });
+    assert.deepEqual([aMano.status, aMano.body.errore], [403, 'albo_mancante']);
+    const mia = (await g.get(`/api/domande/${d.id}`)).body.domanda;
+    assert.deepEqual([mia.stato, mia.risposta, mia.risposta_firma], ['in_attesa', null, null]);
+    assert.equal((await s.get(`/api/specialista/bozze/${d.bozza.id}`)).body.bozza.stato, 'da_rivedere');
+
+    // Con l'Albo (npm run staff -- … --albo) la stessa bozza si approva e la firma lo porta.
+    await amb.db.query(`update account set albo = 'Albo Lazio n. 12345' where id = $1`, [s.id]);
+    assert.equal((await s.post(`/api/specialista/bozze/${d.bozza.id}/approva`, CONTROLLI)).status, 200);
+    const letta = (await g.get(`/api/domande/${d.id}`)).body.domanda;
+    assert.deepEqual([letta.stato, letta.risposta_firma, letta.bozza_ia], ['risposta', 'Anna · Albo Lazio n. 12345', true]);
+  } finally {
+    await amb.chiudi();
+  }
+});
+
+test('npm run staff: per lo specialista l\'Albo è obbligatorio (LUC-204)', () => {
+  const staff = (...a) => spawnSync(process.execPath, ['scripts/staff.js', '--email', 's@x.it', '--nome', 'Anna', ...a],
+    { cwd: new URL('..', import.meta.url), env: { ...process.env, DATABASE_URL: 'pglite://memoria' }, encoding: 'utf8' });
+  for (const albo of [[], ['--albo', ''], ['--albo', '  '], ['--albo', 'Albo Lazio']]) {
+    const r = staff('--ruolo', 'specialista', '--professione', 'psicologo', ...albo);
+    assert.equal(r.status, 1, JSON.stringify(albo));
+    assert.match(r.stderr, /--albo/);
+  }
+  assert.equal(staff('--ruolo', 'specialista', '--professione', 'psicologo', '--albo', 'Albo Lazio n. 12345').status, 0);
+});
+
 test('migrazione 010: lo psicologo diventa specialista (professione psicologo) senza perdere domande e risposte', async () => {
   const db = await apriDatabase('pglite://memoria');
   try {
@@ -352,6 +398,11 @@ test('migrazione 010: lo psicologo diventa specialista (professione psicologo) s
     // Il ruolo di prima non esiste più, e uno specialista senza professione non si può creare.
     await assert.rejects(db.query(`insert into account (id, email, nome_visibile, ruolo) values (gen_random_uuid(), 'p2@x.it', 'P', 'psicologo')`));
     await assert.rejects(db.query(`insert into account (id, email, nome_visibile, ruolo) values (gen_random_uuid(), 'p3@x.it', 'P', 'specialista')`));
+    // Migrazione 012 (LUC-204): lo specialista di prima senza Albo non blocca la migrazione; si sistema aggiungendo l'Albo.
+    assert.equal((await db.query('select albo from account where id = $1', [psi])).rows[0].albo, null);
+    await assert.rejects(db.query(`update account set nome_visibile = 'Elena R.' where id = $1`, [psi]));
+    await db.query(`update account set albo = 'Albo Lazio n. 9' where id = $1`, [psi]);
+    await db.query(`update account set nome_visibile = 'Elena R.' where id = $1`, [psi]);
   } finally {
     await db.chiudi();
   }
