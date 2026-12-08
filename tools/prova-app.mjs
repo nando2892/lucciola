@@ -152,9 +152,10 @@ check(/Segui la luce/.test(await voce()),'respira con Lu: dopo il tocco Lu spieg
 await click('#bEsci');await sleep(50);
 await pg.evaluate(()=>location.hash='lu');await sleep(200);
 await pg.click('.tabs a[href="#casa"]');await sleep(100);
-check(await daMp3()&&await voce()===await pg.$eval('#greet',e=>e.textContent),'casa: toccando la scheda Lu dice il saluto (LUC-208)');
+check(await daMp3()&&await voce()===await pg.$eval('#greet',e=>e.textContent)&&await pg.$eval('[data-say="#greet"]',e=>e.getAttribute('aria-label')==='Ferma Lu'),'casa: toccando la scheda Lu dice il saluto e il suo 🔊 è "Ferma Lu" (LUC-208)');
 await sleep(600);
-check(/Missione di oggi/.test(await voce()),'casa: dopo il saluto Lu dice la missione di oggi (LUC-208)');
+check(/Missione di oggi/.test(await voce())&&await pg.$eval('#missAscolta',e=>e.getAttribute('aria-label')==='Ferma Lu'),'casa: dopo il saluto Lu dice la missione e il 🔊 della missione è "Ferma Lu" (LUC-208)');
+await sleep(500);
 await click('#missAscolta');await sleep(50);
 check(/Missione di oggi/.test(await voce())&&await pg.$eval('#missAscolta',e=>e.getAttribute('aria-label')==='Ferma Lu'),'casa: il 🔊 della missione la legge e diventa "Ferma Lu" (LUC-208)');
 await click('#missAscolta');await sleep(500);

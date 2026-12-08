@@ -871,7 +871,8 @@ addEventListener('hashchange',route);
 /* LUC-208: toccando la scheda Casa Lu dice il saluto e la missione di oggi (solo dal tocco, mai all'apertura) */
 let leggiCasa=false;
 const missioneVoce=()=>t('home.missione.titolo')+'. '+$$('#mission li').map(li=>{const m=li.lastElementChild.textContent;return done[li.dataset.m]?t('home.missione.fatta.aria',{missione:m}):m}).join('. ');
-function casaVoce(){const m=missioneVoce();speak($('#greet').textContent,{onend:()=>{if(!parla())speak(m)}})}
+/* il 🔊 di quello che Lu sta dicendo diventa "Ferma Lu": prima quello del saluto, poi quello della missione (Davide, LUC-211) */
+function casaVoce(){const m=missioneVoce();ascolta($('#greet').textContent,$('[data-say="#greet"]'),{tocco:false,onend:()=>{if(!parla())ascolta(m,$('#missAscolta'),{tocco:false})}})}
 $('.tabs a[href="#casa"]').addEventListener('click',()=>{if(location.hash!=='#casa')leggiCasa=true;else casaVoce()});
 $('#missAscolta').onclick=e=>ascolta(missioneVoce(),e.currentTarget);
 /* LUC-50: se un'etichetta delle schede non entra, solo icone. Si ricontrolla quando cambiano larghezza,
