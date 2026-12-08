@@ -37,6 +37,9 @@ test('invio: la domanda va nella coda dello psicologo, che la vede senza sapere 
 
     const p = await psicologo(amb);
     // Chi risponde (LUC-207, docs/bozze-ia-specialista.md §2.4): solo uno specialista attivo con l'Albo, solo nome e professione.
+    // Dopo LUC-204 lo specialista ha sempre l'Albo: per il caso "senza Albo" (account di prima) si toglie il vincolo, come in bozze-ia.test.js.
+    await amb.db.esegui('alter table account drop constraint account_specialista_albo');
+    await amb.db.query(`update account set albo = null where email = 'psi-dom@lucciola.test'`);
     assert.equal((await g.get('/api/domande/stato')).body.specialista, null);
     await amb.db.query(`update account set albo = 'Ordine degli Psicologi del Lazio n. 12345' where email = 'psi-dom@lucciola.test'`);
     assert.deepEqual((await g.get('/api/domande/stato')).body.specialista, { nome: 'Psicologa', professione: 'psicologo' });
