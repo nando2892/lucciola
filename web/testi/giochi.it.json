@@ -18,5 +18,32 @@
     "b": [["🍕","piz","za"],["🐱","gat","to"],["🦋","far","fal","la"],["🍌","ba","na","na"],["🌻","gi","ra","so","le"],["🕷️","ra","gno"],["🐰","co","ni","glio"],["🐒","scim","mia"],["🐟","pe","sce"],["🐴","ca","val","lo"],["☂️","om","brel","lo"]],
     "c": [["📓","qua","der","no"],["🧣","sciar","pa"],["🍀","qua","dri","fo","glio"],["🐿️","sco","iat","to","lo"],["🪁","a","qui","lo","ne"],["🍫","cioc","co","la","to"],["🐊","coc","co","dril","lo"],["🐧","pin","gui","no"],["🚁","e","li","cot","te","ro"]],
     "frasi": [["La","lucciola","vola","nel","bosco."],["Il","gatto","dorme","sul","letto."],["Il","cane","mangia","la","pappa."],["La","maestra","legge","un","libro."],["Lu","accende","la","sua","luce."]]
+  },
+  "ortografia": {
+    "_nota": "Squadra Scintilla, tappa 3 (LUC-231): item di Paolo, docs/spec-giochi-v2.md §1.11. p + b + d = parola giusta; b è il pezzo giusto, s i pezzi; fam sceglie l'aiuto 1 (gioco.parola.aiuto1.*, §1.5). Mai parole scritte male intere.",
+    "a": [
+      {"id": "D1-01", "fam": "D", "f": "⚽", "p": "pa", "b": "ll", "d": "a", "s": ["ll", "l"], "leggi": "palla", "frase": false},
+      {"id": "D1-07", "fam": "D", "f": "🐱", "p": "ga", "b": "tt", "d": "o", "s": ["tt", "t"], "leggi": "gatto", "frase": false},
+      {"id": "D1-14", "fam": "D", "f": "🍎", "p": "me", "b": "l", "d": "a", "s": ["l", "ll"], "leggi": "mela", "frase": false},
+      {"id": "D1-10", "fam": "D", "f": "☕", "p": "ta", "b": "zz", "d": "a", "s": ["zz", "z"], "leggi": "tazza", "frase": false},
+      {"id": "D1-15", "fam": "D", "f": "🌙", "p": "lu", "b": "n", "d": "a", "s": ["n", "nn"], "leggi": "luna", "frase": false},
+      {"id": "D2-01", "fam": "D", "f": "🐴", "p": "cava", "b": "ll", "d": "o", "s": ["ll", "l"], "leggi": "cavallo", "frase": false}
+    ],
+    "b": [
+      {"id": "S1-01", "fam": "S", "f": "🕷️", "p": "ra", "b": "gn", "d": "o", "s": ["gn", "ni"], "leggi": "ragno", "frase": false},
+      {"id": "S1-07", "fam": "S", "f": "🍃", "p": "fo", "b": "gli", "d": "a", "s": ["gli", "li"], "leggi": "foglia", "frase": false},
+      {"id": "S1-13", "fam": "S", "f": "🐟", "p": "pe", "b": "sc", "d": "e", "s": ["sc", "sch"], "leggi": "pesce", "frase": false},
+      {"id": "S2-01", "fam": "S", "f": "🔑", "p": "", "b": "ch", "d": "iave", "s": ["ch", "c"], "leggi": "chiave", "frase": false},
+      {"id": "S2-07", "fam": "S", "f": "🍄", "p": "fun", "b": "gh", "d": "i", "s": ["gh", "g"], "leggi": "funghi", "frase": false},
+      {"id": "S2-05", "fam": "S", "f": "🧅", "p": "", "b": "c", "d": "ipolla", "s": ["c", "ch"], "leggi": "cipolla", "frase": false}
+    ],
+    "c": [
+      {"id": "H-01", "fam": "H", "f": "🐕", "p": "Io ", "b": "ho", "d": " un cane.", "s": ["ho", "o"], "leggi": "Io ho un cane.", "frase": true},
+      {"id": "H-04", "fam": "H", "f": "🎒", "p": "Vado ", "b": "a", "d": " scuola a piedi.", "s": ["a", "ha"], "leggi": "Vado a scuola a piedi.", "frase": true},
+      {"id": "H-05", "fam": "H", "f": "🐈", "p": "I gatti ", "b": "hanno", "d": " fame.", "s": ["hanno", "anno"], "leggi": "I gatti hanno fame.", "frase": true},
+      {"id": "AP-01", "fam": "AP_un", "f": "🐝", "p": "", "b": "Un'", "d": "ape vola sul fiore.", "s": ["Un'", "Un"], "leggi": "Un'ape vola sul fiore.", "frase": true},
+      {"id": "AP-06", "fam": "AP_ce", "f": "☀️", "p": "Oggi ", "b": "c'è", "d": " il sole.", "s": ["c'è", "ce"], "leggi": "Oggi c'è il sole.", "frase": true},
+      {"id": "AC-06", "fam": "AC_finale", "f": "🏙️", "p": "citt", "b": "à", "d": "", "s": ["à", "a"], "leggi": "città", "frase": false}
+    ]
   }
 }

@@ -176,6 +176,38 @@
   "testo": "Gli errori e le tue faccine."
  },
  {
+  "id": "respiro.spiega",
+  "testo": "Segui la luce: si gonfia quando inspiri, si sgonfia quando espiri."
+ },
+ {
+  "id": "respiro.dentro",
+  "testo": "Inspira…"
+ },
+ {
+  "id": "respiro.fuori",
+  "testo": "Espira…"
+ },
+ {
+  "id": "respiro.aiuto.risposta",
+  "testo": "Hai fatto bene a dirmelo. Adesso cerca un grande di cui ti fidi e digli come ti senti. Se non sai a chi dirlo, chiama il 19696: è gratis."
+ },
+ {
+  "id": "home.missione.titolo",
+  "testo": "Missione di oggi"
+ },
+ {
+  "id": "home.missione.bdpq",
+  "testo": "Gioca a Specchio"
+ },
+ {
+  "id": "home.missione.syl",
+  "testo": "Costruisci una parola con le sillabe"
+ },
+ {
+  "id": "home.missione.ten",
+  "testo": "Conta i pallini nella cornice"
+ },
+ {
   "id": "feedback.domanda.piaciuto",
   "testo": "Ti è piaciuto questo gioco? Sì, Così così, No"
  },
@@ -806,6 +838,314 @@
  {
   "id": "sillaba.ro",
   "testo": "ro"
+ },
+ {
+  "id": "avv.crea.nome",
+  "testo": "Scegli il nome"
+ },
+ {
+  "id": "avv.mappa.voce",
+  "testo": "Questa è Borgo Scintilla. Oggi andiamo al giornale!"
+ },
+ {
+  "id": "avv.t3.offerta",
+  "testo": "Vuoi Leggi per me? Ce l'ha anche Tartaruga."
+ },
+ {
+  "id": "avv.aiuto2",
+  "testo": "Guarda: il pezzo giusto si accende."
+ },
+ {
+  "id": "avv.nome.1",
+  "testo": "Fulmine Gentile"
+ },
+ {
+  "id": "avv.mantello.menta",
+  "testo": "Menta"
+ },
+ {
+  "id": "avv.simbolo.stella",
+  "testo": "Stella"
+ },
+ {
+  "id": "avv.simbolo.cuore",
+  "testo": "Cuore"
+ },
+ {
+  "id": "avv.simbolo.foglia",
+  "testo": "Foglia"
+ },
+ {
+  "id": "avv.simbolo.goccia",
+  "testo": "Goccia"
+ },
+ {
+  "id": "avv.apertura.1",
+  "testo": "Ciao! A Borgo Scintilla è successo un bel pasticcio. Il Professor Pasticcio ha acceso il Mescolatutto, la sua macchina. Ha mescolato colori, suoni e oggetti!"
+ },
+ {
+  "id": "avv.apertura.2",
+  "testo": "Ora la campana della torre fa \"muuu\". E il fornaio vende ombrelli! La Squadra Scintilla cerca un nuovo eroe. Ti va di entrare?"
+ },
+ {
+  "id": "avv.nonora.risposta",
+  "testo": "Va bene. La squadra è qui quando vuoi."
+ },
+ {
+  "id": "avv.t3.arrivo",
+  "testo": "Il Mescolatutto ha mescolato gli inchiostri. Ora la macchina del giornale stampa solo coriandoli! Tartaruga scrive i titoli a mano. Ti va di aiutarla a finirli?"
+ },
+ {
+  "id": "avv.t3.torchio",
+  "testo": "Sono Tartaruga Torchio. Il mio guscio stampa il giornale di Borgo Scintilla. Notizie fresche, notizie belle!"
+ },
+ {
+  "id": "avv.t3.consegna",
+  "testo": "Quale pezzo manca nel titolo? Scegli e scrivi."
+ },
+ {
+  "id": "avv.t3.consegna.frase",
+  "testo": "Ascolta il titolo. Quale parola va nel buco?"
+ },
+ {
+  "id": "avv.t3.fine",
+  "testo": "Hai finito il giornale! Ecco il gettone IN."
+ },
+ {
+  "id": "avv.t3.fine.scintilla",
+  "testo": "La tua scintilla è cresciuta."
+ },
+ {
+  "id": "avv.mantello.cielo",
+  "testo": "Cielo"
+ },
+ {
+  "id": "avv.mantello.giallo",
+  "testo": "Giallo lucciola"
+ },
+ {
+  "id": "avv.mantello.pervinca",
+  "testo": "Pervinca"
+ },
+ {
+  "id": "avv.mantello.pesca",
+  "testo": "Pesca"
+ },
+ {
+  "id": "avv.mantello.salvia",
+  "testo": "Salvia"
+ },
+ {
+  "id": "avv.nome.2",
+  "testo": "Stella del Bosco"
+ },
+ {
+  "id": "avv.nome.3",
+  "testo": "Cometa d'Argento"
+ },
+ {
+  "id": "avv.nome.4",
+  "testo": "Raggio di Sole"
+ },
+ {
+  "id": "avv.nome.5",
+  "testo": "Faro della Baia"
+ },
+ {
+  "id": "avv.nome.6",
+  "testo": "Onda Splendente"
+ },
+ {
+  "id": "avv.nome.7",
+  "testo": "Quercia Forte"
+ },
+ {
+  "id": "avv.nome.8",
+  "testo": "Fiamma Lucente"
+ },
+ {
+  "id": "avv.nome.9",
+  "testo": "Luna Sorridente"
+ },
+ {
+  "id": "avv.nome.10",
+  "testo": "Vela Coraggiosa"
+ },
+ {
+  "id": "avv.nome.11",
+  "testo": "Girasole d'Oro"
+ },
+ {
+  "id": "avv.nome.12",
+  "testo": "Rugiada del Mattino"
+ },
+ {
+  "id": "avv.nome.13",
+  "testo": "Brezza del Mare"
+ },
+ {
+  "id": "avv.nome.14",
+  "testo": "Cuore di Vulcano"
+ },
+ {
+  "id": "avv.nome.15",
+  "testo": "Bussola del Cielo"
+ },
+ {
+  "id": "avv.nome.16",
+  "testo": "Fiocco di Neve"
+ },
+ {
+  "id": "avv.nome.17",
+  "testo": "Corallo Blu"
+ },
+ {
+  "id": "avv.nome.18",
+  "testo": "Aquilone del Vento"
+ },
+ {
+  "id": "avv.nome.19",
+  "testo": "Custode del Bosco"
+ },
+ {
+  "id": "avv.nome.20",
+  "testo": "Seme di Luce"
+ },
+ {
+  "id": "avv.nome.21",
+  "testo": "Brace Ardente"
+ },
+ {
+  "id": "avv.nome.22",
+  "testo": "Ghianda Forte"
+ },
+ {
+  "id": "avv.nome.23",
+  "testo": "Capitano del Vento"
+ },
+ {
+  "id": "avv.nome.24",
+  "testo": "Capitana del Vento"
+ },
+ {
+  "id": "avv.nome.25",
+  "testo": "Esploratore delle Stelle"
+ },
+ {
+  "id": "avv.nome.26",
+  "testo": "Esploratrice delle Stelle"
+ },
+ {
+  "id": "avv.nome.27",
+  "testo": "Guardiano del Faro"
+ },
+ {
+  "id": "avv.nome.28",
+  "testo": "Guardiana del Faro"
+ },
+ {
+  "id": "avv.nome.29",
+  "testo": "Messaggero della Pioggia"
+ },
+ {
+  "id": "avv.nome.30",
+  "testo": "Messaggera della Pioggia"
+ },
+ {
+  "id": "avv.simbolo.fiore",
+  "testo": "Fiore"
+ },
+ {
+  "id": "gioco.parola.aiuto1.AC_finale",
+  "testo": "Ascolta dove batte la voce: alla fine?"
+ },
+ {
+  "id": "gioco.parola.aiuto1.AP_ce",
+  "testo": "Trucco: c'è vuol dire «ci è»."
+ },
+ {
+  "id": "gioco.parola.aiuto1.AP_un",
+  "testo": "Trucco: se puoi dire «una», ci vuole l'apostrofo."
+ },
+ {
+  "id": "gioco.parola.aiuto1.H",
+  "testo": "Trucco: se puoi dire «avevo» o «aveva», ci vuole la h."
+ },
+ {
+  "id": "gioco.parola.aiuto1.S",
+  "testo": "Quale suono senti? Ascolta piano"
+ },
+ {
+  "id": "avv.crea.benvenuto.1",
+  "testo": "Che forza"
+ },
+ {
+  "id": "avv.crea.benvenuto.2",
+  "testo": "Adesso fai parte della Squadra Scintilla."
+ },
+ {
+  "id": "avv.giusto.1",
+  "testo": "Sì"
+ },
+ {
+  "id": "avv.giusto.2",
+  "testo": "Ascolta"
+ },
+ {
+  "id": "gioco.parola.giusto.2.1",
+  "testo": "Ci sei"
+ },
+ {
+  "id": "gioco.parola.aiuto3.1",
+  "testo": "Lo metto io. Ascolta con me"
+ },
+ {
+  "id": "gioco.parola.aiuto1.D.1",
+  "testo": "C'è un suono lungo? Ascolta piano"
+ },
+ {
+  "id": "parola.palla",
+  "testo": "palla"
+ },
+ {
+  "id": "parola.tazza",
+  "testo": "tazza"
+ },
+ {
+  "id": "parola.chiave",
+  "testo": "chiave"
+ },
+ {
+  "id": "parola.funghi",
+  "testo": "funghi"
+ },
+ {
+  "id": "parola.cipolla",
+  "testo": "cipolla"
+ },
+ {
+  "id": "parola.io_ho_un_cane",
+  "testo": "Io ho un cane."
+ },
+ {
+  "id": "parola.vado_a_scuola_a_piedi",
+  "testo": "Vado a scuola a piedi."
+ },
+ {
+  "id": "parola.i_gatti_hanno_fame",
+  "testo": "I gatti hanno fame."
+ },
+ {
+  "id": "parola.un_ape_vola_sul_fiore",
+  "testo": "Un'ape vola sul fiore."
+ },
+ {
+  "id": "parola.oggi_c_è_il_sole",
+  "testo": "Oggi c'è il sole."
+ },
+ {
+  "id": "parola.città",
+  "testo": "città"
  },
  {
   "id": "numero.1",

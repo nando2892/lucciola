@@ -1,6 +1,8 @@
 # Lucciola — Roadmap v1 con criteri di accettazione
 
-Owner: Chiara (PM) · Task: LUC-2, rivista in LUC-27 e LUC-104 · Aggiornato: 2026-12-07
+Owner: Chiara (PM) · Task: LUC-2, rivista in LUC-27, LUC-104, LUC-193 e LUC-219 · Aggiornato: 2026-12-08
+
+> **Revisione LUC-219 (decisione del Titolare dell'8 dicembre): giochi e strumenti in 3 fasi.** Prima del lancio entrano il P1 di Paolo per i compiti (foto della pagina letta da Lu, pacchetto matematica, alfabetiere, agenda, timer, 2 migliorie) e 4 giochi nuovi (nuove sezioni **A4** e **A5**). Subito dopo il lancio, un'avventura pilota: **"La Squadra Scintilla"**. Più avanti le altre avventure, Tracciato, lettura al microfono e pagamento delle avventure. Il piano completo è in **§10**. Cambiano anche §1, R-5, R-17, R-18 e §8.
 
 > **Revisione LUC-104 (nuove richieste del Titolare del 7 dicembre, LUC-103).** Decisioni del Titolare del 7 dicembre: **nessuna data di lancio e nessuna scadenza**, si lavora di seguito su **tutto il pacchetto** senza tagli per i tempi; abbinamento con QR già deciso (G5 e §0.1). Si aggiungono: Lu ridisegnata (LUC-105, LUC-106), sito in due aree **Famiglie** e **Professionisti ed enti** (§6), **app per i genitori** con forum, feedback, guide con notifiche e notizie locali (§7). Al posto del calendario c'è un **ordine di lavoro** (§8). Le decisioni ancora aperte per il Titolare sono **in una sola lista, in §9**. Cambiano anche §1, §4 (R-11-R-16) e §5.
 
@@ -95,6 +97,9 @@ Fase 2b — Nuove richieste (LUC-103, dal 7 dic)
                                  LUC-105 Lu nuova → LUC-106 Lu nel sito e nell'app
                                  LUC-107 testi Professionisti ed enti · sito in due aree (§6)
                                  LUC-108 G5 nuova · LUC-109 community app genitori → app genitori (§7)
+Fase 2c — Giochi e strumenti v2 (LUC-219, dall'8 dic)
+                                 LUC-220/221 mini-spec → LUC-222/223 revisioni + LUC-224/225 stime
+                                 → costruzione di A4 e A5 (§10.1)
 Fase 3 — Validazione e go/no-go  LUC-14 didattica · LUC-15 tono/sicurezza · LUC-16 QA finale
                                  (anche Piazza, backend, app genitori e area Professionisti)
 Lancio unico                     tutti i pilastri insieme, senza data fissa, dopo l'ok del Titolare
@@ -106,8 +111,8 @@ Lancio unico                     tutti i pilastri insieme, senza data fissa, dop
 
 | Milestone interna | Contenuto | Pronta quando |
 |---|---|---|
-| R1 | App: strumenti compensativi (A1) · Sito: Metodo (S1) | criteri A1 e S1 spuntati su ambiente di prova |
-| R2 | App: giochi (A2) · Sito: Tutor (S2) | criteri A2 e S2 spuntati |
+| R1 | App: strumenti compensativi (A1, A4) · Sito: Metodo (S1) | criteri A1, A4 e S1 spuntati su ambiente di prova |
+| R2 | App: giochi (A2, A5) · Sito: Tutor (S2) | criteri A2, A5 e S2 spuntati (i giochi di A5 tagliati per il carico passano dopo il lancio, §10.1) |
 | R3 | Sito: Spazio psicologia (S4) con professionista reale · App: chat con Lu (A3) o chat a pulsanti | Y1-Y7 spuntati; per la chat C9 (ok di Elena in LUC-15), altrimenti chat a pulsanti |
 | R4 | Sito: Piazza genitori (S3) con backend in UE | P1-P12 spuntati, prova chiusa conclusa (P11) |
 | **Lancio v1** | R1 + R2 + R3 + R4 insieme | definizione di §5 |
@@ -152,14 +157,14 @@ Criteri di accettazione:
 Criteri di accettazione:
 - [ ] P1. Il regolamento di LUC-8 è pubblicato e raggiungibile in 1 click dalla Piazza e da ogni modulo di pubblicazione.
 - [ ] P2. Vietato pubblicare nomi, foto, scuole o diagnosi di minori: il regolamento lo dice e il modulo di pubblicazione lo ricorda prima dell'invio. Il filtro automatico di LUC-8 §2.3 (telefono, email, link, "scuola/maestra/istituto" + nome proprio) mostra l'avviso gentile e manda il messaggio in revisione.
-- [ ] P3. Ogni post e ogni risposta hanno "Segnala" con i 5 motivi di LUC-8 §4.1. Le code rispettano i tempi di §4.2 (P0 persona entro 1 ora dalle 8 alle 22; P1 nascosto dopo 2 segnalazioni e revisione entro 4 ore; P2 entro 12 ore; P3 entro 24 ore). Il motivo 5 mostra subito il messaggio con 112, 19696 e 114.
+- [ ] P3. Ogni post e ogni risposta hanno "Segnala" con i 5 motivi di LUC-8 §4.1. Le code rispettano i tempi di §4.2 (P0: avviso subito al reperibile, h24, D3 b; P1 nascosto dopo 2 segnalazioni e revisione entro 4 ore; P2 entro 12 ore; P3 entro 24 ore). Il motivo 5 mostra subito il messaggio con 112, 19696 e 114.
 - [ ] P4. Nessun consiglio medico o farmacologico: messaggio fisso in testa alla Piazza che rimanda agli specialisti.
 - [ ] P5. **Funzioni minime reali:** iscrizione del genitore, apertura di una discussione, risposta, modifica e cancellazione dei propri messaggi, cancellazione dell'account in self-service. Niente messaggi privati, niente foto, niente allegati (LUC-8 §2.3).
 - [ ] P6. **Solo adulti.** All'iscrizione il genitore dichiara di avere almeno 18 anni e accetta regolamento e informativa. Un account che sembra di un minore viene chiuso (LUC-8 §3.3 livello 5, §5.2 punto 6).
 - [ ] P7. **Nessun dato sui bambini** nei campi strutturati: si salvano solo i dati della tabella di `docs/piazza-backend.md` §3. Nessun collegamento con i dati dell'app del bambino (LUC-8 §2.3).
 - [ ] P8. **Consenso esplicito art. 9** raccolto separatamente al momento dell'iscrizione (LUC-8 §2.2), revocabile.
-- [ ] P9. **Strumenti per i moderatori:** coda segnalazioni con priorità, nascondi/ripristina, modifica con nota, sospensione ed esclusione, registro delle azioni senza dati dei bambini, allerta per le parole della Lista A (subito al reperibile) e della Lista B (coda "caso delicato"). Il filtro non blocca e non decide da solo, ma i messaggi della Lista A restano in revisione finché una persona non li legge (regolamento v1.2 §5.2). Più: "Prendo io" sui P0 con allerta al secondo di turno dopo 30 minuti, ruolo Psicologo, chiusura delle discussioni, modalità protetta (`docs/piazza-backend.md` §2).
-- [ ] P10. **Persone reali in turno:** al lancio ci sono moderatori umani formati che coprono le 8-22 tutti i giorni, un reperibile per i P0 fuori fascia e uno psicologo con sostituto per l'escalation (LUC-8 §3.1, §5.2-5.3). Organico minimo: 4 moderatori formati a rotazione su 8-15 e 15-22, con un secondo di turno raggiungibile e un reperibile 22-8; uno dei 4 è il responsabile umano della moderazione (regolamento v1.2 §3.6). Gli agenti non gestiscono P0 né casi D. Senza turni coperti la Piazza non apre; se un turno resta scoperto dopo il lancio vale la modalità protetta (§8).
+- [ ] P9. **Moderazione IA prima della pubblicazione (D3 b, LUC-193):** un'IA legge ogni messaggio **prima** che esca e lo pubblica, lo blocca o lo trattiene, 24 ore su 24. Blocca insulti, spam e dati che identificano un bambino e applica le liste del regolamento. Sui P0 (pericolo, maltrattamenti, autolesionismo, minori a rischio) il messaggio resta trattenuto e parte subito un avviso al reperibile (Titolare o socio): le decisioni gravi le prende sempre una persona. Se l'IA non risponde, i messaggi restano trattenuti. Fornitore dietro un **adattatore neutro** (contratto GDPR, server in UE); finché il legale e il Titolare non scelgono, solo una finta IA locale per le prove. **Strumenti per le persone:** coda segnalazioni con priorità, nascondi/ripristina, modifica con nota, sospensione ed esclusione, registro delle azioni senza dati dei bambini, allerta per le parole della Lista A (subito al reperibile) e della Lista B (coda "caso delicato"). I messaggi della Lista A restano trattenuti finché una persona non li legge. Più: "Prendo io" sui P0 con allerta al secondo di turno dopo 30 minuti, ruolo Psicologo, chiusura delle discussioni, modalità protetta (`docs/piazza-backend.md` §2).
+- [ ] P10. **Persone reali reperibili (D3 b):** al lancio ci sono **1–2 persone reperibili** (il Titolare o il socio) che ricevono gli avvisi P0 a ogni ora e decidono i casi gravi, più lo specialista di D3 (a) per le domande dei genitori. Non servono più 5 moderatori. Gli agenti e l'IA non decidono P0 né casi D. Se nessun reperibile risponde, i messaggi restano trattenuti e vale la modalità protetta (§8).
 - [ ] P11. **Niente Piazza vuota né finta:** prima del lancio c'è una prova chiusa di almeno 2 settimane con genitori reali invitati (consenso pieno, stesse regole). Le loro discussioni restano al lancio. Piano di Sara in regolamento §7: 50 invitati per 25-35 attivi, esito positivo con almeno 20 genitori che scrivono, 30 discussioni e il 60% con risposta di un genitore entro 24 ore. Nessun contenuto scritto dal team spacciato per un genitore; i messaggi del team sono firmati "Team Lucciola".
 - [ ] P12. Dati ospitati in UE e informativa specifica della Piazza pubblicata (vedi `docs/piazza-backend.md` §5).
 
@@ -216,6 +221,34 @@ Criteri di accettazione:
 - [ ] C8. Ogni messaggio di Lu si può ascoltare con 🔊.
 - [ ] C9. Via libera esplicito dello Psicologo in LUC-15: **senza, la chat non esce** (la v1 può uscire con la sola chat a pulsanti rapidi).
 
+### A4 — Strumenti per i compiti v2 · R1 · LUC-219 (spec LUC-220, revisioni LUC-222 e LUC-223, stime LUC-224 e LUC-225)
+**Scopo:** portare nell'app i compiti veri, che stanno sul libro e sul quaderno (`docs/giochi-strumenti-v2.md`). Gli strumenti **aiutano a fare**, non fanno al posto del bambino. Valgono ancora ST1-ST7.
+
+Strumenti: Foto che parla, Calcolatrice che parla, Linea dei numeri, Incolonnare, Misure e formule, Passi del problema, Alfabetiere dei suoni difficili, Agenda dei compiti, Timer con pause. Migliorie: Tocca e ascolta + modo silenzioso; tavola pitagorica accendibile in A e "nascondi i risultati".
+
+Criteri di accettazione (i criteri di dettaglio di ogni strumento sono nella mini-spec di Paolo, `docs/spec-strumenti-v2.md`):
+- [ ] SV1. **Foto che parla:** il riconoscimento del testo avviene **solo sul dispositivo** (nessuna chiamata di rete durante l'uso, verificata guardando il traffico). La foto non va in galleria e non si salva; sotto la miniatura c'è sempre "La foto non si salva". Se la foto non si legge, il messaggio dà la colpa alla macchina, mai al bambino (§5.6 di Paolo).
+- [ ] SV2. **Mini-spec e item approvati da Paolo**, con le revisioni di Elena (LUC-222) e Sofia (LUC-223) chiuse, prima di scrivere il codice.
+- [ ] SV3. **Niente etichette di DSA** e niente parola "PDP" visibili al bambino; nomi neutri; gli strumenti non accendono lucciole.
+- [ ] SV4. **Fasce:** ogni strumento si vede nella fascia prevista; l'adulto lo accende o lo spegne in **"Per i grandi"**, che si allarga e non viene rifatta. Uno strumento nascosto non compare: niente lucchetti né icone grigie.
+- [ ] SV5. **Schermata Strumenti a 4 gruppi** (Leggere · Scrivere · Contare · Organizzarmi) con "I miei strumenti" (massimo 4); ogni strumento resta a 2 tocchi dalla Casa (ST6); "Lettere comode" resta nel pulsante Aa.
+- [ ] SV6. **Modo silenzioso** facile da trovare e "Metti le cuffie?" alla prima voce.
+- [ ] SV7. **Riepilogo genitori:** solo l'uso (`tool:…`, minuti arrotondati come §0.1.2), mai foto, testi, numeri, compiti, risultati o tempi del timer.
+- [ ] SV8. Le librerie nuove (es. OCR) seguono `docs/librerie-esterne.md`: versione fissata, licenza, nessuna rete; l'informativa (LUC-156) ha la riga per la fotocamera.
+- [ ] SV9. G1-G8 rispettati; tasti della calcolatrice di 64 px, caselle per incolonnare di 56 px (§6.5 di Paolo).
+
+### A5 — Giochi nuovi · R2 · LUC-219 (spec LUC-221)
+**Scopo:** allenare con piacere ortografia, suoni e numeri. Sono allenamento, non terapia (G1). Valgono ancora GI1-GI6.
+
+Giochi: **gioco unico di ortografia** (Doppie di Paolo + "Completa la parola" di Aldo: doppie, gn/gl/ch/gh/sc/qu, h, apostrofo e accenti, per fasce), **Pesca il suono**, **Salta sulla linea**, **Calcolo con i trucchi**.
+
+Criteri di accettazione:
+- [ ] GV1. Nel gioco di ortografia **non compare mai una parola scritta male**: si vede la parola con il buco e si sceglie il pezzo.
+- [ ] GV2. Item, consegne e audio approvati da Paolo (GI4), con la revisione di Elena e Sofia.
+- [ ] GV3. Nel riepilogo genitori solo "ha giocato": niente errori, tempi o confronti.
+- [ ] GV4. Il gioco di ortografia si può "rivestire" con grafica e parole di un'avventura (serve alla fase 2, §10.2).
+- [ ] GV5. **Se il carico è troppo si tagliano prima i giochi** (§10.1); A4 non si taglia per far posto ai giochi.
+
 ---
 
 ## 4. Rischi e dipendenze per il CEO
@@ -225,19 +258,22 @@ Criteri di accettazione:
 | R-1 | **Backend minimo per la Piazza** (rivisto in LUC-27). Alessandro ha annullato "v1 senza backend" per la sola Piazza. Il resto del sito resta statico; l'app resta senza server per tutto tranne il riepilogo per i genitori, che passa cifrato e il server UE non può leggere (G5, §0.1). | Blocca S3 e quindi il lancio | Perimetro in `docs/piazza-backend.md`; sviluppo affidato a Luca. **Il Titolare approva il fornitore UE** prima di aprire qualsiasi account. Proposta: Scaleway (Parigi) o OVHcloud, aziende UE. Da decidere anche come arriva la richiesta di colloquio (Y4): stesso backend (consigliato) o contatto diretto con il professionista. |
 | R-2 | **Chat attuale con lacune di sicurezza.** Le regex in app.html non coprono "voglio morire", "mi picchiano", "mi prendono in giro"; "solo" e "per" generano falsi match; il fallback non rimanda a un adulto. | Rischio per il bambino | Già coperto da C3–C6. Chiedo a LUC-3 il set di test e a LUC-12 di sostituire la chat **prima** di qualsiasi pubblicazione dell'app. |
 | R-3 | **Privacy e GDPR per minori** (art. 8 GDPR, in Italia consenso dei genitori sotto i 14 anni): manca un'informativa privacy/cookie e nessuno ne è responsabile. | Blocca la pubblicazione | Nuovo task "Privacy policy e cookie" (CEO o consulente esterno). Google Fonts esterni: valutare il self-hosting dei font (anche per l'uso offline). |
-| R-4 | **Professionisti reali** (tutor e psicologi iscritti all'Albo) non ancora individuati. | **Blocca il lancio** (Y5). Per i tutor resta valido T3 | Il Titolare recluta almeno uno psicologo specializzato DSA, con contratto. Servono lo psicologo e un sostituto prima della prova chiusa, perché tratta già dati veri. |
-| R-5 | **Prezzi** (Famiglia 6,99 €/mese, Pro, Scuola) non hanno un deliverable v1. | Nessuno per v1 | Fuori dalla v1: tutti gli strumenti restano gratis. Pagamenti in v1.1. |
+| R-4 | **Professionisti reali** (tutor e psicologi iscritti all'Albo) non ancora individuati. | **Blocca il lancio** (Y5). Per i tutor resta valido T3 | **Deciso (D3 a):** basta **uno specialista con Albo** (psicologo, logopedista, TNPEE o neuropsichiatra infantile), che all'inizio collabora gratis. Manca solo il nome. Serve prima della prova chiusa. |
+| R-5 | **Prezzi** (Famiglia 6,99 €/mese, Pro, Scuola) non hanno un deliverable v1. | Nessuno per v1 | Fuori dalla v1: tutti gli strumenti restano gratis. Pagamenti in v1.1. **Avventure (LUC-219, fase 3):** la prima gratis, le altre nel piano Famiglia, dietro un controllo per adulti (regole degli store per le app per bambini). Gli strumenti restano **sempre** gratis. |
 | R-6 | **Ordine fase 1:** LUC-9 (testi sito) è in todo ma dipende da LUC-3, 4, 5 e 8. | Rischio di dover rifare il lavoro | Il Copywriter parte dalle sezioni Metodo e Home e aspetta gli input per Tutor, Psicologia e Piazza. |
-| R-7 | **Store Android:** c'è la build CI ma non ci sono un account Play Console né una policy "Families". | Blocca il rilascio sullo store | La v1 esce come PWA; il Play Store va in v1.1 dopo la revisione della Families Policy. |
-| R-8 | **Moderatori umani.** Il regolamento di LUC-8 chiede persone in turno 8-22, un reperibile e uno psicologo con sostituto. Gli agenti preparano strumenti e modelli, ma non possono essere i moderatori dei casi P0. | Blocca S3 (P10) | Il Titolare indica chi modera: **almeno 4 moderatori formati** (consigliati 5 + 1 riserva), tutti reperibili a rotazione, e un responsabile umano della moderazione (Sara, LUC-29). Con 2 persone la Piazza non apre. Servono prima della prova chiusa. |
-| R-9 | **Titolare del trattamento e revisione legale.** La Piazza tratta dati sulla salute (art. 9) e serve una DPIA. La ricerca segnala anche GDPR e AI Act per l'AI usata da minori. | Blocca il lancio | Il Titolare indica nome o società e contatto, e affida una revisione legale (informativa Piazza, DPIA, contratti con fornitore e professionisti). |
+| R-7 | **Store** (rivisto con il Titolare l'8 dicembre). C'è la build Android in CI, ma mancano l'account Google Play della SRL e la verifica della policy "Families". | Blocca la pubblicazione sullo store, non il lancio del sito e della PWA | **Prima solo Google Play, Apple dopo.** Account Play Console come organizzazione della SRL, creato dal Titolare. La pubblicazione sullo store è un ok a parte del Titolare: arriva solo quando l'app è **finita bene** (QA finale positivo, Families Policy verificata). Nessun lavoro su App Store e iOS nativo in questa fase. |
+| R-8 | **Moderazione** (rivista con D3 b, LUC-193). Un'IA modera prima della pubblicazione, h24; i P0 arrivano subito a una persona reperibile. Rischi: IA che sbaglia o non risponde, fornitore fuori UE. | Blocca S3 (P9, P10) | IA dietro adattatore neutro; se l'IA non risponde i messaggi restano trattenuti; 1–2 reperibili (Titolare o socio). Il fornitore (contratto GDPR, server in UE) lo scelgono il legale e il Titolare. Finché manca: solo finta IA locale, nessuna prova chiusa. Ritrovo acceso con i reperibili, non più con 5 moderatori. |
+| R-9 | **Titolare del trattamento e revisione legale.** La Piazza tratta dati sulla salute (art. 9) e serve una DPIA. La ricerca segnala anche GDPR e AI Act per l'AI usata da minori. | Blocca il lancio | **Chiuso nel principio (8 dicembre):** titolare del trattamento è la SRL del Titolare; il legale c'è già e ha dato l'ok a quello che dobbiamo fare. Restano da scrivere e passargli i documenti finali (informativa, DPIA, DPA con Scaleway, Brevo e fornitore IA, accordo con lo specialista) e da scegliere con lui il fornitore IA. |
 | R-10 | **Piazza vuota al lancio.** Una community senza messaggi non convince e non si può riempire con contenuti finti. | Valore del pilastro | Prova chiusa di 2 settimane con genitori invitati (P11). Piano pronto (regolamento §7): sezioni AID, poi admin di gruppi di genitori, al massimo 10 conoscenti; mai pazienti né scuole. Il Titolare approva canali e testo prima degli inviti. |
 | R-11 | **Pacchetto grande, un solo lancio.** Lu nuova, due aree del sito e un'app nuova si sommano alla v1 già pronta: il lancio aspetta il pezzo più lento. | Ritardo del lancio | Ordine di lavoro con le dipendenze in §8: prima i pezzi che bloccano gli altri (abbinamento QR, backend, Lu). Davide prova ogni pezzo appena è pronto, non tutto alla fine. |
 | R-12 | **Titolare poco operativo per circa 15 giorni.** Fornitore, professionisti e persone reali dipendono da lui. | Ferma deploy di prova, prova chiusa e lancio | Una sola lista breve (§9). Le scelte che toccano dati, soldi, persone o pubblicazione **non** hanno un default. |
 | R-13 | **Cifratura da dispositivo a dispositivo** (G5, §0.1). È la parte tecnica più nuova: chiave nel QR, PWA su iOS e Android, perdita della chiave se si cambia telefono. | "Il mio bambino" non funziona o non protegge i dati | Validazione di Luca in LUC-110 **fatta** (7 dicembre: ECDH P-256 + AES-256-GCM, server di solo passaggio, tre tracce indirette chiuse, test differenziale in CI); prova sui telefoni veri nella prova chiusa. Piano B: interruttore `RIEPILOGO_GENITORI` spento, l'app genitori esce con tutto il resto. |
 | R-14 | **Professionisti che si promuovono.** Il codice deontologico degli psicologi limita la pubblicità; per le famiglie non deve sembrare pubblicità. | Fiducia e G1 | Regole di presenza corretta in §6.3; prezzo e professioni ammesse in D2. |
-| R-15 | **Guide senza autori reali.** Gli autori e la firma "rivisto da" devono essere persone reali, non agenti. | Sezione Guide vuota (minimo le 3 guide del Team, obiettivo 6 contenuti: BL6) | Lo psicologo reale di Y5 rivede e firma anche le guide del Team. Piano B: solo guide del Team firmate da lui, finché non ci sono accordi con altri professionisti. |
-| R-16 | **Notifiche push.** Passano dai servizi di Google, Apple o Mozilla (anche fuori UE); su iPhone arrivano solo se l'app è sulla schermata Home. | Privacy e affidabilità | Testo sempre generico, spente all'inizio, limiti di Sara (§3.6 del suo documento). Parere del legale (R-9), non del Titolare (LUC-112). Le push si costruiscono; senza parere positivo restano spente e restano notifiche nell'app ed email settimanale. |
+| R-15 | **Guide senza autori reali.** Gli autori e la firma "rivisto da" devono essere persone reali, non agenti. | Sezione Guide vuota (minimo le 3 guide del Team, obiettivo 6 contenuti: BL6) | **D3 (a):** l'IA prepara le bozze di guide, articoli, notizie e risposte; lo specialista le legge, le corregge, le approva e le firma. Niente esce senza la sua approvazione. Accanto alla firma, dove serve: "Bozza preparata con l'aiuto dell'IA, rivista e approvata da …" (AI Act art. 50, verifica di Elena). |
+| R-16 | **Notifiche push.** Passano dai servizi di Google, Apple o Mozilla (anche fuori UE); su iPhone arrivano solo se l'app è sulla schermata Home. | Privacy e affidabilità | Testo sempre generico, spente all'inizio, limiti di Sara (§3.6 del suo documento). Parere del legale (R-9), non del Titolare (LUC-112): il legale c'è e ha dato l'ok al piano (8 dicembre); il paragrafo sulle push dell'informativa passa da lui con i documenti finali. Restano spente finché il genitore non le attiva (AG6). |
+
+| R-17 | **Più lavoro prima del lancio** (LUC-219): 9 strumenti, 2 migliorie e 4 giochi si sommano al pacchetto di LUC-104. | Il lancio aspetta il pezzo più lento (R-11) | Stime di Matteo e Luca (LUC-224, LUC-225) prima di costruire. Se è troppo, **si tagliano prima i giochi** (ordine in §10.1); calcolatrice, linea dei numeri, alfabetiere e foto **restano sempre**. |
+| R-18 | **Foto che parla con OCR sul dispositivo.** È lo strumento più lungo (L): Tesseract.js ovunque, anche nell'app Android (ML Kit escluso per le metriche a Google, LUC-241), diversi MB, qualità su foto di libri veri, telefoni vecchi. | Lo strumento più utile potrebbe non funzionare bene ovunque | Stima e prova tecnica di Matteo (LUC-224); librerie secondo `docs/librerie-esterne.md`; **mai OCR in cloud**. Davide lo prova con pagine vere di libri della primaria. |
 
 ## 5. Definizione di "v1 rilasciata"
 La v1 è rilasciata quando **tutti i pilastri escono insieme in un solo lancio pubblico** e:
@@ -326,7 +362,7 @@ Tutto, per decisione del Titolare del 7 dicembre. Ogni riga ha un interruttore p
 |---|---|---|
 | Account e privacy | ✔ | Stesso account della Piazza |
 | **Il mio bambino** (cosa usa, per quanto, e perché) | ✔ | §0.1 e TU1-TU10; abbinamento con QR, un solo telefono del genitore |
-| **Forum con chi è online** | ✔ | La Piazza dentro l'app, "Adesso nella Piazza" (solo il numero, CO1), discussioni dal vivo, "Il team è qui", Ritrovo (§7.5; acceso solo con 5 moderatori + 1 riserva, D3) |
+| **Forum con chi è online** | ✔ | La Piazza dentro l'app, "Adesso nella Piazza" (solo il numero, CO1), discussioni dal vivo, "Il team è qui", Ritrovo (§7.5; acceso con moderazione IA e reperibile, D3 b) |
 | **Feedback** di genitori e bambini | ✔ | Genitori nell'app genitori; bambini a faccine nell'app del bambino (§7.4, §7.5) |
 | **Blog e guide** dei professionisti | ✔ | Almeno le 3 guide del Team, obiettivo 6 contenuti (BL6); avviso nell'app, email settimanale, push dopo il parere del legale (R-16) |
 | **Notizie locali** | ✔ | Italia + 20 regioni + 14 città metropolitane; ogni zona si accende solo con notizie vere (NL4-NL5); mai contenuti segnaposto |
@@ -383,6 +419,11 @@ Si lavora di seguito e in parallelo dove si può. Una riga parte quando sono chi
 | 0 | Testi Professionisti ed enti (LUC-107); testi app genitori e nuove pagine Famiglie; revisione G1 di Elena | Giorgio, Elena | — |
 | 0 | Frasi "a cosa serve" per ogni gioco e strumento (TU1) e testi a faccine dei bambini (G2) | Paolo | — |
 | 0 | Piano QA esteso: app genitori, abbinamento, community, area Professionisti | Davide | — |
+| 0 | **Giochi e strumenti v2 (§10.1):** mini-spec e item (LUC-220 strumenti, LUC-221 giochi) | Paolo | — |
+| 0 | Revisioni delle mini-spec (LUC-222, LUC-223) e stime (LUC-224, LUC-225); poi Chiara decide i tagli e apre i task di costruzione | Elena, Sofia, Matteo, Luca, Chiara | LUC-220, LUC-221 |
+| 0 | ~~Revisioni e stime~~ **fatte** l'8 dicembre: nessun taglio (§10.1) | — | — |
+| 1 | **Prototipo Squadra Scintilla** (LUC-231), davanti a tutto il resto | Matteo, Sofia, Elena | — |
+| 1 | **Costruzione di A4 e A5** (strumenti, migliorie, giochi), testi rifiniti da Giorgio, audio con la voce di Lu, figure di Sofia, pre-QA di Davide | Matteo, Luca, Sofia, Giorgio, Paolo, Davide | LUC-231 per Matteo |
 | **1** | **App del bambino:** area "Per i grandi", QR, riepilogo cifrato dietro interruttore, feedback a faccine (§7.4) | Matteo | LUC-110 |
 | 1 | **Backend in locale:** passaggio cifrato del riepilogo e abbinamento (stima di Luca: circa 17 giornate); poi presenza e discussioni dal vivo, Ritrovo, feedback, guide e notizie, candidature, notifiche email e push (stima della community in LUC-116: circa 48 giornate, 58 con margine, dopo lo scheletro dell'app genitori) | Luca (+ aiuto di LUC-116 sul carico, lo segue Alessandro) | LUC-110, LUC-112 |
 | 1 | **App genitori PWA:** schermate di §7.2, a partire da "Il mio bambino" | Matteo | LUC-110; per le parti community LUC-112 |
@@ -390,20 +431,22 @@ Si lavora di seguito e in parallelo dove si può. Una riga parte quando sono chi
 | 2 | Testi definitivi nei file `testi/` (G8), guide e notizie in `dati/` | Luca, Matteo, Giorgio | passo 0 dei testi |
 | 2 | Lu nuova nel sito e nell'app (LUC-106) | Luca, Matteo | LUC-105 |
 | 2 | Pre-QA di ogni pezzo appena è pronto | Davide | ogni riga del passo 1 |
-| **3** | Deploy di prova in UE, email vera e push | Luca | D1 decisa (Scaleway e Brevo), ma **gli account li crea il Titolare**: si parte solo quando passa gli accessi; per le push il parere del legale (D3 c) |
-| 3 | Le 3 guide del Team (obiettivo 6 contenuti) e le notizie di partenza scritte e riviste (BL6, NL5) | Giorgio, Elena, Paolo, psicologo reale | D3 (a) |
-| **4** | Prova chiusa di 2 settimane (P11): Piazza, app genitori con abbinamento vero, Ritrovo, esercitazione P0 | Sara, moderatori | passo 3; D3 (persone reali e legale); canali e testo degli inviti approvati dal Titolare |
+| **3** | Deploy di prova in UE, email vera e push | Luca | D1 decisa (Scaleway e Brevo), ma **gli account li crea il Titolare**: si parte solo quando passa gli accessi e il dominio; per le push il legale ha già dato l'ok (D3 c), restano spente finché il genitore non le attiva (AG6) |
+| 3 | Le 3 guide del Team (obiettivo 6 contenuti) e le notizie di partenza scritte e riviste (BL6, NL5) | Giorgio, Elena, Paolo; bozze IA approvate e firmate dallo specialista | nome dello specialista |
+| **4** | Prova chiusa di 2 settimane (P11): Piazza, app genitori con abbinamento vero, Ritrovo, esercitazione P0 | Sara, reperibili | passo 3; nome dello specialista e fornitore IA; canali e testo degli inviti approvati dal Titolare |
 | **5** | QA finale (LUC-16) e verifiche di Elena e Paolo sui testi nuovi | Davide, Elena, Paolo | passo 4 |
 | 5 | Go/no-go: Alessandro propone, il Titolare decide; funzioni con interruttore spento scritte con il motivo | Alessandro, Titolare | QA finale |
-| **6** | **Lancio unico**, dopo l'ok del Titolare | tutti | go/no-go |
+| **6** | **Lancio unico** (sito e PWA), dopo l'ok del Titolare | tutti | go/no-go |
+| **7** | **Google Play**, quando il Titolare giudica l'app finita bene; Apple dopo, in un passo a parte | Matteo, Titolare (account) | QA finale; account Google Play della SRL; Families Policy verificata; ok separato del Titolare (R-7) |
+| **Dopo il lancio** | Avventura pilota "La Squadra Scintilla" (fase 2, §10.2). Il **concept** (LUC-226) si scrive già ora, senza togliere tempo alla fase 1 | Elena, Paolo, Giorgio, Sofia | concept; prova con 4–5 famiglie approvata dal Titolare |
 
-**Cosa ferma il lancio se manca** (non sono date, sono condizioni): accessi a Scaleway e Brevo dal Titolare (D1), persone reali e revisione legale (D3 a-c, e, g), prova chiusa conclusa (P11), QA finale positivo.
+**Cosa ferma il lancio se manca** (non sono date, sono condizioni): accessi a Scaleway e Brevo e dominio dal Titolare (D1), nome dello specialista (D3 a, lo cerca il Titolare), fornitore dell'IA di moderazione (D3 b), ok alla Lu nuova (D4), inviti (D3 g), prova chiusa conclusa (P11), QA finale positivo con la prova VoiceOver/TalkBack del Titolare (D3 e). La pubblicazione sullo store **non** ferma il lancio: è il passo 7.
 
 ---
 
 ## 9. Decisioni per il Titolare — una sola lista
 
-> **Stato: risposte del Titolare del 7 dicembre 2026, sera (commento su LUC-104): «come consigliato».** D1 e D2 sono chiuse, come anche D3 (f). Restano aperti solo i punti di D3 sulle persone: (a)-(e) e (g).
+> **Stato:** risposte del Titolare del 7 dicembre 2026, sera («come consigliato»), informazioni dell'8 dicembre (commenti su LUC-104) e decisioni dell'8 dicembre su D3 (a) e (b) (LUC-193). D1, D2 e D3 (a), (b), (c), (e), (f) sono chiuse. Il legale c'è già e ha dato l'ok al piano; gli store partono con il solo Google Play (aggiornamento del Titolare dell'8 dicembre, LUC-193). Restano aperti: il **nome dello specialista** (lo cerca il Titolare), la **scelta del fornitore IA**, gli **account** (D1, dominio, Google Play, fornitore IA), più D3 (d), (g) e D4.
 
 **Già decise il 7 dicembre e quindi fuori dalla lista:** abbinamento con QR e G5 (§0.1), pacchetto completo al lancio, nessuna data, notizie locali al lancio. **Decise dal team** dentro le regole fisse: "online ora" solo come numero, feedback dei bambini che resta sul dispositivo (§0.1.3). **Al legale, non al Titolare:** art. 9 e DPIA per il riepilogo, notifiche push che passano da servizi fuori UE.
 
@@ -417,16 +460,108 @@ Si lavora di seguito e in parallelo dove si può. Una riga parte quando sono chi
 | D2 (c) | **Solo professioni con Albo verificabile:** psicologi e psicoterapeuti, logopedisti, TNPEE, neuropsichiatri infantili. | Il menu "Professione" del modulo ha solo queste voci. Tutor DSA e pedagogisti sono esclusi in v1. |
 | D2 (d) | **Scuole ed enti gratis e senza convenzione.** Incontri e progetti con Comuni e ASL **tolti per ora** dai testi. | `{condizioni_enti}` diventa "gratis, senza convenzione". PR6: la pagina promette solo app, strumenti e materiali per le famiglie. |
 | D3 (f) | **Ok subito** al commit locale e al push **solo sul ramo `build/luc-13-app`**. | Niente push su `main` e niente pubblicazione del sito. Vale per LUC-13 e LUC-97. |
+| D3 (c) | **Titolare del trattamento: la SRL del Titolare**, che esiste già e ha un codice ATECO per vendere software e app. **Legale: c'è già e ha dato l'ok a quello che dobbiamo fare** (aggiornamento dell'8 dicembre). | La SRL compare nell'informativa, nei contratti (DPA con Scaleway, Brevo e fornitore IA, accordo tipo con i professionisti) e nell'account Google Play (Apple più avanti, come Organization con D-U-N-S). I testi finali (informativa, DPIA, DPA) passano comunque dal legale prima della prova chiusa. |
+| D3 (a) | **Basta uno specialista con Albo** (psicologo, logopedista, TNPEE o neuropsichiatra infantile), che all'inizio collabora **gratis**: niente pagamenti né contratti economici nel prodotto. **L'IA prepara le bozze** (guide, articoli, notizie, risposte ai genitori); **lo specialista le corregge, le approva e le firma** ("Rivisto da …"). Niente esce senza la sua approvazione. | "Domande allo psicologo" diventa **"Domande allo specialista"** (testi e codice visibile): 2 al mese, risposta entro 3 giorni, promemoria di LUC-181. Domande su emozioni, ansia o rifiuto della scuola: se lo specialista non è psicologo lo dice e propone uno psicologo (regola di Elena). Report PDF invariato e non firmato: lo specialista ne approva **una volta** modello e parole. Trasparenza IA accanto alla firma (AI Act art. 50, Elena). Manca solo il nome. Sotto-task di LUC-193. |
+| D3 (b) | **Un'IA modera la Piazza 24 ore su 24**, prima della pubblicazione: pubblica, blocca o trattiene. **P0 trattenuti e avviso subito a un reperibile** (Titolare o socio); le decisioni gravi le prende una persona. **Se l'IA non risponde, tutto resta trattenuto.** Fornitore con contratto GDPR e server in UE (es. Mistral o Claude su cloud UE), lo sceglie il legale con il Titolare. | Bastano IA + 1–2 reperibili, non più 5 moderatori. "Moderata dalle 8 alle 22" diventa h24. Luca costruisce un adattatore neutro con finta IA locale: nessun account, nessuna chiave. Si aggiornano regolamento, Ritrovo (R-8), orari e `docs/privacy-inventario.md`. Sotto-task di LUC-193. |
+| D3 (e) | **La prova con VoiceOver/TalkBack la fa il Titolare.** | Davide prepara una guida passo passo molto semplice ([LUC-186](/LUC/issues/LUC-186)). Il risultato entra nel QA finale (LUC-16). |
+| D5 | **Giochi e strumenti in 3 fasi** (8 dicembre, LUC-219): P1 di Paolo e 4 giochi prima del lancio; "La Squadra Scintilla" come avventura pilota subito dopo; il resto più avanti. | Nuove sezioni A4, A5 e §10. Prima di contattare le 4–5 famiglie della prova del pilota serve un ok del Titolare su canali e testo, come per D3 (g). |
 
-### 9.2 Ancora aperte (D3, persone e documenti: nessun nome per ora)
+**Altre informazioni del Titolare (8 dicembre), non sono decisioni aperte:**
+- **ElevenLabs:** il Titolare ha un piano a pagamento con crediti, quindi l'uso commerciale della voce di Lu è coperto.
+- **Dominio:** lo compra il Titolare. Come per D1, nessun agente compra domini o configura DNS senza i suoi accessi.
+- **Store:** **prima solo Google Play**, Apple dopo. Prima di pubblicare negli store il Titolare vuole **finire bene l'app**: si va sullo store solo dopo il QA finale positivo (LUC-16) e la prova chiusa (P11). L'account Google Play lo crea il Titolare.
+- **Specialista:** lo sta cercando il Titolare.
 
-Valgono i default sotto. **Senza (a), (b) o (c) non c'è prova chiusa né lancio.** Nei testi non compaiono email né tempi di risposta promessi: il contatto passa dal modulo.
+### 9.2 Ancora aperte
+
+Valgono i default sotto. **Senza il nome dello specialista o il fornitore IA non c'è prova chiusa né lancio.** Nei testi non compaiono email né tempi di risposta promessi: il contatto passa dal modulo.
 
 | # | Cosa serve | Perché | Default finché manca |
 |---|---|---|---|
-| D3 (a) | **Psicologo** iscritto all'Albo con esperienza DSA, più un sostituto, con email (LUC-11) | Firma "Rivisto da" su ogni guida: senza di lui non esce nessuna guida (R-4, R-15) | Le guide restano in bozza; nessuna prova chiusa né lancio |
-| D3 (b) | **5 moderatori formati + 1 riserva**, con il responsabile | Con 4 apre la Piazza, ma il Ritrovo resta spento (R-8) | Nessuna prova chiusa né lancio |
-| D3 (c) | **Titolare del trattamento e un legale** | Informativa unica, DPIA estesa al riepilogo, parere sulle push, DPA con Scaleway e Brevo, accordo tipo con i professionisti (R-9) | Push spente; nessuna prova chiusa né lancio |
+| Specialista | **Nome dello specialista** con Albo (D3 a). Lo sta cercando il Titolare | Approva e firma le bozze IA; risponde alle domande dei genitori; approva una volta il modello del report | Le bozze restano in coda, non esce nulla; nessuna prova chiusa né lancio |
+| Fornitore IA | **Scelta del fornitore IA** per la moderazione (contratto GDPR, server UE), del Titolare con il legale | DPA con il fornitore IA; serve per la moderazione vera | Solo finta IA locale; nessuna prova chiusa né lancio |
+| Account | **Account** Scaleway, Brevo, dominio, Google Play (Apple dopo) e fornitore IA, creati dal Titolare | Nessun agente crea account o usa chiavi | Tutto in locale |
 | D3 (d) | **Email e tempi di risposta** per professionisti ed enti | Per i contatti nei testi di `professionisti.html` | Nei testi niente email e niente tempi: si usa solo il modulo |
-| D3 (e) | Una persona per la prova con **VoiceOver/TalkBack** e le chiamate 19696/112 (LUC-22) | Criterio del QA finale (G4) | Il QA finale non si chiude |
 | D3 (g) | Ok a canali e testo degli **inviti alla prova chiusa**, quando Sara li prepara | Primo contatto con persone esterne | Nessun invito, nessuna prova chiusa |
+| D6 | **Personaggio della tappa 3 della Squadra Scintilla:** Lontra Notizia (consigliata da Elena) o Tartaruga Torchio (§10.2). Tartaruga Turbo non si può usare (veto di Elena) | Il personaggio va nel prototipo e nella prova con le famiglie | Tartaruga Torchio, con il disegno che c'è già |
+| D4 | **Nuova Lu e nuova icona dell'app** (LUC-105, Sofia): anteprima in `design/lu/anteprima.html`, scheda in `design/lu-identita.md`, tono già validato da Elena (LUC-115). Chiesta da Alessandro in una scheda a parte su LUC-103 | Cambia l'immagine del brand e l'icona negli store | Luca e Matteo preparano l'integrazione (LUC-106), ma la Lu nuova non va online. Se il Titolare chiede modifiche, si apre un task per Sofia |
+
+---
+
+## 10. Giochi e strumenti in 3 fasi (decisione del Titolare dell'8 dicembre, LUC-219)
+
+Unisce l'analisi di Paolo (`docs/giochi-strumenti-v2.md`, LUC-185) e le avventure-missione di Aldo (`docs/idee-aldo/avventure/`). Le regole fisse non cambiano: G1-G8, §0.1 per il riepilogo genitori, regole di Elena in §5 del documento di Paolo.
+
+### 10.1 Fase 1 — prima del lancio: strumenti per i compiti e giochi nuovi
+
+**Cosa entra:** il P1 di Paolo (§7 del suo documento) così com'è, cioè gli strumenti di **A4**, e i 4 giochi di **A5**. Il gioco "Doppie" di Paolo e "Completa la parola" di Aldo diventano **un solo gioco di ortografia**, che assorbe anche il gioco "Suoni difficili" (n. 16 di Paolo, che esce dal P2).
+
+**Come si lavora:**
+
+| Passo | Cosa | Chi | Task |
+|---|---|---|---|
+| a | Mini-spec e item degli strumenti | Paolo | LUC-220 |
+| a | Mini-spec e item dei 4 giochi | Paolo | LUC-221 |
+| b | Revisione emozioni ed età | Elena | LUC-222 |
+| b | Revisione grafica e disegni che servono | Sofia | LUC-223 |
+| b | Stima: Foto che parla, agenda, timer, "I miei strumenti", "Per i grandi" | Matteo | LUC-224 |
+| b | Stima: pacchetto matematica, alfabetiere, migliorie, 4 giochi | Luca | LUC-225 |
+| c | Tagli (se servono) e apertura dei task di costruzione, con Giorgio per i testi e Davide per il pre-QA | Chiara | LUC-219 |
+
+**Ordine di taglio se il carico è troppo** (proposta di Chiara, dentro la regola del Titolare "prima i giochi"):
+1. Pesca il suono → dopo il lancio;
+2. Calcolo con i trucchi → dopo il lancio;
+3. Salta sulla linea → dopo il lancio;
+4. il gioco di ortografia si taglia per ultimo, perché serve anche al pilota della fase 2;
+5. solo dopo i giochi, e con l'ok del Titolare: Passi del problema, poi Misure e formule (stesso ordine di Paolo).
+
+**Non si tagliano mai:** Foto che parla, Calcolatrice che parla, Linea dei numeri, Alfabetiere.
+
+**Esito di revisioni e stime (8 dicembre):**
+- Elena (LUC-222) e Sofia (LUC-223): **ok a tutte le schede, con correzioni**. Nessuna blocca lo sviluppo. Le correzioni sono in fondo a `docs/spec-strumenti-v2.md` e `docs/spec-giochi-v2.md` ("Note di Elena", "Note di Sofia") e valgono come parte della spec.
+- Stime: Matteo **38,5 giornate, 44 con margine** (LUC-224); Luca **circa 43 giornate** con le correzioni dopo il QA (LUC-225). In parallelo sono circa 9 settimane, più le figure di Sofia (161 obbligatorie, 63–83 ore, più corsivo e alfabetiere).
+- **Nessun taglio.** Il Titolare ha deciso il 7 dicembre: nessuna data e tutto il pacchetto (§8). L'ordine di taglio qui sopra resta solo come riserva, se il Titolare fissa una data.
+- **Ordine dei giochi nella costruzione:** Completa la parola (serve anche al pilota) → Salta sulla linea → Calcolo con i trucchi → Pesca il suono per ultimo, perché dipende dai suoni isolati della voce (rischio 2 di Luca).
+- **Prima le basi comuni:** Matteo fa l'elenco unico degli strumenti, lo spazio in "Per i grandi" e "Leggi per me" riusabile; Luca divide il codice in file `js/` separati, il motore dei giochi v2, la voce per chiave e i numeri in parole (li fa Luca, non Matteo). Gli strumenti nuovi vanno in `js/strumenti/<id>.js`, per non litigare su `app.html`.
+- **Voce:** nei 2 giochi di matematica gli aiuti 1 e 3 usano la voce del telefono nella prima versione (circa 290 audio in meno). Prima di generare gli audio con ElevenLabs, Luca scrive quanti caratteri servono e il Titolare dà l'ok.
+- **Librerie (via di Chiara, con condizioni):** Tesseract.js e il modello italiano **salvati nel progetto**, senza CDN, con la verifica di rete di Davide. **Niente ML Kit:** i suoi Termini dicono che manda a Google metriche d'uso con identificativi per installazione, senza un modo di spegnerle (verifica di Davide, `docs/verifica-rete-ocr.md`, LUC-241). Quindi **anche l'app Android usa Tesseract** (FT3: almeno 90 parole giuste su 100 ovunque). La voce A3 di Matteo (2,5 giornate) esce e la prova del traffico non si fa. Tesseract.js 7.0.0 passa con le 5 condizioni di §2 del verbale: con i percorsi locali non fa nessuna richiesta esterna (circa 5,6 MB al primo uso).
+- **iPhone nativo** (Apple Vision) resta fuori, come gli store Apple (§8, passo 7). Su iPhone la foto funziona nella PWA con Tesseract.
+- Le scelte marcate **[decidere]** nelle note di Sofia (Incolonnare in C, parole dell'alfabetiere che non si disegnano, tacche fitte di Salta sulla linea, cornice del trucco, figure di Pesca il suono) le decide **Paolo** prima che parta il pezzo che le usa.
+
+**Task di costruzione:** vedi i sotto-task di LUC-219 aperti l'8 dicembre (Matteo, Luca, Sofia, Giorgio, Paolo, Davide).
+
+### 10.2 Fase 2 — subito dopo il lancio: avventura pilota "La Squadra Scintilla"
+
+Concept in LUC-226 (Elena), con le regole di Elena (LUC-227), eroi e tappe di Paolo (LUC-228), testi di Giorgio (LUC-229) e 2 personaggi di prova di Sofia (LUC-230). Per ora **solo concept**: niente codice e niente illustrazioni finali. Il concept è chiuso: `docs/avventure/squadra-scintilla-concept.md`.
+
+**Prototipo giocabile (LUC-231, chiesto dal Titolare l'8 dicembre, passa davanti a tutto):** creazione del supereroe e tappa 3 "Il giornale" con Completa la parola, da `app/#avventura-prova`. Con il veto di Elena (concept §2.2), anche nel prototipo:
+- **niente "Tartaruga Turbo"** e niente "Piano piano, ma ci arrivo". Il personaggio finale lo sceglie il Titolare: **Lontra Notizia** (consigliata da Elena) o **Tartaruga Torchio** (accettata da Elena senza parole né segni di velocità o lentezza). Intanto il prototipo usa Tartaruga Torchio, perché ha già il disegno;
+- **il Pasticcio non buca il giornale**: la macchina stampa solo coriandoli, e il bambino aiuta a finire i titoli scritti a mano;
+- gli item sono quelli di Paolo (`docs/spec-giochi-v2.md` §1.11).
+
+**Tappa giocabile nella prova con le famiglie:** la **3** (decisione di Chiara con Matteo), perché usa il gioco della fase 1 che si costruisce per primo e il prototipo esiste già.
+
+Decisioni del Titolare:
+- **I supereroi hanno anche loro un DSA**, mostrato con cose concrete e **mai con l'etichetta** (es. uno legge piano e usa "Leggi per me", una confonde b e d e usa il trucco della forma, uno non ricorda le tabelline e usa la tavola pitagorica). Restano supereroi; i gadget sono gli strumenti di Lucciola. Messaggio: usare gli strumenti è normale, anche gli eroi lo fanno.
+- **Niente "il DSA è un superpotere".** Il potere viene da impegno, trucchi e squadra. Le regole le scrive Elena.
+- **Il cattivo non mescola le lettere**: il Professor Pasticcio mescola colori, suoni e oggetti della città.
+- Il bambino crea il suo supereroe: **nome da una lista**, mantello e simbolo. Nessun nome vero.
+- Tappe con i giochi della fase 1 più Specchio, Treno delle sillabe e Cornice del 10. **Tracciato e microfono restano fuori.**
+- **Prima una prova con 4–5 famiglie** con 1–2 personaggi disegnati, poi tutte le illustrazioni. Nessun contatto prima dell'ok del Titolare su canali e testo (D5).
+- **"Per i grandi" esiste già: si allarga**, non se ne fa una nuova. I progressi delle avventure entrano nel riepilogo dell'app genitori con le regole di §0.1 e TU1-TU10: tappe fatte e cosa esercitano, **senza voti e senza tempi**.
+
+Criteri di accettazione del pilota (si completano con il concept):
+- [ ] AV1. Nessuna etichetta di DSA verso il bambino; nessuna frase "il DSA è un superpotere" (verifica di Elena).
+- [ ] AV2. Il cattivo non mescola lettere o numeri; nessuna parola scritta male a schermo.
+- [ ] AV3. Nessun nome vero: il nome del supereroe si sceglie solo da lista; tutto resta sul dispositivo (prefisso `lu-`).
+- [ ] AV4. Niente violenza, niente timer, niente game over; emozioni forti → risposta "Paura" approvata e adulto di fiducia (G3).
+- [ ] AV5. Nomi, costumi e simboli controllati per i diritti (nessuna somiglianza con personaggi noti).
+- [ ] AV6. Prova con 4–5 famiglie fatta, con esito scritto, prima delle illustrazioni complete.
+
+### 10.3 Fase 3 — più avanti
+
+- **Altre avventure:** "La luce degli abissi" e "Il castello di Conte Pomodoro". Per i 6–7 anni il tema horror va rivisto con Elena.
+- **Tracciato** (disgrafia): presentato ai genitori come esercizio di **direzione del tratto**, non di scrittura. (Paolo in §2.4 era contrario al tracciare le lettere: la sua revisione serve prima della spec.)
+- **Lettura al microfono:** solo con riconoscimento **sul dispositivo** (su Android il riconoscitore nativo offline). Dove non c'è, solo "registra e riascolta". Nessuna registrazione salvata. Mai Web Speech API del browser.
+- **Pagamento:** la prima avventura gratis, le altre nel piano Famiglia, dietro un controllo per adulti (regole degli store per le app per bambini). **Gli strumenti restano sempre gratis** (R-5).
+- Restano nel P2/P3 di Paolo: Occhio di lucciola, dettatura, correttore gentile, mappa semplice, sillabe colorate, livelli C di Specchio e Cornice, tabelle da stampare, orologio e calendario, analisi grammaticale.

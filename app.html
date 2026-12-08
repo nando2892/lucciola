@@ -332,6 +332,46 @@ div.legato-frase{flex-wrap:wrap}
 .facce button{min-height:64px;border-radius:16px;background:var(--card);box-shadow:var(--press);display:grid;justify-items:center;align-content:center;gap:2px;font-weight:600;font-size:.92em;padding:6px 4px;line-height:1.25}
 .facce svg{width:40px;height:40px}
 .parere .chiudi{justify-self:center;min-height:44px;min-width:88px;padding:8px 16px;border-radius:14px;background:var(--card);box-shadow:var(--press);font-weight:600;font-size:.9em}
+
+/* Squadra Scintilla (LUC-231): prototipo. Personaggi di Sofia da design/avventure/scintilla/ (tools/scintilla-app.mjs) */
+.avv .btn{width:100%}
+.avv.inPausa [data-avv]{display:none!important}
+.avvPers{width:120px;flex:none;align-self:center}
+.avvPers.piccolo{width:calc(56px + (var(--fs) - 18px)*2)}
+.avvPers svg,.avvEroe svg{display:block;width:100%;height:auto}
+.avvScena{display:flex;align-items:center;gap:10px;width:100%;text-align:left}
+.avvScena .avvPers{width:96px}
+.avvScena .hintbox{flex:1}
+.avvEroe{width:170px;align-self:center}
+.avvEroe.mini{width:76px;flex:none}
+.avvTesta{display:flex;align-items:center;gap:12px}
+.avvNome{font-family:var(--f-display);font-weight:800;font-size:1.15em}
+.avvScelta{display:grid;gap:12px}
+.avvScelta .row2>.spk{flex:none}
+.avvNomi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.avvNomi button{min-height:56px;padding:8px 10px;border-radius:16px;background:var(--bg);box-shadow:var(--press);font-weight:700;line-height:1.25}
+.avvNomi button[aria-pressed="true"],.avvTondi button[aria-pressed="true"]{background:var(--glow);box-shadow:inset 0 0 0 4px var(--ink)}
+.avvTondi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.avvTondi button{min-height:64px;border-radius:16px;background:var(--bg);box-shadow:var(--press);display:grid;justify-items:center;gap:2px;padding:6px 4px;font-weight:600;font-size:.88em}
+.avvTondi .tondo{width:30px;height:30px;border-radius:50%;border:3px solid var(--ink)}
+.avvTondi svg{width:30px;height:30px}
+.avvMappa{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.avvMappa button{width:100%;min-height:92px;border-radius:20px;box-shadow:var(--press);display:grid;justify-items:center;align-content:center;gap:4px;padding:8px;font-weight:700;line-height:1.25;background:var(--card)}
+.avvMappa button.gioca{background:var(--glow);box-shadow:var(--press),inset 0 0 0 4px var(--ink)}
+.avvMappa button:disabled{opacity:.6;box-shadow:none;background:#EFE5C5;cursor:default}
+.avvMappa .n{width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--f-display)}
+.avvMappa small{font-weight:600;font-size:.8em}
+.avvGettoni{display:flex;gap:8px;flex-wrap:wrap}
+.avvGettone{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;background:#E8DDB8;border:3px dashed rgba(28,35,64,.3)}
+.avvGettone.preso{background:var(--glow);border:3px solid var(--ink);box-shadow:0 0 14px 3px var(--glow)}
+.avvGettone.grande{width:110px;height:110px;font-size:2.4rem;background:var(--glow);border:4px solid var(--ink);box-shadow:0 0 30px 8px var(--glow)}
+.avvGiornale{width:100%;background:#FFFDF6;border:3px solid var(--ink);border-radius:18px;padding:14px;display:grid;justify-items:center;gap:8px}
+.avvTitolo{font-family:"Atkinson Hyperlegible",var(--f-read);font-weight:700;font-size:2.2rem;line-height:1.3;white-space:pre-wrap;overflow-wrap:anywhere}
+html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
+.avvTitolo .vuoto{display:inline-block;min-width:1.6em;text-align:center;border-bottom:4px dashed var(--ink);color:transparent}
+.avvTitolo .vuoto.pieno{color:var(--ink);border-bottom:4px solid var(--leaf);background:var(--mint);border-radius:6px 6px 0 0}
+.avvFerma{display:grid;gap:8px;margin-top:8px}
+.avvPaura{display:grid;gap:12px}
 </style>
 </head>
 <body>
@@ -423,6 +463,11 @@ div.legato-frase{flex-wrap:wrap}
 <radialGradient id="luxpensa_punta"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#FFEDB5"/><stop offset="1" stop-color="#FFC83D"/></radialGradient>
 <linearGradient id="luxpensa_ala" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset="1" stop-color="#4D6CF0" stop-opacity=".32"/></linearGradient>
 </defs><ellipse class="lu-ombra" cx="120" cy="256" rx="46" ry="8" fill="url(#luxpensa_ombra)"/><g class="lu-volo"><g transform="translate(0 12)"><g class="lu-aura" opacity="0.68"><circle cx="120" cy="180" r="93" fill="url(#luxpensa_aura)"/></g><g class="lu-ala lu-ala-s"><g transform="rotate(0 102 142)"><path d="M104 152C80 158 54 178 62 192C72 204 98 182 106 160Z" fill="url(#luxpensa_ala)" stroke="#C9D3FF" stroke-width="2"/><path d="M102 136C74 104 30 96 24 120C18 144 62 156 102 146Z" fill="url(#luxpensa_ala)" stroke="#C9D3FF" stroke-width="2"/><path d="M100 140Q66 124 32 120" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="44" cy="114" rx="9" ry="4" transform="rotate(-18 44 114)" fill="#FFFFFF" fill-opacity=".75"/></g></g><g class="lu-ala lu-ala-d"><g transform="matrix(-1 0 0 1 240 0)"><g transform="rotate(0 102 142)"><path d="M104 152C80 158 54 178 62 192C72 204 98 182 106 160Z" fill="url(#luxpensa_ala)" stroke="#C9D3FF" stroke-width="2"/><path d="M102 136C74 104 30 96 24 120C18 144 62 156 102 146Z" fill="url(#luxpensa_ala)" stroke="#C9D3FF" stroke-width="2"/><path d="M100 140Q66 124 32 120" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="44" cy="114" rx="9" ry="4" transform="rotate(-18 44 114)" fill="#FFFFFF" fill-opacity=".75"/></g></g></g><ellipse cx="106" cy="226" rx="9" ry="6" fill="#26305C"/><ellipse cx="134" cy="226" rx="9" ry="6" fill="#26305C"/><g class="lu-respiro"><ellipse cx="120" cy="192" rx="33" ry="36" fill="url(#luxpensa_lanterna)"/><ellipse cx="120" cy="192" rx="33" ry="36" fill="url(#luxpensa_caldo)"/><path d="M92 188Q120 198 148 188M96 208Q120 217 144 208" fill="none" stroke="#F0604A" stroke-opacity=".28" stroke-width="2.5" stroke-linecap="round"/><ellipse class="lu-luce" cx="113" cy="184" rx="13" ry="10" fill="#FFFFFF" fill-opacity=".65"/><ellipse cx="120" cy="150" rx="28" ry="22" fill="#26305C"/><ellipse cx="120" cy="150" rx="28" ry="22" fill="url(#luxpensa_lucido)"/><ellipse cx="120" cy="150" rx="28" ry="22" fill="url(#luxpensa_riflesso)"/></g><path d="M92 134Q120 147 148 134L150 142Q120 157 90 142Z" fill="#24876F"/><path d="M96 137Q120 148 144 137" fill="none" stroke="#9FE3CF" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/><path d="M134 143L148 166L139 169L129 147Z" fill="#1D6F5B"/><circle cx="134" cy="144" r="6.5" fill="#24876F"/><path d="M98 150Q90 162 86 176" fill="none" stroke="#26305C" stroke-width="11" stroke-linecap="round"/><circle cx="86" cy="176" r="7.5" fill="#26305C"/><circle cx="86" cy="176" r="7.5" fill="url(#luxpensa_lucido)"/><circle cx="86" cy="176" r="7.5" fill="none" stroke="#C9D3FF" stroke-opacity=".6" stroke-width="1.6"/><path d="M142 150Q156 142 136 134" fill="none" stroke="#26305C" stroke-width="11" stroke-linecap="round"/><circle cx="136" cy="134" r="7.5" fill="#26305C"/><circle cx="136" cy="134" r="7.5" fill="url(#luxpensa_lucido)"/><circle cx="136" cy="134" r="7.5" fill="none" stroke="#C9D3FF" stroke-opacity=".6" stroke-width="1.6"/><g class="lu-testa" transform="rotate(-5 120 136)"><path d="M104 40Q96 16 80 10M136 40Q144 16 160 10" fill="none" stroke="#26305C" stroke-width="5.5" stroke-linecap="round"/><g class="lu-punte"><circle cx="80" cy="10" r="20" fill="url(#luxpensa_aura)"/><circle cx="160" cy="10" r="20" fill="url(#luxpensa_aura)"/><circle cx="80" cy="10" r="8" fill="url(#luxpensa_punta)"/><circle cx="160" cy="10" r="8" fill="url(#luxpensa_punta)"/></g><path d="M114 34C106 18 120 4 134 12C124 13 121 22 127 32Z" fill="#26305C"/><circle cx="120" cy="84" r="54" fill="#26305C"/><circle cx="120" cy="84" r="54" fill="url(#luxpensa_lucido)"/><circle cx="120" cy="84" r="54" fill="url(#luxpensa_scuro)"/><circle cx="120" cy="84" r="54" fill="url(#luxpensa_riflesso)"/><circle cx="120" cy="84" r="53" fill="none" stroke="#C9D3FF" stroke-opacity=".35" stroke-width="2"/><ellipse cx="94" cy="52" rx="15" ry="8" transform="rotate(-28 94 52)" fill="#FFFFFF" fill-opacity=".28"/><ellipse cx="84" cy="111" rx="9.5" ry="5.5" fill="#F0604A" fill-opacity="0.55"/><ellipse cx="156" cy="111" rx="9.5" ry="5.5" fill="#F0604A" fill-opacity="0.55"/><g class="lu-occhi"><ellipse cx="99" cy="88" rx="14" ry="16" fill="#FFFFFF"/><circle cx="95.5" cy="85" r="10.5" fill="url(#luxpensa_iride)"/><circle cx="99.7" cy="80" r="4.2" fill="#FFFFFF"/><circle cx="91.7" cy="89.2" r="1.9" fill="#FFFFFF"/><ellipse cx="141" cy="88" rx="14" ry="16" fill="#FFFFFF"/><circle cx="137.5" cy="85" r="10.5" fill="url(#luxpensa_iride)"/><circle cx="141.7" cy="80" r="4.2" fill="#FFFFFF"/><circle cx="133.7" cy="89.2" r="1.9" fill="#FFFFFF"/></g><path d="M86 64Q99 55 112 62" fill="none" stroke="#C9D3FF" stroke-width="3.5" stroke-linecap="round"/><path d="M129 66Q141 64 154 66" fill="none" stroke="#C9D3FF" stroke-width="3.5" stroke-linecap="round"/><g class="lu-bocca"><path d="M112 117Q117 113 122 116Q126 118 130 114" fill="none" stroke="#FFEDB5" stroke-width="4" stroke-linecap="round"/></g></g><g class="lu-extra" fill="#FFC83D"><circle cx="54" cy="54" r="4"/><circle cx="38" cy="36" r="6" fill-opacity=".85"/><circle cx="20" cy="14" r="8.5" fill-opacity=".7"/></g></g></g></svg></template><!-- /LU:pose -->
+<!-- SCINTILLA:pers -->
+<template id="pers-tartaruga"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" class="sc sc--tartaruga"><defs><radialGradient id="ttombra"><stop offset="0" stop-color="#10163A" stop-opacity=".28"/><stop offset="1" stop-color="#10163A" stop-opacity="0"/></radialGradient><radialGradient id="ttlucido" cx=".34" cy=".26" r=".62"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".34"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><radialGradient id="ttscuro" cx=".42" cy=".36" r=".7"><stop offset=".62" stop-color="#10163A" stop-opacity="0"/><stop offset="1" stop-color="#10163A" stop-opacity=".32"/></radialGradient><radialGradient id="ttiride" cx=".5" cy=".62" r=".6"><stop offset=".5" stop-color="#1C2340"/><stop offset="1" stop-color="#3D5BD9"/></radialGradient><radialGradient id="ttaura"><stop offset="0" stop-color="#FFC83D" stop-opacity=".45"/><stop offset="1" stop-color="#FFC83D" stop-opacity="0"/></radialGradient></defs><ellipse class="sc-ombra" cx="120" cy="256" rx="50" ry="8" fill="url(#ttombra)"/><g class="sc-figura"><path d="M84 134Q44 186 34 240Q80 250 120 244Q164 250 206 238Q194 186 156 134Z" fill="#F0604A"/><path d="M84 134Q58 190 50 240Q86 248 120 244" fill="none" stroke="#FFB4A6" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/><ellipse cx="98" cy="240" rx="15" ry="9" fill="#24876F"/><ellipse cx="142" cy="240" rx="15" ry="9" fill="#24876F"/><path d="M88 238h6M102 238h6M132 238h6M146 238h6" stroke="#9FE3CF" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/><ellipse cx="120" cy="190" rx="58" ry="52" fill="#FFC83D"/><circle cx="70" cy="168" r="7" fill="#FFEDB5" fill-opacity=".55"/><circle cx="66" cy="192" r="7" fill="#FFEDB5" fill-opacity=".55"/><circle cx="72" cy="216" r="7" fill="#FFEDB5" fill-opacity=".55"/><circle cx="170" cy="168" r="7" fill="#FFEDB5" fill-opacity=".55"/><circle cx="174" cy="192" r="7" fill="#FFEDB5" fill-opacity=".55"/><circle cx="168" cy="216" r="7" fill="#FFEDB5" fill-opacity=".55"/><ellipse cx="120" cy="190" rx="58" ry="52" fill="url(#ttlucido)"/><ellipse cx="120" cy="190" rx="58" ry="52" fill="url(#ttscuro)"/><ellipse cx="120" cy="190" rx="58" ry="52" fill="none" stroke="#1C2340" stroke-opacity=".45" stroke-width="2"/><ellipse cx="120" cy="196" rx="38" ry="42" fill="#FFEDB5"/><path d="M84 182Q120 192 156 182M86 206Q120 216 154 206M120 158V236" fill="none" stroke="#1D6F5B" stroke-opacity=".35" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="108" cy="176" rx="12" ry="8" fill="#FFFFFF" fill-opacity=".6"/><path d="M90 150Q70 164 80 186" fill="none" stroke="#24876F" stroke-width="13" stroke-linecap="round"/><circle cx="80" cy="186" r="8.5" fill="#24876F"/><path d="M150 150Q174 148 178 126" fill="none" stroke="#24876F" stroke-width="13" stroke-linecap="round"/><g class="sc-testa"><path d="M106 136Q120 146 134 136V124H106Z" fill="#24876F"/><ellipse cx="120" cy="88" rx="56" ry="50" fill="#24876F"/><ellipse cx="120" cy="88" rx="56" ry="50" fill="url(#ttlucido)"/><ellipse cx="120" cy="88" rx="56" ry="50" fill="url(#ttscuro)"/><ellipse cx="120" cy="88" rx="56" ry="50" fill="none" stroke="#9FE3CF" stroke-opacity=".45" stroke-width="2"/><ellipse cx="94" cy="58" rx="14" ry="7" transform="rotate(-24 94 58)" fill="#FFFFFF" fill-opacity=".3"/><path d="M66 70Q120 50 174 70" fill="none" stroke="#1C2340" stroke-width="7" stroke-linecap="round"/><circle cx="102" cy="58" r="12" fill="#4D6CF0" stroke="#1C2340" stroke-width="4"/><circle cx="138" cy="58" r="12" fill="#4D6CF0" stroke="#1C2340" stroke-width="4"/><path d="M97 53Q101 50 105 51M133 53Q137 50 141 51" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" fill="none"/><ellipse cx="80" cy="110" rx="9.5" ry="5.5" fill="#F0604A" fill-opacity=".55"/><ellipse cx="160" cy="110" rx="9.5" ry="5.5" fill="#F0604A" fill-opacity=".55"/><g class="sc-occhi"><ellipse cx="99" cy="90" rx="14" ry="16" fill="#FFFFFF"/><circle cx="101" cy="92" r="10.5" fill="url(#ttiride)"/><circle cx="105.2" cy="87" r="4.2" fill="#FFFFFF"/><circle cx="97.2" cy="96.2" r="1.9" fill="#FFFFFF"/><ellipse cx="141" cy="90" rx="14" ry="16" fill="#FFFFFF"/><circle cx="143" cy="92" r="10.5" fill="url(#ttiride)"/><circle cx="147.2" cy="87" r="4.2" fill="#FFFFFF"/><circle cx="139.2" cy="96.2" r="1.9" fill="#FFFFFF"/></g><path d="M114 106h1.5M125 106h1.5" stroke="#10163A" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/><path d="M106 114Q120 126 134 114" fill="none" stroke="#10163A" stroke-width="4" stroke-linecap="round"/></g><g class="sc-gadget"><path d="M196 96Q206 110 196 124M204 88Q220 110 204 132" fill="none" stroke="#FFC83D" stroke-width="4" stroke-linecap="round"/><rect x="156" y="88" width="38" height="38" rx="10" fill="#FFC83D" stroke="#1C2340" stroke-width="3"/><path d="M165 101h6l8-7v26l-8-7h-6Z" fill="#1C2340"/><path d="M183 102Q187 107 183 112" fill="none" stroke="#1C2340" stroke-width="2.6" stroke-linecap="round"/><circle cx="178" cy="128" r="8.5" fill="#24876F"/></g></g></svg></template>
+<template id="pers-eroe"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" class="sc sc--eroe"><defs><radialGradient id="erombra"><stop offset="0" stop-color="#10163A" stop-opacity=".28"/><stop offset="1" stop-color="#10163A" stop-opacity="0"/></radialGradient><radialGradient id="erlucido" cx=".34" cy=".26" r=".62"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".34"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><radialGradient id="erscuro" cx=".42" cy=".36" r=".7"><stop offset=".62" stop-color="#10163A" stop-opacity="0"/><stop offset="1" stop-color="#10163A" stop-opacity=".32"/></radialGradient><radialGradient id="eriride" cx=".5" cy=".62" r=".6"><stop offset=".5" stop-color="#1C2340"/><stop offset="1" stop-color="#3D5BD9"/></radialGradient><radialGradient id="eraura"><stop offset="0" stop-color="#FFC83D" stop-opacity=".45"/><stop offset="1" stop-color="#FFC83D" stop-opacity="0"/></radialGradient></defs><ellipse class="sc-ombra" cx="120" cy="256" rx="50" ry="8" fill="url(#erombra)"/><g class="sc-figura"><path class="sc-mantello" d="M92 138Q62 190 50 240Q86 250 120 244Q156 250 190 240Q178 190 148 138Z" fill="#FFC83D" stroke="#1C2340" stroke-opacity=".55" stroke-width="2.5" stroke-linejoin="round"/><path d="M92 138Q76 196 74 240Q98 246 120 244" fill="#10163A" fill-opacity=".14"/><rect x="100" y="206" width="16" height="30" rx="8" fill="#26305C"/><rect x="124" y="206" width="16" height="30" rx="8" fill="#26305C"/><ellipse cx="106" cy="238" rx="13" ry="8" fill="#10163A"/><ellipse cx="134" cy="238" rx="13" ry="8" fill="#10163A"/><path d="M92 150Q90 196 98 214Q120 222 142 214Q150 196 148 150Q120 138 92 150Z" fill="#26305C"/><path d="M92 150Q90 196 98 214Q120 222 142 214Q150 196 148 150Q120 138 92 150Z" fill="url(#erlucido)"/><path d="M92 150Q90 196 98 214Q120 222 142 214Q150 196 148 150Q120 138 92 150Z" fill="url(#erscuro)"/><path d="M92 150Q90 196 98 214Q120 222 142 214Q150 196 148 150Q120 138 92 150Z" fill="none" stroke="#C9D3FF" stroke-opacity=".45" stroke-width="2"/><path d="M96 200Q120 208 144 200" fill="none" stroke="#FFC83D" stroke-width="6" stroke-linecap="round"/><circle cx="120" cy="172" r="17" fill="#FFFFFF"/><circle cx="120" cy="172" r="17" fill="none" stroke="#FFC83D" stroke-width="4"/><g class="sc-simbolo" transform="translate(108 160)"><path d="M12 1.5L15 8.6L22.6 9.2L16.8 14.2L18.6 21.6L12 17.6L5.4 21.6L7.2 14.2L1.4 9.2L9 8.6Z" fill="#1C2340" stroke="#1C2340" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></g><path d="M96 156Q78 172 82 194" fill="none" stroke="#26305C" stroke-width="12" stroke-linecap="round"/><circle cx="82" cy="196" r="8" fill="#FFEDB5" stroke="#1C2340" stroke-opacity=".35" stroke-width="1.6"/><path d="M144 156Q166 150 172 128" fill="none" stroke="#26305C" stroke-width="12" stroke-linecap="round"/><circle cx="173" cy="122" r="9" fill="#FFEDB5" stroke="#1C2340" stroke-opacity=".35" stroke-width="1.6"/><path d="M166 116l-3-7M172 113v-8M178 114l3-7" stroke="#1C2340" stroke-opacity=".4" stroke-width="7.6" stroke-linecap="round"/><path d="M166 116l-3-7M172 113v-8M178 114l3-7" stroke="#FFEDB5" stroke-width="4.6" stroke-linecap="round"/><circle cx="173" cy="122" r="7.4" fill="#FFEDB5"/><g class="sc-testa"><path class="sc-mantello" d="M64 96C62 54 90 30 120 30C134 30 142 22 150 14C150 26 148 32 158 40C172 52 178 72 176 96C176 128 152 146 120 146C88 146 64 128 64 96Z" fill="#FFC83D" stroke="#1C2340" stroke-opacity=".55" stroke-width="2.5" stroke-linejoin="round"/><path d="M64 96C62 54 90 30 120 30C134 30 142 22 150 14C150 26 148 32 158 40C172 52 178 72 176 96C176 128 152 146 120 146C88 146 64 128 64 96Z" fill="url(#erlucido)"/><ellipse cx="120" cy="96" rx="44" ry="40" fill="#FFEDB5"/><ellipse cx="120" cy="96" rx="44" ry="40" fill="url(#erscuro)" fill-opacity=".5"/><ellipse cx="86" cy="112" rx="8" ry="5" fill="#F0604A" fill-opacity=".45"/><ellipse cx="154" cy="112" rx="8" ry="5" fill="#F0604A" fill-opacity=".45"/><path d="M78 84Q78 70 99 72Q120 76 141 72Q162 70 162 84Q162 102 143 104Q128 104 120 96Q112 104 97 104Q78 102 78 84Z" fill="#26305C"/><g class="sc-occhi"><ellipse cx="99" cy="88" rx="14" ry="16" fill="#FFFFFF"/><circle cx="99" cy="90" r="10.5" fill="url(#eriride)"/><circle cx="103.2" cy="85" r="4.2" fill="#FFFFFF"/><circle cx="95.2" cy="94.2" r="1.9" fill="#FFFFFF"/><ellipse cx="141" cy="88" rx="14" ry="16" fill="#FFFFFF"/><circle cx="141" cy="90" r="10.5" fill="url(#eriride)"/><circle cx="145.2" cy="85" r="4.2" fill="#FFFFFF"/><circle cx="137.2" cy="94.2" r="1.9" fill="#FFFFFF"/></g><path d="M108 116Q120 126 132 116" fill="none" stroke="#1C2340" stroke-width="4" stroke-linecap="round"/></g></g></svg></template>
+<template id="pers-pasticcio"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" class="sc sc--pasticcio"><defs><radialGradient id="ppombra"><stop offset="0" stop-color="#10163A" stop-opacity=".28"/><stop offset="1" stop-color="#10163A" stop-opacity="0"/></radialGradient><radialGradient id="pplucido" cx=".34" cy=".26" r=".62"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".34"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><radialGradient id="ppscuro" cx=".42" cy=".36" r=".7"><stop offset=".62" stop-color="#10163A" stop-opacity="0"/><stop offset="1" stop-color="#10163A" stop-opacity=".32"/></radialGradient><radialGradient id="ppiride" cx=".5" cy=".62" r=".6"><stop offset=".5" stop-color="#1C2340"/><stop offset="1" stop-color="#3D5BD9"/></radialGradient><radialGradient id="ppaura"><stop offset="0" stop-color="#FFC83D" stop-opacity=".45"/><stop offset="1" stop-color="#FFC83D" stop-opacity="0"/></radialGradient></defs><ellipse class="sc-ombra" cx="120" cy="256" rx="50" ry="8" fill="url(#ppombra)"/><g class="sc-figura"><ellipse cx="146" cy="250" rx="12" ry="6" fill="#1C2340"/><path d="M92 140Q74 196 64 248Q120 256 176 248Q166 196 148 140Q120 130 92 140Z" fill="#FFFFFF"/><path d="M92 140Q74 196 64 248Q120 256 176 248Q166 196 148 140Q120 130 92 140Z" fill="url(#ppscuro)"/><path d="M92 140Q74 196 64 248Q120 256 176 248Q166 196 148 140Q120 130 92 140Z" fill="none" stroke="#1C2340" stroke-opacity=".4" stroke-width="2.5" stroke-linejoin="round"/><path d="M66 246Q80 240 92 248Q104 240 116 250" fill="none" stroke="#C9D3FF" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="82" cy="222" rx="7" ry="5" fill="#9FE3CF"/><ellipse cx="160" cy="210" rx="6" ry="8" fill="#4D6CF0"/><ellipse cx="150" cy="238" rx="8" ry="4" fill="#FFC83D"/><ellipse cx="90" cy="190" rx="4" ry="4" fill="#F0604A"/><path d="M108 142L120 176L132 142Z" fill="#FFEDB5"/><path d="M92 140L110 142L118 178L100 160Z M148 140L130 142L122 178L140 160Z" fill="#C9D3FF" fill-opacity=".55"/><path d="M108 146L120 152L108 158Z M132 146L120 152L132 158Z" fill="#4D6CF0"/><circle cx="120" cy="152" r="3.5" fill="#3D5BD9"/><path d="M100 214h22" stroke="#C9D3FF" stroke-width="3" stroke-linecap="round"/><path d="M94 150Q66 160 64 132" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/><path d="M94 150Q66 160 64 132" fill="none" stroke="#1C2340" stroke-opacity=".25" stroke-width="1.5" stroke-linecap="round"/><circle cx="64" cy="126" r="8" fill="#FFB4A6"/><path d="M146 152Q170 166 176 186" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/><path d="M146 152Q170 166 176 186" fill="none" stroke="#1C2340" stroke-opacity=".25" stroke-width="1.5" stroke-linecap="round"/><circle cx="177" cy="190" r="8" fill="#FFB4A6"/><path d="M180 196L196 222" stroke="#1C2340" stroke-width="5" stroke-linecap="round"/><g fill="none" stroke="#1C2340" stroke-width="2.4"><path d="M194 220Q200 246 214 238Q220 226 194 220Z"/><path d="M194 220Q192 244 206 242Q216 236 194 220Z" stroke-opacity=".7"/></g><circle cx="214" cy="206" r="5" fill="#FFC83D"/><circle cx="222" cy="192" r="4" fill="#9FE3CF"/><circle cx="212" cy="180" r="3.5" fill="#F0604A"/><circle cx="200" cy="176" r="3" fill="#4D6CF0"/><path d="M58 120l-3-7M64 117v-8M70 119l3-7" stroke="#FFB4A6" stroke-width="5" stroke-linecap="round"/><g class="sc-testa"><circle cx="70" cy="76" r="18" fill="#C9D3FF"/><circle cx="66" cy="98" r="14" fill="#C9D3FF"/><circle cx="82" cy="52" r="20" fill="#C9D3FF"/><circle cx="108" cy="38" r="20" fill="#C9D3FF"/><circle cx="136" cy="38" r="20" fill="#C9D3FF"/><circle cx="160" cy="52" r="20" fill="#C9D3FF"/><circle cx="172" cy="76" r="18" fill="#C9D3FF"/><circle cx="176" cy="98" r="14" fill="#C9D3FF"/><circle cx="120" cy="90" r="48" fill="#FFB4A6"/><circle cx="120" cy="90" r="48" fill="url(#pplucido)"/><circle cx="120" cy="90" r="48" fill="url(#ppscuro)"/><circle cx="120" cy="90" r="48" fill="none" stroke="#F0604A" stroke-opacity=".45" stroke-width="2"/><path d="M74 66Q120 46 166 66" fill="none" stroke="#1C2340" stroke-width="6" stroke-linecap="round"/><circle cx="104" cy="58" r="12" fill="#9FE3CF" stroke="#1C2340" stroke-width="4"/><circle cx="136" cy="58" r="12" fill="#FFC83D" stroke="#1C2340" stroke-width="4"/><path d="M99 53Q103 50 107 51M131 53Q135 50 139 51" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M86 72Q98 66 110 72M130 72Q142 66 154 72" fill="none" stroke="#26305C" stroke-width="4" stroke-linecap="round"/><g class="sc-occhi"><ellipse cx="100" cy="88" rx="14" ry="16" fill="#FFFFFF"/><circle cx="100" cy="90" r="10.5" fill="url(#ppiride)"/><circle cx="104.2" cy="85" r="4.2" fill="#FFFFFF"/><circle cx="96.2" cy="94.2" r="1.9" fill="#FFFFFF"/><ellipse cx="140" cy="88" rx="14" ry="16" fill="#FFFFFF"/><circle cx="140" cy="90" r="10.5" fill="url(#ppiride)"/><circle cx="144.2" cy="85" r="4.2" fill="#FFFFFF"/><circle cx="136.2" cy="94.2" r="1.9" fill="#FFFFFF"/></g><ellipse cx="82" cy="110" rx="9" ry="5.5" fill="#F0604A" fill-opacity=".5"/><ellipse cx="158" cy="110" rx="9" ry="5.5" fill="#F0604A" fill-opacity=".5"/><path d="M120 110Q108 104 98 110Q94 116 100 116M120 110Q132 104 142 110Q146 116 140 116" fill="none" stroke="#3D5BD9" stroke-opacity=".45" stroke-width="8" stroke-linecap="round"/><path d="M120 110Q108 104 98 110Q94 116 100 116M120 110Q132 104 142 110Q146 116 140 116" fill="none" stroke="#C9D3FF" stroke-width="5" stroke-linecap="round"/><path d="M106 116Q120 118 134 116Q132 134 120 135Q108 134 106 116Z" fill="#10163A" stroke="#10163A" stroke-width="2" stroke-linejoin="round"/><ellipse cx="120" cy="129" rx="7" ry="3.5" fill="#F0604A"/><g class="sc-sbuffi" fill="#FFFFFF" stroke="#C9D3FF" stroke-width="2"><circle cx="184" cy="40" r="7"/><circle cx="198" cy="26" r="5"/><circle cx="208" cy="14" r="3.5"/></g></g></g></svg></template>
+<!-- /SCINTILLA:pers -->
 
 <i class="sky-fly" style="left:12%;top:20%"></i><i class="sky-fly" style="left:85%;top:30%;animation-delay:-3s"></i><i class="sky-fly" style="left:20%;top:78%;animation-delay:-5s"></i><i class="sky-fly" style="left:75%;top:85%;animation-delay:-2s"></i>
 
@@ -606,6 +651,68 @@ div.legato-frase{flex-wrap:wrap}
         <ul class="lista" id="lista"></ul>
         <p class="muted" data-t="strumento.lista.dispositivo">La lista resta solo su questo dispositivo.</p>
       </div>
+    </section>
+
+    <!-- SQUADRA SCINTILLA (LUC-231): prototipo, solo da #avventura-prova, non sta nel menu. Regole: docs/avventure/squadra-scintilla-regole.md -->
+    <section class="scr avv" data-s="avventura-prova">
+      <div class="subview" data-avv="inizio" hidden>
+        <h1 data-t="avv.titolo">Squadra Scintilla</h1>
+        <div class="hello"><span class="luPosto avvLu" aria-hidden="true"></span>
+          <div class="say"><span id="avvApertura"><span data-t="avv.apertura.1">Ciao! A Borgo Scintilla è successo un bel pasticcio. Il Professor Pasticcio ha acceso il Mescolatutto, la sua macchina. Ha mescolato colori, suoni e oggetti!</span> <span data-t="avv.apertura.2">Ora la campana della torre fa "muuu". E il fornaio vende ombrelli! La Squadra Scintilla cerca un nuovo eroe. Ti va di entrare?</span></span><button class="spk" type="button" data-say="#avvApertura" data-t-attr="aria-label=avv.mappa.ascolta.aria" aria-label="Ascolta"><svg aria-hidden="true"><use href="#spk"/></svg></button></div></div>
+        <div class="avvPers" aria-hidden="true" data-pers="pasticcio"></div>
+        <button class="btn y" type="button" id="avvCrea" data-t="avv.entro">Entro nella squadra</button>
+        <button class="btn w" type="button" id="avvNonOra" data-t="avv.nonora">Non ora</button>
+        <p class="hintbox" id="avvNonOraTxt" role="status" hidden data-t="avv.nonora.risposta">Va bene. La squadra è qui quando vuoi.</p>
+      </div>
+      <div class="subview" data-avv="crea" hidden>
+        <h1 id="avvCreaTit" tabindex="-1" data-t="avv.crea.titolo">Il tuo supereroe</h1>
+        <div class="avvEroe" id="avvEroe" aria-hidden="true"></div>
+        <div class="card avvScelta"><div class="q row2"><h2 id="avvNomeLbl" data-t="avv.crea.nome">Scegli il nome</h2><button class="spk" type="button" id="avvNomiAscolta" data-t-attr="aria-label=avv.crea.ascolta.aria" aria-label="Ascolta i nomi"><svg aria-hidden="true"><use href="#spk"/></svg></button></div>
+          <div class="avvNomi" id="avvNomi" role="group" aria-labelledby="avvNomeLbl"></div></div>
+        <div class="card avvScelta"><h2 id="avvMantLbl" data-t="avv.crea.mantello">Scegli il colore del mantello</h2><div class="avvTondi" id="avvMantelli" role="group" aria-labelledby="avvMantLbl"></div></div>
+        <div class="card avvScelta"><h2 id="avvSimLbl" data-t="avv.crea.simbolo">Scegli il simbolo</h2><div class="avvTondi" id="avvSimboli" role="group" aria-labelledby="avvSimLbl"></div></div>
+        <button class="btn y" type="button" id="avvPronto" data-t="avv.crea.pronto">Si parte!</button>
+        <p class="muted" data-t="avv.crea.dispositivo">Il tuo supereroe resta solo su questo dispositivo.</p>
+      </div>
+      <div class="subview" data-avv="mappa" hidden>
+        <div class="avvTesta"><div class="avvEroe mini" id="avvEroeMini" aria-hidden="true"></div><div><h1 id="avvMappaTit" tabindex="-1" data-t="avv.mappa.titolo">Borgo Scintilla</h1><p class="avvNome" id="avvNomeEroe"></p></div></div>
+        <div class="luHint"><span class="luPosto avvLu" aria-hidden="true"></span><p class="hintbox" id="avvMappaVoce" data-t="avv.mappa.voce">Questa è Borgo Scintilla. Oggi andiamo al giornale!</p><button class="spk" type="button" data-say="#avvMappaVoce" data-t-attr="aria-label=avv.mappa.ascolta.aria" aria-label="Ascolta"><svg aria-hidden="true"><use href="#spk"/></svg></button></div>
+        <ol class="avvMappa" id="avvMappa"></ol>
+        <div class="card"><p class="muted" id="avvGettLbl" data-t="avv.gettoni">I tuoi gettoni</p><div class="avvGettoni" id="avvGettoni" role="list" aria-labelledby="avvGettLbl"></div></div>
+        <button class="link" type="button" id="avvCambia" data-t="avv.cambia">Cambia supereroe</button>
+        <div class="card"><p class="muted" id="avvFasciaLbl" data-t="avv.prova.fascia">Solo per la prova: fascia</p><div class="seg" id="avvFascia" role="group" aria-labelledby="avvFasciaLbl"><button type="button" data-f="a">A</button><button type="button" data-f="b">B</button><button type="button" data-f="c">C</button></div></div>
+      </div>
+      <div class="subview" data-avv="tappa" hidden>
+        <button class="back" type="button" data-avv-mappa data-t="avv.indietro">← Mappa</button>
+        <div class="stage" id="avvIntro">
+          <h2 id="avvT3Tit" tabindex="-1" data-t="avv.t3.titolo">Il giornale di Borgo Scintilla</h2>
+          <div class="avvScena"><span class="luPosto avvLu" aria-hidden="true"></span><p class="hintbox" id="avvArrivo" data-t="avv.t3.arrivo">Il Mescolatutto ha mescolato gli inchiostri. Ora la macchina del giornale stampa solo coriandoli! Tartaruga scrive i titoli a mano. Ti va di aiutarla a finirli?</p></div>
+          <div class="avvScena"><div class="avvPers" aria-hidden="true" data-pers="tartaruga"></div><p class="hintbox" id="avvTorchio" data-t="avv.t3.torchio">Sono Tartaruga Torchio. Il mio guscio stampa il giornale di Borgo Scintilla. Notizie fresche, notizie belle!</p></div>
+          <button class="btn w riascolta" type="button" id="avvIntroAscolta" data-t="gioco.comune.riascolta">🔊 Riascolta</button>
+          <button class="btn y" type="button" id="avvVia" data-t="avv.t3.via">Finiamo i titoli!</button>
+        </div>
+        <div class="stage" id="avvGioco" hidden>
+          <div class="ghead"><h2 id="avvConsegna"></h2><span class="prog" id="avvProg" aria-hidden="true"></span></div>
+          <p class="sr" id="avvProva" aria-live="polite"></p>
+          <div class="avvGiornale"><div class="emoji" id="avvFig" aria-hidden="true"></div><p class="avvTitolo" id="avvTitolo"></p></div>
+          <button class="btn y avvLeggi" type="button" id="avvLeggi" data-t="avv.leggi">🔊 Leggi per me</button>
+          <div class="chips avvPezzi" id="avvPezzi"></div>
+          <div class="luHint"><span class="avvPers piccolo" aria-hidden="true" data-pers="tartaruga"></span><p class="hintbox" id="avvHint" role="status" aria-live="polite" data-t="avv.t3.offerta">Vuoi Leggi per me? Ce l'ha anche Tartaruga.</p></div>
+        </div>
+        <div class="stage fine" id="avvFine" hidden>
+          <div class="avvGettone grande" aria-hidden="true">IN</div>
+          <h2 id="avvFineTxt" tabindex="-1" data-t="avv.t3.fine">Hai finito il giornale! Ecco il gettone IN.</h2>
+          <p id="avvFineScintilla" data-t="avv.t3.fine.scintilla">La tua scintilla è cresciuta.</p>
+          <div class="avvEroe mini" id="avvEroeFine" aria-hidden="true"></div>
+          <button class="btn y" type="button" data-avv-mappa data-t="avv.fine.mappa">Torna alla mappa</button>
+        </div>
+      </div>
+      <div class="card avvPaura" id="avvPauraBox" role="alert" tabindex="-1" hidden>
+        <p id="avvPauraTxt" data-t="chat.paura">La paura capita a tutti, anche a me. Respiriamo insieme con la mia luce. Poi raccontalo a un grande di cui ti fidi: le paure diventano più piccole quando si dividono.</p>
+        <div class="opts"><button class="btn s" type="button" data-breathe data-t="avv.paura.respira">🌙 Respira con me</button><button class="btn w" type="button" id="avvPausa" data-t="avv.paura.pausa">Facciamo una pausa</button><button class="btn y" type="button" id="avvContinua" data-t="avv.continua">Continua</button></div>
+      </div>
+      <!-- SC28: da ogni schermata ci si ferma o si va da Lu con un tocco -->
+      <div class="avvFerma"><button class="btn s" type="button" data-breathe data-t="gioco.comune.pausa">🌙 Facciamo una pausa</button><button class="btn w" type="button" data-open="lu" data-t="avv.lu">💬 Parla con Lu</button><button class="btn w" type="button" id="avvPaura" data-t="avv.paura">Mi fa paura</button></div>
     </section>
 
     <!-- LU -->
@@ -859,8 +966,105 @@ function win(from,key){stars++;store.set('stars',stars);if(key){done[key]=true;s
     p.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(.3)`,opacity:0}],{duration:800,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>p.remove()}}
 paintStars();
 
+/* Squadra Scintilla (LUC-231): prototipo da #avventura-prova, fuori dal menu. Regole di Elena: docs/avventure/squadra-scintilla-regole.md.
+   Eroe da liste (nome, mantello, simbolo), niente dati: si salva solo sul dispositivo in lu-avventura (SC23), con i gettoni
+   e la tappa a metà (si riprende da dove era, SC28). Tappa 3 "Completa la parola": item in testi/giochi.it.json (ortografia),
+   aiuti a 3 scalini (l'aiuto di Paolo per la parola, il pezzo si accende, lo mette Lu); niente timer, niente punti, mai parole scritte male */
+/* nomi: lista di Giorgio (testi §4.1, con "Vela Coraggiosa" di Elena); mantelli e simboli: i 6 + 6 di Sofia (scintilla-disegni.js), concept §2.2 */
+const AVV={nomi:30,mantelli:{giallo:'#FFC83D',salvia:'#24876F',cielo:'#4D6CF0',pesca:'#FFB4A6',menta:'#9FE3CF',pervinca:'#C9D3FF'},
+  simboli:{stella:'M12 1.5L15 8.6L22.6 9.2L16.8 14.2L18.6 21.6L12 17.6L5.4 21.6L7.2 14.2L1.4 9.2L9 8.6Z',cuore:'M12 21C4.5 15.6 1.5 12 1.5 8A5 5 0 0 1 12 5.6A5 5 0 0 1 22.5 8C22.5 12 19.5 15.6 12 21Z',
+    foglia:'M3 21C3 9 10 3 21 3C21 14 15 21 3 21ZM5.5 18.5L15 9',luna:'M15.5 2.5A10 10 0 1 0 21.5 17A8 8 0 0 1 15.5 2.5Z',goccia:'M12 2C12 2 4.5 10.5 4.5 15A7.5 7.5 0 0 0 19.5 15C19.5 10.5 12 2 12 2Z',
+    fiore:'M12 9.2A3.4 3.4 0 1 1 12 2.4A3.4 3.4 0 1 1 12 9.2ZM14.6 11A3.4 3.4 0 1 1 21.4 11A3.4 3.4 0 1 1 14.6 11ZM13.6 14A3.4 3.4 0 1 1 17.8 19.4A3.4 3.4 0 1 1 13.6 14ZM10.4 14A3.4 3.4 0 1 1 6.2 19.4A3.4 3.4 0 1 1 10.4 14ZM9.4 11A3.4 3.4 0 1 1 2.6 11A3.4 3.4 0 1 1 9.4 11Z'},
+  tappe:[{n:1,s:'TUT'},{n:2,s:'TI'},{n:3,s:'IN',gioca:true},{n:4,s:'SIE'},{n:5,s:'ME'}]};
+let avv=store.get('avventura',{}),avvBozza=null,T3=null;
+const avvSalva=()=>store.set('avventura',avv),avvSez=()=>$('[data-s="avventura-prova"]');
+const avvParola=it=>it.leggi||(it.p+it.b+it.d).trim();
+/* ogni copia di un personaggio ha i suoi id (i gradienti di una copia nascosta non si vedrebbero), come luPosa */
+let persN=0;
+function persona(el,k){const n=++persN;el.innerHTML=$('#pers-'+k).innerHTML.replace(/\bid="([^"]+)"/g,`id="$1-p${n}"`).replace(/url\(#([^)]+)\)/g,`url(#$1-p${n})`)}
+const simboloSvg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${AVV.simboli[k]}" fill="#1C2340" stroke="#1C2340" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+function eroeSvg(el,e){persona(el,'eroe');
+  el.querySelectorAll('.sc-mantello').forEach(x=>x.setAttribute('fill',AVV.mantelli[e.mantello]||AVV.mantelli.giallo));
+  const s=el.querySelector('.sc-simbolo path');if(s&&AVV.simboli[e.simbolo])s.setAttribute('d',AVV.simboli[e.simbolo])}
+function avvVista(n){$$('[data-avv]').forEach(d=>d.hidden=d.dataset.avv!==n);avvSez().classList.remove('inPausa');$('#avvPauraBox').hidden=true;$('#main').scrollTop=0}
+function avvApri(){T3=null;$$('.avvLu').forEach(p=>luPosa(p,'base'));$$('[data-pers]').forEach(el=>{if(!el.firstChild)persona(el,el.dataset.pers)});$('#avvNonOraTxt').hidden=true;
+  if(avv.eroe)avvMappa();else avvVista('inizio')}
+/* creazione dell'eroe: al bambino non si chiede mai cosa gli riesce difficile (SC25) */
+function avvCrea(){avvBozza={nome:0,mantello:'giallo',simbolo:'stella',...avv.eroe};avvVista('crea');
+  const nomi=$('#avvNomi');nomi.innerHTML='';for(let i=1;i<=AVV.nomi;i++){const b=document.createElement('button');b.type='button';b.dataset.i=i;b.textContent=t('avv.nome.'+i);nomi.appendChild(b)}
+  $('#avvMantelli').innerHTML=Object.entries(AVV.mantelli).map(([k,c])=>`<button type="button" data-k="${k}"><span class="tondo" style="background:${c}"></span><span>${t('avv.mantello.'+k)}</span></button>`).join('');
+  $('#avvSimboli').innerHTML=Object.keys(AVV.simboli).map(k=>`<button type="button" data-k="${k}">${simboloSvg(k)}<span>${t('avv.simbolo.'+k)}</span></button>`).join('');
+  avvCreaPaint();$('#avvCreaTit').focus();di(t('avv.crea.nome'))}
+function avvCreaPaint(){const b=avvBozza;eroeSvg($('#avvEroe'),b);$('#avvPronto').disabled=!b.nome;
+  $$('#avvNomi button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i===b.nome));
+  $$('#avvMantelli button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===b.mantello));
+  $$('#avvSimboli button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===b.simbolo))}
+$('#avvCrea').onclick=avvCrea;$('#avvNonOra').onclick=()=>{const p=$('#avvNonOraTxt');p.hidden=false;di(p.textContent)};$('#avvCambia').onclick=avvCrea;
+$('#avvNomi').onclick=e=>{const b=e.target.closest('button');if(!b)return;avvBozza.nome=+b.dataset.i;avvCreaPaint();di(b.textContent)};
+$('#avvMantelli').onclick=e=>{const b=e.target.closest('button');if(!b)return;avvBozza.mantello=b.dataset.k;avvCreaPaint();di(b.textContent)};
+$('#avvSimboli').onclick=e=>{const b=e.target.closest('button');if(!b)return;avvBozza.simbolo=b.dataset.k;avvCreaPaint();di(b.textContent)};
+$('#avvNomiAscolta').onclick=e=>ascolta($$('#avvNomi button').map(b=>b.textContent).join('. '),e.currentTarget);
+$('#avvPronto').onclick=()=>{if(!avvBozza.nome)return;avv.eroe=avvBozza;avvSalva();avvMappa();di(t('avv.crea.benvenuto',{nome:t('avv.nome.'+avv.eroe.nome)}))};
+/* mappa: si gioca solo la tappa 3; le altre sono "in arrivo". Nessuna barra o "3 di 6" (SC35) */
+function avvMappa(){avvVista('mappa');const e=avv.eroe,g=avv.gettoni||{};eroeSvg($('#avvEroeMini'),e);$('#avvNomeEroe').textContent=t('avv.nome.'+e.nome);
+  $('#avvMappa').innerHTML=[...AVV.tappe,{n:6}].map(tp=>`<li><button type="button" data-tappa="${tp.n}"${tp.gioca?' class="gioca"':' disabled'}><span class="n">${tp.n}</span><span>${t('avv.tappa.'+tp.n)}</span><small>${tp.gioca?(g[tp.n]?t('avv.tappa.fatta'):''):t('avv.tappa.arrivo')}</small></button></li>`).join('');
+  $('#avvGettoni').innerHTML=AVV.tappe.map(tp=>g[tp.n]?`<span class="avvGettone preso" role="listitem" aria-label="${t('avv.gettone.aria',{sillaba:tp.s})}">${tp.s}</span>`:`<span class="avvGettone" role="listitem" aria-label="${t('avv.gettone.vuoto.aria')}"></span>`).join('');
+  $$('#avvFascia button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===fascia));$('#avvMappaTit').focus()}
+$('#avvMappa').onclick=e=>{const b=e.target.closest('[data-tappa="3"]');if(b)avvTappa()};
+$('#avvFascia').onclick=e=>{const b=e.target.closest('button');if(!b)return;setFascia(b.dataset.f);store.set('fascia',fascia);avvMappa()};
+$$('[data-avv-mappa]').forEach(b=>b.onclick=()=>{zitto();T3=null;avvMappa()});
+/* tappa 3 "Il giornale": guida Tartaruga Torchio (nome e frasi di Giorgio ed Elena, concept §2.2: niente velocità o lentezza).
+   La macchina del giornale stampa coriandoli e i titoli si finiscono a mano: il Pasticcio non rovina le parole (SC17), gli errori non sono colpa sua (SC19) */
+const avvIntroVoce=()=>['avv.t3.arrivo','avv.t3.torchio'].map(k=>t(k)).join(' ');
+function avvTappa(){avvVista('tappa');const s=avv.t3;
+  if(s&&s.f===fascia&&s.n>0)return itemPronti.then(avvGioca);
+  $('#avvIntro').hidden=false;$('#avvGioco').hidden=$('#avvFine').hidden=true;$('#avvT3Tit').focus();di(avvIntroVoce())}
+$('#avvIntroAscolta').onclick=e=>ascolta(avvIntroVoce(),e.currentTarget);
+$('#avvVia').onclick=()=>itemPronti.then(avvGioca);
+function avvGioca(){const L=(ITEM.ortografia||{})[fascia]||[];
+  if(!avv.t3||avv.t3.f!==fascia||!avv.t3.ordine||avv.t3.ordine.length!==L.length){avv.t3={f:fascia,n:0,ordine:shuffle(L.map((x,i)=>i))};avvSalva()}
+  $('#avvIntro').hidden=$('#avvFine').hidden=true;$('#avvGioco').hidden=false;T3={prima:avv.t3.n===0};avvItem()}
+function avvItem(){const s=avv.t3;if(s.n>=s.ordine.length)return avvFineTappa();
+  const it=ITEM.ortografia[fascia][s.ordine[s.n]];T3.it=it;T3.err=0;T3.fatto=false;
+  $('#avvProg').innerHTML=s.ordine.map((x,i)=>`<i class="${i<s.n?'ok':''}"></i>`).join('');
+  $('#avvProva').textContent=t('gioco.comune.prova.aria',{n:s.n+1,totale:s.ordine.length});
+  $('#avvFig').textContent=it.f||''; /* f null: figura ancora da disegnare (Sofia), un'emoji vicina farebbe dire un'altra parola */
+  $('#avvConsegna').textContent=t(it.frase?'avv.t3.consegna.frase':'avv.t3.consegna');
+  /* il buco ha la stessa larghezza per tutti i pezzi dell'item (spec-giochi §1.2) */
+  const v=document.createElement('span');v.className='vuoto';v.textContent='\u2003';v.style.width=(Math.max(...it.s.map(x=>x.trim().length))+1)+'ch';
+  $('#avvTitolo').replaceChildren(it.p,v,it.d);
+  const ch=$('#avvPezzi');ch.innerHTML='';shuffle(it.s).forEach(x=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.v=x;b.textContent=x.trim();
+    b.setAttribute('aria-label',t('avv.pezzo.aria',{pezzo:x.trim()}));ch.appendChild(b)});
+  /* SC16: "Leggi per me" proposto una volta con una frase neutra, poi resta lì */
+  const cons=$('#avvConsegna').textContent;
+  if(T3.prima){hint('#avvHint',t('avv.t3.offerta'));di(cons+' '+avvParola(it)+' '+t('avv.t3.offerta'));T3.prima=false}
+  else{hint('#avvHint',cons);di(avvParola(it))}}
+$('#avvLeggi').onclick=e=>{if(T3&&T3.it)ascolta(avvParola(T3.it),e.currentTarget,{rate:.8})};
+$('#avvPezzi').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||!T3||!T3.it||T3.fatto)return;const it=T3.it;
+  if(b.dataset.v===it.b)return avvMetti(b,false);
+  b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');const n=++T3.err,giusto=[...$$('#avvPezzi .chip')].find(x=>x.dataset.v===it.b);
+  /* aiuto 1 per famiglia (spec-giochi §1.5): doppie e suoni difficili si scandiscono piano, h, apostrofo e accenti hanno il trucco */
+  if(n===1){const a1=t('gioco.parola.aiuto1.'+it.fam),piano=it.fam==='D'||it.fam==='S';hint('#avvHint',a1);di(a1,piano?{onend:()=>speak(avvParola(it),{rate:.55})}:undefined)}
+  else if(n===2){hint('#avvHint',t('avv.aiuto2'));di(t('avv.aiuto2'));giusto.classList.add('show')}
+  else avvMetti(giusto,true)});
+function avvMetti(b,daLu){const cur=T3,it=cur.it;cur.fatto=true;const v=$('#avvTitolo .vuoto');v.textContent=it.b.trim();v.classList.add('pieno');
+  b.classList.add('show');$$('#avvPezzi .chip').forEach(x=>x.disabled=true);
+  const txt=daLu?t('gioco.parola.aiuto3',{parola:avvParola(it)}):t(avv.t3.n%2?'gioco.parola.giusto.2':'gioco.parola.giusto.1',{parola:avvParola(it)});hint('#avvHint',txt);
+  avv.t3.n++;avvSalva();
+  /* avanti quando Lu ha finito di parlare; se il bambino è in pausa o è uscito, si aspetta */
+  let via=false;const vai=()=>{if(via||T3!==cur||location.hash!=='#avventura-prova')return;if(avvSez().classList.contains('inPausa')){cur.riprendi=vai;return}via=true;avvItem()};
+  di(txt,{onend:()=>setTimeout(vai,600)});setTimeout(vai,daLu?6500:3500)}
+function avvFineTappa(){avv.gettoni={...avv.gettoni,3:true};delete avv.t3;avvSalva();T3=null;
+  $('#avvGioco').hidden=true;$('#avvFine').hidden=false;eroeSvg($('#avvEroeFine'),avv.eroe);$('#avvFineTxt').focus();
+  win($('#avvFine .avvGettone'));di(t('avv.t3.fine')+' '+t('avv.t3.fine.scintilla'))}
+/* SC29: "Mi fa paura" → risposta approvata Paura, poi Respira o pausa; l'avventura non riparte da sola */
+$('#avvPaura').onclick=()=>{avvSez().classList.add('inPausa');const box=$('#avvPauraBox');box.hidden=false;box.focus();di(t('chat.paura'))};
+$('#avvContinua').onclick=()=>{zitto();avvSez().classList.remove('inPausa');$('#avvPauraBox').hidden=true;
+  if(T3&&T3.riprendi){const f=T3.riprendi;T3.riprendi=null;f()}};
+$('#avvPausa').onclick=()=>{location.hash='casa'};
+
 /* routing */
-const scr=['casa','giochi','strumenti','lu'];let senzaSaluto=false;
+const scr=['casa','giochi','strumenti','lu','avventura-prova'];let senzaSaluto=false;
 function route(){const n=scr.includes(location.hash.slice(1))?location.hash.slice(1):'casa';zitto();
   $$('.scr').forEach(s=>s.classList.toggle('on',s.dataset.s===n));
   $$('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+n));
@@ -869,6 +1073,7 @@ function route(){const n=scr.includes(location.hash.slice(1))?location.hash.slic
   /* FB8: dopo la chat con Lu, in questa sessione, niente domande sui giochi */
   if(n==='lu')sessioneDelicata=true;
   if(n==='casa'){frasiViste();if(leggiCasa)casaVoce()}leggiCasa=false;
+  if(n==='avventura-prova')avvApri();
   $('#main').scrollTop=0;if(n==='lu'&&!senzaSaluto&&!$('#msgs').children.length)luSay(t(CHAT_SCRITTA?'chat.benvenuto':'chat.benvenuto.pulsanti'),[],'base');}
 addEventListener('hashchange',route);
 /* LUC-208: toccando la scheda Casa Lu dice il saluto e la missione di oggi (solo dal tocco, mai all'apertura) */
