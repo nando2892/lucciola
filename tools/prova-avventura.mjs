@@ -34,7 +34,7 @@ const tocca=v=>pg.evaluate(v=>[...document.querySelectorAll('#avvPezzi .chip')].
 await pg.evaluateOnNewDocument(()=>{if(!sessionStorage.getItem('pronto')){localStorage.clear();localStorage.setItem('lu-fascia','"b"');sessionStorage.setItem('pronto','1')}});
 await pg.goto(URL_APP+'#avventura-prova',{waitUntil:'networkidle0'});await sleep(300);
 check(await pg.$eval('[data-s="avventura-prova"]',e=>e.classList.contains('on')),'#avventura-prova apre il prototipo');
-check(await pg.evaluate(()=>!document.querySelector('a[href="#avventura-prova"],[data-open="avventura-prova"]')),'il prototipo non è nel menu né nella Casa');
+check(await pg.evaluate(()=>{const a=[...document.querySelectorAll('a[href="#avventura-prova"],[data-open="avventura-prova"]')];return a.length===1&&!!a[0].closest('[data-s="giochi"] [data-sub="list"]')}),'il prototipo si apre solo dalla lista dei Giochi (ok del Titolare, 8 dicembre), non dal menu né dalla Casa');
 check(await pg.$eval('[data-avv="inizio"]',e=>!e.hidden),'senza eroe si parte dalla schermata d\'avvio');
 const APERTURA=T['avv.apertura.1']+' '+T['avv.apertura.2'];
 check(await pg.$eval('#avvApertura',e=>e.textContent)===APERTURA,'avvio: l\'apertura di Lu (testi di Giorgio)');

@@ -54,6 +54,7 @@ h1{font-size:1.9rem;font-weight:800}
 h2{font-size:max(1.3rem,1.1em);font-weight:800}
 p{margin:0}
 .muted{color:var(--muted);font-size:.92em}
+a.tile{text-decoration:none;color:inherit}
 .tile{border-radius:24px;padding:18px;box-shadow:var(--press);transition:transform .12s,box-shadow .12s;text-align:left;display:flex;align-items:center;gap:14px;width:100%}
 .tile:active,.btn:active,.key:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(28,35,64,.22)}
 .tile .em{font-size:2.2rem;width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.6);display:grid;place-items:center;flex:none;font-family:var(--f-display);font-weight:800}
@@ -535,6 +536,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
         <button class="tile y" type="button" data-game="bdpq"><span class="em" aria-hidden="true">b d</span><span><b data-t="gioco.bdpq.nome">Specchio</b><small data-t="gioco.bdpq.descrizione">b, d, p o q? Ascolta e trova la lettera.</small></span></button>
         <button class="tile m" type="button" data-game="syl"><span class="em" aria-hidden="true">🚂</span><span><b data-t="gioco.syl.nome">Treno delle sillabe</b><small data-t="gioco.syl.descrizione">Rimetti in fila i pezzi della parola</small></span></button>
         <button class="tile c" type="button" data-game="ten"><span class="em" aria-hidden="true">●●</span><span><b data-t="gioco.ten.nome">Cornice del 10</b><small data-t="gioco.ten.descrizione">Quanti pallini vedi?</small></span></button>
+        <a class="tile s" href="#avventura-prova"><span class="em" aria-hidden="true">🦸</span><span><b data-t="giochi.avventura.nome">Squadra Scintilla</b><small data-t="giochi.avventura.descrizione">Nuova avventura in prova: crea il tuo supereroe</small></span></a>
       </div>
       <div class="subview" data-sub="bdpq" hidden>
         <button class="back" type="button" data-backlist data-t="app.indietro.giochi">← Giochi</button>
