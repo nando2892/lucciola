@@ -37,7 +37,7 @@ const NUOVI=['tool:foto','tool:calc','tool:linea','tool:alfa','tool:colonna','to
 check(NUOVI.every(c=>L.CODICI.includes(c)),'F: codici nuovi nella lista fissa di js/legame.js');
 check(ST.ELENCO.every(s=>L.CODICI.includes(s.codice)),'F: ogni strumento dell\'elenco ha il codice nella lista fissa');
 check(ST.codice('lista')==='tool:lista','§3: l\'Agenda tiene tool:lista');
-for(const f of ['mobile/js/legame.js','web/js/legame.js','mobile/js/strumenti/elenco.js','web/js/strumenti/elenco.js'])
+for(const f of ['mobile/js/legame.js','web/js/legame.js',...['elenco','lista','timer'].flatMap(x=>['mobile/js/strumenti/'+x+'.js','web/js/strumenti/'+x+'.js'])])
   check(readFileSync(join(ROOT,f),'utf8')===readFileSync(join(ROOT,f.replace(/^(mobile|web)\//,'')),'utf8'),f+' uguale all\'originale (rilancia tools/sync-app.mjs)');
 const TG=JSON.parse(readFileSync(join(ROOT,'testi/genitori.it.json'),'utf8')),TA=JSON.parse(readFileSync(join(ROOT,'testi/genitori-app.it.json'),'utf8'));
 for(const c of L.CODICI){check(TG[`genitori.attivita.${c}.nome`]&&TG[`genitori.attivita.${c}.serve`],`F: nome e frase "a cosa serve" per ${c}`);
@@ -70,6 +70,19 @@ check(AG.prossimo('2026-12-07',1)==='2026-12-14'&&AG.prossimo('2026-12-07',3)===
 check(JSON.stringify(AG.daLista([{t:'Leggere pagina 12',f:true},{t:'Tabellina del 7',f:false}],'2026-12-10').map(c=>[c.m,c.g,c.nota,c.fatto]))==='[["altro",null,"Leggere pagina 12","2026-12-10"],["altro",null,"Tabellina del 7",null]]','AG6: le voci di La mia lista passano con Altro e Nessun giorno');
 check(AG.MATERIE.length===14&&!AG.MATERIE_INIZIO.includes('religione')&&!AG.MATERIE_INIZIO.includes('alternativa'),'§10.4: 14 materie, Religione e Attività alternativa le sceglie l\'adulto');
 
+/* 2c. Timer (§11): tempi della fascia, stati, niente numeri */
+vm.runInContext(readFileSync(join(ROOT,'js/strumenti/timer.js'),'utf8'),ctx);const TM=ctx.LuTimer;
+check(JSON.stringify(TM.TEMPI)==='{"a":[5,10],"b":[10,15],"c":[15,20]}'&&JSON.stringify(TM.PAUSA)==='{"a":3,"b":5,"c":5}','TM1: 5/10, 10/15, 15/20 minuti, pausa 3 o 5 (§11.4)');
+check(JSON.stringify(TM.ordine('a',10))==='[10,5]'&&JSON.stringify(TM.ordine('a',15))==='[5,10]'&&JSON.stringify(TM.ordine('c'))==='[15,20]','TM1: il tempo suggerito va per primo, un tempo fuori fascia non conta');
+check(TM.dove(0)==='inizio'&&TM.dove(.5)==='meta'&&TM.dove(.9)==='poco','TM2: inizio, metà, manca poco');
+check(TM.scalino(.3)===.25&&TM.scalino(.99)===.875,'§11.5: con movimento ridotto a scalini di un ottavo');
+{const s={f:'lavoro',t0:0,d:10,m:10};check(TM.avanza(s,599999)===s&&JSON.stringify(TM.avanza(s,600000))==='{"f":"fine","m":10}','TM5: il pezzo finisce dall\'ora di partenza, anche ad app chiusa');
+  check(JSON.stringify(TM.avanza({f:'pausa',t0:0,d:3,m:10},3*60000))==='{"f":"pausafine","m":10}'&&TM.avanza(null,1)===null,'§11.3: la pausa finisce e non riparte da sola')}
+{const TX=JSON.parse(readFileSync(join(ROOT,'testi/app.it.json'),'utf8')),tk=Object.keys(TX).filter(k=>k.startsWith('strumento.timer.'));
+  check(tk.every(k=>!/\b(errore|sbagliat|scadut|ritardo|veloce|presto|record|bravo|bravissim)/i.test(TX[k])),'SC7: nel timer nessuna parola vietata');
+  check(['t1','t2','t3','inizio','meta','poco'].every(k=>TX['strumento.timer.'+k].split(/\s+/).length<=12),'SC7: frasi di Lu del timer al massimo 12 parole');
+  check(TM.COSE.every(k=>TX['strumento.timer.pausa.'+k]),'§11.4: le 5 cose da fare in pausa')}
+
 /* 3. Nel browser */
 if(!process.argv.includes('--senza-browser')){
   const {default:puppeteer}=await import('puppeteer-core');
@@ -81,6 +94,8 @@ if(!process.argv.includes('--senza-browser')){
   await pg.evaluateOnNewDocument(()=>{window.__voce=[];class U{constructor(t){this.text=t}}window.SpeechSynthesisUtterance=U;
     Object.defineProperty(window,'speechSynthesis',{value:{speaking:false,cancel(){this.speaking=false},getVoices(){return[{lang:'it-IT',localService:true}]},
       speak(u){window.__voce.push(u.text);this.speaking=true;setTimeout(()=>{u.onstart&&u.onstart();u.onboundary&&u.onboundary({charIndex:0})},5);setTimeout(()=>{this.speaking=false;u.onend&&u.onend()},60)}}});
+    window.__suoni=0;window.AudioContext=class{constructor(){this.state='running';this.currentTime=0;this.destination={}}resume(){}
+      createOscillator(){return{type:'',frequency:{value:0},connect(){},start(){window.__suoni++},stop(){}}}createGain(){return{gain:{setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){}},connect(){}}}};
     window.Audio=class{constructor(s){this.src=s}play(){setTimeout(()=>this.onended&&this.onended(),30);return Promise.resolve()}pause(){}};
     if(!localStorage.getItem('lu-fascia'))localStorage.setItem('lu-fascia','"a"')});
   /* __g(n): il giorno di oggi + n, come lo scrive l'Agenda */
@@ -95,7 +110,7 @@ if(!process.argv.includes('--senza-browser')){
   await pg.evaluate(()=>location.hash='strumenti');await sleep(150);
 
   /* D: pagina a gruppi, fascia A */
-  check(JSON.stringify(await vede())==='["read","ruler","lista"]','SC2: fascia A, dispositivo nuovo: Leggi per me, Righello, Lista (la tavola non c\'è) '+JSON.stringify(await vede()));
+  check(JSON.stringify(await vede())==='["read","ruler","lista","timer"]','SC2: fascia A, dispositivo nuovo: Leggi per me, Righello, Agenda, Timer (la tavola non c\'è) '+JSON.stringify(await vede()));
   check(JSON.stringify(await pg.$$eval('#stNav button',x=>x.map(e=>e.textContent)))==='["Leggere","Organizzarmi"]','R10: pulsanti solo dei gruppi con strumenti');
   check(await pg.$eval('#stMiei',e=>e.hidden),'R12: I miei strumenti vuota non si vede');
   check(!(await pg.$('[data-open-tool="font"]')),'R10: niente Lettere comode nella pagina');
@@ -212,6 +227,49 @@ if(!process.argv.includes('--senza-browser')){
   await click('#gAgTesto');await click('#gChiudi');await pg.evaluate(()=>location.hash='strumenti');await sleep(80);
   await click('#stGruppi [data-open-tool="lista"]');await click('[data-tool="lista"] .agTesta .btn.y');await sleep(30);
   check(!!(await pg.$('.agNotaCampo')),'AG7: l\'adulto mostra la nota anche in fascia A');
+
+  /* Timer (§11), fascia A */
+  const tmOra=()=>pg.evaluate(()=>JSON.parse(localStorage.getItem('lu-timer-ora')));
+  const tmSposta=ms=>pg.evaluate(ms=>{const s=JSON.parse(localStorage.getItem('lu-timer-ora'));s.t0-=ms;localStorage.setItem('lu-timer-ora',JSON.stringify(s))},ms);
+  await click('[data-tool="lista"] [data-backtool]');await click('#stGruppi [data-open-tool="timer"]');await sleep(30);
+  check(JSON.stringify(await pg.$$eval('.tmTempo',x=>x.map(e=>e.getAttribute('aria-label'))))==='["5 minuti","10 minuti"]','TM1: in fascia A solo 5 e 10 minuti');
+  check((await pg.evaluate(()=>__voce.length))>=0&&await pg.$eval('#tmT1',e=>e.textContent)==='Quanto vuoi lavorare prima della pausa?','T1');
+  await entraGrandi();check(!!(await pg.$('[data-impostazioni="timer"] #gTm-10'))&&!(await pg.$('[data-impostazioni="timer"] input')),'TM1: l\'adulto sceglie solo quale suggerire, non scrive un tempo');
+  await click('#gTm-10');await click('#gChiudi');await pg.evaluate(()=>location.hash='strumenti');await sleep(80);await click('#stGruppi [data-open-tool="timer"]');await sleep(30);
+  check(await pg.$eval('.tmTempo',e=>e.getAttribute('aria-label'))==='10 minuti','TM1: il tempo suggerito dall\'adulto è il primo');
+  await click('.tmTempo');await sleep(300);
+  check(!!(await pg.$('[data-tool="timer"] .tmDisco'))&&!(await pg.$eval('[data-tool="timer"] .tmCorpo',e=>/\d/.test(e.textContent))),'TM2: disco, nessun numero mentre va');
+  await click('.tmTocca');await sleep(20);check((await pg.evaluate(()=>__voce.at(-1)))==='Siamo all\'inizio.','TM2: tocco sul disco, «Siamo all\'inizio»');
+  await tmSposta(6*60000);await sleep(300);await click('.tmTocca');await sleep(20);
+  check((await pg.evaluate(()=>__voce.at(-1)))==='Siamo a metà.'&&+(await pg.$eval('[data-tool="timer"] .tmDisco',e=>e.style.getPropertyValue('--p')))>.55,'TM2: il disco si riempie, «Siamo a metà»');
+  /* TM6: piccolo disco nelle altre schermate */
+  check(await pg.$eval('.tmMini',e=>e.hidden),'TM6: nella schermata del timer il piccolo disco non c\'è');
+  await click('[data-tool="timer"] [data-backtool]');await click('#stGruppi [data-open-tool="lista"]');await sleep(30);
+  check(!(await pg.$eval('.tmMini',e=>e.hidden)),'TM6: in un altro strumento c\'è il piccolo disco in alto');
+  const mb=await pg.$eval('.tmMini',e=>{const r=e.getBoundingClientRect(),d=e.firstChild.getBoundingClientRect();return [r.width,r.height,d.width]});
+  check(mb[0]>=44&&mb[1]>=44&&mb[2]===28,'Sofia §11: piccolo disco 28 px, 44 px toccabile '+mb);
+  await click('.tmMini');await sleep(30);check(!(await pg.$eval('[data-tool="timer"]',e=>e.hidden)),'TM6: il piccolo disco riporta al timer');
+  /* TM3: Ferma, Lu zitta */
+  const nv=await pg.evaluate(()=>__voce.length);await click('.tmFerma');await sleep(100);
+  check((await pg.evaluate(()=>__voce.length))===nv&&!(await tmOra())&&!!(await pg.$('.tmTempo')),'TM3: «Ferma» ferma subito e Lu non parla');
+  /* TM4: fine del pezzo con suono leggero, T2 e 3 pulsanti; la pausa solo se scelta */
+  await click('.tmTempo');await sleep(50);await tmSposta(10*60000-400);await sleep(900);
+  check((await pg.evaluate(()=>__suoni))===1,'TM4: un suono leggero alla fine');
+  check(await pg.$eval('#tmFine',e=>e.textContent)==='Questo pezzo di lavoro è finito. Facciamo una pausa?'&&JSON.stringify(await pg.$$eval('.tmAzioni .btn',x=>x.map(e=>e.textContent)))==='["Sì, pausa","Continuo ancora","Ho finito"]','TM4: T2 e i 3 pulsanti');
+  check((await tmOra()).f==='fine','TM4: la pausa non parte da sola');
+  await pg.$$eval('.tmAzioni .btn',x=>x[0].click());await sleep(30);
+  check((await tmOra()).f==='pausa'&&(await tmOra()).d===3&&(await pg.$$eval('.tmCosa',x=>x.length))===5,'§11.3: pausa di 3 minuti in fascia A, 5 cose da scegliere');
+  await tmSposta(3*60000);await sleep(400);
+  check(await pg.$eval('#tmFine',e=>e.textContent)==='La pausa è finita. Ricominciamo quando vuoi.'&&(await tmOra()).f==='pausafine','T3: niente partenza automatica');
+  /* TM5: app chiusa a metà e riaperta dopo la fine: disco pieno, T2, nessun suono */
+  await pg.$$eval('.tmAzioni .btn',x=>x[0].click());await sleep(30);await tmSposta(11*60000);
+  await pg.reload({waitUntil:'networkidle0'});await sleep(500);await pg.evaluate(()=>location.hash='strumenti');await sleep(100);await click('#stGruppi [data-open-tool="timer"]');await sleep(30);
+  check(await pg.$eval('#tmFine',e=>e.textContent).catch(()=>'')==='Questo pezzo di lavoro è finito. Facciamo una pausa?'&&(await pg.evaluate(()=>__suoni))===0,'TM5: riaprendo dopo la fine, T2 e nessun suono arretrato');
+  check(await pg.$eval('[data-tool="timer"] .tmDisco',e=>e.style.getPropertyValue('--p'))==='1','TM5: disco pieno');
+  await pg.$$eval('.tmAzioni .btn',x=>x.at(-1).click());await sleep(30);
+  /* TM7: nessuna durata resta sul dispositivo né va nel riepilogo */
+  check(!(await tmOra())&&!(await pg.evaluate(()=>Object.keys(localStorage).some(k=>/timer/.test(k)&&k!=='lu-timer-imp'))),'TM7: dopo «Ho finito» non resta nessuna durata');
+  check(!(await pg.evaluate(()=>Object.keys(localStorage).filter(k=>/coda|att|legame/.test(k)).some(k=>/"d":|minuti|pausa/.test(localStorage.getItem(k))))),'TM7: nel riepilogo nessuna durata di pezzo o pausa');
   check(!(await pg.evaluate(()=>'Notification' in window&&Notification.permission==='granted')),'AG8: nessuna notifica');
   check(!rete.length,'SC5: nessuna richiesta fuori dal sito '+JSON.stringify(rete));
   check(!errs.length,'nessun errore in console '+JSON.stringify(errs));

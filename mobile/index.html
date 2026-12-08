@@ -411,6 +411,28 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 .gSt{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px solid #E2E6EF}
 .gStImp:empty{display:none}
 /* LUC-236 (B): Agenda dei compiti. Spunta = alone giallo fermo (non una lucciola, R3); nessun colore diverso per i compiti passati (AG3) */
+.tmFrase{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.tmFrase p{margin:0;font-weight:600}
+.tmTempi{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tmTempo{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:120px}
+.tmTempo b{font-size:2.6rem;line-height:1}
+/* Sofia §11: bordo navy, si riempie di giallo in senso orario dall'alto; nessun numero */
+.tmDisco{--p:0;display:block;width:min(64vw,240px);aspect-ratio:1;border-radius:50%;border:6px solid var(--ink);background:conic-gradient(var(--glow) calc(var(--p)*360deg),var(--card) 0)}
+.tmDisco.tmPausa{width:min(36vw,130px);background:conic-gradient(var(--mint) calc(var(--p)*360deg),var(--card) 0)}
+.tmCorpo>.tmDisco{margin:12px auto}
+.tmDisco.tmPieno{width:min(40vw,150px)}
+.tmTocca{display:block;margin:16px auto 4px;padding:0;background:none;border:0;border-radius:50%}
+.tmDove{text-align:center;min-height:1.6em;font-weight:600}
+.tmAzioni{display:grid;gap:10px;margin-top:10px}
+.tmAzioni .btn{min-height:56px}
+.tmCose{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.tmCosa{min-height:48px;padding:8px 14px;border-radius:14px;background:var(--card);box-shadow:var(--press);font-weight:600;color:var(--ink)}
+.tmCosa[aria-pressed="true"]{background:var(--glow)}
+/* TM6: 28 px disegnato, 44 px toccabile */
+[data-s="strumenti"]{position:relative}
+.tmMini{position:absolute;top:0;right:0;z-index:2;width:44px;height:44px;padding:8px;border:0;background:none;border-radius:50%}
+.tmMini .tmDisco{width:28px;border-width:3px}
+.tmMini:not([hidden])~.subview>.back{margin-right:52px}
 .agTesta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .agTesta .btn{min-height:48px;padding:8px 10px}
 .agGruppo h3,.agFatti summary,.agPasso h3{font-family:var(--f-display);font-size:1.1em;margin:14px 0 8px}
@@ -972,6 +994,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 <!-- LUC-236: elenco unico degli strumenti; gli strumenti nuovi stanno in js/strumenti/<id>.js e si caricano qui sotto -->
 <script src="js/strumenti/elenco.js"></script>
 <script src="js/strumenti/lista.js"></script>
+<script src="js/strumenti/timer.js"></script>
 <script>
 LuTesti.pronto.then(()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -1827,7 +1850,7 @@ function sicurezza(id,r,rientro){const v=$(`[data-tool="${id}"]`);if(!v)return;c
   box.append(w,torna);(v.querySelector('.stM8')||v.querySelector('[data-backtool]')).after(box);p.focus();speak(luVoce(t(r.k)),{tocco:true})}
 /* LUC-236: quello che serve agli strumenti nei loro file (js/strumenti/<id>.js). Solo funzioni dell'app, niente dati del bambino */
 const LuApp={t,store,speak,ascolta,zitto,di,tool,leggiPerMe,sicurezza,controllo:luControllo,calmo,openDlg,closeDlg,
-  fascia:()=>fascia,acceso:stAcceso,ridisegna:paintStrumenti};
+  fascia:()=>fascia,acceso:stAcceso,ridisegna:paintStrumenti,respira:()=>breathe()};
 window.LuApp=LuApp;
 /* gli strumenti registrati hanno la schermata creata qui, con «← Strumenti», poi init(LuApp, schermata) */
 for(const [id,def] of Object.entries(ST.registrati)){if($(`[data-tool="${id}"]`))continue;
