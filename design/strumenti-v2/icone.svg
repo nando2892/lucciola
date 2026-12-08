@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" role="img" aria-labelledby="t d">
+  <title id="t">Icone a linea degli strumenti (LUC-223)</title>
+  <desc id="d">Griglia 24 px, tratto 2 px, punte e angoli arrotondati, navy #1C2340, nessun riempimento. Ogni icona è un symbol riusabile con use href="#ico-nome".</desc>
+  <defs>
+    <style>
+      .i{fill:none;stroke:#1C2340;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .dot{fill:#1C2340;stroke:none}
+      .lab{font:500 14px Lexend,Verdana,sans-serif;fill:#1C2340;letter-spacing:.02em}
+      .cap{font:400 12px Lexend,Verdana,sans-serif;fill:#5B6280}
+      .h{font:700 20px "Bricolage Grotesque",Lexend,sans-serif;fill:#1C2340}
+    </style>
+
+    <!-- LEGGERE -->
+    <symbol id="ico-leggi" viewBox="0 0 24 24"><g class="i">
+      <path d="M4 4h9l4 4v12H4z"/><path d="M13 4v4h4"/>
+      <path d="M7 11h6M7 14h6M7 17h4"/>
+      <path d="M19.5 12.5a3 3 0 0 1 0 4M21.5 10.5a6 6 0 0 1 0 8"/></g></symbol>
+    <symbol id="ico-foto" viewBox="0 0 24 24"><g class="i">
+      <path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l1.5-2.5h7L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/>
+      <path d="M9 11.5h6M9 14.5h4"/></g></symbol>
+    <symbol id="ico-righello" viewBox="0 0 24 24"><g class="i">
+      <path d="M4 5h16M4 19h16"/>
+      <rect x="2.5" y="9" width="19" height="6" rx="1.5"/>
+      <path d="M6 9v2.5M10 9v2.5M14 9v2.5M18 9v2.5"/></g></symbol>
+
+    <!-- SCRIVERE -->
+    <symbol id="ico-alfabeto" viewBox="0 0 24 24"><g class="i">
+      <path d="M3 19 8 5l5 14M5.2 14h5.6"/>
+      <circle cx="17.5" cy="15.5" r="3"/><path d="M20.5 12.5V19"/></g></symbol>
+
+    <!-- CONTARE -->
+    <symbol id="ico-calc" viewBox="0 0 24 24"><g class="i">
+      <rect x="5" y="2.5" width="14" height="19" rx="2.5"/>
+      <rect x="8" y="5.5" width="8" height="4" rx="1"/></g>
+      <g class="dot"><circle cx="9" cy="13" r="1.1"/><circle cx="12" cy="13" r="1.1"/><circle cx="15" cy="13" r="1.1"/>
+      <circle cx="9" cy="16.5" r="1.1"/><circle cx="12" cy="16.5" r="1.1"/><circle cx="15" cy="16.5" r="1.1"/></g></symbol>
+    <symbol id="ico-linea" viewBox="0 0 24 24"><g class="i">
+      <path d="M2.5 17h19"/><path d="M4 15v4M9 15.5v3M14 15.5v3M19 15v4"/>
+      <path d="M9 13c0-5 10-5 10 0"/><path d="m17 11.2 2 1.8 1.6-2.2"/></g></symbol>
+    <symbol id="ico-colonna" viewBox="0 0 24 24"><g class="i">
+      <rect x="7" y="3" width="4.5" height="18" rx="1"/><rect x="11.5" y="3" width="4.5" height="18" rx="1"/><rect x="16" y="3" width="4.5" height="18" rx="1"/>
+      <path d="M2.5 11h3M4 9.5v3M6 16h15"/></g></symbol>
+    <symbol id="ico-tavola" viewBox="0 0 24 24"><g class="i">
+      <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></g>
+      <rect x="9" y="9" width="6" height="6" class="dot" opacity=".18"/></symbol>
+    <symbol id="ico-misure" viewBox="0 0 24 24"><g class="i">
+      <path d="M4 3v17h17z"/><path d="M4 8h2.5M4 12h3.5M4 16h2.5"/><path d="M8.5 15.5h4l-4-4z"/></g></symbol>
+    <symbol id="ico-problema" viewBox="0 0 24 24"><g class="i">
+      <circle cx="5" cy="17" r="2.5"/><circle cx="12" cy="17" r="2.5"/><circle cx="19" cy="17" r="2.5"/>
+      <path d="M7.5 17h2M14.5 17h2"/>
+      <path d="M9.8 5.5a2.3 2.3 0 1 1 3.2 2.1c-.7.3-1 .8-1 1.5v.4"/></g>
+      <circle cx="12" cy="12" r="1.1" class="dot"/></symbol>
+
+    <!-- ORGANIZZARMI -->
+    <symbol id="ico-agenda" viewBox="0 0 24 24"><g class="i">
+      <rect x="4" y="4.5" width="16" height="16.5" rx="2"/><path d="M8 2.5v4M16 2.5v4M4 9.5h16"/>
+      <path d="m8 15 2 2 4-4.5"/></g></symbol>
+    <symbol id="ico-timer" viewBox="0 0 24 24"><g class="i">
+      <circle cx="12" cy="13.5" r="8"/><path d="M10 2.5h4M12 2.5v3"/>
+      <path d="M12 13.5V8.5a5 5 0 0 1 5 5z"/></g></symbol>
+
+    <!-- COMANDI DENTRO GLI STRUMENTI (sostituiscono le emoji 🔊 della spec) -->
+    <symbol id="ico-ascolta" viewBox="0 0 24 24"><g class="i">
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></g></symbol>
+    <symbol id="ico-voce-no" viewBox="0 0 24 24"><g class="i">
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></g></symbol>
+    <symbol id="ico-cuffie" viewBox="0 0 24 24"><g class="i">
+      <path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/></g></symbol>
+    <symbol id="ico-tienilo" viewBox="0 0 24 24"><g class="i">
+      <path d="M6 3.5h12v17l-6-4-6 4z"/><path d="M12 7.5v6M9 10.5h6"/></g></symbol>
+    <symbol id="ico-tenuto" viewBox="0 0 24 24"><g class="i">
+      <path d="M6 3.5h12v17l-6-4-6 4z" fill="#FFC83D"/><path d="m9 10.5 2 2 4-4"/></g></symbol>
+    <symbol id="ico-indietro" viewBox="0 0 24 24"><g class="i"><path d="M15 5l-7 7 7 7"/></g></symbol>
+    <symbol id="ico-libro" viewBox="0 0 24 24"><g class="i">
+      <path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></g></symbol>
+    <symbol id="ico-domanda" viewBox="0 0 24 24"><g class="i">
+      <circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1.9-1.1 1.6v.4"/></g>
+      <circle cx="12" cy="17" r="1.1" class="dot"/></symbol>
+  </defs>
+
+  <rect width="800" height="560" fill="#FFF4D6"/>
+  <text x="24" y="40" class="h">Icone a linea degli strumenti</text>
+  <text x="24" y="62" class="cap">24 px · tratto 2 · punte tonde · navy · mai emoji negli strumenti. Mostrate a 48 px (area di tocco ≥ 44 px nelle tessere).</text>
+
+  <!-- riga gruppi -->
+  <g transform="translate(24 92)">
+    <text class="cap" x="0" y="0">LEGGERE</text>
+    <g transform="translate(0 12)"><use href="#ico-leggi" width="48" height="48"/><text class="lab" x="0" y="72">leggi</text></g>
+    <g transform="translate(96 12)"><use href="#ico-foto" width="48" height="48"/><text class="lab" x="0" y="72">foto</text></g>
+    <g transform="translate(192 12)"><use href="#ico-righello" width="48" height="48"/><text class="lab" x="0" y="72">righello</text></g>
+    <text class="cap" x="312" y="0">SCRIVERE</text>
+    <g transform="translate(312 12)"><use href="#ico-alfabeto" width="48" height="48"/><text class="lab" x="0" y="72">alfabeto</text></g>
+    <text class="cap" x="432" y="0">ORGANIZZARMI</text>
+    <g transform="translate(432 12)"><use href="#ico-agenda" width="48" height="48"/><text class="lab" x="0" y="72">agenda</text></g>
+    <g transform="translate(528 12)"><use href="#ico-timer" width="48" height="48"/><text class="lab" x="0" y="72">timer</text></g>
+  </g>
+  <g transform="translate(24 220)">
+    <text class="cap" x="0" y="0">CONTARE</text>
+    <g transform="translate(0 12)"><use href="#ico-calc" width="48" height="48"/><text class="lab" x="0" y="72">calc</text></g>
+    <g transform="translate(96 12)"><use href="#ico-linea" width="48" height="48"/><text class="lab" x="0" y="72">linea</text></g>
+    <g transform="translate(192 12)"><use href="#ico-colonna" width="48" height="48"/><text class="lab" x="0" y="72">colonna</text></g>
+    <g transform="translate(288 12)"><use href="#ico-tavola" width="48" height="48"/><text class="lab" x="0" y="72">tavola</text></g>
+    <g transform="translate(384 12)"><use href="#ico-misure" width="48" height="48"/><text class="lab" x="0" y="72">misure</text></g>
+    <g transform="translate(480 12)"><use href="#ico-problema" width="48" height="48"/><text class="lab" x="0" y="72">problema</text></g>
+  </g>
+  <g transform="translate(24 348)">
+    <text class="cap" x="0" y="0">COMANDI DENTRO OGNI STRUMENTO</text>
+    <g transform="translate(0 12)"><use href="#ico-ascolta" width="48" height="48"/><text class="lab" x="0" y="72">ascolta</text></g>
+    <g transform="translate(96 12)"><use href="#ico-voce-no" width="48" height="48"/><text class="lab" x="0" y="72">voce no</text></g>
+    <g transform="translate(192 12)"><use href="#ico-cuffie" width="48" height="48"/><text class="lab" x="0" y="72">cuffie</text></g>
+    <g transform="translate(288 12)"><use href="#ico-tienilo" width="48" height="48"/><text class="lab" x="0" y="72">tienilo</text></g>
+    <g transform="translate(384 12)"><use href="#ico-tenuto" width="48" height="48"/><text class="lab" x="0" y="72">tenuto</text></g>
+    <g transform="translate(480 12)"><use href="#ico-indietro" width="48" height="48"/><text class="lab" x="0" y="72">indietro</text></g>
+    <g transform="translate(576 12)"><use href="#ico-libro" width="48" height="48"/><text class="lab" x="0" y="72">libro</text></g>
+    <g transform="translate(672 12)"><use href="#ico-domanda" width="48" height="48"/><text class="lab" x="0" y="72">domanda</text></g>
+  </g>
+  <text x="24" y="482" class="cap">«tienilo» = segnalibro con il più: non stella né cuore, perché non è un premio (R3).</text>
+  <text x="24" y="500" class="cap">«tenuto» = segnalibro pieno giallo con spunta: stato acceso, sempre con il testo «Nei miei».</text>
+  <text x="24" y="518" class="cap">«libro» = stato vuoto della Foto che parla. «domanda» = icona accanto alla domanda nei Passi del problema.</text>
+  <text x="24" y="536" class="cap">Nessun lucchetto e nessuna icona grigia (R2). Le icone di materie, attività e zaino dell'Agenda sono il lotto successivo.</text>
+</svg>

@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1600" width="1000" height="1600" role="img" aria-labelledby="t d">
+<title id="t">Figure delle formule di Misure e formule (LUC-223)</title>
+<desc id="d">Le 8 figure della primaria con lati, altezze e formule.</desc>
+<defs>
+<style>
+  .i{fill:none;stroke:#1C2340;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .dot{fill:#1C2340;stroke:none}
+  text{font-family:Lexend,Verdana,sans-serif;fill:#1C2340;letter-spacing:.02em}
+  .t18{font-size:18px} .t16{font-size:16px} .t14{font-size:14px} .t20{font-size:20px}
+  .t24{font-size:24px} .t28{font-size:28px} .t40{font-size:40px} .t48{font-size:48px}
+  .b{font-weight:600} .m{fill:#5B6280}
+  .disp{font-family:"Bricolage Grotesque",Lexend,sans-serif;font-weight:700}
+  .nota{font-size:14px;fill:#1C2340} .notah{font-size:16px;font-weight:600}
+  .lett{font-family:"Atkinson Hyperlegible",Lexend,Verdana,sans-serif}
+  .tit{font-family:"Bricolage Grotesque",Lexend,sans-serif;font-weight:700;font-size:26px}
+</style>
+<symbol id="ico-leggi" viewBox="0 0 24 24"><g class="i">
+      <path d="M4 4h9l4 4v12H4z"/><path d="M13 4v4h4"/>
+      <path d="M7 11h6M7 14h6M7 17h4"/>
+      <path d="M19.5 12.5a3 3 0 0 1 0 4M21.5 10.5a6 6 0 0 1 0 8"/></g></symbol>
+<symbol id="ico-foto" viewBox="0 0 24 24"><g class="i">
+      <path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l1.5-2.5h7L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/>
+      <path d="M9 11.5h6M9 14.5h4"/></g></symbol>
+<symbol id="ico-righello" viewBox="0 0 24 24"><g class="i">
+      <path d="M4 5h16M4 19h16"/>
+      <rect x="2.5" y="9" width="19" height="6" rx="1.5"/>
+      <path d="M6 9v2.5M10 9v2.5M14 9v2.5M18 9v2.5"/></g></symbol>
+<symbol id="ico-alfabeto" viewBox="0 0 24 24"><g class="i">
+      <path d="M3 19 8 5l5 14M5.2 14h5.6"/>
+      <circle cx="17.5" cy="15.5" r="3"/><path d="M20.5 12.5V19"/></g></symbol>
+<symbol id="ico-calc" viewBox="0 0 24 24"><g class="i">
+      <rect x="5" y="2.5" width="14" height="19" rx="2.5"/>
+      <rect x="8" y="5.5" width="8" height="4" rx="1"/></g>
+      <g class="dot"><circle cx="9" cy="13" r="1.1"/><circle cx="12" cy="13" r="1.1"/><circle cx="15" cy="13" r="1.1"/>
+      <circle cx="9" cy="16.5" r="1.1"/><circle cx="12" cy="16.5" r="1.1"/><circle cx="15" cy="16.5" r="1.1"/></g></symbol>
+<symbol id="ico-linea" viewBox="0 0 24 24"><g class="i">
+      <path d="M2.5 17h19"/><path d="M4 15v4M9 15.5v3M14 15.5v3M19 15v4"/>
+      <path d="M9 13c0-5 10-5 10 0"/><path d="m17 11.2 2 1.8 1.6-2.2"/></g></symbol>
+<symbol id="ico-colonna" viewBox="0 0 24 24"><g class="i">
+      <rect x="7" y="3" width="4.5" height="18" rx="1"/><rect x="11.5" y="3" width="4.5" height="18" rx="1"/><rect x="16" y="3" width="4.5" height="18" rx="1"/>
+      <path d="M2.5 11h3M4 9.5v3M6 16h15"/></g></symbol>
+<symbol id="ico-tavola" viewBox="0 0 24 24"><g class="i">
+      <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></g>
+      <rect x="9" y="9" width="6" height="6" class="dot" opacity=".18"/></symbol>
+<symbol id="ico-misure" viewBox="0 0 24 24"><g class="i">
+      <path d="M4 3v17h17z"/><path d="M4 8h2.5M4 12h3.5M4 16h2.5"/><path d="M8.5 15.5h4l-4-4z"/></g></symbol>
+<symbol id="ico-problema" viewBox="0 0 24 24"><g class="i">
+      <circle cx="5" cy="17" r="2.5"/><circle cx="12" cy="17" r="2.5"/><circle cx="19" cy="17" r="2.5"/>
+      <path d="M7.5 17h2M14.5 17h2"/>
+      <path d="M9.8 5.5a2.3 2.3 0 1 1 3.2 2.1c-.7.3-1 .8-1 1.5v.4"/></g>
+      <circle cx="12" cy="12" r="1.1" class="dot"/></symbol>
+<symbol id="ico-agenda" viewBox="0 0 24 24"><g class="i">
+      <rect x="4" y="4.5" width="16" height="16.5" rx="2"/><path d="M8 2.5v4M16 2.5v4M4 9.5h16"/>
+      <path d="m8 15 2 2 4-4.5"/></g></symbol>
+<symbol id="ico-timer" viewBox="0 0 24 24"><g class="i">
+      <circle cx="12" cy="13.5" r="8"/><path d="M10 2.5h4M12 2.5v3"/>
+      <path d="M12 13.5V8.5a5 5 0 0 1 5 5z"/></g></symbol>
+<symbol id="ico-ascolta" viewBox="0 0 24 24"><g class="i">
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></g></symbol>
+<symbol id="ico-voce-no" viewBox="0 0 24 24"><g class="i">
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></g></symbol>
+<symbol id="ico-cuffie" viewBox="0 0 24 24"><g class="i">
+      <path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/></g></symbol>
+<symbol id="ico-tienilo" viewBox="0 0 24 24"><g class="i">
+      <path d="M6 3.5h12v17l-6-4-6 4z"/><path d="M12 7.5v6M9 10.5h6"/></g></symbol>
+<symbol id="ico-tenuto" viewBox="0 0 24 24"><g class="i">
+      <path d="M6 3.5h12v17l-6-4-6 4z" fill="#FFC83D"/><path d="m9 10.5 2 2 4-4"/></g></symbol>
+<symbol id="ico-indietro" viewBox="0 0 24 24"><g class="i"><path d="M15 5l-7 7 7 7"/></g></symbol>
+<symbol id="ico-libro" viewBox="0 0 24 24"><g class="i">
+      <path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></g></symbol>
+<symbol id="ico-domanda" viewBox="0 0 24 24"><g class="i">
+      <circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1.9-1.1 1.6v.4"/></g>
+      <circle cx="12" cy="17" r="1.1" class="dot"/></symbol>
+<marker id="punta" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#1C2340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="1000" height="1600" fill="#F2F6F0"/>
+<text x="40" y="50" class="tit" text-anchor="start" >Figure delle formule (§12.5)</text>
+<text x="40" y="76" class="nota" text-anchor="start" >Linee navy 3 px · area pervinca (gruppo Contare) · lati con le lettere · altezza tratteggiata con l'angolo retto</text>
+<rect x="40" y="100" width="380" height="324" rx="22" fill="#FFFFFF" stroke="#1C2340" stroke-width="2"/>
+<text x="60" y="136" class="t20 b" text-anchor="start" >Quadrato</text>
+<g transform="translate(90 144)"><rect x="80" y="30" width="120" height="120" fill="#C9D3FF" stroke="#1C2340" stroke-width="3" stroke-linejoin="round"/><text x="140" y="176" class="t20 b lett" text-anchor="middle" >l</text><text x="214" y="96" class="t20 b lett" text-anchor="start" >l</text></g>
+<path d="M60 340h340" stroke="#D7E0D4" stroke-width="2"/>
+<text x="60" y="372" class="t20 lett" text-anchor="start" >P = l × 4</text>
+<use href="#ico-ascolta" x="376" y="354" width="24" height="24"/>
+<text x="60" y="404" class="t20 lett" text-anchor="start" >A = l × l</text>
+<use href="#ico-ascolta" x="376" y="386" width="24" height="24"/>
+<rect x="440" y="100" width="380" height="324" rx="22" fill="#FFFFFF" stroke="#1C2340" stroke-width="2"/>
+<text x="460" y="136" class="t20 b" text-anchor="start" >Rettangolo</text>
+<g transform="translate(490 144)"><rect x="50" y="50" width="180" height="100" fill="#C9D3FF" stroke="#1C2340" stroke-width="3" stroke-linejoin="round"/><text x="140" y="176" class="t20 b lett" text-anchor="middle" >b</text><text x="244" y="106" class="t20 b lett" text-anchor="start" >h</text></g>
+<path d="M460 340h340" stroke="#D7E0D4" stroke-width="2"/>
+<text x="460" y="372" class="t20 lett" text-anchor="start" >P = (b + h) × 2</text>
+<use href="#ico-ascolta" x="776" y="354" width="24" height="24"/>
+<text x="460" y="404" class="t20 lett" text-anchor="start" >A = b × h</text>
+<use href="#ico-ascolta" x="776" y="386" width="24" height="24"/>
+<rect x="40" y="440" width="380" height="324" rx="22" fill="#FFFFFF" stroke="#1C2340" stroke-width="2"/>
+<text x="60" y="476" class="t20 b" text-anchor="start" >Triangolo</text>
+<g transform="translate(90 484)"><path d="M40 150h200L110 30z" fill="#C9D3FF" stroke="#1C2340" stroke-width="3" stroke-linejoin="round"/><path d="M110 30v120" stroke="#1C2340" stroke-width="2" stroke-dasharray="6 5"/><path d="M120 150v-10h-10" fill="none" stroke="#1C2340" stroke-width="1.5"/><text x="140" y="176" class="t20 b lett" text-anchor="middle" >b</text><text x="118" y="104" class="t20 b lett" text-anchor="start" >h</text><text x="60" y="90" class="t20 b lett" text-anchor="start" >l</text><text x="184" y="90" class="t20 b lett" text-anchor="start" >l</text></g>
+<path d="M60 680h340" stroke="#D7E0D4" stroke-width="2"/>
+<text x="60" y="712" class="t20 lett" text-anchor="start" >P = l + l + l</text>
+<use href="#ico-ascolta" x="376" y="694" width="24" height="24"/>
+<text x="60" y="744" class="t20 lett" text-anchor="start" >A = b × h : 2</text>
+<use href="#ico-ascolta" x="376" y="726" width="24" height="24"/>
+<rect x="440" y="440" width="380" height="324" rx="22" fill="#FFFFFF" stroke="#1C2340" stroke-width="2"/>
+<text x="460" y="476" class="t20 b" text-anchor="start" >Parallelogramma</text>
+<g transform="translate(490 484)"><path d="M40 150h160l50-110H90z" fill="#C9D3FF" stroke="#1C2340" stroke-width="3" stroke-linejoin="round"/><path d="M90 40v110" stroke="#1C2340" stroke-width="2" stroke-dasharray="6 5"/><path d="M100 150v-10h-10" fill="none" stroke="#1C2340" stroke-width="1.5"/><text x="120" y="176" class="t20 b lett" text-anchor="middle" >b</text><text x="98" y="104" class="t20 b lett" text-anchor="start" >h</text><text x="234" y="104" class="t20 b lett" text-anchor="start" >l</text></g>
+<path d="M460 680h340" stroke="#D7E0D4" stroke-width="2"/>
+<text x="460" y="712" class="t20 lett" text-anchor="start" >P = (b + l) × 2</text>
+<use href="#ico-ascolta" x="776" y="694" width="24" height="24"/>
+<text x="460" y="744" class="t20 lett" text-anchor="start" >A = b × h</text>
+<use href="#ico-ascolta" x="776" y="726" width="24" height="24"/>
+<rect x="40" y="780" width="380" height="324" rx="22" fill="#FFFFFF" stroke="#1C2340" stroke-width="2"/>
+<text x="60" y="816" class="t20 b" text-anchor="start" >Rombo</text>
+<g transform="translate(90 824)"><path d="M140 20l90 70-90 70-90-70z" fill="#C9D3FF" stroke="#1C2340" stroke-width="3" stroke-linejoin="round"/><path d="M50 90h180M140 20v140" stroke="#1C2340" stroke-width="2" stroke-dasharray="6 5"/><text x="190" y="84" class="t20 b lett" text-anchor="start" >D</text><text x="148" y="136" class="t20 b lett" text-anchor="start" >d</text><text x="196" y="140" class="t20 b lett" text-anchor="start" >l</text></g>
+<path d="M60 1020h340" stroke="#D7E0D4" stroke-width="2"/>
+<text x="60" y="1052" class="t20 lett" text-anchor="start" >P = l × 4</text>
+<use href="#ico-ascolta" x="376" y="1034" width="24" height="24"/>
+<text x="60" y="1084" class="t20 lett" text-anchor="start" >A = D × d : 2</text>
+<use href="#ico-ascolta" x="376" y="1066" width="24" height="24"/>
+<rect x="440" y="780" width="380" height="324" rx="22" fill="#FFFFFF" stroke="#1C2340" stroke-width="2"/>
+<text x="460" y="816" class="t20 b" text-anchor="start" >Trapezio</text>
+<g transform="translate(490 824)"><path d="M30 150h220l-60-110h-90z" fill="#C9D3FF" stroke="#1C2340" stroke-width="3" stroke-linejoin="round"/><path d="M100 40v110" stroke="#1C2340" stroke-width="2" stroke-dasharray="6 5"/><path d="M110 150v-10h-10" fill="none" stroke="#1C2340" stroke-width="1.5"/><text x="140" y="176" class="t20 b lett" text-anchor="middle" >B</text><text x="145" y="30" class="t20 b lett" text-anchor="middle" >b</text><text x="108" y="104" class="t20 b lett" text-anchor="start" >h</text><text x="48" y="96" class="t20 b lett" text-anchor="start" >l</text><text x="230" y="96" class="t20 b lett" text-anchor="start" >l</text></g>
+<path d="M460 1020h340" stroke="#D7E0D4" stroke-width="2"/>
+<text x="460" y="1052" class="t20 lett" text-anchor="start" >P = B + b + l + l</text>
+<use href="#ico-ascolta" x="776" y="1034" width="24" height="24"/>
+<text x="460" y="1084" class="t20 lett" text-anchor="start" >A = (B + b) × h : 2</text>
+<use href="#ico-ascolta" x="776" y="1066" width="24" height="24"/>
+<rect x="40" y="1120" width="380" height="324" rx="22" fill="#FFFFFF" stroke="#1C2340" stroke-width="2"/>
+<text x="60" y="1156" class="t20 b" text-anchor="start" >Poligono regolare</text>
+<g transform="translate(90 1164)"><path d="M140 20l70 40v80l-70 40-70-40V60z" fill="#C9D3FF" stroke="#1C2340" stroke-width="3" stroke-linejoin="round"/><path d="M140 100h70" stroke="#1C2340" stroke-width="2" stroke-dasharray="6 5"/><circle cx="140" cy="100" r="3.5" fill="#1C2340"/><path d="M200 100v-10h10" fill="none" stroke="#1C2340" stroke-width="1.5"/><text x="168" y="92" class="t20 b lett" text-anchor="start" >a</text><text x="226" y="106" class="t20 b lett" text-anchor="start" >l</text></g>
+<path d="M60 1360h340" stroke="#D7E0D4" stroke-width="2"/>
+<text x="60" y="1392" class="t20 lett" text-anchor="start" >P = l × numero dei lati</text>
+<use href="#ico-ascolta" x="376" y="1374" width="24" height="24"/>
+<text x="60" y="1424" class="t20 lett" text-anchor="start" >A = P × a : 2</text>
+<use href="#ico-ascolta" x="376" y="1406" width="24" height="24"/>
+<rect x="440" y="1120" width="380" height="324" rx="22" fill="#FFFFFF" stroke="#1C2340" stroke-width="2"/>
+<text x="460" y="1156" class="t20 b" text-anchor="start" >Cerchio</text>
+<g transform="translate(490 1164)"><circle cx="140" cy="95" r="72" fill="#C9D3FF" stroke="#1C2340" stroke-width="3" stroke-linejoin="round"/><path d="M140 95h72" stroke="#1C2340" stroke-width="2.5"/><path d="M68 95h72" stroke="#1C2340" stroke-width="2" stroke-dasharray="6 5"/><circle cx="140" cy="95" r="3.5" fill="#1C2340"/><text x="176" y="86" class="t20 b lett" text-anchor="start" >r</text><text x="96" y="86" class="t20 b lett" text-anchor="start" >d</text><text x="214" y="30" class="t20 b lett" text-anchor="start" >C</text></g>
+<path d="M460 1360h340" stroke="#D7E0D4" stroke-width="2"/>
+<text x="460" y="1392" class="t20 lett" text-anchor="start" >C = d × 3,14</text>
+<use href="#ico-ascolta" x="776" y="1374" width="24" height="24"/>
+<text x="460" y="1424" class="t20 lett" text-anchor="start" >A = r × r × 3,14</text>
+<use href="#ico-ascolta" x="776" y="1406" width="24" height="24"/>
+<text x="40" y="1490" class="notah" text-anchor="start" >Note</text>
+<text x="40" y="1512" class="nota" text-anchor="start" >Lettere e formule in Atkinson Hyperlegible (--lc-f-letter): in Lexend la l minuscola è un'asta come la I maiuscola e il numero 1.</text>
+<text x="40" y="1531" class="nota" text-anchor="start" >Le lettere stanno fuori dall'area, vicino al lato, 20 px grassetto: mai dentro la tinta se il contrasto scende.</text>
+<text x="40" y="1550" class="nota" text-anchor="start" >Altezza e diagonali tratteggiate (6/5) con il quadratino dell'angolo retto; raggio pieno, diametro tratteggiato.</text>
+<text x="40" y="1569" class="nota" text-anchor="start" >Nel cerchio si scrive 3,14, non π. Ogni formula ha «ascolta» a destra: Lu la legge in parole («base per altezza, diviso due»).</text>
+<text x="40" y="1588" class="nota" text-anchor="start" >Le formule inverse vanno sotto, chiuse, con lo stesso stile. Disegni in viewBox 280 × 180: si scalano senza perdere il tratto (vector-effect se serve).</text>
+</svg>
