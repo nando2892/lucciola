@@ -1235,5 +1235,6 @@
   "mod.errore.ia_non_disponibile": "L'IA ora non risponde. Potete scrivere la risposta a mano o riprovare più tardi.",
   "mod.errore.non_approvata": "Si può scaricare solo una bozza approvata.",
   "mod.errore.controlli_mancanti": "Per approvare servono tutti e 8 i controlli.",
+  "mod.errore.albo_mancante": "Nel vostro account manca l'Albo (regione e numero), che va nella firma. Senza Albo non potete approvare né rispondere: chiedete all'amministratore di aggiungerlo.",
   "mod.errore.ia_ferma": "L'IA è ferma per le risposte (troppe bozze rifiutate per promesse o sicurezza). Scrivete la risposta a mano."
 }

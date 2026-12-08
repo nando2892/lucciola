@@ -270,6 +270,8 @@ export class Domande {
   // regola 2 (genitori.app.domande.competenza), una volta sola.
   async registraRisposta(tx, chi, id, testoGrezzo, bozzaIa) {
     if (chi.ruolo !== 'specialista' || !chi.professione) throw new ErroreApi(403, 'vietato');
+    // La firma è nome, professione e Albo (docs/bozze-ia-specialista.md §1.2, §3.2): senza Albo non parte niente (LUC-204).
+    if (!chi.albo) throw new ErroreApi(403, 'albo_mancante');
     let testo = pulisci(String(testoGrezzo));
     const d = (await tx.query(`select tema_emotivo from domanda_psicologo where id = $1 and stato in ('in_attesa','presa')`, [id])).rows[0];
     if (!d) throw new ErroreApi(409, 'domanda_chiusa');

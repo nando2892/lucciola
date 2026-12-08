@@ -75,6 +75,8 @@ async function avvia(){
   io=s;
   if(s.ruolo!=='specialista'){mostraPasso('nessuno');stato(statoPagina,t('mod.dom.solospecialista'),true);return}
   carica();
+  /* senza Albo il server non accetta approvazioni né risposte (LUC-204): lo diciamo subito, non al primo invio */
+  if(!s.albo)stato(statoPagina,t('mod.errore.albo_mancante'),true);
 }
 $('dCodice').addEventListener('submit',async e=>{e.preventDefault();const st=e.target.querySelector('.status');
   try{await api('POST','/moderazione/secondo-fattore',{codice:$('dOtp').value.trim()});e.target.reset();carica()}

@@ -143,6 +143,8 @@ export class Bozze {
   // Per una risposta, solo qui (e con la risposta a mano) il testo arriva al genitore; poi la bozza si cancella.
   async approva(chi, id, dati = {}) {
     if (!chi.professione) throw new ErroreApi(403, 'vietato');
+    // Senza Albo niente firma, quindi niente approvazione (LUC-204): né risposte né guide, articoli e notizie.
+    if (!chi.albo) throw new ErroreApi(403, 'albo_mancante');
     const b = await this.#aperta(id);
     campiAmmessi(dati, b.tipo === 'risposta' ? ['testo', 'controlli'] : ['testo', 'titolo', 'controlli']);
     const c = dati.controlli;

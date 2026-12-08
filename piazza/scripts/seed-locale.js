@@ -6,7 +6,7 @@ import { leggiConfig } from '../src/config.js';
 import { apriDatabase, migra } from '../src/db.js';
 import { nuovoId, nuovoSegretoTotp, uriTotp } from '../src/sicurezza.js';
 
-const SPECIALISTA_DI_PROVA = { email: 'specialista@prova.localhost', nome: 'Specialista di prova', ruolo: 'specialista', professione: 'logopedista' };
+const SPECIALISTA_DI_PROVA = { email: 'specialista@prova.localhost', nome: 'Specialista di prova', ruolo: 'specialista', professione: 'logopedista', albo: 'Albo di prova n. 0' };
 
 function databaseLocale(url) {
   if (url.startsWith('pglite://')) return true;
@@ -25,11 +25,11 @@ if (process.env.NODE_ENV === 'production' || !databaseLocale(config.databaseUrl)
 const db = await apriDatabase(config.databaseUrl);
 await migra(db);
 const segreto = nuovoSegretoTotp();
-const { email, nome, ruolo, professione } = SPECIALISTA_DI_PROVA;
+const { email, nome, ruolo, professione, albo } = SPECIALISTA_DI_PROVA;
 await db.query(
-  `insert into account (id, email, nome_visibile, ruolo, totp_segreto, professione) values ($1, $2, $3, $4, $5, $6)
-   on conflict (email) do update set ruolo = excluded.ruolo, totp_segreto = excluded.totp_segreto, professione = excluded.professione`,
-  [nuovoId(), email, nome, ruolo, segreto, professione]);
+  `insert into account (id, email, nome_visibile, ruolo, totp_segreto, professione, albo) values ($1, $2, $3, $4, $5, $6, $7)
+   on conflict (email) do update set ruolo = excluded.ruolo, totp_segreto = excluded.totp_segreto, professione = excluded.professione, albo = excluded.albo`,
+  [nuovoId(), email, nome, ruolo, segreto, professione, albo]);
 console.log(`Account di prova pronto: ${email} (${ruolo}). Entra da /moderazione/ con il link in piazza/var/posta, poi apri /specialista/.`);
 console.log('Aggiungi questo codice a un\'app di autenticazione (FreeOTP, Aegis) e poi cancella questo output:');
 console.log(uriTotp(segreto, email));
