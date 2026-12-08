@@ -1,10 +1,14 @@
 /* App genitori (LUC-118, docs/roadmap-v1.md §7): guscio, Oggi, Il mio bambino, guide, notizie, feedback, profilo,
-   Domande allo psicologo e Report per la scuola e lo specialista (LUC-165, piano di LUC-159, design LUC-162).
+   Domande allo specialista e Report per la scuola e lo specialista (LUC-165, piano di LUC-159, design LUC-162).
    La Piazza è js/piazza.js (stesso codice del sito). Abbinamento e cifratura: js/legame.js (LUC-117).
    Regole: testi solo da testi/ (G8); niente tracker; nessuna ora del riepilogo, solo settimane (TU2);
    il riepilogo resta in IndexedDB su questo telefono per 8 settimane (§0.1). Contratto API: docs/piazza-api.md. */
 (()=>{
 const {t,h}=LuTesti,L=LuLegame;
+/* Riga di trasparenza "Scritto con l'aiuto dell'IA. Letto, corretto e approvato da …" (LUC-197, docs/bozze-ia-specialista.md §3.2):
+   solo se c'era una bozza IA, in testo normale (non piccolo né grigio: G4) */
+const professioneDi=p=>LuTesti.ha('piazza.professione.'+p)?t('piazza.professione.'+p):p;
+const trasparenzaIa=ia=>t('trasparenza.ia.firma',{firma:[ia.rivista_da.nome,professioneDi(ia.rivista_da.professione),ia.rivista_da.albo].filter(Boolean).join(', ')});
 const API=(document.querySelector('meta[name="lu-api"]')?.content||'/api').replace(/\/$/,'');
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
@@ -473,8 +477,10 @@ async function mostraGuida(id){
   const sch=el('div','panel');
   sch.appendChild(el('p',null,t('guide.autore')+' '+nomeAutore(g.autore)));
   if(g.autore?.verifica)sch.appendChild(el('p')).appendChild(link(t('guide.albo'),g.autore.verifica));
-  if(g.rivisto_da){sch.appendChild(el('p',null,t('guide.rivista')+' '+g.rivisto_da.nome+', '+g.rivisto_da.titolo));
-    if(g.rivisto_da.verifica)sch.appendChild(el('p')).appendChild(link(t('guide.albo'),g.rivisto_da.verifica))}
+  /* guida nata da una bozza IA approvata (LUC-197): la riga di trasparenza al posto di "Rivista da" */
+  if(g.ia?.rivista_da)sch.appendChild(el('p',null,trasparenzaIa(g.ia)));
+  else if(g.rivisto_da)sch.appendChild(el('p',null,t('guide.rivista')+' '+g.rivisto_da.nome+', '+g.rivisto_da.titolo));
+  if(g.rivisto_da?.verifica)sch.appendChild(el('p')).appendChild(link(t('guide.albo'),g.rivisto_da.verifica));
   if(g.conflitto)sch.appendChild(el('p','note',t('guide.conflitto')+': '+g.conflitto));
   if(g.prossima_revisione)sch.appendChild(el('p','note',t('guide.prossima',{data:dataBreve(g.prossima_revisione)})));
   art.appendChild(sch);
@@ -503,6 +509,7 @@ async function apriNotizie(){
       box.append(el('h3',null,n.titolo),el('p',null,n.testo));
       const m=el('p','meta');m.append(t('notizie.data',{data:dataBreve(n.data)}),' · ',t('notizie.scadenza',{data:dataBreve(n.scadenza)}));box.appendChild(m);
       if(n.fonte?.url)box.appendChild(el('p')).appendChild(link(t('notizie.leggi')+' ('+n.fonte.nome+')',n.fonte.url));
+      if(n.ia?.rivista_da)box.appendChild(el('p',null,trasparenzaIa(n.ia)));
       li.appendChild(box);ul.appendChild(li)})}
   catch(e){stato(st,e.stato===404?t('genitori.app.nonpronto'):messaggioErrore(e),true)}
 }
@@ -532,7 +539,7 @@ fb.addEventListener('submit',async e=>{e.preventDefault();const st=fb.querySelec
 
 /* ============ LUCCIOLA FAMIGLIA: interruttori (piano di LUC-159) ============ */
 /* famigliaPlus: nella prova acceso per tutti. Il valore vero arriva dal server (GET /domande/stato) e resta in memoria
-   sul telefono, così il report (che funziona anche offline) lo conosce. domandePsicologo vale solo lato server. */
+   sul telefono, così il report (che funziona anche offline) lo conosce. domandeSpecialista vale solo lato server. */
 const FAMIGLIA='lu-genitori-famiglia';
 const famigliaPlus=()=>localStorage.getItem(FAMIGLIA)!=='0';
 let statoDomande=null;
@@ -649,7 +656,7 @@ $('agDomForm').addEventListener('submit',async e=>{e.preventDefault();
     if(!$('agDomConsenso').hidden)await L.salva(K_CONSENSO,{il:oggiISO()});
     const r=await api('POST','/domande',{testo,consenso_faq:$('agDomFaq').checked});
     domTesto.value='';$('agDomFaq').checked=false;
-    /* Lista A: subito il riquadro con i numeri, con il focus; la domanda va al team (via P0), non allo psicologo */
+    /* Lista A: subito il riquadro con i numeri, con il focus; la domanda va al team (via P0), non allo specialista */
     if(r?.rischio){location.hash='#domande';await new Promise(ok=>setTimeout(ok,0));mostraRischio();}
     else{location.hash='#domande';stato($('agDomStato'),t('genitori.app.domande.inviata',{tempo:t('genitori.app.domande.tempo')}));}
   }catch(err){
@@ -686,8 +693,14 @@ async function apriUna(id){
     /* risposta arrivata dopo la scadenza: ci scusiamo, prima della risposta (LUC-181) */
     if(d.in_ritardo)art.appendChild(el('p','panel',t('genitori.app.domande.ritardo.risposta')));
     art.appendChild(el('h3',null,t('genitori.app.domande.risposta.titolo')));
-    if(d.risposta_da)art.appendChild(el('p','note',d.risposta_da+(d.risposta_il?' · '+dataDi(d.risposta_il):'')));
+    /* firma dello specialista con la professione (LUC-197); se la risposta nasce da una bozza IA, la riga di trasparenza */
+    const prof=d.risposta_professione?professioneDi(d.risposta_professione):null;
+    const chi=d.risposta_firma||d.risposta_da;
     art.appendChild(el('div','ag-risposta',d.risposta));
+    /* in fondo: prima la riga di trasparenza (solo con bozza IA), subito sotto la firma */
+    if(d.bozza_ia&&chi&&prof){const [nome,albo]=chi.split(' · ');
+      art.appendChild(el('p',null,t('trasparenza.ia.firma',{firma:[nome,prof,albo].filter(Boolean).join(', ')})))}
+    if(chi)art.appendChild(el('p','note',(prof?t('genitori.app.domande.risposta.firma',{nome:chi,professione:prof}):chi)+(d.risposta_il?' · '+dataDi(d.risposta_il):'')));
     art.appendChild(el('p','fixed-note',t('genitori.app.domande.risposta.chiusura')));
   }else if(k==='rifiutata'){
     const m=RIFIUTO[d.motivo_rifiuto];
