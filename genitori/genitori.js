@@ -60,6 +60,11 @@ document.addEventListener('lu:link-inviato',({detail:{form,email}})=>{
 /* ---------- navigazione ---------- */
 const VISTE=['oggi','bambino','piazza','guide','notizie','feedback','profilo'];
 let vista='';
+/* titolo della scheda dal h1: <br> e a capo diventano uno spazio ("ci è già", non "ci ègià") (LUC-187) */
+function testoTitolo(h){
+  const c=h.cloneNode(true);c.querySelectorAll('br').forEach(br=>br.replaceWith(' '));
+  return c.textContent.replace(/\s+/g,' ').trim();
+}
 function vai(){
   const [v0,...resto]=location.hash.slice(1).split('/');
   const v=VISTE.includes(v0)?v0:'oggi';
@@ -68,7 +73,8 @@ function vai(){
   document.querySelectorAll('.ag-nav a').forEach(a=>a.dataset.nav===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   const titolo=document.querySelector(`[data-view="${v}"] h1`);
   if(cambia){window.scrollTo(0,0);if(titolo&&v!=='piazza'&&!primo)titolo.focus({preventScroll:true})}   // all'apertura il primo Tab resta su "Vai al contenuto"
-  document.title=(titolo?.textContent?titolo.textContent+' · ':'')+t('genitori.meta.titolo');
+  const nome=titolo?testoTitolo(titolo):'';
+  document.title=(nome?nome+' · ':'')+t('genitori.meta.titolo');
   /* js/piazza.js ascolta questo evento, come nel sito */
   document.dispatchEvent(new CustomEvent('lu:vista',{detail:{vista:v,resto}}));
   ({oggi:apriOggi,bambino:apriBambino,piazza:apriPiazza,guide:apriGuide,notizie:apriNotizie,feedback:apriFeedback,profilo:apriProfilo})[v](resto);
