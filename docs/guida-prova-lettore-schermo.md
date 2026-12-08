@@ -311,8 +311,6 @@ Segna: ✔ ☐  ✘ ☐
 - Cosa devi sentire: "Qualcuno ci è già passato." e gli argomenti, "Tutte", "Primi passi", "Compiti a casa"…
 - "Tutte" deve risultare **selezionato**.
 
-Nota: il nome della pagina può suonare "ci ègià", tutto attaccato. Lo sappiamo già (LUC-187). Non è un ✘.
-
 Segna: ✔ ☐  ✘ ☐
 
 **C4 · Una guida**
