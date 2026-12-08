@@ -317,9 +317,75 @@ await pg.evaluate(()=>location.hash='casa');await sleep(150);await click('#grand
 await click('#gEntra button[type="submit"]');await sleep(150);await pg.$eval('#gStrumenti',e=>e.open=true);
 const imp=await pg.evaluate(()=>['calc','linea','colonna'].map(id=>[...document.querySelectorAll(`[data-impostazioni="${id}"] .seg`)].map(g=>[...g.children].map(b=>b.textContent+(b.getAttribute('aria-pressed')==='true'?'*':'')).join('|'))));
 check(JSON.stringify(imp)===JSON.stringify([['Con il resto*|Con la virgola'],['da 0 a 10|da 0 a 20|da 0 a 100*'],['Trattino*|0','Sì*|No']]),'Per i grandi: divisione, tratto iniziale, segnaposto e «Controlla» '+JSON.stringify(imp));
+const impM=await pg.evaluate(()=>[...document.querySelectorAll('[data-impostazioni="misure"] .seg')].map(g=>[...g.children].map(b=>b.textContent+(b.getAttribute('aria-pressed')==='true'?'*':'')).join('|')));
+check(JSON.stringify(impM)===JSON.stringify(['Lunghezza*|Capacità*|Peso*|Euro*','Sì*|No']),'Per i grandi: Misure da mostrare e formule inverse '+JSON.stringify(impM));
+await pg.$$eval('[data-impostazioni="misure"] .seg',g=>{g[0].children[3].click()});
+check(await pg.evaluate(()=>localStorage.getItem('lu-misure-tipi'))==='["lunghezza","capacita","peso"]','Per i grandi: l\'adulto toglie l\'Euro');
+await pg.evaluate(()=>localStorage.removeItem('lu-misure-tipi'));
 await pg.$$eval('[data-impostazioni="colonna"] .seg',g=>{g[0].children[1].click();g[1].children[1].click()});
 check(await pg.evaluate(()=>localStorage.getItem('lu-colonna-segnaposto')==='"0"'&&localStorage.getItem('lu-colonna-controlla')==='false'),'Per i grandi: le scelte di Incolonnare si salvano sul dispositivo');
 await pg.evaluate(()=>{localStorage.removeItem('lu-colonna-segnaposto');localStorage.removeItem('lu-colonna-controlla')});
+
+/* ---- Misure e formule (§12, MF1–MF6) ---- */
+await fasciaC('c');await click('[data-open-tool="misure"]');await sleep(80);
+check(/Qui ci sono le misure e le formule/.test(await ultima()),'M1: Lu dice «Qui ci sono le misure e le formule. Tocca e ascolta.»');
+const scala=async tipo=>{await click(`#mfTipi [data-tipo="${tipo}"]`);await sleep(30);return pg.$$eval('#mfScala .mfUnita',x=>x.map(e=>e.textContent+(e.classList.contains('princ')?'*':'')).join(' '))};
+const sc=[await scala('lunghezza'),await scala('capacita'),await scala('peso'),await scala('euro')];
+check(JSON.stringify(sc)===JSON.stringify(['km hm dam m* dm cm mm','hl dal l* dl cl ml','kg hg dag g* dg cg mg','€* decimi centesimi']),'MF1: le 4 scale nell\'ordine, con l\'unità principale evidenziata '+JSON.stringify(sc));
+await click('#mfTipi [data-tipo="peso"]');await sleep(20);
+check(await pg.$eval('#mfQT',e=>!e.hidden&&e.textContent==='qt')&&await pg.$$eval('#mfScala .mfFreccia',x=>x.length===6&&x.every(e=>/×10/.test(e.textContent)&&/:10/.test(e.textContent))),'MF1: in C q e t sopra il kg; frecce ×10 e :10 tra gli scalini');
+const princ=await pg.$eval('#mfScala .princ',e=>[getComputedStyle(e).backgroundColor,getComputedStyle(e).boxShadow]);
+check(princ[0]==='rgb(255, 237, 181)'&&/4px/.test(princ[1]),'Sofia: unità principale gialla chiara con bordo navy spesso (non solo colore)');
+const cambio=async(n,u,tipo,passi)=>{await click(`#mfTipi [data-tipo="${tipo}"]`);await sleep(20);await pg.$eval('#mfNumero',(e,n)=>{e.value=n},n);
+  await pg.$eval('#mfUnitaSel',(e,u)=>{e.value=u},u);await pg.$eval('#mfScrivi',e=>e.requestSubmit());await sleep(20);const out=[];
+  for(const d of passi){await click(d>0?'#mfDestra':'#mfSinistra');await sleep(20);out.push(await testo('#mfRis'))}return out};
+let r=await cambio('2,5','m','lunghezza',[1,1]);
+check(JSON.stringify(r)==='["25 dm","250 cm"]'&&await ultima()==='Venticinque decimetri sono duecentocinquanta centimetri.','MF2: 2,5 m → 25 dm → 250 cm, Lu legge ogni passo '+JSON.stringify([r,await ultima()]));
+check(await pg.$$eval('#mfRis .leggero',x=>x.map(e=>e.textContent).join())==='0','MF2: lo zero messo dallo strumento è leggero');
+r=await cambio('2,5','m','lunghezza',[1]);check(await ultima()==='Due virgola cinque metri sono venticinque decimetri.','MF2: «Due virgola cinque metri sono venticinque decimetri.» → '+await ultima());
+r=await cambio('3','l','capacita',[1]);check(r[0]==='30 dl','MF2: 3 l → 30 dl');
+r=await cambio('1500','g','peso',[-1,-1,-1]);check(JSON.stringify(r)==='["150 dag","15 hg","1,5 kg"]','MF2: 1500 g → 15 hg → 1,5 kg '+JSON.stringify(r));
+r=await cambio('0,75','euro','euro',[1,1]);check(JSON.stringify(r)==='["7,5 decimi","75 centesimi"]','MF2: 0,75 € → 7,5 decimi → 75 centesimi');
+r=await cambio('4','km','lunghezza',[1,1,1]);check(r[2]==='4000 m','MF2: 4 km → 4000 m in tre passi');
+r=await cambio('7','m','lunghezza',[]);
+check(await testo('#mfRis')==='7 m'&&await pg.$eval('#mfUnitaSel',e=>e.value)==='m','MF3: scrivere il numero non cambia unità da solo');
+await click('#mfTipi [data-tipo="euro"]');await sleep(20);
+check(await pg.$eval('#mfMonete',e=>!e.hidden)&&await pg.$$eval('#mfSoldi .mfSoldo',x=>x.length)===15,'§12.4: carta con 15 monete e banconote, anche 1 e 2 cent');
+/* MF6: Tocca e ascolta su unità, freccia e formula, in parole */
+await click('#mfTipi [data-tipo="lunghezza"]');await sleep(20);
+await pg.$eval('#mfScala .princ',e=>e.click());await sleep(40);const u1=await ultima();
+await pg.$eval('#mfScala .mfFreccia',e=>e.click());await sleep(40);const f1=await ultima();
+check(u1==='metro'&&f1==='Verso destra, per dieci. Verso sinistra, diviso dieci.','MF6: Tocca e ascolta su unità e frecce, in parole '+JSON.stringify([u1,f1]));
+await click('#mfSchede [data-scheda="formule"]');await sleep(30);
+check(await pg.$$eval('#mfFigure .mfFig',x=>x.map(e=>e.lastElementChild.textContent).join())==='Quadrato,Rettangolo,Triangolo,Parallelogramma,Rombo,Trapezio,Poligono regolare,Cerchio','MF4: le 8 figure');
+const tutte={};for(const f of ['quadrato','rettangolo','triangolo','parallelogramma','rombo','trapezio','poligono','cerchio']){await click(`#mfFigure [data-fig="${f}"]`);await sleep(15);
+  tutte[f]=await pg.$$eval('#mfFormuleFig .mfFormula',x=>x.map(e=>e.firstChild.textContent));await click('#mfFigTutte');await sleep(15)}
+check(JSON.stringify(tutte)===JSON.stringify({quadrato:['P = l × 4','A = l × l'],rettangolo:['P = (b + h) × 2','A = b × h'],triangolo:['P = l + l + l','A = b × h : 2'],
+  parallelogramma:['P = (b + l) × 2','A = b × h'],rombo:['P = l × 4','A = D × d : 2'],trapezio:['P = B + b + l + l','A = (B + b) × h : 2'],
+  poligono:['P = l × numero dei lati','A = P × a : 2'],cerchio:['C = d × 3,14','C = r × 2 × 3,14','A = r × r × 3,14']}),'MF4: perimetro e area identici alla tabella di §12.5');
+await click('#mfFigure [data-fig="triangolo"]');await sleep(20);
+await pg.$eval('#mfFormuleFig .mfFormula:nth-child(2)',e=>e.click());await sleep(40);
+check(await ultima()==='Area del triangolo: base per altezza, diviso due.','MF6: la formula si legge in parole, mai «x» o «due punti»');
+check(await pg.$eval('#mfInverse',e=>!e.hidden&&!e.open)&&await pg.$$eval('#mfInverseFig .mfFormula',x=>x.map(e=>e.textContent).join('|'))==='b = A × 2 : h|h = A × 2 : b','MF4: formule inverse sotto, chiuse');
+await pg.evaluate(()=>localStorage.setItem('lu-misure-inverse','false'));await click('#mfFigTutte');await click('#mfFigure [data-fig="triangolo"]');await sleep(20);
+check(await pg.$eval('#mfInverse',e=>e.hidden),'MF4: con le inverse spente dall\'adulto non ci sono');
+check(await pg.$eval('#mfFigDisegno',e=>/C9D3FF|--mf-area/i.test(e.innerHTML))&&await pg.$eval('#mfFigDisegno text',e=>/Atkinson/.test(getComputedStyle(e).fontFamily)),'Sofia: area pervinca, lettere in Atkinson Hyperlegible');
+check(!(await pg.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),'Misure e formule: niente scorrimento in orizzontale');
+check(JSON.stringify((await pg.evaluate(()=>Object.keys(localStorage))).filter(k=>/misure/.test(k)).sort())==='["lu-misure-inverse","lu-misure-scheda","lu-misure-tipo"]','§12.7: si salvano solo scheda e tipo (e la scelta dell\'adulto)');
+await click('[data-tool="misure"] [data-backtool]');
+/* MF5: in A le formule non ci sono, neanche accendendo; in B le formule solo dopo l'accensione */
+await fasciaC('a',{'lu-strumenti':{misure:true,formule:true}});
+check(await pg.$$eval('[data-open-tool="misure"]',x=>x.length>0),'in A Misure c\'è dopo l\'accensione dell\'adulto');
+await click('#stGruppi [data-open-tool="misure"]');await sleep(40);
+check(await pg.$eval('#mfSchede',e=>e.hidden)&&await pg.$eval('#mfFormule',e=>e.hidden),'MF5: in fascia A la scheda Formule non c\'è, anche se l\'adulto prova ad accenderla');
+await click('[data-tool="misure"] [data-backtool]');
+await fasciaC('b',{'lu-strumenti':{misure:true}});await click('#stGruppi [data-open-tool="misure"]');await sleep(40);
+check(await pg.$eval('#mfSchede',e=>e.hidden)&&await pg.$eval('#mfFormule',e=>e.hidden),'MF5: in B senza accensione niente formule');
+await click('[data-tool="misure"] [data-backtool]');
+await fasciaC('b',{'lu-strumenti':{misure:true,formule:true}});await click('#stGruppi [data-open-tool="misure"]');await sleep(40);
+check(await pg.$eval('#mfSchede',e=>!e.hidden),'MF5: in B le formule compaiono dopo l\'accensione dell\'adulto');
+await click('[data-tool="misure"] [data-backtool]');
+await pg.evaluate(()=>{for(const k of Object.keys(localStorage))if(/misure|lu-strumenti$/.test(k))localStorage.removeItem(k)});await fasciaC('b');
 
 /* TA6 nell'app Android: plugin finto come quello di Matteo (LuApp.cuffie, LuApp.nativo.addListener('cuffie')) */
 {const p2=await b.newPage();await p2.setViewport({width:390,height:844,isMobile:true,hasTouch:true});p2.on('pageerror',e=>errs.push(e.message));

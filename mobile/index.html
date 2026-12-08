@@ -418,6 +418,43 @@ textarea{width:100%;min-height:110px;font:inherit;letter-spacing:inherit;word-sp
 .icTasti .ck[hidden]{visibility:hidden;display:block}
 #icAvanti,.icFine .btn{width:100%}
 .icFine{display:grid;gap:10px}.icFine[hidden]{display:none}
+/* Misure e formule (§12, formule.svg e note di Sofia): scala a scalini, unità principale gialla chiara con bordo navy spesso
+   (non solo colore), frecce ×10 e :10 tra uno scalino e l'altro; figure con linee navy e area pervinca (gruppo Contare);
+   lettere e formule in Atkinson Hyperlegible (nota 8 di Sofia: in Lexend la l sembra I e 1) */
+[data-tool="misure"]{--mf-area:#C9D3FF;--lc-f-letter:"Atkinson Hyperlegible",var(--f-read)}
+.mfSchede,.mfTipi,.mfPassi{display:flex;flex-wrap:wrap;gap:8px}
+.mfSchede[hidden]{display:none}
+.mfSchede .chip,.mfTipi .chip{min-height:48px;background:var(--card)}
+.mfSchede .chip[aria-pressed="true"],.mfTipi .chip[aria-pressed="true"]{background:var(--glow);box-shadow:inset 0 0 0 3px var(--ink)}
+.mfScala{display:grid;grid-template-columns:repeat(calc(var(--mf-n) * 2),1fr);row-gap:6px;align-items:start}
+.mfUnita{grid-row:1;display:grid;place-items:center;min-height:48px;margin:0 2px;border-radius:10px;background:var(--card);box-shadow:inset 0 0 0 2px #E3E8E1;
+  font-family:var(--lc-f-letter);font-weight:700;font-size:1.15rem;color:var(--ink)}
+.mfUnita.princ{background:#FFEDB5;box-shadow:inset 0 0 0 4px var(--ink)}
+.mfUnita.ora{outline:4px solid var(--glow);outline-offset:2px}
+.mfFreccia{grid-row:2;display:grid;place-items:center;min-height:44px;font-family:var(--lc-f-letter);font-size:.85rem;font-weight:700;line-height:1.3;white-space:nowrap;color:var(--ink);text-align:center}
+.mfQT{display:flex;gap:8px}.mfQT[hidden]{display:none}.mfQT .mfUnita{min-width:56px;padding:0 10px}
+.mfScrivi{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.mfScrivi label{display:grid;gap:4px;font-weight:600}
+.mfScrivi input,.mfScrivi select{min-height:48px;font-size:1.3rem;font-family:var(--lc-f-letter);border-radius:12px;border:2px solid var(--ink);padding:0 10px;background:#fff;color:var(--ink)}
+.mfScrivi input{width:9ch}
+.mfRis{margin:0;min-height:56px;font-family:var(--lc-f-letter);font-size:2.4rem;font-weight:700;text-align:center;color:var(--ink)}
+.mfRis .leggero{color:#5B6280;font-weight:400}
+.mfRisU{font-size:1.6rem}
+.mfPassi .btn{flex:1 1 140px}
+.mfMonete[hidden],.mfFigura[hidden],.mfFigure[hidden],.mfInverse[hidden]{display:none}
+.mfSoldi{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mfSoldo{display:grid;place-items:center;font-family:var(--lc-f-letter);font-weight:700;color:var(--ink);border:2px solid var(--ink)}
+.mfSoldo.moneta{width:48px;height:48px;border-radius:50%;background:#FFEDB5}.mfSoldo.moneta.cent{background:#FFB4A6}
+.mfSoldo.banconota{min-width:64px;height:44px;padding:0 8px;border-radius:6px;background:#9FE3CF}
+.mfFigure{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mfFig{display:grid;gap:4px;justify-items:center;padding:10px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 2px #E3E8E1;color:var(--ink);font-weight:700;font-family:inherit;font-size:1rem}
+.mfFig svg,.mfFigDisegno svg{width:100%;height:auto;color:var(--ink)}
+.mfFig svg{max-width:140px}.mfFigDisegno{max-width:340px;margin:0 auto}
+.mfFig svg text,.mfFigDisegno svg text{font-family:var(--lc-f-letter);font-size:20px;font-weight:700;fill:currentColor;stroke:none}
+.mfFormule{display:grid;gap:6px}
+.mfFormula{margin:0;padding:10px 12px;border-radius:12px;background:var(--card);font-family:var(--lc-f-letter);font-size:1.35rem;color:var(--ink)}
+.mfFormula small{display:block;font-family:var(--f-read);font-size:.95rem}
+.mfInverse summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
 .legato-frase{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border-radius:18px;padding:10px 14px;box-shadow:var(--press);font-size:.92em;line-height:1.4}
 .legato-frase>svg{width:28px;height:28px;flex:none}
 div.legato-frase{flex-wrap:wrap}
@@ -930,6 +967,32 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
         <button class="lStriscia" type="button" id="lStriscia" hidden></button>
         <button class="chip" type="button" id="lRicomincia" data-t="strumento.linea.ricomincia">Ricomincia</button>
       </div>
+      <div class="subview" data-tool="misure" hidden>
+        <button class="back" type="button" data-backtool data-t="app.indietro.strumenti">← Strumenti</button>
+        <h2 data-t="strumento.misure.nome">Misure e formule</h2>
+        <div class="mfSchede" id="mfSchede" role="group"><button type="button" class="chip" data-scheda="misure" data-t="strumento.misure.scheda.misure">Misure</button><button type="button" class="chip" data-scheda="formule" data-t="strumento.misure.scheda.formule">Formule</button></div>
+        <div id="mfMisure">
+          <div class="mfTipi" id="mfTipi" role="group"></div>
+          <div class="mfQT" id="mfQT" hidden></div>
+          <div class="mfScala" id="mfScala" data-t-attr="aria-label=strumento.misure.scala.aria" aria-label="Scala delle misure: tocca un'unità o una freccia per sentirla"></div>
+          <h3 data-t="strumento.misure.cambia">Cambia misura</h3>
+          <form class="mfScrivi" id="mfScrivi"><label><span data-t="strumento.misure.numero.campo">Numero</span><input id="mfNumero" inputmode="decimal" autocomplete="off" maxlength="12"></label><label><span data-t="strumento.misure.unita.campo">Unità</span><select id="mfUnitaSel"></select></label><button class="chip" type="submit" data-t="strumento.misure.scrivi">Scrivi</button></form>
+          <p class="lMsg" id="mfMsg" role="status"></p>
+          <p class="mfRis" id="mfRis" aria-live="polite"></p>
+          <div class="mfPassi"><button class="btn" type="button" id="mfSinistra" disabled><span aria-hidden="true">← </span><span data-t="strumento.misure.passo.sinistra">Un passo a sinistra</span></button><button class="btn y" type="button" id="mfDestra" disabled><span data-t="strumento.misure.passo.destra">Un passo a destra</span><span aria-hidden="true"> →</span></button></div>
+          <section class="mfMonete" id="mfMonete" hidden><h3 data-t="strumento.misure.monete">Monete e banconote</h3><div class="mfSoldi" id="mfSoldi"></div></section>
+        </div>
+        <div id="mfFormule" hidden>
+          <div class="mfFigure" id="mfFigure" role="group" data-t-attr="aria-label=strumento.misure.figure.aria" aria-label="Figure"></div>
+          <div class="mfFigura" id="mfFigura" hidden>
+            <button class="chip" type="button" id="mfFigTutte" data-t="strumento.misure.figure.tutte">Tutte le figure</button>
+            <h3 id="mfFigNome"></h3>
+            <div class="mfFigDisegno" id="mfFigDisegno"></div>
+            <div class="mfFormule" id="mfFormuleFig"></div>
+            <details class="mfInverse" id="mfInverse"><summary data-t="strumento.misure.inverse">Formule inverse</summary><div class="mfFormule" id="mfInverseFig"></div></details>
+          </div>
+        </div>
+      </div>
       <div class="subview" data-tool="colonna" hidden>
         <button class="back" type="button" data-backtool data-t="app.indietro.strumenti">← Strumenti</button>
         <h2 data-t="strumento.colonna.nome">Incolonnare</h2>
@@ -1186,6 +1249,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 <script src="js/strumenti/calc.js"></script>
 <script src="js/strumenti/linea.js"></script>
 <script src="js/strumenti/colonna.js"></script>
+<script src="js/strumenti/misure.js"></script>
 <script src="js/strumenti/lista.js"></script>
 <script src="js/strumenti/timer.js"></script>
 <script src="js/strumenti/foto.js" data-ocr="js/vendor/tesseract-7.0.0/"></script>
