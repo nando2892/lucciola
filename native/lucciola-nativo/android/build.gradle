@@ -1,6 +1,7 @@
 // Plugin Capacitor di Lucciola (LUC-236, voce G): solo schermo acceso e cuffie. Stesse versioni dell'app generata da `npx cap add android`.
 ext {
     junitVersion = project.hasProperty('junitVersion') ? rootProject.ext.junitVersion : '4.13.2'
+    androidxAppCompatVersion = project.hasProperty('androidxAppCompatVersion') ? rootProject.ext.androidxAppCompatVersion : '1.7.0'
 }
 
 buildscript {
@@ -38,4 +39,6 @@ repositories {
 
 dependencies {
     implementation project(':capacitor-android')
+    // getActivity() di Capacitor è un AppCompatActivity: senza questa riga il plugin non si compila
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
 }

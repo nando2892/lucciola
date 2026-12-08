@@ -110,7 +110,7 @@ check(FO.TENTATIVI===2,'§5.4: dopo 2 tentativi non riusciti, F14');
   const fo=readFileSync(join(ROOT,'js/strumenti/foto.js'),'utf8');
   check(/workerBlobURL:false/.test(fo)&&/cacheMethod:'none'/.test(fo)&&/workerPath:BASE/.test(fo)&&/corePath:BASE/.test(fo)&&/langPath:BASE/.test(fo),'A2 (condizioni 1 e 4): percorsi locali, workerBlobURL false, cacheMethod none');
   for(const sw of ['web/app/sw.js','mobile/sw.js']){const t=readFileSync(join(ROOT,sw),'utf8');check(/O='lucciola-ocr-1'/.test(t)&&!/F=\[[^\]]*tesseract/.test(t),sw+': Tesseract in una cache a parte, non nella cache iniziale (condizione 4)')}
-  check(['mobile','web'].every(d=>sha('lang/ita.traineddata.gz')===createHash('sha256').update(readFileSync(join(ROOT,d,'js/vendor/tesseract-7.0.0/lang/ita.traineddata.gz'))).digest('hex')),'A2: i file di Tesseract sono anche in mobile/ e web/')}
+  check(['mobile/js','web/app'].every(d=>sha('lang/ita.traineddata.gz')===createHash('sha256').update(readFileSync(join(ROOT,d,'vendor/tesseract-7.0.0/lang/ita.traineddata.gz'))).digest('hex'))&&/data-ocr="vendor\/tesseract-7\.0\.0\/"/.test(readFileSync(join(ROOT,'web/app/index.html'),'utf8')),'A2/B1: Tesseract anche in mobile/ e, nella build web, dentro /app/ (area del service worker)')}
 
 /* 2e. Android (G): plugin in native/, solo schermo acceso e cuffie (decisione di Chiara) */
 {const pk=JSON.parse(readFileSync(join(ROOT,'native/lucciola-nativo/package.json'),'utf8')),app=JSON.parse(readFileSync(join(ROOT,'package.json'),'utf8'));

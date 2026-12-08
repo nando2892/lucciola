@@ -76,7 +76,8 @@
         COSE.forEach(k=>{const b=btn('tmCosa',T('pausa.'+k),()=>{s.c=s.c===k?null:k;scrivi(s);c.querySelectorAll('.tmCosa').forEach(x=>x.setAttribute('aria-pressed',x===b&&s.c===k));
           if(k==='respira'&&s.c===k&&A.respira)A.respira();else if(s.c===k)A.speak(T('pausa.'+k),{tocco:true})});
           b.setAttribute('aria-pressed',s.c===k);c.appendChild(b)});corpo.appendChild(c)}
-      const az=el('div','tmAzioni');az.appendChild(pausa?btn('btn y',T('riparto'),()=>{preparaAudio();parti({f:'lavoro',t0:Date.now(),d:s.m,m:s.m})}):btn('btn w tmFerma',T('ferma'),ferma));
+      const az=el('div','tmAzioni');/* N1 (pre-QA di Davide): in pausa anche «Ho finito» */
+      if(pausa)az.append(btn('btn y',T('riparto'),()=>{preparaAudio();parti({f:'lavoro',t0:Date.now(),d:s.m,m:s.m})}),btn('btn w',T('finito'),ferma));else az.appendChild(btn('btn w tmFerma',T('ferma'),ferma));
       corpo.appendChild(az);return}
     /* fine del pezzo (T2) o della pausa (T3): disco pieno, nessuna partenza da sola */
     const t2=s.f==='fine';corpo.append(disco(t2?'tmPieno':'tmPausa',1),frase(T(t2?'t2':'t3'),'tmFine'));const az=el('div','tmAzioni');

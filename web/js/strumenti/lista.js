@@ -83,7 +83,7 @@
   /* aggiungere (AG1): materia → cosa fare (facoltativo) → per quando → «Aggiungi». Pagina, esercizio e nota facoltativi */
   function aggiungi(){bozza={m:null,c:null,g:undefined,pag:'',es:'',nota:''};notaOk='';passo()}
   function scelta(titolo,voci,sel,fn){const s=el('section','agPasso');const h=el('h3',null,titolo);h.tabIndex=-1;const r=el('div','agScelte');r.setAttribute('role','group');r.setAttribute('aria-label',titolo);
-    voci.forEach(([v,txt])=>{const b=btn('agScelta',txt,()=>{fn(v);passo(h.textContent)});b.setAttribute('aria-pressed',sel===v);r.appendChild(b)});s.append(h,r);return s}
+    voci.forEach(([v,txt])=>{const b=btn('agScelta',txt,()=>{fn(v);passo({h:h.textContent,b:txt})});b.setAttribute('aria-pressed',sel===v);r.appendChild(b)});s.append(h,r);return s}
   function passo(fuoco){const o=oggi(),box=V.querySelector('.agCorpo');box.innerHTML='';
     box.appendChild(scelta(A.t('strumento.lista.passo.materia'),MATERIE.filter(m=>imp.materie.includes(m)||m==='altro').map(m=>[m,nome(m)]),bozza.m,v=>bozza.m=v));
     box.appendChild(scelta(A.t('strumento.lista.passo.cosa'),COSE.map(c=>[c,cosa(c)]),bozza.c,v=>bozza.c=bozza.c===v?null:v));
@@ -97,7 +97,9 @@
     const fine=el('div','row2');const ok=btn('btn y agOk',A.t('strumento.lista.aggiungi.fatto'),salvaBozza);ok.disabled=!bozza.m||bozza.g===undefined;
     fine.append(ok,btn('btn w',A.t('strumento.lista.annulla'),()=>{vista();V.querySelector('.agTesta .btn').focus()}));box.appendChild(fine);
     const msg=el('p','note');msg.setAttribute('role','status');msg.textContent=!bozza.m?A.t('strumento.lista.manca.materia'):bozza.g===undefined?A.t('strumento.lista.manca.quando'):'';box.appendChild(msg);
-    const h=fuoco&&[...box.querySelectorAll('h3')].find(x=>x.textContent===fuoco);(h||box.querySelector('h3')).focus()}
+    /* B5 (pre-QA di Davide): dopo una scelta il fuoco resta sul pulsante scelto, così il lettore di schermo dice «premuto» */
+    const sec=fuoco&&[...box.querySelectorAll('.agPasso')].find(x=>x.querySelector('h3').textContent===fuoco.h),b=sec&&[...sec.querySelectorAll('.agScelta')].find(x=>x.textContent===fuoco.b);
+    (b||box.querySelector('h3')).focus()}
   function salvaBozza(){const nota=bozza.nota.trim().slice(0,80);
     /* R7: la nota scritta passa dal controllo; il compito resta com'è e «Torna allo strumento» riporta al campo (E1). Allo stesso testo non si richiede */
     if(nota&&notaOk!==nota){const r=A.controllo(nota);if(r){notaOk=nota;A.sicurezza('lista',r,()=>V.querySelector('.agNotaCampo')||V.querySelector('.agOk'));return}}
