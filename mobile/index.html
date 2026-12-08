@@ -116,6 +116,37 @@ a.tile{text-decoration:none;color:inherit}
 .chip:disabled{opacity:.45;box-shadow:none}
 .chip.show{box-shadow:inset 0 0 0 5px var(--ink);animation:pulse 1s 2}
 .frases .slot,.frases .chip{font-size:1.1rem;min-width:60px}
+/* Completa la parola (LUC-237, note di Sofia in spec-giochi-v2): lettere Atkinson (con Lettere comode il carattere scelto), buco tratteggiato,
+   pezzi 120 × 88 (100 × 88 se sono 3), scalino 2 giallo 6 px + filo navy 2 px + stellina ferma, giusto sottolineato navy 4 px */
+[data-sub="parola"]{--lc-f-letter:"Atkinson Hyperlegible","Verdana",sans-serif}
+html:not([data-carattere="lexend"]) [data-sub="parola"]{--lc-f-letter:var(--f-read)}
+.paBarra{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}
+.paBarra .btn{min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.paBarra .ico{width:22px;height:22px}
+.paFam,.paToste{width:100%;display:grid;gap:8px;text-align:left}
+.paFam[hidden],.paToste[hidden],.paGioco[hidden],.paFig[hidden]{display:none}
+.paFamLista{display:grid;gap:8px}.paFamLista [aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--ink)}
+.paTosteBtn{display:flex;flex-wrap:wrap;gap:8px}.paTosteBtn .btn{flex:1 1 30%;min-height:48px}
+.paGioco{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%}
+.paFig{width:200px;height:200px;border:2px solid var(--ink);border-radius:20px;background:#fff;display:grid;place-items:center;flex:none}
+.paFig img{width:88%;height:88%}
+html:not([data-fascia="a"]) .paFig{width:140px;height:140px}
+.paParola{margin:0;font-family:var(--lc-f-letter);font-weight:700;font-size:48px;letter-spacing:.08em;line-height:1.5;color:var(--ink);overflow-wrap:anywhere}
+html:not([data-fascia="a"]) .paParola{font-size:32px}
+[data-sub="parola"].paFrase .paParola{font-size:28px;letter-spacing:.04em}
+.paBuco{display:inline-block;height:1.1em;vertical-align:-.15em;border:3px dashed var(--ink);border-radius:10px;box-sizing:border-box;text-align:center;line-height:1}
+.paBuco.pieno{border:0;border-radius:0;height:auto;vertical-align:baseline;line-height:inherit;text-decoration:underline 4px var(--ink);text-underline-offset:.18em}
+.paUnito{white-space:nowrap}
+.paMisura{position:absolute;visibility:hidden;white-space:pre}
+.paPezzi{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.paPezzo{position:relative;width:120px;height:88px;border-radius:18px;background:var(--glow);box-shadow:var(--press);font-family:var(--lc-f-letter);font-weight:700;font-size:2rem;letter-spacing:.08em;color:var(--ink);touch-action:none;transition:transform .25s ease-out}
+.paPezzi.tre .paPezzo{width:100px}
+.paPezzo.trascina{transition:none;z-index:5;box-shadow:0 10px 18px rgba(28,35,64,.3)}
+.paPezzo.subito{transition:none}
+.paPezzo:disabled{opacity:1}
+.paPezzo.usato{visibility:hidden}
+.paPezzo.acceso{box-shadow:inset 0 0 0 6px #FFC83D,0 0 0 2px var(--ink),var(--press);background:#fff}
+.paPezzo.acceso::after{content:"";position:absolute;top:-10px;right:-10px;width:24px;height:24px;background:#FFC83D;border:2px solid var(--ink);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
 .frames{display:grid;gap:10px;justify-items:center}
 .frame{display:grid;grid-template-columns:repeat(5,44px);gap:8px;padding:12px;border:3px solid var(--ink);border-radius:16px}
 .frame button{width:44px;height:44px;border-radius:50%;background:#EEE6CC;padding:0}
@@ -911,6 +942,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
         <button class="tile y" type="button" data-game="bdpq"><span class="em" aria-hidden="true">b d</span><span><b data-t="gioco.bdpq.nome">Specchio</b><small data-t="gioco.bdpq.descrizione">b, d, p o q? Ascolta e trova la lettera.</small></span></button>
         <button class="tile m" type="button" data-game="syl"><span class="em" aria-hidden="true">🚂</span><span><b data-t="gioco.syl.nome">Treno delle sillabe</b><small data-t="gioco.syl.descrizione">Rimetti in fila i pezzi della parola</small></span></button>
         <button class="tile c" type="button" data-game="ten"><span class="em" aria-hidden="true">●●</span><span><b data-t="gioco.ten.nome">Cornice del 10</b><small data-t="gioco.ten.descrizione">Quanti pallini vedi?</small></span></button>
+        <button class="tile m" type="button" data-game="parola"><span class="em" aria-hidden="true">Aa</span><span><b data-t="gioco.parola.nome">Completa la parola</b><small data-t="gioco.parola.descrizione">Ascolta e scegli il pezzo che manca.</small></span></button>
         <a class="tile s" href="#avventura-prova"><span class="em" aria-hidden="true">🦸</span><span><b data-t="giochi.avventura.nome">Squadra Scintilla</b><small data-t="giochi.avventura.descrizione">Nuova avventura in prova: crea il tuo supereroe</small></span></a>
       </div>
       <div class="subview" data-sub="bdpq" hidden>
@@ -1371,6 +1403,11 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
           <div class="opts" id="gMiei"></div>
           <p class="note" id="gMieiMsg" role="status" aria-live="polite"></p>
         </details>
+        <!-- LUC-237: sezione Giochi. Le impostazioni di ogni gioco v2 le aggiunge il gioco (impostazioni(el, LuApp)) -->
+        <details class="card gSez" id="gGiochi">
+          <summary data-t="grandi.giochi.titolo">Giochi</summary>
+          <div class="opts" id="gGiLista"></div>
+        </details>
         <button class="toggle" type="button" id="gPareri" aria-pressed="false" aria-describedby="gPareriNota" data-t="grandi.pareri">Manda a Lucciola i pareri sui giochi, senza nome</button>
         <p class="muted" id="gPareriNota" data-t="grandi.pareri.spiega">Mandiamo solo quante faccine ha ricevuto ogni gioco in una settimana, con la fascia d'età. Niente nome, niente ora. Si spegne quando volete.</p>
         <p class="muted" data-t="grandi.crediti.voce">Voce di Lu: ElevenLabs (Carlotta)</p>
@@ -1390,6 +1427,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 <script src="js/strumenti/elenco.js"></script>
 <script src="js/numeri.js"></script>
 <script src="js/giochi/motore.js"></script>
+<script src="js/giochi/parola.js"></script>
 <script src="js/strumenti/pita.js"></script>
 <script src="js/strumenti/calc.js"></script>
 <script src="js/strumenti/linea.js"></script>
@@ -1649,7 +1687,11 @@ let livelli=store.get('livelli',{}),serie=store.get('serie',{});
 const livKey=g=>g+'-'+fascia;
 const livello=g=>{const l=LIV[g][fascia];return l[Math.min(livelli[livKey(g)]||0,l.length-1)]};
 let P=null; /* partita in corso: {g, n, tot, giuste, err} */
-function sub(n){$$('[data-sub]').forEach(d=>d.hidden=d.dataset.sub!==n);if(games[n]){attVia('game:'+n);itemPronti.then(()=>partita(n))}else{attStop();P=null;zitto()}}
+/* giochi v2 (LUC-237): stanno in js/giochi/<id>.js e si registrano con LuApp.gioco({id, avvia, lascia, impostazioni}) */
+const giochi2={};
+function sub(n){$$('[data-sub]').forEach(d=>d.hidden=d.dataset.sub!==n);
+  for(const [id,d] of Object.entries(giochi2))if(id!==n&&d.lascia)d.lascia();
+  if(games[n]){attVia('game:'+n);itemPronti.then(()=>partita(n))}else if(giochi2[n]){P=null;zitto();attVia('game:'+n);giochi2[n].avvia()}else{attStop();P=null;zitto()}}
 $$('[data-game]').forEach(b=>b.onclick=()=>sub(b.dataset.game));
 $$('[data-backlist]').forEach(b=>b.onclick=()=>sub('list'));
 /* esito nella regione live: svuota e riscrive, così lo screen reader legge anche un "Quasi!" uguale al precedente (LUC-24) */
@@ -1668,20 +1710,25 @@ function prova(){const box=$(`[data-sub="${P.g}"]`);P.err=0;P.n++;luGioco('base'
 function avanti(giusta,ms){if(!P)return;if(giusta){P.giuste++;luGioco('felice')}P.ultimaOk=giusta;const p=P;setTimeout(()=>{if(P!==p)return;p.n>=p.tot?fine():prova()},ms)}
 function sbaglio(el,volta){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');const n=++P.err;luGioco((volta||n)>1?'pensa':'incoraggia');return n}
 function fine(){const g=P.g,soglia=P.tot-1,ultimaOk=P.ultimaOk;
-  /* riepilogo (§0.1.2): partita completata; il tempo si ferma alla fine della partita */
-  attStop();attConta('game:'+g,'fatte');$('#parereGioco').hidden=true;$('#parereGioco').innerHTML='';
   /* sfida: 4 su 5, 5 su 6, 7 su 8 per due partite di fila (copy-app §14.9) */
   serie[livKey(g)]=P.giuste>=soglia?(serie[livKey(g)]||0)+1:0;store.set('serie',serie);
   const l=LIV[g][fascia],i=livelli[livKey(g)]||0,sfida=serie[livKey(g)]>=2&&i<l.length-1;
+  fineGioco({g,testo:t('gioco.comune.fine'),sfida,ultimaOk,
+    sfidaSi:()=>{livelli[livKey(g)]=i+1;serie[livKey(g)]=0;store.set('livelli',livelli);store.set('serie',serie)},
+    sfidaNo:()=>{serie[livKey(g)]=0;store.set('serie',serie)}})}
+/* schermata di fine partita, comune ai giochi di prima e ai giochi v2 (questi passano frase di fine e sfida dal motore) */
+function fineGioco({g,testo,sfida,ultimaOk,sfidaSi,sfidaNo}){
+  /* riepilogo (§0.1.2): partita completata; il tempo si ferma alla fine della partita */
+  attStop();attConta('game:'+g,'fatte');$('#parereGioco').hidden=true;$('#parereGioco').innerHTML='';
   $$('[data-sub]').forEach(d=>d.hidden=d.dataset.sub!=='fine');
   $('#fineAccendi').hidden=false;$('#fineDopo').hidden=true;$('#sfida').hidden=!sfida;
-  $('#fineTxt').focus();di(t('gioco.comune.fine'));
+  $('#fineTxt').textContent=testo;$('#fineTxt').focus();di(testo);
   $('#fineAccendi').onclick=()=>{win($('#fineAccendi'),g);luVola($('#fineLu'));attConta('game:'+g,'lucciole');$('#fineAccendi').hidden=true;$('#fineDopo').hidden=false;di(t('gioco.comune.dopo')+(sfida?' '+t('gioco.comune.sfida'):''));($('#sfida').hidden?$('#fineAncora'):$('#sfidaSi')).focus();
     /* FB8: la domanda non compare se l'ultima prova si è chiusa con l'aiuto 3 */
     if(ultimaOk&&parereChiedibile('game:'+g))mostraParere($('#parereGioco'),'game:'+g,true,()=>$('#sfida').hidden?$('#fineAncora'):$('#sfidaSi'))};
   $('#fineAncora').onclick=()=>sub(g);
-  $('#sfidaSi').onclick=()=>{livelli[livKey(g)]=i+1;serie[livKey(g)]=0;store.set('livelli',livelli);store.set('serie',serie);sub(g)};
-  $('#sfidaNo').onclick=()=>{serie[livKey(g)]=0;store.set('serie',serie);$('#sfida').hidden=true;$('#fineAncora').focus()};
+  $('#sfidaSi').onclick=()=>{sfidaSi();sub(g)};
+  $('#sfidaNo').onclick=()=>{sfidaNo();$('#sfida').hidden=true;$('#fineAncora').focus()};
   P={g,fine:true}}
 
 /* Specchio: Lu dice il suono, il bambino tocca la lettera (spec-didattica §1.1). La forma uguale solo in fascia A livello 1 */
@@ -1907,7 +1954,7 @@ paintRuler();
 // font settings (ST4): carattere, grandezza 16-28, spazio tra lettere, righe e parole, sfondo. Vale per tutta l'app
 const fam={lexend:'"Lexend","Verdana",sans-serif',atk:'"Atkinson Hyperlegible","Verdana",sans-serif',std:'Georgia,"Times New Roman",serif'};
 let pref=Object.assign({f:'lexend',s:18,l:.02,h:1.6,w:0,bg:'crema',calmo:false},store.get('font',{}));
-function applyFont(){root.style.setProperty('--f-read',fam[pref.f]);root.style.setProperty('--fs',pref.s+'px');root.style.setProperty('--ls',pref.l+'em');
+function applyFont(){root.style.setProperty('--f-read',fam[pref.f]);root.dataset.carattere=pref.f;root.style.setProperty('--fs',pref.s+'px');root.style.setProperty('--ls',pref.l+'em');
   root.style.setProperty('--lh',pref.h);root.style.setProperty('--ws',pref.w+'em');root.style.setProperty('--bg',pref.bg==='bianco'?'#F2F6F0':'#FFF4D6');root.classList.toggle('calmo',!!pref.calmo);
   $$('#fFam button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===pref.f));$$('#fBg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===pref.bg));
   $('#fCalm').setAttribute('aria-pressed',!!pref.calmo);$('#fSize').value=pref.s;$('#fSpace').value=pref.l;$('#fLine').value=pref.h;$('#fWord').value=pref.w;store.set('font',pref);if(ruler.offsetParent)setLine(line);tabsFit()}
@@ -2130,7 +2177,7 @@ function apriGrandi(){gDomanda();$('#gEntra').hidden=false;$('#gMenu').hidden=tr
 $('#grandiBtn').onclick=apriGrandi;
 $('#gChiudi').onclick=()=>closeDlg();
 $('#gEntra').onsubmit=e=>{e.preventDefault();
-  if(parseInt($('#gRis').value,10)===gRisposta){$('#gEntra').hidden=true;$('#gMenu').hidden=false;$('#gMsg').textContent='';paintGrandi();paintGrandiStrumenti();$('#gTit').focus()}
+  if(parseInt($('#gRis').value,10)===gRisposta){$('#gEntra').hidden=true;$('#gMenu').hidden=false;$('#gMsg').textContent='';paintGrandi();paintGrandiStrumenti();paintGrandiGiochi();$('#gTit').focus()}
   else{gDomanda();$('#gMsg').textContent=t('grandi.controllo.no');$('#gRis').focus()}};
 function paintGrandi(stato){$('#gLegame').hidden=!RIEPILOGO_GENITORI;
   const s=stato||(legame?'si':'non');['non','abb','fig','si'].forEach(x=>$('#g'+x[0].toUpperCase()+x.slice(1)).hidden=x!==s);
@@ -2228,6 +2275,12 @@ async function inviaPareri(){if(!PARERI_LUCCIOLA||!store.get('pareri-ok',false))
     const q=store.get('pareri-invio',{});delete q[w];store.set('pareri-invio',q)}}
 
 /* LUC-236 (E): "Per i grandi" → Strumenti. Le scelte toccate restano in lu-strumenti, anche se poi cambia la fascia (§2, SC2) */
+/* LUC-237: impostazioni dei giochi v2 (per ora la famiglia fissa di Completa la parola, §1.3). Ogni gioco ha il suo titolo */
+function paintGrandiGiochi(){const box=$('#gGiLista');box.innerHTML='';
+  for(const [id,d] of Object.entries(giochi2)){if(!d.impostazioni)continue;const c=document.createElement('div');c.className='opts';
+    const h=document.createElement('h3');h.textContent=t('gioco.'+id+'.nome');const imp=document.createElement('div');imp.className='opts';imp.dataset.impostazioni='game:'+id;
+    c.append(h,imp);box.appendChild(c);d.impostazioni(imp,LuApp)}
+  $('#gGiochi').hidden=!box.children.length}
 function paintGrandiStrumenti(){const box=$('#gStLista');box.innerHTML='';
   ST.ELENCO.filter(s=>stCostruiti().includes(s.id)).forEach(s=>{const ks=ST.interruttori(s.id,fascia);if(!ks.length)return;
     const d=document.createElement('div');d.className='gSt';
@@ -2268,7 +2321,7 @@ function sceltaGrandi(el,titolo,chiave,opzioni,pred){const p=document.createElem
   const dip=()=>{let ora=String(store.get(chiave,pred));if(!opzioni.some(([v])=>String(v)===ora))ora=String(pred);[...g.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ora))};
   opzioni.forEach(([v,e])=>{const b=document.createElement('button');b.type='button';b.dataset.v=String(v);b.textContent=e;b.onclick=()=>{store.set(chiave,v);dip()};g.appendChild(b)});
   el.append(p,g);dip()}
-const LuApp={$,$$,t,store,root,sceltaGrandi,speak,ascolta,zitto,parla,di,hint,tool,leggiPerMe,sicurezza,controllo:luControllo,calmo,openDlg,closeDlg,
+const LuApp={$,$$,t,store,root,sceltaGrandi,sub,fineGioco,gioco:d=>{giochi2[d.id]=d},speak,ascolta,zitto,parla,di,hint,tool,leggiPerMe,sicurezza,controllo:luControllo,calmo,openDlg,closeDlg,
   shuffle,pick,voceHa,vocePronta,annuncia,win,luPosa,luVola,attVia,attStop,attConta,parereChiedibile,mostraParere,
   alApri:(id,f)=>{alApri[id]=f},filtroVoce:f=>{filtroVoce=f},numeri:window.LuNumeri,motore:window.LuMotore,item:()=>itemPronti.then(()=>ITEM),
   fascia:()=>fascia,acceso:stAcceso,ridisegna:paintStrumenti,respira:()=>breathe(),

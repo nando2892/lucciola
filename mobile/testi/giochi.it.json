@@ -2,142 +2,3646 @@
   "_nota": "Item dei giochi per lingua (G8). Da rivedere dall'Esperto DSA (LUC-14) prima del rilascio: ogni parola nuova è segnata in LUC-13.",
   "bdpq": {
     "parola": [
-      {"l": "b", "w": "bocca"}, {"l": "b", "w": "bosco"}, {"l": "b", "w": "bottone"},
-      {"l": "d", "w": "dente"}, {"l": "d", "w": "dito"}, {"l": "d", "w": "divano"},
-      {"l": "p", "w": "pane"}, {"l": "p", "w": "pera"}, {"l": "p", "w": "pesce"}, {"l": "p", "w": "porta"},
-      {"l": "q", "w": "quattro"}, {"l": "q", "w": "quercia"}, {"l": "q", "w": "quaderno"}
+      {
+        "l": "b",
+        "w": "bocca"
+      },
+      {
+        "l": "b",
+        "w": "bosco"
+      },
+      {
+        "l": "b",
+        "w": "bottone"
+      },
+      {
+        "l": "d",
+        "w": "dente"
+      },
+      {
+        "l": "d",
+        "w": "dito"
+      },
+      {
+        "l": "d",
+        "w": "divano"
+      },
+      {
+        "l": "p",
+        "w": "pane"
+      },
+      {
+        "l": "p",
+        "w": "pera"
+      },
+      {
+        "l": "p",
+        "w": "pesce"
+      },
+      {
+        "l": "p",
+        "w": "porta"
+      },
+      {
+        "l": "q",
+        "w": "quattro"
+      },
+      {
+        "l": "q",
+        "w": "quercia"
+      },
+      {
+        "l": "q",
+        "w": "quaderno"
+      }
     ],
     "intera": [
-      ["dado", "bado", "pado"], ["pane", "bane", "dane"], ["dito", "bito", "pito"],
-      ["bocca", "docca", "pocca"], ["dente", "bente", "pente"], ["pera", "bera", "dera"],
-      ["porta", "borta", "dorta"], ["bimbo", "dimbo", "pimbo"], ["pasta", "basta", "dasta"]
+      [
+        "dado",
+        "bado",
+        "pado"
+      ],
+      [
+        "pane",
+        "bane",
+        "dane"
+      ],
+      [
+        "dito",
+        "bito",
+        "pito"
+      ],
+      [
+        "bocca",
+        "docca",
+        "pocca"
+      ],
+      [
+        "dente",
+        "bente",
+        "pente"
+      ],
+      [
+        "pera",
+        "bera",
+        "dera"
+      ],
+      [
+        "porta",
+        "borta",
+        "dorta"
+      ],
+      [
+        "bimbo",
+        "dimbo",
+        "pimbo"
+      ],
+      [
+        "pasta",
+        "basta",
+        "dasta"
+      ]
     ]
   },
   "syl": {
-    "a": [["🏠","ca","sa"],["🌙","lu","na"],["🐭","to","po"],["🍎","me","la"],["☀️","so","le"],["🐸","ra","na"],["🚢","na","ve"],["🍐","pe","ra"],["🐺","lu","po"],["🎲","da","do"]],
-    "b": [["🍕","piz","za"],["🐱","gat","to"],["🦋","far","fal","la"],["🍌","ba","na","na"],["🌻","gi","ra","so","le"],["🕷️","ra","gno"],["🐰","co","ni","glio"],["🐒","scim","mia"],["🐟","pe","sce"],["🐴","ca","val","lo"],["☂️","om","brel","lo"]],
-    "c": [["📓","qua","der","no"],["🧣","sciar","pa"],["🍀","qua","dri","fo","glio"],["🐿️","sco","iat","to","lo"],["🪁","a","qui","lo","ne"],["🍫","cioc","co","la","to"],["🐊","coc","co","dril","lo"],["🐧","pin","gui","no"],["🚁","e","li","cot","te","ro"]],
-    "frasi": [["La","lucciola","vola","nel","bosco."],["Il","gatto","dorme","sul","letto."],["Il","cane","mangia","la","pappa."],["La","maestra","legge","un","libro."],["Lu","accende","la","sua","luce."]]
+    "a": [
+      [
+        "🏠",
+        "ca",
+        "sa"
+      ],
+      [
+        "🌙",
+        "lu",
+        "na"
+      ],
+      [
+        "🐭",
+        "to",
+        "po"
+      ],
+      [
+        "🍎",
+        "me",
+        "la"
+      ],
+      [
+        "☀️",
+        "so",
+        "le"
+      ],
+      [
+        "🐸",
+        "ra",
+        "na"
+      ],
+      [
+        "🚢",
+        "na",
+        "ve"
+      ],
+      [
+        "🍐",
+        "pe",
+        "ra"
+      ],
+      [
+        "🐺",
+        "lu",
+        "po"
+      ],
+      [
+        "🎲",
+        "da",
+        "do"
+      ]
+    ],
+    "b": [
+      [
+        "🍕",
+        "piz",
+        "za"
+      ],
+      [
+        "🐱",
+        "gat",
+        "to"
+      ],
+      [
+        "🦋",
+        "far",
+        "fal",
+        "la"
+      ],
+      [
+        "🍌",
+        "ba",
+        "na",
+        "na"
+      ],
+      [
+        "🌻",
+        "gi",
+        "ra",
+        "so",
+        "le"
+      ],
+      [
+        "🕷️",
+        "ra",
+        "gno"
+      ],
+      [
+        "🐰",
+        "co",
+        "ni",
+        "glio"
+      ],
+      [
+        "🐒",
+        "scim",
+        "mia"
+      ],
+      [
+        "🐟",
+        "pe",
+        "sce"
+      ],
+      [
+        "🐴",
+        "ca",
+        "val",
+        "lo"
+      ],
+      [
+        "☂️",
+        "om",
+        "brel",
+        "lo"
+      ]
+    ],
+    "c": [
+      [
+        "📓",
+        "qua",
+        "der",
+        "no"
+      ],
+      [
+        "🧣",
+        "sciar",
+        "pa"
+      ],
+      [
+        "🍀",
+        "qua",
+        "dri",
+        "fo",
+        "glio"
+      ],
+      [
+        "🐿️",
+        "sco",
+        "iat",
+        "to",
+        "lo"
+      ],
+      [
+        "🪁",
+        "a",
+        "qui",
+        "lo",
+        "ne"
+      ],
+      [
+        "🍫",
+        "cioc",
+        "co",
+        "la",
+        "to"
+      ],
+      [
+        "🐊",
+        "coc",
+        "co",
+        "dril",
+        "lo"
+      ],
+      [
+        "🐧",
+        "pin",
+        "gui",
+        "no"
+      ],
+      [
+        "🚁",
+        "e",
+        "li",
+        "cot",
+        "te",
+        "ro"
+      ]
+    ],
+    "frasi": [
+      [
+        "La",
+        "lucciola",
+        "vola",
+        "nel",
+        "bosco."
+      ],
+      [
+        "Il",
+        "gatto",
+        "dorme",
+        "sul",
+        "letto."
+      ],
+      [
+        "Il",
+        "cane",
+        "mangia",
+        "la",
+        "pappa."
+      ],
+      [
+        "La",
+        "maestra",
+        "legge",
+        "un",
+        "libro."
+      ],
+      [
+        "Lu",
+        "accende",
+        "la",
+        "sua",
+        "luce."
+      ]
+    ]
   },
   "ortografia": {
     "_nota": "Squadra Scintilla, tappa 3 (LUC-231): item di Paolo, docs/spec-giochi-v2.md §1.11. p + b + d = parola giusta; b è il pezzo giusto, s i pezzi; fam sceglie l'aiuto 1 (gioco.parola.aiuto1.*, §1.5). Mai parole scritte male intere.",
     "a": [
-      {"id": "D1-01", "fam": "D", "f": "⚽", "p": "pa", "b": "ll", "d": "a", "s": ["ll", "l"], "leggi": "palla", "frase": false},
-      {"id": "D1-07", "fam": "D", "f": "🐱", "p": "ga", "b": "tt", "d": "o", "s": ["tt", "t"], "leggi": "gatto", "frase": false},
-      {"id": "D1-14", "fam": "D", "f": "🍎", "p": "me", "b": "l", "d": "a", "s": ["l", "ll"], "leggi": "mela", "frase": false},
-      {"id": "D1-10", "fam": "D", "f": "☕", "p": "ta", "b": "zz", "d": "a", "s": ["zz", "z"], "leggi": "tazza", "frase": false},
-      {"id": "D1-15", "fam": "D", "f": "🌙", "p": "lu", "b": "n", "d": "a", "s": ["n", "nn"], "leggi": "luna", "frase": false},
-      {"id": "D2-01", "fam": "D", "f": "🐴", "p": "cava", "b": "ll", "d": "o", "s": ["ll", "l"], "leggi": "cavallo", "frase": false}
+      {
+        "id": "D1-01",
+        "fam": "D",
+        "f": "⚽",
+        "p": "pa",
+        "b": "ll",
+        "d": "a",
+        "s": [
+          "ll",
+          "l"
+        ],
+        "leggi": "palla",
+        "frase": false
+      },
+      {
+        "id": "D1-07",
+        "fam": "D",
+        "f": "🐱",
+        "p": "ga",
+        "b": "tt",
+        "d": "o",
+        "s": [
+          "tt",
+          "t"
+        ],
+        "leggi": "gatto",
+        "frase": false
+      },
+      {
+        "id": "D1-14",
+        "fam": "D",
+        "f": "🍎",
+        "p": "me",
+        "b": "l",
+        "d": "a",
+        "s": [
+          "l",
+          "ll"
+        ],
+        "leggi": "mela",
+        "frase": false
+      },
+      {
+        "id": "D1-10",
+        "fam": "D",
+        "f": "☕",
+        "p": "ta",
+        "b": "zz",
+        "d": "a",
+        "s": [
+          "zz",
+          "z"
+        ],
+        "leggi": "tazza",
+        "frase": false
+      },
+      {
+        "id": "D1-15",
+        "fam": "D",
+        "f": "🌙",
+        "p": "lu",
+        "b": "n",
+        "d": "a",
+        "s": [
+          "n",
+          "nn"
+        ],
+        "leggi": "luna",
+        "frase": false
+      },
+      {
+        "id": "D2-01",
+        "fam": "D",
+        "f": "🐴",
+        "p": "cava",
+        "b": "ll",
+        "d": "o",
+        "s": [
+          "ll",
+          "l"
+        ],
+        "leggi": "cavallo",
+        "frase": false
+      }
     ],
     "b": [
-      {"id": "S1-01", "fam": "S", "f": "🕷️", "p": "ra", "b": "gn", "d": "o", "s": ["gn", "ni"], "leggi": "ragno", "frase": false},
-      {"id": "S1-07", "fam": "S", "f": "🍃", "p": "fo", "b": "gli", "d": "a", "s": ["gli", "li"], "leggi": "foglia", "frase": false},
-      {"id": "S1-13", "fam": "S", "f": "🐟", "p": "pe", "b": "sc", "d": "e", "s": ["sc", "sch"], "leggi": "pesce", "frase": false},
-      {"id": "S2-01", "fam": "S", "f": "🔑", "p": "", "b": "ch", "d": "iave", "s": ["ch", "c"], "leggi": "chiave", "frase": false},
-      {"id": "S2-07", "fam": "S", "f": "🍄", "p": "fun", "b": "gh", "d": "i", "s": ["gh", "g"], "leggi": "funghi", "frase": false},
-      {"id": "S2-05", "fam": "S", "f": "🧅", "p": "", "b": "c", "d": "ipolla", "s": ["c", "ch"], "leggi": "cipolla", "frase": false}
+      {
+        "id": "S1-01",
+        "fam": "S",
+        "f": "🕷️",
+        "p": "ra",
+        "b": "gn",
+        "d": "o",
+        "s": [
+          "gn",
+          "ni"
+        ],
+        "leggi": "ragno",
+        "frase": false
+      },
+      {
+        "id": "S1-07",
+        "fam": "S",
+        "f": "🍃",
+        "p": "fo",
+        "b": "gli",
+        "d": "a",
+        "s": [
+          "gli",
+          "li"
+        ],
+        "leggi": "foglia",
+        "frase": false
+      },
+      {
+        "id": "S1-13",
+        "fam": "S",
+        "f": "🐟",
+        "p": "pe",
+        "b": "sc",
+        "d": "e",
+        "s": [
+          "sc",
+          "sch"
+        ],
+        "leggi": "pesce",
+        "frase": false
+      },
+      {
+        "id": "S2-01",
+        "fam": "S",
+        "f": "🔑",
+        "p": "",
+        "b": "ch",
+        "d": "iave",
+        "s": [
+          "ch",
+          "c"
+        ],
+        "leggi": "chiave",
+        "frase": false
+      },
+      {
+        "id": "S2-07",
+        "fam": "S",
+        "f": "🍄",
+        "p": "fun",
+        "b": "gh",
+        "d": "i",
+        "s": [
+          "gh",
+          "g"
+        ],
+        "leggi": "funghi",
+        "frase": false
+      },
+      {
+        "id": "S2-05",
+        "fam": "S",
+        "f": "🧅",
+        "p": "",
+        "b": "c",
+        "d": "ipolla",
+        "s": [
+          "c",
+          "ch"
+        ],
+        "leggi": "cipolla",
+        "frase": false
+      }
     ],
     "c": [
-      {"id": "H-01", "fam": "H", "f": "🐕", "p": "Io ", "b": "ho", "d": " un cane.", "s": ["ho", "o"], "leggi": "Io ho un cane.", "frase": true},
-      {"id": "H-04", "fam": "H", "f": "🎒", "p": "Vado ", "b": "a", "d": " scuola a piedi.", "s": ["a", "ha"], "leggi": "Vado a scuola a piedi.", "frase": true},
-      {"id": "H-05", "fam": "H", "f": "🐈", "p": "I gatti ", "b": "hanno", "d": " fame.", "s": ["hanno", "anno"], "leggi": "I gatti hanno fame.", "frase": true},
-      {"id": "AP-01", "fam": "AP_un", "f": "🐝", "p": "", "b": "Un'", "d": "ape vola sul fiore.", "s": ["Un'", "Un"], "leggi": "Un'ape vola sul fiore.", "frase": true},
-      {"id": "AP-06", "fam": "AP_ce", "f": "☀️", "p": "Oggi ", "b": "c'è", "d": " il sole.", "s": ["c'è", "ce"], "leggi": "Oggi c'è il sole.", "frase": true},
-      {"id": "AC-06", "fam": "AC_finale", "f": "🏙️", "p": "citt", "b": "à", "d": "", "s": ["à", "a"], "leggi": "città", "frase": false}
+      {
+        "id": "H-01",
+        "fam": "H",
+        "f": "🐕",
+        "p": "Io ",
+        "b": "ho",
+        "d": " un cane.",
+        "s": [
+          "ho",
+          "o"
+        ],
+        "leggi": "Io ho un cane.",
+        "frase": true
+      },
+      {
+        "id": "H-04",
+        "fam": "H",
+        "f": "🎒",
+        "p": "Vado ",
+        "b": "a",
+        "d": " scuola a piedi.",
+        "s": [
+          "a",
+          "ha"
+        ],
+        "leggi": "Vado a scuola a piedi.",
+        "frase": true
+      },
+      {
+        "id": "H-05",
+        "fam": "H",
+        "f": "🐈",
+        "p": "I gatti ",
+        "b": "hanno",
+        "d": " fame.",
+        "s": [
+          "hanno",
+          "anno"
+        ],
+        "leggi": "I gatti hanno fame.",
+        "frase": true
+      },
+      {
+        "id": "AP-01",
+        "fam": "AP_un",
+        "f": "🐝",
+        "p": "",
+        "b": "Un'",
+        "d": "ape vola sul fiore.",
+        "s": [
+          "Un'",
+          "Un"
+        ],
+        "leggi": "Un'ape vola sul fiore.",
+        "frase": true
+      },
+      {
+        "id": "AP-06",
+        "fam": "AP_ce",
+        "f": "☀️",
+        "p": "Oggi ",
+        "b": "c'è",
+        "d": " il sole.",
+        "s": [
+          "c'è",
+          "ce"
+        ],
+        "leggi": "Oggi c'è il sole.",
+        "frase": true
+      },
+      {
+        "id": "AC-06",
+        "fam": "AC_finale",
+        "f": "🏙️",
+        "p": "citt",
+        "b": "à",
+        "d": "",
+        "s": [
+          "à",
+          "a"
+        ],
+        "leggi": "città",
+        "frase": false
+      }
     ]
   },
   "suono": {
     "_nota": "Pesca il suono B1 (spec-giochi-v2 §2.6, decisione LUC-240). Prima figura = giusta. Le riserve R1 e R2 entrano solo se un item non passa la prova delle figure di Sofia. Audio: gioco.suono.fon.<parola> e gioco.suono.w.<parola>.",
     "B1": [
-      {"id": "B1-1", "suoni": ["t", "r", "e", "n", "o"], "figure": ["treno", "trono", "tetto"]},
-      {"id": "B1-2", "suoni": ["t", "r", "o", "m", "b", "a"], "figure": ["tromba", "torta", "gamba"]},
-      {"id": "B1-3", "suoni": ["b", "r", "u", "c", "o"], "figure": ["bruco", "barca", "ruota"]},
-      {"id": "B1-4", "suoni": ["p", "a", "n", "d", "a"], "figure": ["panda", "pane", "tenda"]},
-      {"id": "B1-5", "suoni": ["f", "i", "o", "r", "e"], "figure": ["fiore", "fiamma", "cuore"]},
-      {"id": "B1-6", "suoni": ["v", "o", "l", "p", "e"], "figure": ["volpe", "vela", "polpo"]},
-      {"id": "B1-7", "suoni": ["p", "o", "l", "p", "o"], "figure": ["polpo", "volpe", "pollo"]},
-      {"id": "B1-8", "suoni": ["d", "r", "a", "g", "o"], "figure": ["drago", "ragno", "trono"]},
-      {"id": "B1-9", "suoni": ["s", "p", "a", "d", "a"], "figure": ["spada", "spugna", "pala"]},
-      {"id": "B1-10", "suoni": ["c", "a", "s", "c", "o"], "figure": ["casco", "cesto", "mosca"]},
-      {"id": "B1-11", "suoni": ["f", "l", "a", "u", "t", "o"], "figure": ["flauto", "foca", "lupo"]},
-      {"id": "B1-12", "suoni": ["s", "c", "a", "r", "p", "a"], "figure": ["scarpa", "scala", "sciarpa"]}
+      {
+        "id": "B1-1",
+        "suoni": [
+          "t",
+          "r",
+          "e",
+          "n",
+          "o"
+        ],
+        "figure": [
+          "treno",
+          "trono",
+          "tetto"
+        ]
+      },
+      {
+        "id": "B1-2",
+        "suoni": [
+          "t",
+          "r",
+          "o",
+          "m",
+          "b",
+          "a"
+        ],
+        "figure": [
+          "tromba",
+          "torta",
+          "gamba"
+        ]
+      },
+      {
+        "id": "B1-3",
+        "suoni": [
+          "b",
+          "r",
+          "u",
+          "c",
+          "o"
+        ],
+        "figure": [
+          "bruco",
+          "barca",
+          "ruota"
+        ]
+      },
+      {
+        "id": "B1-4",
+        "suoni": [
+          "p",
+          "a",
+          "n",
+          "d",
+          "a"
+        ],
+        "figure": [
+          "panda",
+          "pane",
+          "tenda"
+        ]
+      },
+      {
+        "id": "B1-5",
+        "suoni": [
+          "f",
+          "i",
+          "o",
+          "r",
+          "e"
+        ],
+        "figure": [
+          "fiore",
+          "fiamma",
+          "cuore"
+        ]
+      },
+      {
+        "id": "B1-6",
+        "suoni": [
+          "v",
+          "o",
+          "l",
+          "p",
+          "e"
+        ],
+        "figure": [
+          "volpe",
+          "vela",
+          "polpo"
+        ]
+      },
+      {
+        "id": "B1-7",
+        "suoni": [
+          "p",
+          "o",
+          "l",
+          "p",
+          "o"
+        ],
+        "figure": [
+          "polpo",
+          "volpe",
+          "pollo"
+        ]
+      },
+      {
+        "id": "B1-8",
+        "suoni": [
+          "d",
+          "r",
+          "a",
+          "g",
+          "o"
+        ],
+        "figure": [
+          "drago",
+          "ragno",
+          "trono"
+        ]
+      },
+      {
+        "id": "B1-9",
+        "suoni": [
+          "s",
+          "p",
+          "a",
+          "d",
+          "a"
+        ],
+        "figure": [
+          "spada",
+          "spugna",
+          "pala"
+        ]
+      },
+      {
+        "id": "B1-10",
+        "suoni": [
+          "c",
+          "a",
+          "s",
+          "c",
+          "o"
+        ],
+        "figure": [
+          "casco",
+          "cesto",
+          "mosca"
+        ]
+      },
+      {
+        "id": "B1-11",
+        "suoni": [
+          "f",
+          "l",
+          "a",
+          "u",
+          "t",
+          "o"
+        ],
+        "figure": [
+          "flauto",
+          "foca",
+          "lupo"
+        ]
+      },
+      {
+        "id": "B1-12",
+        "suoni": [
+          "s",
+          "c",
+          "a",
+          "r",
+          "p",
+          "a"
+        ],
+        "figure": [
+          "scarpa",
+          "scala",
+          "sciarpa"
+        ]
+      }
     ],
     "B1_riserve": [
-      {"id": "R1", "suoni": ["p", "i", "u", "m", "a"], "figure": ["piuma", "piede", "puma"]},
-      {"id": "R2", "suoni": ["t", "i", "g", "r", "e"], "figure": ["tigre", "topo", "capra"]}
+      {
+        "id": "R1",
+        "suoni": [
+          "p",
+          "i",
+          "u",
+          "m",
+          "a"
+        ],
+        "figure": [
+          "piuma",
+          "piede",
+          "puma"
+        ]
+      },
+      {
+        "id": "R2",
+        "suoni": [
+          "t",
+          "i",
+          "g",
+          "r",
+          "e"
+        ],
+        "figure": [
+          "tigre",
+          "topo",
+          "capra"
+        ]
+      }
     ]
   },
   "alfa_suoni": {
     "_nota": "Alfabetiere, Suoni difficili (spec-strumenti-v2 §8.5, nota 3, decisione LUC-240). Una parola per sillaba, sempre scritta e da ascoltare. null = casella vuota (scio, gliu). solo: true = sola parola, senza figura (quota). Le doppie: Lu dice le due parole, la doppia allungata.",
     "famiglie": [
-      {"id": "c", "nome": "C dura e C dolce", "caselle": [["ca", "casa"], ["co", "cono"], ["cu", "cubo"], ["chi", "chiodo"], ["che", "oche"], ["ci", "cipolla"], ["ce", "cena"], ["cia", "ciabatta"], ["cio", "ciondolo"], ["ciu", "ciuffo"]],
-       "trucco": ["Davanti a i ed e, per il suono duro serve l'acca."]},
-      {"id": "g", "nome": "G dura e G dolce", "caselle": [["ga", "gatto"], ["go", "gomma"], ["gu", "gufo"], ["ghi", "ghiro"], ["ghe", "ghepardo"], ["gi", "giraffa"], ["ge", "gelato"], ["gia", "giacca"], ["gio", "giostra"], ["giu", "giubbotto"]],
-       "trucco": ["Come per la c: per il suono duro davanti a i ed e serve l'acca."]},
-      {"id": "gn", "nome": "GN", "caselle": [["gna", "lavagna"], ["gne", "castagne"], ["gni", "ragni"], ["gno", "gnomo"], ["gnu", "gnu", {"voce": "lo gnu"}]],
-       "trucco": ["Dopo gn di solito non si scrive la i."]},
-      {"id": "gli", "nome": "GLI", "caselle": [["glia", "foglia"], ["glie", "biglietto"], ["gli", "conigli"], ["glio", "aglio"], ["gliu", null]],
-       "trucco": ["Il suono di foglia si scrive gli."]},
-      {"id": "sc", "nome": "SC", "caselle": [["sca", "scala"], ["sco", "scopa"], ["scu", "scudo"], ["schi", "fischio"], ["sche", "maschera"], ["sci", "sci"], ["sce", "pesce"], ["scia", "sciarpa"], ["scio", null], ["sciu", "asciugamano"]],
-       "trucco": ["Davanti a i ed e, per il suono duro serve l'acca: schi, sche."]},
-      {"id": "qu", "nome": "QU, CU, CQU", "caselle": [["qua", "quaderno"], ["que", "quercia"], ["qui", "quindici"], ["quo", "quota", {"solo": true}], ["cuo", "cuore"], ["cuo", "cuoco"], ["cuo", "scuola"], ["cqua", "acqua"]],
-       "trucco": ["Di solito si scrive qu. Cuore, cuoco e scuola si scrivono con la c.", "Acqua si scrive con cq."]},
-      {"id": "mbp", "nome": "M prima di B e P", "caselle": [["mb", "bambino"], ["mb", "ombrello"], ["mp", "campo"], ["mp", "lampada"]],
-       "trucco": ["Prima di b e di p si scrive m, non n."]},
-      {"id": "doppie", "nome": "Doppie", "coppie": [["pala", "palla"], ["note", "notte"], ["tori", "torri"], ["capello", "cappello"], ["casa", "cassa"], ["sera", "serra"]],
-       "trucco": ["Ascolta: nella doppia il suono dura di più."]},
-      {"id": "acca", "nome": "Ho, ha, hanno", "coppie": [["Io ho un cane.", "Pane o pizza?"], ["Tu hai sete.", "Lo dico ai bambini."], ["Lei ha un libro.", "Vado a casa."], ["Loro hanno fame.", "Ho nove anni."]],
-       "trucco": ["Se puoi dire avevo, avevi, aveva o avevano, ci vuole l'acca."]},
-      {"id": "accento", "nome": "Accento e apostrofo", "fascia": "C", "esempi": ["Il cane è nero.", "Il cane e il gatto.", "Perché ridi?", "l'ape", "un'amica", "un amico"],
-       "trucco": ["Se puoi dire era, ci vuole l'accento.", "Un' con l'apostrofo solo davanti a parole femminili che cominciano con una vocale."]}
+      {
+        "id": "c",
+        "nome": "C dura e C dolce",
+        "caselle": [
+          [
+            "ca",
+            "casa"
+          ],
+          [
+            "co",
+            "cono"
+          ],
+          [
+            "cu",
+            "cubo"
+          ],
+          [
+            "chi",
+            "chiodo"
+          ],
+          [
+            "che",
+            "oche"
+          ],
+          [
+            "ci",
+            "cipolla"
+          ],
+          [
+            "ce",
+            "cena"
+          ],
+          [
+            "cia",
+            "ciabatta"
+          ],
+          [
+            "cio",
+            "ciondolo"
+          ],
+          [
+            "ciu",
+            "ciuffo"
+          ]
+        ],
+        "trucco": [
+          "Davanti a i ed e, per il suono duro serve l'acca."
+        ]
+      },
+      {
+        "id": "g",
+        "nome": "G dura e G dolce",
+        "caselle": [
+          [
+            "ga",
+            "gatto"
+          ],
+          [
+            "go",
+            "gomma"
+          ],
+          [
+            "gu",
+            "gufo"
+          ],
+          [
+            "ghi",
+            "ghiro"
+          ],
+          [
+            "ghe",
+            "ghepardo"
+          ],
+          [
+            "gi",
+            "giraffa"
+          ],
+          [
+            "ge",
+            "gelato"
+          ],
+          [
+            "gia",
+            "giacca"
+          ],
+          [
+            "gio",
+            "giostra"
+          ],
+          [
+            "giu",
+            "giubbotto"
+          ]
+        ],
+        "trucco": [
+          "Come per la c: per il suono duro davanti a i ed e serve l'acca."
+        ]
+      },
+      {
+        "id": "gn",
+        "nome": "GN",
+        "caselle": [
+          [
+            "gna",
+            "lavagna"
+          ],
+          [
+            "gne",
+            "castagne"
+          ],
+          [
+            "gni",
+            "ragni"
+          ],
+          [
+            "gno",
+            "gnomo"
+          ],
+          [
+            "gnu",
+            "gnu",
+            {
+              "voce": "lo gnu"
+            }
+          ]
+        ],
+        "trucco": [
+          "Dopo gn di solito non si scrive la i."
+        ]
+      },
+      {
+        "id": "gli",
+        "nome": "GLI",
+        "caselle": [
+          [
+            "glia",
+            "foglia"
+          ],
+          [
+            "glie",
+            "biglietto"
+          ],
+          [
+            "gli",
+            "conigli"
+          ],
+          [
+            "glio",
+            "aglio"
+          ],
+          [
+            "gliu",
+            null
+          ]
+        ],
+        "trucco": [
+          "Il suono di foglia si scrive gli."
+        ]
+      },
+      {
+        "id": "sc",
+        "nome": "SC",
+        "caselle": [
+          [
+            "sca",
+            "scala"
+          ],
+          [
+            "sco",
+            "scopa"
+          ],
+          [
+            "scu",
+            "scudo"
+          ],
+          [
+            "schi",
+            "fischio"
+          ],
+          [
+            "sche",
+            "maschera"
+          ],
+          [
+            "sci",
+            "sci"
+          ],
+          [
+            "sce",
+            "pesce"
+          ],
+          [
+            "scia",
+            "sciarpa"
+          ],
+          [
+            "scio",
+            null
+          ],
+          [
+            "sciu",
+            "asciugamano"
+          ]
+        ],
+        "trucco": [
+          "Davanti a i ed e, per il suono duro serve l'acca: schi, sche."
+        ]
+      },
+      {
+        "id": "qu",
+        "nome": "QU, CU, CQU",
+        "caselle": [
+          [
+            "qua",
+            "quaderno"
+          ],
+          [
+            "que",
+            "quercia"
+          ],
+          [
+            "qui",
+            "quindici"
+          ],
+          [
+            "quo",
+            "quota",
+            {
+              "solo": true
+            }
+          ],
+          [
+            "cuo",
+            "cuore"
+          ],
+          [
+            "cuo",
+            "cuoco"
+          ],
+          [
+            "cuo",
+            "scuola"
+          ],
+          [
+            "cqua",
+            "acqua"
+          ]
+        ],
+        "trucco": [
+          "Di solito si scrive qu. Cuore, cuoco e scuola si scrivono con la c.",
+          "Acqua si scrive con cq."
+        ]
+      },
+      {
+        "id": "mbp",
+        "nome": "M prima di B e P",
+        "caselle": [
+          [
+            "mb",
+            "bambino"
+          ],
+          [
+            "mb",
+            "ombrello"
+          ],
+          [
+            "mp",
+            "campo"
+          ],
+          [
+            "mp",
+            "lampada"
+          ]
+        ],
+        "trucco": [
+          "Prima di b e di p si scrive m, non n."
+        ]
+      },
+      {
+        "id": "doppie",
+        "nome": "Doppie",
+        "coppie": [
+          [
+            "pala",
+            "palla"
+          ],
+          [
+            "note",
+            "notte"
+          ],
+          [
+            "tori",
+            "torri"
+          ],
+          [
+            "capello",
+            "cappello"
+          ],
+          [
+            "casa",
+            "cassa"
+          ],
+          [
+            "sera",
+            "serra"
+          ]
+        ],
+        "trucco": [
+          "Ascolta: nella doppia il suono dura di più."
+        ]
+      },
+      {
+        "id": "acca",
+        "nome": "Ho, ha, hanno",
+        "coppie": [
+          [
+            "Io ho un cane.",
+            "Pane o pizza?"
+          ],
+          [
+            "Tu hai sete.",
+            "Lo dico ai bambini."
+          ],
+          [
+            "Lei ha un libro.",
+            "Vado a casa."
+          ],
+          [
+            "Loro hanno fame.",
+            "Ho nove anni."
+          ]
+        ],
+        "trucco": [
+          "Se puoi dire avevo, avevi, aveva o avevano, ci vuole l'acca."
+        ]
+      },
+      {
+        "id": "accento",
+        "nome": "Accento e apostrofo",
+        "fascia": "C",
+        "esempi": [
+          "Il cane è nero.",
+          "Il cane e il gatto.",
+          "Perché ridi?",
+          "l'ape",
+          "un'amica",
+          "un amico"
+        ],
+        "trucco": [
+          "Se puoi dire era, ci vuole l'accento.",
+          "Un' con l'apostrofo solo davanti a parole femminili che cominciano con una vocale."
+        ]
+      }
     ]
   },
   "alfa_lettere": {
     "_nota": "Alfabetiere, Lettere (spec-strumenti-v2 §8.4). nome = come Lu dice la lettera; parola d'esempio con la figura img/fig/<parola>.svg; nota = riga della carta (strumento.alfa.nota.*); straniera = riga separata j k w x y.",
     "lettere": [
-      {"l": "a", "nome": "a", "parola": "ape"},
-      {"l": "b", "nome": "bi", "parola": "barca"},
-      {"l": "c", "nome": "ci", "parola": "casa", "nota": "dolce"},
-      {"l": "d", "nome": "di", "parola": "dado"},
-      {"l": "e", "nome": "e", "parola": "erba"},
-      {"l": "f", "nome": "effe", "parola": "foca"},
-      {"l": "g", "nome": "gi", "parola": "gufo", "nota": "dolce"},
-      {"l": "h", "nome": "acca", "parola": "hotel", "nota": "acca"},
-      {"l": "i", "nome": "i", "parola": "isola"},
-      {"l": "l", "nome": "elle", "parola": "luna"},
-      {"l": "m", "nome": "emme", "parola": "mela"},
-      {"l": "n", "nome": "enne", "parola": "nave"},
-      {"l": "o", "nome": "o", "parola": "oca"},
-      {"l": "p", "nome": "pi", "parola": "pera"},
-      {"l": "q", "nome": "cu", "parola": "quadro", "nota": "q"},
-      {"l": "r", "nome": "erre", "parola": "rana"},
-      {"l": "s", "nome": "esse", "parola": "sole"},
-      {"l": "t", "nome": "ti", "parola": "topo"},
-      {"l": "u", "nome": "u", "parola": "uva"},
-      {"l": "v", "nome": "vu", "parola": "vaso"},
-      {"l": "z", "nome": "zeta", "parola": "zaino"},
-      {"l": "j", "nome": "i lunga", "parola": "jeans", "straniera": true},
-      {"l": "k", "nome": "cappa", "parola": "koala", "straniera": true},
-      {"l": "w", "nome": "doppia vu", "parola": "wafer", "nota": "w", "straniera": true},
-      {"l": "x", "nome": "ics", "parola": "xilofono", "straniera": true},
-      {"l": "y", "nome": "ipsilon", "parola": "yogurt", "straniera": true}
+      {
+        "l": "a",
+        "nome": "a",
+        "parola": "ape"
+      },
+      {
+        "l": "b",
+        "nome": "bi",
+        "parola": "barca"
+      },
+      {
+        "l": "c",
+        "nome": "ci",
+        "parola": "casa",
+        "nota": "dolce"
+      },
+      {
+        "l": "d",
+        "nome": "di",
+        "parola": "dado"
+      },
+      {
+        "l": "e",
+        "nome": "e",
+        "parola": "erba"
+      },
+      {
+        "l": "f",
+        "nome": "effe",
+        "parola": "foca"
+      },
+      {
+        "l": "g",
+        "nome": "gi",
+        "parola": "gufo",
+        "nota": "dolce"
+      },
+      {
+        "l": "h",
+        "nome": "acca",
+        "parola": "hotel",
+        "nota": "acca"
+      },
+      {
+        "l": "i",
+        "nome": "i",
+        "parola": "isola"
+      },
+      {
+        "l": "l",
+        "nome": "elle",
+        "parola": "luna"
+      },
+      {
+        "l": "m",
+        "nome": "emme",
+        "parola": "mela"
+      },
+      {
+        "l": "n",
+        "nome": "enne",
+        "parola": "nave"
+      },
+      {
+        "l": "o",
+        "nome": "o",
+        "parola": "oca"
+      },
+      {
+        "l": "p",
+        "nome": "pi",
+        "parola": "pera"
+      },
+      {
+        "l": "q",
+        "nome": "cu",
+        "parola": "quadro",
+        "nota": "q"
+      },
+      {
+        "l": "r",
+        "nome": "erre",
+        "parola": "rana"
+      },
+      {
+        "l": "s",
+        "nome": "esse",
+        "parola": "sole"
+      },
+      {
+        "l": "t",
+        "nome": "ti",
+        "parola": "topo"
+      },
+      {
+        "l": "u",
+        "nome": "u",
+        "parola": "uva"
+      },
+      {
+        "l": "v",
+        "nome": "vu",
+        "parola": "vaso"
+      },
+      {
+        "l": "z",
+        "nome": "zeta",
+        "parola": "zaino"
+      },
+      {
+        "l": "j",
+        "nome": "i lunga",
+        "parola": "jeans",
+        "straniera": true
+      },
+      {
+        "l": "k",
+        "nome": "cappa",
+        "parola": "koala",
+        "straniera": true
+      },
+      {
+        "l": "w",
+        "nome": "doppia vu",
+        "parola": "wafer",
+        "nota": "w",
+        "straniera": true
+      },
+      {
+        "l": "x",
+        "nome": "ics",
+        "parola": "xilofono",
+        "straniera": true
+      },
+      {
+        "l": "y",
+        "nome": "ipsilon",
+        "parola": "yogurt",
+        "straniera": true
+      }
     ]
   },
   "alfa_gemelle": {
     "_nota": "Alfabetiere, Gemelle (spec-strumenti-v2 §8.6): una carta per coppia, le due lettere (o numeri) grandi, il trucco e due parole d'esempio. Niente esercizi. linea = la carta rimanda alla Linea dei numeri.",
     "coppie": [
-      {"id": "b-d", "a": "b", "b": "d", "tipo": "forma", "trucco": "b: prima la stanghetta, poi la pancia. d: prima la pancia, poi la stanghetta.", "parole": ["barca", "dado"]},
-      {"id": "p-q", "a": "p", "b": "q", "tipo": "forma", "trucco": "p: prima la stanghetta, poi la pancia. q: prima la pancia. Dopo la q c'è la u.", "parole": ["pera", "quadro"]},
-      {"id": "b-p", "a": "b", "b": "p", "tipo": "forma", "trucco": "b: la stanghetta va in alto. p: la stanghetta va in basso.", "parole": ["barca", "pera"]},
-      {"id": "n-u", "a": "n", "b": "u", "tipo": "forma", "trucco": "n: il ponte è in alto. u: la coppa è aperta in alto.", "parole": ["nave", "uva"]},
-      {"id": "p-b", "a": "p", "b": "b", "tipo": "suono", "trucco": "Mano sulla gola: con la b trema, con la p no.", "parole": ["palla", "balla"]},
-      {"id": "t-d", "a": "t", "b": "d", "tipo": "suono", "trucco": "Mano sulla gola: con la d trema, con la t no.", "parole": ["tue", "due"]},
-      {"id": "f-v", "a": "f", "b": "v", "tipo": "suono", "trucco": "Mano sulla gola: con la v trema, con la f no.", "parole": ["fino", "vino"]},
-      {"id": "c-g", "a": "c", "b": "g", "tipo": "suono", "trucco": "Mano sulla gola: con la g trema, con la c no.", "parole": ["cola", "gola"]},
-      {"id": "m-n", "a": "m", "b": "n", "tipo": "suono", "trucco": "m: le labbra si chiudono. n: la lingua tocca dietro i denti.", "parole": ["mano", "nano"]},
-      {"id": "6-9", "a": "6", "b": "9", "tipo": "numeri", "trucco": "6: la pancia è in basso. 9: la pancia è in alto."},
-      {"id": "2-5", "a": "2", "b": "5", "tipo": "numeri", "trucco": "2: la riga dritta è in basso. 5: la riga dritta è in alto."},
-      {"id": "12-21", "a": "12", "b": "21", "tipo": "numeri", "trucco": "Prima le decine, poi le unità. 12 è dieci e due.", "linea": true}
+      {
+        "id": "b-d",
+        "a": "b",
+        "b": "d",
+        "tipo": "forma",
+        "trucco": "b: prima la stanghetta, poi la pancia. d: prima la pancia, poi la stanghetta.",
+        "parole": [
+          "barca",
+          "dado"
+        ]
+      },
+      {
+        "id": "p-q",
+        "a": "p",
+        "b": "q",
+        "tipo": "forma",
+        "trucco": "p: prima la stanghetta, poi la pancia. q: prima la pancia. Dopo la q c'è la u.",
+        "parole": [
+          "pera",
+          "quadro"
+        ]
+      },
+      {
+        "id": "b-p",
+        "a": "b",
+        "b": "p",
+        "tipo": "forma",
+        "trucco": "b: la stanghetta va in alto. p: la stanghetta va in basso.",
+        "parole": [
+          "barca",
+          "pera"
+        ]
+      },
+      {
+        "id": "n-u",
+        "a": "n",
+        "b": "u",
+        "tipo": "forma",
+        "trucco": "n: il ponte è in alto. u: la coppa è aperta in alto.",
+        "parole": [
+          "nave",
+          "uva"
+        ]
+      },
+      {
+        "id": "p-b",
+        "a": "p",
+        "b": "b",
+        "tipo": "suono",
+        "trucco": "Mano sulla gola: con la b trema, con la p no.",
+        "parole": [
+          "palla",
+          "balla"
+        ]
+      },
+      {
+        "id": "t-d",
+        "a": "t",
+        "b": "d",
+        "tipo": "suono",
+        "trucco": "Mano sulla gola: con la d trema, con la t no.",
+        "parole": [
+          "tue",
+          "due"
+        ]
+      },
+      {
+        "id": "f-v",
+        "a": "f",
+        "b": "v",
+        "tipo": "suono",
+        "trucco": "Mano sulla gola: con la v trema, con la f no.",
+        "parole": [
+          "fino",
+          "vino"
+        ]
+      },
+      {
+        "id": "c-g",
+        "a": "c",
+        "b": "g",
+        "tipo": "suono",
+        "trucco": "Mano sulla gola: con la g trema, con la c no.",
+        "parole": [
+          "cola",
+          "gola"
+        ]
+      },
+      {
+        "id": "m-n",
+        "a": "m",
+        "b": "n",
+        "tipo": "suono",
+        "trucco": "m: le labbra si chiudono. n: la lingua tocca dietro i denti.",
+        "parole": [
+          "mano",
+          "nano"
+        ]
+      },
+      {
+        "id": "6-9",
+        "a": "6",
+        "b": "9",
+        "tipo": "numeri",
+        "trucco": "6: la pancia è in basso. 9: la pancia è in alto."
+      },
+      {
+        "id": "2-5",
+        "a": "2",
+        "b": "5",
+        "tipo": "numeri",
+        "trucco": "2: la riga dritta è in basso. 5: la riga dritta è in alto."
+      },
+      {
+        "id": "12-21",
+        "a": "12",
+        "b": "21",
+        "tipo": "numeri",
+        "trucco": "Prima le decine, poi le unità. 12 è dieci e due.",
+        "linea": true
+      }
     ]
+  },
+  "parola": {
+    "_nota": "Completa la parola (LUC-237): generato da tools/parola-item.mjs dalle tabelle di docs/spec-giochi-v2.md §1.8, non modificare a mano. pezzi[0] è il giusto; buco = [inizio, fine) sulle lettere di parola; nelle frasi il buco è ▢. aiuto = chiave gioco.parola.aiuto1.<aiuto>. leggi = cosa dice Lu se non è la parola o la frase giusta.",
+    "livelli": {
+      "a": [
+        "D1",
+        "D2"
+      ],
+      "b": [
+        "D2",
+        "S1",
+        "S2"
+      ],
+      "c": [
+        "D3",
+        "S3",
+        "H",
+        "AP",
+        "AC"
+      ]
+    },
+    "item": {
+      "D1": [
+        {
+          "id": "D1-01",
+          "fam": "D",
+          "liv": "D1",
+          "parola": "palla",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "ll",
+            "l"
+          ],
+          "fig": "palla",
+          "coppia": "pala",
+          "aiuto": "D"
+        },
+        {
+          "id": "D1-02",
+          "fam": "D",
+          "liv": "D1",
+          "parola": "pala",
+          "buco": [
+            2,
+            3
+          ],
+          "pezzi": [
+            "l",
+            "ll"
+          ],
+          "fig": "pala",
+          "coppia": "palla",
+          "aiuto": "D"
+        },
+        {
+          "id": "D1-03",
+          "fam": "D",
+          "liv": "D1",
+          "parola": "notte",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "tt",
+            "t"
+          ],
+          "fig": "notte",
+          "coppia": "note",
+          "aiuto": "D"
+        },
+        {
+          "id": "D1-04",
+          "fam": "D",
+          "liv": "D1",
+          "parola": "note",
+          "buco": [
+            2,
+            3
+          ],
+          "pezzi": [
+            "t",
+            "tt"
+          ],
+          "fig": "note",
+          "coppia": "notte",
+          "aiuto": "D"
+        },
+        {
+          "id": "D1-05",
+          "fam": "D",
+          "liv": "D1",
+          "parola": "torri",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "rr",
+            "r"
+          ],
+          "fig": "torri",
+          "coppia": "tori",
+          "aiuto": "D"
+        },
+        {
+          "id": "D1-06",
+          "fam": "D",
+          "liv": "D1",
+          "parola": "tori",
+          "buco": [
+            2,
+            3
+          ],
+          "pezzi": [
+            "r",
+            "rr"
+          ],
+          "fig": "tori",
+          "coppia": "torri",
+          "aiuto": "D"
+        },
+        {
+          "id": "D1-07",
+          "fam": "D",
+          "liv": "D1",
+          "parola": "gatto",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "tt",
+            "t"
+          ],
+          "fig": "gatto",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D1-08",
+          "fam": "D",
+          "liv": "D1",
+          "parola": "gallo",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "ll",
+            "l"
+          ],
+          "fig": "gallo",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D1-09",
+          "fam": "D",
+          "liv": "D1",
+          "parola": "latte",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "tt",
+            "t"
+          ],
+          "fig": "latte",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D1-10",
+          "fam": "D",
+          "liv": "D1",
+          "parola": "tazza",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "zz",
+            "z"
+          ],
+          "fig": "tazza",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D1-11",
+          "fam": "D",
+          "liv": "D1",
+          "parola": "sasso",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "ss",
+            "s"
+          ],
+          "fig": "sasso",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D1-12",
+          "fam": "D",
+          "liv": "D1",
+          "parola": "penna",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "nn",
+            "n"
+          ],
+          "fig": "penna",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D1-13",
+          "fam": "D",
+          "liv": "D1",
+          "parola": "mucca",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "cc",
+            "c"
+          ],
+          "fig": "mucca",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D1-14",
+          "fam": "D",
+          "liv": "D1",
+          "parola": "mela",
+          "buco": [
+            2,
+            3
+          ],
+          "pezzi": [
+            "l",
+            "ll"
+          ],
+          "fig": "mela",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D1-15",
+          "fam": "D",
+          "liv": "D1",
+          "parola": "luna",
+          "buco": [
+            2,
+            3
+          ],
+          "pezzi": [
+            "n",
+            "nn"
+          ],
+          "fig": "luna",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D1-16",
+          "fam": "D",
+          "liv": "D1",
+          "parola": "cane",
+          "buco": [
+            2,
+            3
+          ],
+          "pezzi": [
+            "n",
+            "nn"
+          ],
+          "fig": "cane",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D1-17",
+          "fam": "D",
+          "liv": "D1",
+          "parola": "topo",
+          "buco": [
+            2,
+            3
+          ],
+          "pezzi": [
+            "p",
+            "pp"
+          ],
+          "fig": "topo",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D1-18",
+          "fam": "D",
+          "liv": "D1",
+          "parola": "rosa",
+          "buco": [
+            2,
+            3
+          ],
+          "pezzi": [
+            "s",
+            "ss"
+          ],
+          "fig": "rosa",
+          "coppia": null,
+          "aiuto": "D"
+        }
+      ],
+      "D2": [
+        {
+          "id": "D2-01",
+          "fam": "D",
+          "liv": "D2",
+          "parola": "cavallo",
+          "buco": [
+            4,
+            6
+          ],
+          "pezzi": [
+            "ll",
+            "l"
+          ],
+          "fig": "cavallo",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D2-02",
+          "fam": "D",
+          "liv": "D2",
+          "parola": "cappello",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "pp",
+            "p"
+          ],
+          "fig": "cappello",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D2-03",
+          "fam": "D",
+          "liv": "D2",
+          "parola": "ombrello",
+          "buco": [
+            5,
+            7
+          ],
+          "pezzi": [
+            "ll",
+            "l"
+          ],
+          "fig": "ombrello",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D2-04",
+          "fam": "D",
+          "liv": "D2",
+          "parola": "farfalla",
+          "buco": [
+            5,
+            7
+          ],
+          "pezzi": [
+            "ll",
+            "l"
+          ],
+          "fig": "farfalla",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D2-05",
+          "fam": "D",
+          "liv": "D2",
+          "parola": "pallone",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "ll",
+            "l"
+          ],
+          "fig": "pallone",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D2-06",
+          "fam": "D",
+          "liv": "D2",
+          "parola": "bottone",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "tt",
+            "t"
+          ],
+          "fig": "bottone",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D2-07",
+          "fam": "D",
+          "liv": "D2",
+          "parola": "gallina",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "ll",
+            "l"
+          ],
+          "fig": "gallina",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D2-08",
+          "fam": "D",
+          "liv": "D2",
+          "parola": "cammello",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "mm",
+            "m"
+          ],
+          "fig": "cammello",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D2-09",
+          "fam": "D",
+          "liv": "D2",
+          "parola": "occhiali",
+          "buco": [
+            1,
+            3
+          ],
+          "pezzi": [
+            "cc",
+            "c"
+          ],
+          "fig": "occhiali",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D2-10",
+          "fam": "D",
+          "liv": "D2",
+          "parola": "pattini",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "tt",
+            "t"
+          ],
+          "fig": "pattini",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D2-11",
+          "fam": "D",
+          "liv": "D2",
+          "parola": "patata",
+          "buco": [
+            2,
+            3
+          ],
+          "pezzi": [
+            "t",
+            "tt"
+          ],
+          "fig": "patata",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D2-12",
+          "fam": "D",
+          "liv": "D2",
+          "parola": "matita",
+          "buco": [
+            2,
+            3
+          ],
+          "pezzi": [
+            "t",
+            "tt"
+          ],
+          "fig": "matita",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D2-13",
+          "fam": "D",
+          "liv": "D2",
+          "parola": "gelato",
+          "buco": [
+            2,
+            3
+          ],
+          "pezzi": [
+            "l",
+            "ll"
+          ],
+          "fig": "gelato",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D2-14",
+          "fam": "D",
+          "liv": "D2",
+          "parola": "carota",
+          "buco": [
+            2,
+            3
+          ],
+          "pezzi": [
+            "r",
+            "rr"
+          ],
+          "fig": "carota",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D2-15",
+          "fam": "D",
+          "liv": "D2",
+          "parola": "finestra",
+          "buco": [
+            2,
+            3
+          ],
+          "pezzi": [
+            "n",
+            "nn"
+          ],
+          "fig": "finestra",
+          "coppia": null,
+          "aiuto": "D"
+        }
+      ],
+      "D3": [
+        {
+          "id": "D3-01",
+          "fam": "D",
+          "liv": "D3",
+          "parola": "cappello",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "pp",
+            "p"
+          ],
+          "fig": "cappello",
+          "coppia": "capello",
+          "aiuto": "D"
+        },
+        {
+          "id": "D3-02",
+          "fam": "D",
+          "liv": "D3",
+          "parola": "capello",
+          "buco": [
+            2,
+            3
+          ],
+          "pezzi": [
+            "p",
+            "pp"
+          ],
+          "fig": "capello",
+          "coppia": "cappello",
+          "aiuto": "D"
+        },
+        {
+          "id": "D3-03",
+          "fam": "D",
+          "liv": "D3",
+          "parola": "bottiglia",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "tt",
+            "t"
+          ],
+          "fig": "bottiglia",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D3-04",
+          "fam": "D",
+          "liv": "D3",
+          "parola": "mozzarella",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "zz",
+            "z"
+          ],
+          "fig": "mozzarella",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D3-05",
+          "fam": "D",
+          "liv": "D3",
+          "parola": "spazzolino",
+          "buco": [
+            3,
+            5
+          ],
+          "pezzi": [
+            "zz",
+            "z"
+          ],
+          "fig": "spazzolino",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D3-06",
+          "fam": "D",
+          "liv": "D3",
+          "parola": "pappagallo",
+          "buco": [
+            7,
+            9
+          ],
+          "pezzi": [
+            "ll",
+            "l"
+          ],
+          "fig": "pappagallo",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D3-07",
+          "fam": "D",
+          "liv": "D3",
+          "parola": "coccodrillo",
+          "buco": [
+            8,
+            10
+          ],
+          "pezzi": [
+            "ll",
+            "l"
+          ],
+          "fig": "coccodrillo",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D3-08",
+          "fam": "D",
+          "liv": "D3",
+          "parola": "ippopotamo",
+          "buco": [
+            1,
+            3
+          ],
+          "pezzi": [
+            "pp",
+            "p"
+          ],
+          "fig": "ippopotamo",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D3-09",
+          "fam": "D",
+          "liv": "D3",
+          "parola": "scoiattolo",
+          "buco": [
+            5,
+            7
+          ],
+          "pezzi": [
+            "tt",
+            "t"
+          ],
+          "fig": "scoiattolo",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D3-10",
+          "fam": "D",
+          "liv": "D3",
+          "parola": "accappatoio",
+          "buco": [
+            4,
+            6
+          ],
+          "pezzi": [
+            "pp",
+            "p"
+          ],
+          "fig": "accappatoio",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D3-11",
+          "fam": "D",
+          "liv": "D3",
+          "parola": "giraffa",
+          "buco": [
+            4,
+            6
+          ],
+          "pezzi": [
+            "ff",
+            "f"
+          ],
+          "fig": "giraffa",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D3-12",
+          "fam": "D",
+          "liv": "D3",
+          "parola": "elefante",
+          "buco": [
+            3,
+            4
+          ],
+          "pezzi": [
+            "f",
+            "ff"
+          ],
+          "fig": "elefante",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D3-13",
+          "fam": "D",
+          "liv": "D3",
+          "parola": "galassia",
+          "buco": [
+            4,
+            6
+          ],
+          "pezzi": [
+            "ss",
+            "s"
+          ],
+          "fig": "galassia",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D3-14",
+          "fam": "D",
+          "liv": "D3",
+          "parola": "piramide",
+          "buco": [
+            2,
+            3
+          ],
+          "pezzi": [
+            "r",
+            "rr"
+          ],
+          "fig": "piramide",
+          "coppia": null,
+          "aiuto": "D"
+        },
+        {
+          "id": "D3-15",
+          "fam": "D",
+          "liv": "D3",
+          "parola": "stazione",
+          "buco": [
+            3,
+            4
+          ],
+          "pezzi": [
+            "z",
+            "zz"
+          ],
+          "fig": "stazione",
+          "coppia": null,
+          "aiuto": "D.zione"
+        },
+        {
+          "id": "D3-16",
+          "fam": "D",
+          "liv": "D3",
+          "parola": "lezione",
+          "buco": [
+            2,
+            3
+          ],
+          "pezzi": [
+            "z",
+            "zz"
+          ],
+          "fig": "lezione",
+          "coppia": null,
+          "aiuto": "D.zione"
+        },
+        {
+          "id": "D3-17",
+          "fam": "D",
+          "liv": "D3",
+          "parola": "pozione",
+          "buco": [
+            2,
+            3
+          ],
+          "pezzi": [
+            "z",
+            "zz"
+          ],
+          "fig": "pozione",
+          "coppia": null,
+          "aiuto": "D.zione"
+        }
+      ],
+      "S1": [
+        {
+          "id": "S1-01",
+          "fam": "S",
+          "liv": "S1",
+          "parola": "ragno",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "gn",
+            "ni"
+          ],
+          "fig": "ragno",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S1-02",
+          "fam": "S",
+          "liv": "S1",
+          "parola": "cigno",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "gn",
+            "ni"
+          ],
+          "fig": "cigno",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S1-03",
+          "fam": "S",
+          "liv": "S1",
+          "parola": "legno",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "gn",
+            "ni"
+          ],
+          "fig": "legno",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S1-04",
+          "fam": "S",
+          "liv": "S1",
+          "parola": "lavagna",
+          "buco": [
+            4,
+            6
+          ],
+          "pezzi": [
+            "gn",
+            "ni"
+          ],
+          "fig": "lavagna",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S1-05",
+          "fam": "S",
+          "liv": "S1",
+          "parola": "castagna",
+          "buco": [
+            5,
+            7
+          ],
+          "pezzi": [
+            "gn",
+            "ni"
+          ],
+          "fig": "castagna",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S1-06",
+          "fam": "S",
+          "liv": "S1",
+          "parola": "montagna",
+          "buco": [
+            5,
+            7
+          ],
+          "pezzi": [
+            "gn",
+            "ni"
+          ],
+          "fig": "montagna",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S1-07",
+          "fam": "S",
+          "liv": "S1",
+          "parola": "foglia",
+          "buco": [
+            2,
+            5
+          ],
+          "pezzi": [
+            "gli",
+            "li"
+          ],
+          "fig": "foglia",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S1-08",
+          "fam": "S",
+          "liv": "S1",
+          "parola": "coniglio",
+          "buco": [
+            4,
+            7
+          ],
+          "pezzi": [
+            "gli",
+            "li"
+          ],
+          "fig": "coniglio",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S1-09",
+          "fam": "S",
+          "liv": "S1",
+          "parola": "bottiglia",
+          "buco": [
+            5,
+            8
+          ],
+          "pezzi": [
+            "gli",
+            "li"
+          ],
+          "fig": "bottiglia",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S1-10",
+          "fam": "S",
+          "liv": "S1",
+          "parola": "aglio",
+          "buco": [
+            1,
+            4
+          ],
+          "pezzi": [
+            "gli",
+            "li"
+          ],
+          "fig": "aglio",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S1-11",
+          "fam": "S",
+          "liv": "S1",
+          "parola": "olio",
+          "buco": [
+            1,
+            3
+          ],
+          "pezzi": [
+            "li",
+            "gli"
+          ],
+          "fig": "olio",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S1-12",
+          "fam": "S",
+          "liv": "S1",
+          "parola": "Italia",
+          "buco": [
+            3,
+            5
+          ],
+          "pezzi": [
+            "li",
+            "gli"
+          ],
+          "fig": "italia",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S1-13",
+          "fam": "S",
+          "liv": "S1",
+          "parola": "pesce",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "sc",
+            "sch"
+          ],
+          "fig": "pesce",
+          "coppia": "pesche",
+          "aiuto": "S"
+        },
+        {
+          "id": "S1-14",
+          "fam": "S",
+          "liv": "S1",
+          "parola": "pesche",
+          "buco": [
+            2,
+            5
+          ],
+          "pezzi": [
+            "sch",
+            "sc"
+          ],
+          "fig": "pesche",
+          "coppia": "pesce",
+          "aiuto": "S"
+        },
+        {
+          "id": "S1-15",
+          "fam": "S",
+          "liv": "S1",
+          "parola": "sciarpa",
+          "buco": [
+            0,
+            2
+          ],
+          "pezzi": [
+            "sc",
+            "s"
+          ],
+          "fig": "sciarpa",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S1-16",
+          "fam": "S",
+          "liv": "S1",
+          "parola": "piscina",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "sc",
+            "s"
+          ],
+          "fig": "piscina",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S1-17",
+          "fam": "S",
+          "liv": "S1",
+          "parola": "cuscino",
+          "buco": [
+            2,
+            4
+          ],
+          "pezzi": [
+            "sc",
+            "s"
+          ],
+          "fig": "cuscino",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S1-18",
+          "fam": "S",
+          "liv": "S1",
+          "parola": "maschera",
+          "buco": [
+            2,
+            5
+          ],
+          "pezzi": [
+            "sch",
+            "sc"
+          ],
+          "fig": "maschera",
+          "coppia": null,
+          "aiuto": "S"
+        }
+      ],
+      "S2": [
+        {
+          "id": "S2-01",
+          "fam": "S",
+          "liv": "S2",
+          "parola": "chiave",
+          "buco": [
+            0,
+            2
+          ],
+          "pezzi": [
+            "ch",
+            "c"
+          ],
+          "fig": "chiave",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S2-02",
+          "fam": "S",
+          "liv": "S2",
+          "parola": "chitarra",
+          "buco": [
+            0,
+            2
+          ],
+          "pezzi": [
+            "ch",
+            "c"
+          ],
+          "fig": "chitarra",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S2-03",
+          "fam": "S",
+          "liv": "S2",
+          "parola": "forchetta",
+          "buco": [
+            3,
+            5
+          ],
+          "pezzi": [
+            "ch",
+            "c"
+          ],
+          "fig": "forchetta",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S2-04",
+          "fam": "S",
+          "liv": "S2",
+          "parola": "lumache",
+          "buco": [
+            4,
+            6
+          ],
+          "pezzi": [
+            "ch",
+            "c"
+          ],
+          "fig": "lumache",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S2-05",
+          "fam": "S",
+          "liv": "S2",
+          "parola": "cipolla",
+          "buco": [
+            0,
+            1
+          ],
+          "pezzi": [
+            "c",
+            "ch"
+          ],
+          "fig": "cipolla",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S2-06",
+          "fam": "S",
+          "liv": "S2",
+          "parola": "ciliegia",
+          "buco": [
+            0,
+            1
+          ],
+          "pezzi": [
+            "c",
+            "ch"
+          ],
+          "fig": "ciliegia",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S2-07",
+          "fam": "S",
+          "liv": "S2",
+          "parola": "funghi",
+          "buco": [
+            3,
+            5
+          ],
+          "pezzi": [
+            "gh",
+            "g"
+          ],
+          "fig": "funghi",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S2-08",
+          "fam": "S",
+          "liv": "S2",
+          "parola": "spaghetti",
+          "buco": [
+            3,
+            5
+          ],
+          "pezzi": [
+            "gh",
+            "g"
+          ],
+          "fig": "spaghetti",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S2-09",
+          "fam": "S",
+          "liv": "S2",
+          "parola": "ghianda",
+          "buco": [
+            0,
+            2
+          ],
+          "pezzi": [
+            "gh",
+            "g"
+          ],
+          "fig": "ghianda",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S2-10",
+          "fam": "S",
+          "liv": "S2",
+          "parola": "gelato",
+          "buco": [
+            0,
+            1
+          ],
+          "pezzi": [
+            "g",
+            "gh"
+          ],
+          "fig": "gelato",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S2-11",
+          "fam": "S",
+          "liv": "S2",
+          "parola": "giraffa",
+          "buco": [
+            0,
+            1
+          ],
+          "pezzi": [
+            "g",
+            "gh"
+          ],
+          "fig": "giraffa",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S2-12",
+          "fam": "S",
+          "liv": "S2",
+          "parola": "quadro",
+          "buco": [
+            0,
+            2
+          ],
+          "pezzi": [
+            "qu",
+            "cu"
+          ],
+          "fig": "quadro",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S2-13",
+          "fam": "S",
+          "liv": "S2",
+          "parola": "quaderno",
+          "buco": [
+            0,
+            2
+          ],
+          "pezzi": [
+            "qu",
+            "cu"
+          ],
+          "fig": "quaderno",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S2-14",
+          "fam": "S",
+          "liv": "S2",
+          "parola": "squalo",
+          "buco": [
+            1,
+            3
+          ],
+          "pezzi": [
+            "qu",
+            "cu"
+          ],
+          "fig": "squalo",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S2-15",
+          "fam": "S",
+          "liv": "S2",
+          "parola": "cuore",
+          "buco": [
+            0,
+            2
+          ],
+          "pezzi": [
+            "cu",
+            "qu"
+          ],
+          "fig": "cuore",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S2-16",
+          "fam": "S",
+          "liv": "S2",
+          "parola": "cuoco",
+          "buco": [
+            0,
+            2
+          ],
+          "pezzi": [
+            "cu",
+            "qu"
+          ],
+          "fig": "cuoco",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S2-17",
+          "fam": "S",
+          "liv": "S2",
+          "parola": "scuola",
+          "buco": [
+            1,
+            3
+          ],
+          "pezzi": [
+            "cu",
+            "qu"
+          ],
+          "fig": "scuola",
+          "coppia": null,
+          "aiuto": "S"
+        }
+      ],
+      "S3": [
+        {
+          "id": "S3-01",
+          "fam": "S",
+          "liv": "S3",
+          "parola": "acqua",
+          "buco": [
+            1,
+            4
+          ],
+          "pezzi": [
+            "cqu",
+            "qu",
+            "cu"
+          ],
+          "fig": "acqua",
+          "coppia": null,
+          "aiuto": "S.cqu"
+        },
+        {
+          "id": "S3-02",
+          "fam": "S",
+          "liv": "S3",
+          "parola": "acquario",
+          "buco": [
+            1,
+            4
+          ],
+          "pezzi": [
+            "cqu",
+            "qu",
+            "cu"
+          ],
+          "fig": "acquario",
+          "coppia": null,
+          "aiuto": "S.cqu"
+        },
+        {
+          "id": "S3-03",
+          "fam": "S",
+          "liv": "S3",
+          "parola": "subacqueo",
+          "buco": [
+            4,
+            7
+          ],
+          "pezzi": [
+            "cqu",
+            "qu",
+            "cu"
+          ],
+          "fig": "subacqueo",
+          "coppia": null,
+          "aiuto": "S.cqu"
+        },
+        {
+          "id": "S3-04",
+          "fam": "S",
+          "liv": "S3",
+          "parola": "aquilone",
+          "buco": [
+            1,
+            3
+          ],
+          "pezzi": [
+            "qu",
+            "cqu",
+            "cu"
+          ],
+          "fig": "aquilone",
+          "coppia": null,
+          "aiuto": "S.aquila"
+        },
+        {
+          "id": "S3-05",
+          "fam": "S",
+          "liv": "S3",
+          "parola": "aquila",
+          "buco": [
+            1,
+            3
+          ],
+          "pezzi": [
+            "qu",
+            "cqu",
+            "cu"
+          ],
+          "fig": "aquila",
+          "coppia": null,
+          "aiuto": "S.aquila"
+        },
+        {
+          "id": "S3-06",
+          "fam": "S",
+          "liv": "S3",
+          "parola": "geranio",
+          "buco": [
+            4,
+            6
+          ],
+          "pezzi": [
+            "ni",
+            "gn"
+          ],
+          "fig": "geranio",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S3-07",
+          "fam": "S",
+          "liv": "S3",
+          "parola": "olio",
+          "buco": [
+            1,
+            3
+          ],
+          "pezzi": [
+            "li",
+            "gli"
+          ],
+          "fig": "olio",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S3-08",
+          "fam": "S",
+          "liv": "S3",
+          "parola": "scienziata",
+          "buco": [
+            0,
+            2
+          ],
+          "pezzi": [
+            "sc",
+            "s"
+          ],
+          "fig": "scienziata",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S3-09",
+          "fam": "S",
+          "liv": "S3",
+          "parola": "ascensore",
+          "buco": [
+            1,
+            3
+          ],
+          "pezzi": [
+            "sc",
+            "s"
+          ],
+          "fig": "ascensore",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S3-10",
+          "fam": "S",
+          "liv": "S3",
+          "parola": "maschera",
+          "buco": [
+            2,
+            5
+          ],
+          "pezzi": [
+            "sch",
+            "sc"
+          ],
+          "fig": "maschera",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S3-11",
+          "fam": "S",
+          "liv": "S3",
+          "parola": "conchiglia",
+          "buco": [
+            3,
+            5
+          ],
+          "pezzi": [
+            "ch",
+            "c"
+          ],
+          "fig": "conchiglia",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S3-12",
+          "fam": "S",
+          "liv": "S3",
+          "parola": "cuoio",
+          "buco": [
+            0,
+            2
+          ],
+          "pezzi": [
+            "cu",
+            "qu"
+          ],
+          "fig": "cuoio",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S3-13",
+          "fam": "S",
+          "liv": "S3",
+          "parola": "squadra",
+          "buco": [
+            1,
+            3
+          ],
+          "pezzi": [
+            "qu",
+            "cu"
+          ],
+          "fig": "squadra",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S3-14",
+          "fam": "S",
+          "liv": "S3",
+          "parola": "ingegnere",
+          "buco": [
+            4,
+            6
+          ],
+          "pezzi": [
+            "gn",
+            "ni"
+          ],
+          "fig": "ingegnere",
+          "coppia": null,
+          "aiuto": "S"
+        },
+        {
+          "id": "S3-15",
+          "fam": "S",
+          "liv": "S3",
+          "parola": "medaglia",
+          "buco": [
+            4,
+            7
+          ],
+          "pezzi": [
+            "gli",
+            "li"
+          ],
+          "fig": "medaglia",
+          "coppia": null,
+          "aiuto": "S"
+        }
+      ],
+      "H": [
+        {
+          "id": "H-01",
+          "fam": "H",
+          "liv": "H",
+          "frase": "Io ▢ un cane.",
+          "pezzi": [
+            "ho",
+            "o"
+          ],
+          "fig": "bambino-cane",
+          "coppia": null,
+          "aiuto": "H"
+        },
+        {
+          "id": "H-02",
+          "fam": "H",
+          "liv": "H",
+          "frase": "Vuoi la pizza ▢ la pasta?",
+          "pezzi": [
+            "o",
+            "ho"
+          ],
+          "fig": null,
+          "coppia": null,
+          "aiuto": "H"
+        },
+        {
+          "id": "H-03",
+          "fam": "H",
+          "liv": "H",
+          "frase": "Lu ▢ una luce gialla.",
+          "pezzi": [
+            "ha",
+            "a"
+          ],
+          "fig": null,
+          "coppia": null,
+          "aiuto": "H"
+        },
+        {
+          "id": "H-04",
+          "fam": "H",
+          "liv": "H",
+          "frase": "Vado ▢ scuola a piedi.",
+          "pezzi": [
+            "a",
+            "ha"
+          ],
+          "fig": "zaino",
+          "coppia": null,
+          "aiuto": "H"
+        },
+        {
+          "id": "H-05",
+          "fam": "H",
+          "liv": "H",
+          "frase": "I gatti ▢ fame.",
+          "pezzi": [
+            "hanno",
+            "anno"
+          ],
+          "fig": "gatti-ciotole",
+          "coppia": null,
+          "aiuto": "H"
+        },
+        {
+          "id": "H-06",
+          "fam": "H",
+          "liv": "H",
+          "frase": "Un ▢ ha dodici mesi.",
+          "pezzi": [
+            "anno",
+            "hanno"
+          ],
+          "fig": null,
+          "coppia": null,
+          "aiuto": "H"
+        },
+        {
+          "id": "H-07",
+          "fam": "H",
+          "liv": "H",
+          "frase": "▢ freddo?",
+          "pezzi": [
+            "Hai",
+            "Ai"
+          ],
+          "fig": null,
+          "coppia": null,
+          "aiuto": "H"
+        },
+        {
+          "id": "H-08",
+          "fam": "H",
+          "liv": "H",
+          "frase": "Do il latte ▢ gatti.",
+          "pezzi": [
+            "ai",
+            "hai"
+          ],
+          "fig": null,
+          "coppia": null,
+          "aiuto": "H"
+        },
+        {
+          "id": "H-09",
+          "fam": "H",
+          "liv": "H",
+          "frase": "Tu ▢ una bici nuova.",
+          "pezzi": [
+            "hai",
+            "ai"
+          ],
+          "fig": null,
+          "coppia": null,
+          "aiuto": "H"
+        },
+        {
+          "id": "H-10",
+          "fam": "H",
+          "liv": "H",
+          "frase": "La maestra ▢ un libro sui pianeti.",
+          "pezzi": [
+            "ha",
+            "a"
+          ],
+          "fig": null,
+          "coppia": null,
+          "aiuto": "H"
+        },
+        {
+          "id": "H-11",
+          "fam": "H",
+          "liv": "H",
+          "frase": "Domani ▢ la gita.",
+          "pezzi": [
+            "ho",
+            "o"
+          ],
+          "fig": null,
+          "coppia": null,
+          "aiuto": "H"
+        },
+        {
+          "id": "H-12",
+          "fam": "H",
+          "liv": "H",
+          "frase": "Penso ▢ te.",
+          "pezzi": [
+            "a",
+            "ha"
+          ],
+          "fig": null,
+          "coppia": null,
+          "aiuto": "H"
+        }
+      ],
+      "AP": [
+        {
+          "id": "AP-01",
+          "fam": "AP",
+          "liv": "AP",
+          "frase": "▢ape vola sul fiore.",
+          "pezzi": [
+            "Un'",
+            "Un"
+          ],
+          "fig": "ape",
+          "coppia": null,
+          "aiuto": "AP.un"
+        },
+        {
+          "id": "AP-02",
+          "fam": "AP",
+          "liv": "AP",
+          "frase": "Nel bosco c'è ▢ orso.",
+          "pezzi": [
+            "un",
+            "un'"
+          ],
+          "fig": "orso",
+          "coppia": null,
+          "aiuto": "AP.un"
+        },
+        {
+          "id": "AP-03",
+          "fam": "AP",
+          "liv": "AP",
+          "frase": "Mangio ▢arancia.",
+          "pezzi": [
+            "un'",
+            "un"
+          ],
+          "fig": "arancia",
+          "coppia": null,
+          "aiuto": "AP.un"
+        },
+        {
+          "id": "AP-04",
+          "fam": "AP",
+          "liv": "AP",
+          "frase": "Ho disegnato ▢ albero.",
+          "pezzi": [
+            "un",
+            "un'"
+          ],
+          "fig": "albero",
+          "coppia": null,
+          "aiuto": "AP.un"
+        },
+        {
+          "id": "AP-05",
+          "fam": "AP",
+          "liv": "AP",
+          "frase": "▢amica mi aspetta.",
+          "pezzi": [
+            "Un'",
+            "Un"
+          ],
+          "fig": "amica",
+          "coppia": null,
+          "aiuto": "AP.un"
+        },
+        {
+          "id": "AP-06",
+          "fam": "AP",
+          "liv": "AP",
+          "frase": "Oggi ▢ il sole.",
+          "pezzi": [
+            "c'è",
+            "ce"
+          ],
+          "fig": "sole",
+          "coppia": null,
+          "aiuto": "AP.ce"
+        },
+        {
+          "id": "AP-07",
+          "fam": "AP",
+          "liv": "AP",
+          "frase": "▢ l'ho fatta!",
+          "pezzi": [
+            "Ce",
+            "C'è"
+          ],
+          "fig": "salita",
+          "coppia": null,
+          "aiuto": "AP.ce"
+        },
+        {
+          "id": "AP-08",
+          "fam": "AP",
+          "liv": "AP",
+          "frase": "Nel cielo ▢ un aereo.",
+          "pezzi": [
+            "c'è",
+            "ce"
+          ],
+          "fig": "aereo",
+          "coppia": null,
+          "aiuto": "AP.ce"
+        },
+        {
+          "id": "AP-09",
+          "fam": "AP",
+          "liv": "AP",
+          "parola": "l'ago",
+          "buco": [
+            0,
+            2
+          ],
+          "pezzi": [
+            "l'",
+            "l"
+          ],
+          "fig": "ago",
+          "coppia": "lago",
+          "aiuto": "AP.lago",
+          "leggi": "l'ago, per cucire"
+        },
+        {
+          "id": "AP-10",
+          "fam": "AP",
+          "liv": "AP",
+          "parola": "lago",
+          "buco": [
+            0,
+            1
+          ],
+          "pezzi": [
+            "l",
+            "l'"
+          ],
+          "fig": "lago",
+          "coppia": "l'ago",
+          "aiuto": "AP.lago",
+          "leggi": "il lago"
+        }
+      ],
+      "AC": [
+        {
+          "id": "AC-01",
+          "fam": "AC",
+          "liv": "AC",
+          "frase": "Il cielo ▢ blu.",
+          "pezzi": [
+            "è",
+            "e"
+          ],
+          "fig": null,
+          "coppia": null,
+          "aiuto": "AC.e"
+        },
+        {
+          "id": "AC-02",
+          "fam": "AC",
+          "liv": "AC",
+          "frase": "Pane ▢ latte.",
+          "pezzi": [
+            "e",
+            "è"
+          ],
+          "fig": null,
+          "coppia": null,
+          "aiuto": "AC.e"
+        },
+        {
+          "id": "AC-03",
+          "fam": "AC",
+          "liv": "AC",
+          "frase": "Lu ▢ una lucciola.",
+          "pezzi": [
+            "è",
+            "e"
+          ],
+          "fig": null,
+          "coppia": null,
+          "aiuto": "AC.e"
+        },
+        {
+          "id": "AC-04",
+          "fam": "AC",
+          "liv": "AC",
+          "frase": "Il mare ▢ calmo.",
+          "pezzi": [
+            "è",
+            "e"
+          ],
+          "fig": null,
+          "coppia": null,
+          "aiuto": "AC.e"
+        },
+        {
+          "id": "AC-05",
+          "fam": "AC",
+          "liv": "AC",
+          "frase": "Cane ▢ gatto.",
+          "pezzi": [
+            "e",
+            "è"
+          ],
+          "fig": null,
+          "coppia": null,
+          "aiuto": "AC.e"
+        },
+        {
+          "id": "AC-06",
+          "fam": "AC",
+          "liv": "AC",
+          "parola": "città",
+          "buco": [
+            4,
+            5
+          ],
+          "pezzi": [
+            "à",
+            "a"
+          ],
+          "fig": "citta",
+          "coppia": null,
+          "aiuto": "AC.finale"
+        },
+        {
+          "id": "AC-07",
+          "fam": "AC",
+          "liv": "AC",
+          "parola": "caffè",
+          "buco": [
+            4,
+            5
+          ],
+          "pezzi": [
+            "è",
+            "e"
+          ],
+          "fig": "caffe",
+          "coppia": null,
+          "aiuto": "AC.finale"
+        },
+        {
+          "id": "AC-08",
+          "fam": "AC",
+          "liv": "AC",
+          "parola": "colibrì",
+          "buco": [
+            6,
+            7
+          ],
+          "pezzi": [
+            "ì",
+            "i"
+          ],
+          "fig": "colibri",
+          "coppia": null,
+          "aiuto": "AC.finale"
+        },
+        {
+          "id": "AC-09",
+          "fam": "AC",
+          "liv": "AC",
+          "parola": "venerdì",
+          "buco": [
+            6,
+            7
+          ],
+          "pezzi": [
+            "ì",
+            "i"
+          ],
+          "fig": "venerdi",
+          "coppia": null,
+          "aiuto": "AC.finale"
+        },
+        {
+          "id": "AC-10",
+          "fam": "AC",
+          "liv": "AC",
+          "frase": "Bevo un t▢ caldo.",
+          "pezzi": [
+            "è",
+            "e"
+          ],
+          "fig": "te",
+          "coppia": null,
+          "aiuto": "AC.finale"
+        },
+        {
+          "id": "AC-11",
+          "fam": "AC",
+          "liv": "AC",
+          "frase": "Il gatto è l▢, sul muro.",
+          "pezzi": [
+            "à",
+            "a"
+          ],
+          "fig": null,
+          "coppia": null,
+          "aiuto": "AC.finale"
+        },
+        {
+          "id": "AC-12",
+          "fam": "AC",
+          "liv": "AC",
+          "frase": "Rispondo di s▢.",
+          "pezzi": [
+            "ì",
+            "i"
+          ],
+          "fig": null,
+          "coppia": null,
+          "aiuto": "AC.finale"
+        }
+      ]
+    }
   }
 }

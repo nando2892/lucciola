@@ -510,6 +510,8 @@ const carte=[];for(const l of 'abcdefghilmnopqrstuvzjkwxy'){await pg.$eval(`#alG
   await pg.$eval('#alCarta [data-torna]',e=>e.click())}
 check(carte.every(c=>c.n===4&&c.cors===2&&c.numeri&&/^img\/fig\/[a-z]+\.svg$/.test(c.img)),'AL1, AL3: 26 carte con 4 caratteri, immagine e parola; ogni tratto del corsivo ha il suo numero');
 await click('#alGriglie [data-l="b"]');await sleep(20);
+/* la figura arriva dalla rete (o dalla cache): si aspetta che sia caricata, al massimo 3 s */
+await pg.waitForFunction(()=>{const i=document.querySelector('#alCarta .alImg');return i&&i.complete&&i.naturalWidth>0},{timeout:3000}).catch(()=>{});
 check(await pg.$$eval('#alCarta .alCar figcaption',x=>x.map(e=>e.textContent).join('|'))==='Stampato maiuscolo|Stampato minuscolo|Corsivo minuscolo|Corsivo maiuscolo'&&await testo('#alCarta .alPar')==='barca'&&await pg.$eval('#alCarta .alImg',e=>e.complete&&e.naturalWidth>0),'AL1: carta della B, 4 caratteri, barca con la figura');
 check(await pg.$eval('#alCarta .alCar .alGlifo',e=>/Atkinson/.test(getComputedStyle(e).fontFamily)),'Sofia punto 8: lettere in Atkinson Hyperlegible');
 await sleep(60);await click('#alCarta .alAscolta');await sleep(40);
