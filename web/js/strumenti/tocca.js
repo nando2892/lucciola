@@ -17,8 +17,6 @@ if(nativo){window.LuNativo.cuffie().then(c=>{cuffie=!!c}).catch(()=>{});addEvent
 const muto=()=>voce==='no'||(voce==='cuffie'&&!cuffie);
 const ICO={si:'#ico-ascolta',no:'#ico-voce-no',cuffie:'#ico-cuffie'},
   ARIA={si:'strumento.comune.voce.si.aria',no:'strumento.comune.voce.no.aria',cuffie:'strumento.comune.voce.cuffie.aria'};
-/* nome e frase di ogni strumento: le chiavi si scrivono per intero, così il controllo dei testi le vede una per una */
-const nome=id=>t(['strumento',id,'nome'].join('.')),frase=id=>t(['strumento',id,'descrizione'].join('.'));
 function dipingi(){btn.querySelector('use').setAttribute('href',ICO[voce]);btn.setAttribute('aria-label',t(ARIA[voce]));
   btn.classList.toggle('spenta',voce!=='si')}
 btn.onclick=()=>{const giro=nativo?['si','no','cuffie']:['si','no'];voce=giro[(giro.indexOf(voce)+1)%giro.length];store.set('voce-strumenti',voce);
@@ -60,7 +58,8 @@ const filtro=(text,opt)=>{if(!dentro())return;
 filtro.ferma=()=>{if(finto){clearTimeout(finto);finto=null}};A.filtroVoce(filtro);
 
 /* Tocca e ascolta */
-const NO='button,a,input,textarea,select,label,summary,[role="button"],[contenteditable],[data-say],.cuffieBox,.nuvola,[aria-hidden="true"],.sr';
+/* .spoken: le parole di Leggi per me hanno già il loro tocco (dice solo quella parola, app.html) */
+const NO='button,a,input,textarea,select,label,summary,[role="button"],[contenteditable],[data-say],.cuffieBox,.nuvola,[aria-hidden="true"],.sr,.spoken';
 const IN_RIGA=/^(SPAN|B|I|EM|STRONG|SMALL|SUP|SUB|ABBR|MARK|BR|WBR)$/;
 let acceso=null,nuvola=null;
 const spegni=()=>{if(acceso){acceso.classList.remove('ascoltato');acceso=null}};
@@ -86,16 +85,7 @@ sez.addEventListener('click',e=>{if(nuvola&&!e.target.closest('.nuvola'))chiudiN
 /* il pezzo acceso si spegne quando Lu tace (anche se l'ha fermata un altro tocco) */
 setInterval(()=>{if(acceso&&!A.parla())spegni()},400);
 
-/* pagina Strumenti: ogni tessera ha accanto «ascolta», che legge la frase senza aprire lo strumento (TA2) */
-$$('[data-tool="list"] [data-open-tool]').forEach(tile=>{const id=tile.dataset.openTool,w=document.createElement('div');w.className='tileAscolta';
-  tile.before(w);w.appendChild(tile);const b=document.createElement('button');b.type='button';b.className='ascoltaBtn';
-  b.setAttribute('aria-label',t('strumento.comune.tessera.ascolta.aria',{nome:nome(id)}));
-  b.innerHTML='<svg aria-hidden="true"><use href="#ico-ascolta"/></svg>';b.onclick=()=>A.ascolta(frase(id),b,{lu:true});w.appendChild(b)});
-/* in ogni strumento, sotto «← Strumenti»: «Cosa fa» (Lu dice a cosa serve in una frase). Qui andrà anche «Tienilo nei miei» */
-$$('.scr[data-s="strumenti"] [data-tool]:not([data-tool="list"])').forEach(v=>{const id=v.dataset.tool,back=v.querySelector('[data-backtool]');if(!back)return;
-  const r=document.createElement('div');r.className='toolRiga';const b=document.createElement('button');b.type='button';b.className='chip cosaFa';
-  b.innerHTML=`<svg aria-hidden="true"><use href="#ico-ascolta"/></svg><span>${t('strumento.comune.cosafa')}</span>`;
-  b.onclick=()=>A.ascolta(frase(id),b,{lu:true});r.appendChild(b);back.after(r)});
+/* «ascolta» sulle tessere e «Cosa fa» sono di app.html (LUC-236, stTessera e stBarra) */
 /* chiudendo uno strumento o cambiando schermata: niente pezzi accesi né nuvolette */
 $$('[data-backtool]').forEach(b=>b.addEventListener('click',()=>{chiudiNuvola();spegni();clearTimeout(finto);$$('.fumettoLu').forEach(f=>f.remove())}));
 dipingi();vedi();

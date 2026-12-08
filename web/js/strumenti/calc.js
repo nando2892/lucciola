@@ -4,7 +4,7 @@
    come a mano, con "…" e «circa» se ce ne sarebbero altre. Una operazione alla volta da sinistra a destra, niente precedenza (CA3).
    Fino a 9 cifre intere e 2 decimali digitati (C3). Nulla si salva tranne «Dimmi ogni tasto» (lu-calc-ognitasto); la striscia delle
    ultime 3 operazioni sta solo in memoria e si svuota alla chiusura. Impostazione dell'adulto (Per i grandi, Matteo): lu-calc-divisione
-   'resto' | 'virgola' (all'inizio 'resto' in A e B, 'virgola' in C). In fascia A si vede solo se lu-strumenti-accesi contiene 'calc' */
+   'resto' | 'virgola' (all'inizio 'resto' in A e B, 'virgola' in C). In fascia A è spenta finché l'adulto non la accende (elenco.js, lu-strumenti) */
 (function(g){
 const N=(n,d=1n)=>{if(d<0n){n=-n;d=-d}const a=n<0n?-n:n;let x=a,y=d;while(y){[x,y]=[y,x%y]}x=x||1n;return{n:n/x,d:d/x}};
 const abs=v=>v<0n?-v:v;
@@ -66,7 +66,7 @@ const api={crea,leggi,scrivi};g.LuCalc=api;if(typeof module==='object'&&module.e
 if(typeof window!=='undefined')(window.LuModuli=window.LuModuli||[]).push(A=>{const {$,t,store,speak}=A,P=A.numeri.inParole,S=A.numeri.scritto;
 const OP={'+':'strumento.calc.op.piu','-':'strumento.calc.op.meno','x':'strumento.calc.op.per',':':'strumento.calc.op.diviso'};
 const SEGNO={'+':'+','-':'−','x':'×',':':':'};
-const calc=api.crea({divisione:()=>store.get('calc-divisione',A.fascia==='c'?'virgola':'resto')});
+const calc=api.crea({divisione:()=>store.get('calc-divisione',A.fascia()==='c'?'virgola':'resto')});
 const dici=n=>P(String(n).replace('…','')),maiusc=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const fraseOp=o=>maiusc(o.resto?t('strumento.calc.voce.resto',{a:dici(o.a),b:dici(o.b),q:dici(o.resto.q),r:dici(o.resto.r)})
   :o.circa&&o.op===':'?t('strumento.calc.voce.circa',{a:dici(o.a),b:dici(o.b),ris:dici(o.testo)})
@@ -103,6 +103,9 @@ const TAST={'*':'x','x':'x','X':'x','/':':',':':':','.':',',',':',','Enter':'=',
 $('[data-tool="calc"]').addEventListener('keydown',e=>{if(e.target.matches('input')&&e.key!=='Enter')return;const k=/^[0-9]$/.test(e.key)?e.key:TAST[e.key];
   if(!k||e.ctrlKey||e.metaKey||e.altKey)return;if(e.target.matches('button')&&(e.key==='Enter'))return;e.preventDefault();premi(k)});
 /* alla prima apertura della sessione Lu dice C1; chiudendo lo strumento la striscia si svuota (CA7) */
+/* Per i grandi: la divisione con il resto o con la virgola (§6.2) */
+LuStrumenti.registra({id:'calc',impostazioni:(el,app)=>app.sceltaGrandi(el,t('grandi.strumenti.calc.divisione'),'calc-divisione',
+  [['resto',t('grandi.strumenti.calc.divisione.resto')],['virgola',t('grandi.strumenti.calc.divisione.virgola')]],app.fascia()==='c'?'virgola':'resto')});
 A.alApri('calc',()=>{calc.svuota();$('#cMsg').textContent='';$('#cColori').checked=false;dipingi();
   if(!salutato){salutato=true;speak(t('strumento.calc.benvenuto'),{tocco:true,lu:true})}});
 dipingi();

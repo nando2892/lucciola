@@ -41,7 +41,7 @@ const NS='http://www.w3.org/2000/svg',W=320,PAD=16,Y=74;
 const scr=n=>(n<0?'−':'')+Math.abs(n),dici=n=>P(n);
 let L=null,ws=0,salto=null,salutato=false;
 const svg=$('#lSvg'),mappa=$('#lMappa');
-const tratti=()=>FASCE[A.fascia]||FASCE.b;
+const tratti=()=>FASCE[A.fascia()]||FASCE.b;
 const px=()=>(W-2*PAD)/L.T.fin,xDi=n=>PAD+(n-ws)*px();
 function nuovo(id,vicino=false,pos=null){L=crea(id,vicino);if(pos!=null&&pos>=L.T.min&&pos<=L.T.max)L.vai(pos);
   if(!L.T.salti.includes(salto))salto=L.T.salti.includes(10)?10:L.T.salti[L.T.salti.length-1];ws=L.T.min;segui(true);dipingiComandi();dipingi()}
@@ -80,9 +80,13 @@ function dipingiMappa(){const T=L.T,lunga=T.max-T.min>T.fin;mappa.hidden=!lunga;
   s.appendChild(el('path',{d:`M${x(L.st.pos)-6} 8 L${x(L.st.pos)+6} 8 L${x(L.st.pos)} 18 Z`,class:'lPosto'}));
   mappa.setAttribute('aria-valuemin',T.min);mappa.setAttribute('aria-valuemax',T.max-T.fin);mappa.setAttribute('aria-valuenow',ws);
   mappa.setAttribute('aria-valuetext',t('strumento.linea.pezzo.aria',{a:scr(ws),b:scr(ws+T.fin)}))}
+const nomeTratto=id=>t({'0-10':'strumento.linea.tratto.0-10','0-20':'strumento.linea.tratto.0-20','0-100':'strumento.linea.tratto.0-100','0-1000':'strumento.linea.tratto.0-1000','-20-20':'strumento.linea.tratto.-20-20'}[id]);
+/* Per i grandi: il tratto all'inizio, con la stessa chiave della scelta del bambino (lu-linea-tratto) */
+LuStrumenti.registra({id:'linea',impostazioni:(el,app)=>app.sceltaGrandi(el,t('grandi.strumenti.linea.tratto'),'linea-tratto',
+  tratti().map(id=>[id,nomeTratto(id)]),INIZIO[app.fascia()]||'0-100')});
 function dipingiComandi(){const T=L.T;
   $('#lTratti').innerHTML='';for(const id of tratti()){const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.tratto=id;
-    b.textContent=t({'0-10':'strumento.linea.tratto.0-10','0-20':'strumento.linea.tratto.0-20','0-100':'strumento.linea.tratto.0-100','0-1000':'strumento.linea.tratto.0-1000','-20-20':'strumento.linea.tratto.-20-20'}[id]);
+    b.textContent=nomeTratto(id);
     b.setAttribute('aria-pressed',id===T.id);$('#lTratti').appendChild(b)}
   $('#lSalti').innerHTML='';for(const s of T.salti){const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.salto=s;b.textContent='+'+s;
     b.setAttribute('aria-label',t('strumento.linea.salto.aria',{s}));b.setAttribute('aria-pressed',s===salto);$('#lSalti').appendChild(b)}
@@ -135,7 +139,7 @@ $('#lScrivi').addEventListener('submit',e=>{e.preventDefault();const v=$('#lNume
   L.vai(n,{arrotonda:false});segui(true);dipingi();speak(dici(n),{tocco:true})});
 /* apertura: il tratto salvato se è della fascia, altrimenti quello della fascia; Lu dice L1 la prima volta nella sessione */
 A.alApri('linea',()=>{const sv=store.get('linea-tratto',null);msg(null);$('#lNumero').value='';
-  nuovo(sv&&tratti().includes(sv)?sv:INIZIO[A.fascia]||'0-100');
+  nuovo(sv&&tratti().includes(sv)?sv:INIZIO[A.fascia()]||'0-100');
   if(!salutato){salutato=true;speak(t('strumento.linea.parti'),{tocco:true,lu:true})}});
 });
 })(typeof globalThis!=='undefined'?globalThis:this);

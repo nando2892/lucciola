@@ -336,13 +336,6 @@ textarea{width:100%;min-height:110px;font:inherit;letter-spacing:inherit;word-sp
 .cuffieBox>svg{width:32px;height:32px;color:var(--ink)}
 .cuffieBox p{margin:0;font-weight:600}
 .cuffieBtn{display:flex;flex-wrap:wrap;gap:10px}
-.tileAscolta{position:relative}
-.tileAscolta:has(>.tile[hidden]){display:none}
-.tileAscolta>.tile{padding-right:64px}
-.ascoltaBtn{position:absolute;top:50%;right:10px;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.75);color:var(--ink)}
-.ascoltaBtn svg,.cosaFa svg{width:24px;height:24px}
-.toolRiga{display:flex;flex-wrap:wrap;gap:8px}
-.cosaFa{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-size:1rem;font-family:inherit;font-weight:600;background:var(--card)}
 /* Calcolatrice che parla (§6, disegno calcolatrice.svg di Sofia): tasti da 64 con 8 di spazio, griglia di 280 px; neutra */
 [data-tool="calc"]{--lc-f-letter:"Atkinson Hyperlegible",var(--f-read)}
 .calcStriscia{display:grid;gap:6px}
@@ -449,7 +442,7 @@ div.legato-frase{flex-wrap:wrap}
 .facce svg{width:40px;height:40px}
 .parere .chiudi{justify-self:center;min-height:44px;min-width:88px;padding:8px 16px;border-radius:14px;background:var(--card);box-shadow:var(--press);font-weight:600;font-size:.9em}
 
-/* Squadra Scintilla (LUC-231): prototipo. Personaggi da design/avventure/scintilla/, simboli in <symbol id="sim-…"> */
+/* Squadra Scintilla (LUC-231): prototipo. Personaggi di Sofia da design/avventure/scintilla/ (tools/scintilla-app.mjs) */
 .avv .btn{width:100%}
 .avv.inPausa [data-avv]{display:none!important}
 .avvPers{width:120px;flex:none;align-self:center}
@@ -463,6 +456,7 @@ div.legato-frase{flex-wrap:wrap}
 .avvTesta{display:flex;align-items:center;gap:12px}
 .avvNome{font-family:var(--f-display);font-weight:800;font-size:1.15em}
 .avvScelta{display:grid;gap:12px}
+.avvScelta .row2>.spk{flex:none}
 .avvNomi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .avvNomi button{min-height:56px;padding:8px 10px;border-radius:16px;background:var(--bg);box-shadow:var(--press);font-weight:700;line-height:1.25}
 .avvNomi button[aria-pressed="true"],.avvTondi button[aria-pressed="true"]{background:var(--glow);box-shadow:inset 0 0 0 4px var(--ink)}
@@ -483,10 +477,52 @@ div.legato-frase{flex-wrap:wrap}
 .avvGiornale{width:100%;background:#FFFDF6;border:3px solid var(--ink);border-radius:18px;padding:14px;display:grid;justify-items:center;gap:8px}
 .avvTitolo{font-family:"Atkinson Hyperlegible",var(--f-read);font-weight:700;font-size:2.2rem;line-height:1.3;white-space:pre-wrap;overflow-wrap:anywhere}
 html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
-.avvTitolo .vuoto{display:inline-block;min-width:1.6em;border-bottom:4px dashed var(--ink);color:transparent}
+.avvTitolo .vuoto{display:inline-block;min-width:1.6em;text-align:center;border-bottom:4px dashed var(--ink);color:transparent}
 .avvTitolo .vuoto.pieno{color:var(--ink);border-bottom:4px solid var(--leaf);background:var(--mint);border-radius:6px 6px 0 0}
 .avvFerma{display:grid;gap:8px;margin-top:8px}
 .avvPaura{display:grid;gap:12px}
+/* LUC-236 (D): pagina Strumenti a 4 gruppi (R10–R13, Sofia LUC-223 schermata-strumenti.svg). Il colore è sempre accanto al nome, mai l'unico segno */
+.g-leggere{--gt:#FFC83D;--gl:#FFF1C7}.g-scrivere{--gt:#9FE3CF;--gl:#E3F7F0}.g-contare{--gt:#C9D3FF;--gl:#EDF0FF}.g-organizzarmi{--gt:#FFB4A6;--gl:#FFE7E1}
+.ico{width:24px;height:24px;flex:none}
+.stNav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stNav button{min-height:48px;border-radius:14px;background:var(--gl);border-left:8px solid var(--gt);font-weight:700;text-align:left;padding:8px 12px;color:var(--ink)}
+.stMiei h2,.stGruppo h2{font-family:var(--f-display);font-size:1.15em;margin:18px 0 8px;padding-left:10px;border-left:8px solid var(--gt,var(--ink))}
+.stTessere{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+[data-fascia="a"] .stTessere{grid-template-columns:1fr}
+.stT{position:relative;background:var(--gl);border-radius:16px;border-left:8px solid var(--gt);box-shadow:var(--press)}
+.stT .stApri{width:100%;min-height:104px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;padding:12px 10px 12px 12px;text-align:left;color:var(--ink);border-radius:12px}
+.stT .stApri .ico{width:32px;height:32px}
+.stT b{font-family:var(--f-display);font-size:18px;line-height:1.2;overflow-wrap:break-word;hyphens:auto}
+.stT small{display:none;font-size:.85em;line-height:1.35}
+[data-fascia="a"] .stT .stApri{flex-direction:row;align-items:center;min-height:72px;padding-right:60px}
+[data-fascia="a"] .stT small{display:block}
+/* «ascolta» è un pulsante a parte (mai dentro la tessera), nell'angolo in alto a destra: il nome resta largo */
+.stT .stAsc{position:absolute;top:8px;right:8px;width:44px;height:44px}
+[data-fascia="a"] .stT .stAsc{top:50%;margin-top:-22px}
+.stT .stAsc svg{width:24px;height:24px}
+.stT.bassa .stApri{min-height:62px;flex-direction:row;align-items:center}
+.stT.bassa .stApri .ico{width:24px;height:24px}
+.stT.bassa small{display:none}
+.stT.bassa b{font-size:16px}
+[data-fascia="c"] .stT,[data-fascia="c"] .stNav button{background:var(--card)}
+.stBarra{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stBarra .btn{min-height:48px;padding:8px 10px;font-size:.95rem}
+.stTieni[aria-pressed="true"]{background:#FFF1C7}
+.stM8:empty{display:none}
+.stM8 p{font-weight:600}
+.stM8scelte{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+.stSicura{display:flex;flex-direction:column;gap:12px;outline:2px solid var(--ink)}
+.rFoto{display:flex;align-items:center;gap:12px}
+.rFoto button{flex:none;width:96px;height:96px;border-radius:12px;overflow:hidden;box-shadow:var(--press);padding:0}
+.rFoto img{width:96px;height:96px;object-fit:cover;display:block}
+#rFotoGrande img{width:100%;height:auto;max-height:70vh;object-fit:contain;border-radius:12px}
+#rOut span{cursor:pointer}
+.gSez summary{min-height:48px;display:flex;align-items:center;font-family:var(--f-display);font-weight:700;font-size:1.15em;cursor:pointer}
+.gSez summary::-webkit-details-marker{display:none}
+.gSez summary::after{content:"";margin-left:auto;width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
+.gSez[open] summary::after{transform:rotate(-135deg)}
+.gSt{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px solid #E2E6EF}
+.gStImp:empty{display:none}
 </style>
 </head>
 <body>
@@ -507,7 +543,6 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
   <!-- Tocca e ascolta e pulsante Voce (§14.1): icone a linea di Sofia, design/strumenti-v2/icone.svg -->
   <symbol id="ico-ascolta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></g></symbol>
   <symbol id="ico-voce-no" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></g></symbol>
-  <symbol id="ico-calc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="4" rx="1"/></g><g fill="currentColor"><circle cx="9" cy="13" r="1.1"/><circle cx="12" cy="13" r="1.1"/><circle cx="15" cy="13" r="1.1"/><circle cx="9" cy="16.5" r="1.1"/><circle cx="12" cy="16.5" r="1.1"/><circle cx="15" cy="16.5" r="1.1"/></g></symbol>
   <symbol id="ico-linea" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17h19"/><path d="M4 15v4M9 15.5v3M14 15.5v3M19 15v4"/><path d="M9 13c0-5 10-5 10 0"/><path d="m17 11.2 2 1.8 1.6-2.2"/></g></symbol>
   <symbol id="ico-colonna" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="4.5" height="18" rx="1"/><rect x="11.5" y="3" width="4.5" height="18" rx="1"/><rect x="16" y="3" width="4.5" height="18" rx="1"/><path d="M2.5 11h3M4 9.5v3M6 16h15"/></g></symbol>
   <symbol id="ico-cuffie" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/></g></symbol>
@@ -517,13 +552,24 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
   <symbol id="faccia-si" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#FFC83D" stroke="#26305C" stroke-width="2.5"/><circle cx="14" cy="16" r="2.5" fill="#26305C"/><circle cx="26" cy="16" r="2.5" fill="#26305C"/><path d="M12.5 24 Q20 31 27.5 24" fill="none" stroke="#26305C" stroke-width="2.5" stroke-linecap="round"/></symbol>
   <symbol id="faccia-cosi" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#FFC83D" stroke="#26305C" stroke-width="2.5"/><circle cx="14" cy="16" r="2.5" fill="#26305C"/><circle cx="26" cy="16" r="2.5" fill="#26305C"/><path d="M13 26 H27" fill="none" stroke="#26305C" stroke-width="2.5" stroke-linecap="round"/></symbol>
   <symbol id="faccia-no" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#FFC83D" stroke="#26305C" stroke-width="2.5"/><circle cx="14" cy="16" r="2.5" fill="#26305C"/><circle cx="26" cy="16" r="2.5" fill="#26305C"/><path d="M23 10.5 L29 9" fill="none" stroke="#26305C" stroke-width="2.2" stroke-linecap="round"/><path d="M12.5 26 Q16.5 23.5 20 26 T27.5 26" fill="none" stroke="#26305C" stroke-width="2.5" stroke-linecap="round"/></symbol>
-  <!-- Squadra Scintilla (LUC-231): simboli sul petto del supereroe, segnaposto di Matteo finché non arrivano quelli di Sofia (LUC-235) -->
-  <symbol id="sim-stella" viewBox="0 0 36 36"><path d="M18 3l4.4 9.4 10.3 1.2-7.6 7 2 10.2L18 25.7 8.9 30.8l2-10.2-7.6-7 10.3-1.2z" fill="#FFC83D" stroke="#1C2340" stroke-width="2.5" stroke-linejoin="round"/></symbol>
-  <symbol id="sim-fulmine" viewBox="0 0 36 36"><path d="M21 2 7 20h9l-3 14 16-19h-9z" fill="#FFC83D" stroke="#1C2340" stroke-width="2.5" stroke-linejoin="round"/></symbol>
-  <symbol id="sim-foglia" viewBox="0 0 36 36"><path d="M6 30C4 14 16 4 32 4c0 16-10 28-26 26z" fill="#1F8A6E" stroke="#1C2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 28 24 12" stroke="#9FE3CF" stroke-width="2.5" stroke-linecap="round"/></symbol>
-  <symbol id="sim-cuore" viewBox="0 0 36 36"><path d="M18 32S3 22 3 12a7.5 7.5 0 0 1 15-2 7.5 7.5 0 0 1 15 2c0 10-15 20-15 20z" fill="#FFB4A6" stroke="#1C2340" stroke-width="2.5" stroke-linejoin="round"/></symbol>
-  <symbol id="sim-luna" viewBox="0 0 36 36"><path d="M24 4a14 14 0 1 0 8 22A12 12 0 0 1 24 4z" fill="#C9D3FF" stroke="#1C2340" stroke-width="2.5" stroke-linejoin="round"/></symbol>
-  <symbol id="sim-goccia" viewBox="0 0 36 36"><path d="M18 3C12 13 7 18 7 24a11 11 0 0 0 22 0c0-6-5-11-11-21z" fill="#7E95F7" stroke="#1C2340" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+  <!-- icone a linea degli strumenti (Sofia, LUC-223): node tools/icone-app.mjs -->
+<!-- STRUMENTI:icone -->
+  <symbol id="ico-leggi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h9l4 4v12H4z"/><path d="M13 4v4h4"/><path d="M7 11h6M7 14h6M7 17h4"/><path d="M19.5 12.5a3 3 0 0 1 0 4M21.5 10.5a6 6 0 0 1 0 8"/></g></symbol>
+  <symbol id="ico-foto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l1.5-2.5h7L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><path d="M9 11.5h6M9 14.5h4"/></g></symbol>
+  <symbol id="ico-righello" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 19h16"/><rect x="2.5" y="9" width="19" height="6" rx="1.5"/><path d="M6 9v2.5M10 9v2.5M14 9v2.5M18 9v2.5"/></g></symbol>
+  <symbol id="ico-alfabeto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 8 5l5 14M5.2 14h5.6"/><circle cx="17.5" cy="15.5" r="3"/><path d="M20.5 12.5V19"/></g></symbol>
+  <symbol id="ico-calc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="4" rx="1"/></g><g fill="currentColor" stroke="none"><circle cx="9" cy="13" r="1.1"/><circle cx="12" cy="13" r="1.1"/><circle cx="15" cy="13" r="1.1"/><circle cx="9" cy="16.5" r="1.1"/><circle cx="12" cy="16.5" r="1.1"/><circle cx="15" cy="16.5" r="1.1"/></g></symbol>
+  <symbol id="ico-tavola" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></g><rect x="9" y="9" width="6" height="6" fill="currentColor" stroke="none" opacity=".18"/></symbol>
+  <symbol id="ico-misure" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17z"/><path d="M4 8h2.5M4 12h3.5M4 16h2.5"/><path d="M8.5 15.5h4l-4-4z"/></g></symbol>
+  <symbol id="ico-problema" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="2.5"/><circle cx="12" cy="17" r="2.5"/><circle cx="19" cy="17" r="2.5"/><path d="M7.5 17h2M14.5 17h2"/><path d="M9.8 5.5a2.3 2.3 0 1 1 3.2 2.1c-.7.3-1 .8-1 1.5v.4"/></g><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ico-agenda" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="16" height="16.5" rx="2"/><path d="M8 2.5v4M16 2.5v4M4 9.5h16"/><path d="m8 15 2 2 4-4.5"/></g></symbol>
+  <symbol id="ico-timer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="8"/><path d="M10 2.5h4M12 2.5v3"/><path d="M12 13.5V8.5a5 5 0 0 1 5 5z"/></g></symbol>
+  <symbol id="ico-tienilo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4-6 4z"/><path d="M12 7.5v6M9 10.5h6"/></g></symbol>
+  <symbol id="ico-tenuto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4-6 4z" fill="#FFC83D"/><path d="m9 10.5 2 2 4-4"/></g></symbol>
+  <symbol id="ico-indietro" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></g></symbol>
+  <symbol id="ico-libro" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></g></symbol>
+  <symbol id="ico-domanda" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1.9-1.1 1.6v.4"/></g><circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none"/></symbol>
+<!-- /STRUMENTI:icone -->
 </defs></svg>
 <!-- LU:pose --><template id="luPosa-base"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" class="lu lu--base" aria-hidden="true" focusable="false"><defs>
 <radialGradient id="luxbase_aura"><stop offset="0" stop-color="#FFC83D" stop-opacity=".55"/><stop offset=".45" stop-color="#FFC83D" stop-opacity=".22"/><stop offset="1" stop-color="#FFC83D" stop-opacity="0"/></radialGradient>
@@ -593,9 +639,9 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 <linearGradient id="luxpensa_ala" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/><stop offset="1" stop-color="#4D6CF0" stop-opacity=".32"/></linearGradient>
 </defs><ellipse class="lu-ombra" cx="120" cy="256" rx="46" ry="8" fill="url(#luxpensa_ombra)"/><g class="lu-volo"><g transform="translate(0 12)"><g class="lu-aura" opacity="0.68"><circle cx="120" cy="180" r="93" fill="url(#luxpensa_aura)"/></g><g class="lu-ala lu-ala-s"><g transform="rotate(0 102 142)"><path d="M104 152C80 158 54 178 62 192C72 204 98 182 106 160Z" fill="url(#luxpensa_ala)" stroke="#C9D3FF" stroke-width="2"/><path d="M102 136C74 104 30 96 24 120C18 144 62 156 102 146Z" fill="url(#luxpensa_ala)" stroke="#C9D3FF" stroke-width="2"/><path d="M100 140Q66 124 32 120" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="44" cy="114" rx="9" ry="4" transform="rotate(-18 44 114)" fill="#FFFFFF" fill-opacity=".75"/></g></g><g class="lu-ala lu-ala-d"><g transform="matrix(-1 0 0 1 240 0)"><g transform="rotate(0 102 142)"><path d="M104 152C80 158 54 178 62 192C72 204 98 182 106 160Z" fill="url(#luxpensa_ala)" stroke="#C9D3FF" stroke-width="2"/><path d="M102 136C74 104 30 96 24 120C18 144 62 156 102 146Z" fill="url(#luxpensa_ala)" stroke="#C9D3FF" stroke-width="2"/><path d="M100 140Q66 124 32 120" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="44" cy="114" rx="9" ry="4" transform="rotate(-18 44 114)" fill="#FFFFFF" fill-opacity=".75"/></g></g></g><ellipse cx="106" cy="226" rx="9" ry="6" fill="#26305C"/><ellipse cx="134" cy="226" rx="9" ry="6" fill="#26305C"/><g class="lu-respiro"><ellipse cx="120" cy="192" rx="33" ry="36" fill="url(#luxpensa_lanterna)"/><ellipse cx="120" cy="192" rx="33" ry="36" fill="url(#luxpensa_caldo)"/><path d="M92 188Q120 198 148 188M96 208Q120 217 144 208" fill="none" stroke="#F0604A" stroke-opacity=".28" stroke-width="2.5" stroke-linecap="round"/><ellipse class="lu-luce" cx="113" cy="184" rx="13" ry="10" fill="#FFFFFF" fill-opacity=".65"/><ellipse cx="120" cy="150" rx="28" ry="22" fill="#26305C"/><ellipse cx="120" cy="150" rx="28" ry="22" fill="url(#luxpensa_lucido)"/><ellipse cx="120" cy="150" rx="28" ry="22" fill="url(#luxpensa_riflesso)"/></g><path d="M92 134Q120 147 148 134L150 142Q120 157 90 142Z" fill="#24876F"/><path d="M96 137Q120 148 144 137" fill="none" stroke="#9FE3CF" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/><path d="M134 143L148 166L139 169L129 147Z" fill="#1D6F5B"/><circle cx="134" cy="144" r="6.5" fill="#24876F"/><path d="M98 150Q90 162 86 176" fill="none" stroke="#26305C" stroke-width="11" stroke-linecap="round"/><circle cx="86" cy="176" r="7.5" fill="#26305C"/><circle cx="86" cy="176" r="7.5" fill="url(#luxpensa_lucido)"/><circle cx="86" cy="176" r="7.5" fill="none" stroke="#C9D3FF" stroke-opacity=".6" stroke-width="1.6"/><path d="M142 150Q156 142 136 134" fill="none" stroke="#26305C" stroke-width="11" stroke-linecap="round"/><circle cx="136" cy="134" r="7.5" fill="#26305C"/><circle cx="136" cy="134" r="7.5" fill="url(#luxpensa_lucido)"/><circle cx="136" cy="134" r="7.5" fill="none" stroke="#C9D3FF" stroke-opacity=".6" stroke-width="1.6"/><g class="lu-testa" transform="rotate(-5 120 136)"><path d="M104 40Q96 16 80 10M136 40Q144 16 160 10" fill="none" stroke="#26305C" stroke-width="5.5" stroke-linecap="round"/><g class="lu-punte"><circle cx="80" cy="10" r="20" fill="url(#luxpensa_aura)"/><circle cx="160" cy="10" r="20" fill="url(#luxpensa_aura)"/><circle cx="80" cy="10" r="8" fill="url(#luxpensa_punta)"/><circle cx="160" cy="10" r="8" fill="url(#luxpensa_punta)"/></g><path d="M114 34C106 18 120 4 134 12C124 13 121 22 127 32Z" fill="#26305C"/><circle cx="120" cy="84" r="54" fill="#26305C"/><circle cx="120" cy="84" r="54" fill="url(#luxpensa_lucido)"/><circle cx="120" cy="84" r="54" fill="url(#luxpensa_scuro)"/><circle cx="120" cy="84" r="54" fill="url(#luxpensa_riflesso)"/><circle cx="120" cy="84" r="53" fill="none" stroke="#C9D3FF" stroke-opacity=".35" stroke-width="2"/><ellipse cx="94" cy="52" rx="15" ry="8" transform="rotate(-28 94 52)" fill="#FFFFFF" fill-opacity=".28"/><ellipse cx="84" cy="111" rx="9.5" ry="5.5" fill="#F0604A" fill-opacity="0.55"/><ellipse cx="156" cy="111" rx="9.5" ry="5.5" fill="#F0604A" fill-opacity="0.55"/><g class="lu-occhi"><ellipse cx="99" cy="88" rx="14" ry="16" fill="#FFFFFF"/><circle cx="95.5" cy="85" r="10.5" fill="url(#luxpensa_iride)"/><circle cx="99.7" cy="80" r="4.2" fill="#FFFFFF"/><circle cx="91.7" cy="89.2" r="1.9" fill="#FFFFFF"/><ellipse cx="141" cy="88" rx="14" ry="16" fill="#FFFFFF"/><circle cx="137.5" cy="85" r="10.5" fill="url(#luxpensa_iride)"/><circle cx="141.7" cy="80" r="4.2" fill="#FFFFFF"/><circle cx="133.7" cy="89.2" r="1.9" fill="#FFFFFF"/></g><path d="M86 64Q99 55 112 62" fill="none" stroke="#C9D3FF" stroke-width="3.5" stroke-linecap="round"/><path d="M129 66Q141 64 154 66" fill="none" stroke="#C9D3FF" stroke-width="3.5" stroke-linecap="round"/><g class="lu-bocca"><path d="M112 117Q117 113 122 116Q126 118 130 114" fill="none" stroke="#FFEDB5" stroke-width="4" stroke-linecap="round"/></g></g><g class="lu-extra" fill="#FFC83D"><circle cx="54" cy="54" r="4"/><circle cx="38" cy="36" r="6" fill-opacity=".85"/><circle cx="20" cy="14" r="8.5" fill-opacity=".7"/></g></g></g></svg></template><!-- /LU:pose -->
 <!-- SCINTILLA:pers -->
-<template id="pers-tartaruga"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><ellipse cx="100" cy="186" rx="62" ry="8" fill="#10163A" opacity=".15"/><path d="M58 112C40 126 34 150 46 168L74 152Z" fill="#FFC83D" stroke="#1C2340" stroke-width="4" stroke-linejoin="round"/><ellipse cx="66" cy="170" rx="14" ry="10" fill="#7FCFA0" stroke="#1C2340" stroke-width="4"/><ellipse cx="134" cy="170" rx="14" ry="10" fill="#7FCFA0" stroke="#1C2340" stroke-width="4"/><path d="M44 150C44 108 70 84 104 84C140 84 160 110 160 150C160 162 150 168 102 168C56 168 44 162 44 150Z" fill="#1F8A6E" stroke="#1C2340" stroke-width="4" stroke-linejoin="round"/><path d="M102 92 84 112 92 140H114L122 112ZM84 112 56 124M122 112 150 126M92 140 76 162M114 140 128 162" fill="none" stroke="#9FE3CF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 154H156" stroke="#FFC83D" stroke-width="6" stroke-linecap="round"/><circle cx="150" cy="66" r="34" fill="#7FCFA0" stroke="#1C2340" stroke-width="4"/><path d="M120 52C126 34 150 28 166 40L160 50C148 42 134 44 128 54Z" fill="#FFC83D" stroke="#1C2340" stroke-width="3.5" stroke-linejoin="round"/><circle cx="140" cy="64" r="7" fill="#1C2340"/><circle cx="162" cy="64" r="7" fill="#1C2340"/><circle cx="142" cy="61" r="2.4" fill="#fff"/><circle cx="164" cy="61" r="2.4" fill="#fff"/><path d="M140 80Q151 90 162 80" fill="none" stroke="#1C2340" stroke-width="4" stroke-linecap="round"/><circle cx="132" cy="76" r="5" fill="#F0604A" opacity=".35"/><circle cx="170" cy="76" r="5" fill="#F0604A" opacity=".35"/><path d="M128 96C134 108 140 116 146 120" fill="none" stroke="#1C2340" stroke-width="12" stroke-linecap="round"/><path d="M128 96C134 108 140 116 146 120" fill="none" stroke="#7FCFA0" stroke-width="5" stroke-linecap="round"/><g transform="translate(150 124)"><rect x="-4" y="-18" width="40" height="36" rx="12" fill="#FFC83D" stroke="#1C2340" stroke-width="4"/><path d="M6 -6H12L20 -12V12L12 6H6Z" fill="#1C2340"/><path d="M24 -6Q28 0 24 6" fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round"/></g></svg></template>
-<template id="pers-eroe"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><ellipse cx="100" cy="190" rx="50" ry="7" fill="#10163A" opacity=".15"/><path d="M70 92C52 120 44 160 40 184C80 190 120 190 160 184C156 160 148 120 130 92Z" fill="var(--mantello,#FFC83D)" stroke="#1C2340" stroke-width="4" stroke-linejoin="round"/><path d="M72 92H128L134 160C120 166 80 166 66 160Z" fill="#26305C" stroke="#1C2340" stroke-width="4" stroke-linejoin="round"/><rect x="78" y="160" width="18" height="24" rx="8" fill="#26305C" stroke="#1C2340" stroke-width="4"/><rect x="104" y="160" width="18" height="24" rx="8" fill="#26305C" stroke="#1C2340" stroke-width="4"/><path d="M72 100 52 132M128 100 148 132" stroke="#1C2340" stroke-width="14" stroke-linecap="round"/><path d="M72 100 52 132M128 100 148 132" stroke="#26305C" stroke-width="7" stroke-linecap="round"/><circle cx="52" cy="134" r="8" fill="#F6CFA8" stroke="#1C2340" stroke-width="3.5"/><circle cx="148" cy="134" r="8" fill="#F6CFA8" stroke="#1C2340" stroke-width="3.5"/><circle cx="100" cy="110" r="22" fill="#FFF4D6" stroke="#1C2340" stroke-width="3.5"/><g id="eroe-simbolo" transform="translate(82 92)"></g><circle cx="100" cy="56" r="32" fill="#F6CFA8" stroke="#1C2340" stroke-width="4"/><path d="M68 52C68 30 84 20 100 20C118 20 134 30 132 52C122 40 110 38 100 44C90 38 78 40 68 52Z" fill="#6B4A3A" stroke="#1C2340" stroke-width="3.5" stroke-linejoin="round"/><circle cx="89" cy="60" r="5.5" fill="#1C2340"/><circle cx="111" cy="60" r="5.5" fill="#1C2340"/><circle cx="91" cy="58" r="1.8" fill="#fff"/><circle cx="113" cy="58" r="1.8" fill="#fff"/><path d="M90 72Q100 80 110 72" fill="none" stroke="#1C2340" stroke-width="3.5" stroke-linecap="round"/><circle cx="80" cy="70" r="4.5" fill="#F0604A" opacity=".3"/><circle cx="120" cy="70" r="4.5" fill="#F0604A" opacity=".3"/></svg></template>
-<template id="pers-pasticcio"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><ellipse cx="100" cy="190" rx="56" ry="7" fill="#10163A" opacity=".15"/><path d="M64 96C56 130 48 168 44 190H156C152 168 144 130 136 96Z" fill="#FFFFFF" stroke="#1C2340" stroke-width="4" stroke-linejoin="round"/><path d="M100 98V188M84 140H96M108 150H120" stroke="#C9D3FF" stroke-width="4" stroke-linecap="round"/><circle cx="90" cy="120" r="3" fill="#1C2340"/><circle cx="90" cy="134" r="3" fill="#1C2340"/><rect x="110" y="110" width="16" height="12" rx="3" fill="#9FE3CF" stroke="#1C2340" stroke-width="3"/><path d="M64 104 40 128M136 104 160 92" stroke="#1C2340" stroke-width="15" stroke-linecap="round"/><path d="M64 104 40 128M136 104 160 92" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><circle cx="40" cy="130" r="8" fill="#F6CFA8" stroke="#1C2340" stroke-width="3.5"/><g transform="translate(160 86)"><circle r="8" fill="#F6CFA8" stroke="#1C2340" stroke-width="3.5"/><path d="M2 -8V-22" stroke="#1C2340" stroke-width="3"/><path d="M2 -22C-8 -26 -6 -34 2 -34C10 -34 12 -26 2 -22" fill="#FFB4A6" stroke="#1C2340" stroke-width="3"/><path d="M-4 -40 -10 -48M8 -40 14 -48M2 -40V-50" stroke="#FFC83D" stroke-width="3" stroke-linecap="round"/></g><circle cx="100" cy="62" r="32" fill="#F6CFA8" stroke="#1C2340" stroke-width="4"/><path d="M66 56C52 50 54 30 70 34C68 18 90 16 94 28C100 14 120 16 122 30C136 22 150 38 136 50C148 56 142 70 132 64" fill="#FFFFFF" stroke="#1C2340" stroke-width="3.5" stroke-linejoin="round"/><circle cx="88" cy="62" r="11" fill="#FFF4D6" stroke="#1C2340" stroke-width="3.5"/><circle cx="114" cy="62" r="11" fill="#FFF4D6" stroke="#1C2340" stroke-width="3.5"/><path d="M99 62H103" stroke="#1C2340" stroke-width="3.5"/><circle cx="89" cy="63" r="4.5" fill="#1C2340"/><circle cx="113" cy="63" r="4.5" fill="#1C2340"/><path d="M86 80Q96 76 104 82Q110 86 116 80" fill="none" stroke="#1C2340" stroke-width="3.5" stroke-linecap="round"/><circle cx="74" cy="76" r="5" fill="#F0604A" opacity=".3"/><circle cx="126" cy="76" r="5" fill="#F0604A" opacity=".3"/><path d="M60 188C70 182 80 194 90 188" fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round"/></svg></template>
+<template id="pers-tartaruga"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" class="sc sc--tartaruga"><defs><radialGradient id="ttombra"><stop offset="0" stop-color="#10163A" stop-opacity=".28"/><stop offset="1" stop-color="#10163A" stop-opacity="0"/></radialGradient><radialGradient id="ttlucido" cx=".34" cy=".26" r=".62"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".34"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><radialGradient id="ttscuro" cx=".42" cy=".36" r=".7"><stop offset=".62" stop-color="#10163A" stop-opacity="0"/><stop offset="1" stop-color="#10163A" stop-opacity=".32"/></radialGradient><radialGradient id="ttiride" cx=".5" cy=".62" r=".6"><stop offset=".5" stop-color="#1C2340"/><stop offset="1" stop-color="#3D5BD9"/></radialGradient><radialGradient id="ttaura"><stop offset="0" stop-color="#FFC83D" stop-opacity=".45"/><stop offset="1" stop-color="#FFC83D" stop-opacity="0"/></radialGradient></defs><ellipse class="sc-ombra" cx="120" cy="256" rx="50" ry="8" fill="url(#ttombra)"/><g class="sc-figura"><path d="M84 134Q44 186 34 240Q80 250 120 244Q164 250 206 238Q194 186 156 134Z" fill="#F0604A"/><path d="M84 134Q58 190 50 240Q86 248 120 244" fill="none" stroke="#FFB4A6" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/><ellipse cx="98" cy="240" rx="15" ry="9" fill="#24876F"/><ellipse cx="142" cy="240" rx="15" ry="9" fill="#24876F"/><path d="M88 238h6M102 238h6M132 238h6M146 238h6" stroke="#9FE3CF" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/><ellipse cx="120" cy="190" rx="58" ry="52" fill="#FFC83D"/><circle cx="70" cy="168" r="7" fill="#FFEDB5" fill-opacity=".55"/><circle cx="66" cy="192" r="7" fill="#FFEDB5" fill-opacity=".55"/><circle cx="72" cy="216" r="7" fill="#FFEDB5" fill-opacity=".55"/><circle cx="170" cy="168" r="7" fill="#FFEDB5" fill-opacity=".55"/><circle cx="174" cy="192" r="7" fill="#FFEDB5" fill-opacity=".55"/><circle cx="168" cy="216" r="7" fill="#FFEDB5" fill-opacity=".55"/><ellipse cx="120" cy="190" rx="58" ry="52" fill="url(#ttlucido)"/><ellipse cx="120" cy="190" rx="58" ry="52" fill="url(#ttscuro)"/><ellipse cx="120" cy="190" rx="58" ry="52" fill="none" stroke="#1C2340" stroke-opacity=".45" stroke-width="2"/><ellipse cx="120" cy="196" rx="38" ry="42" fill="#FFEDB5"/><path d="M84 182Q120 192 156 182M86 206Q120 216 154 206M120 158V236" fill="none" stroke="#1D6F5B" stroke-opacity=".35" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="108" cy="176" rx="12" ry="8" fill="#FFFFFF" fill-opacity=".6"/><path d="M90 150Q70 164 80 186" fill="none" stroke="#24876F" stroke-width="13" stroke-linecap="round"/><circle cx="80" cy="186" r="8.5" fill="#24876F"/><path d="M150 150Q174 148 178 126" fill="none" stroke="#24876F" stroke-width="13" stroke-linecap="round"/><g class="sc-testa"><path d="M106 136Q120 146 134 136V124H106Z" fill="#24876F"/><ellipse cx="120" cy="88" rx="56" ry="50" fill="#24876F"/><ellipse cx="120" cy="88" rx="56" ry="50" fill="url(#ttlucido)"/><ellipse cx="120" cy="88" rx="56" ry="50" fill="url(#ttscuro)"/><ellipse cx="120" cy="88" rx="56" ry="50" fill="none" stroke="#9FE3CF" stroke-opacity=".45" stroke-width="2"/><ellipse cx="94" cy="58" rx="14" ry="7" transform="rotate(-24 94 58)" fill="#FFFFFF" fill-opacity=".3"/><path d="M66 70Q120 50 174 70" fill="none" stroke="#1C2340" stroke-width="7" stroke-linecap="round"/><circle cx="102" cy="58" r="12" fill="#4D6CF0" stroke="#1C2340" stroke-width="4"/><circle cx="138" cy="58" r="12" fill="#4D6CF0" stroke="#1C2340" stroke-width="4"/><path d="M97 53Q101 50 105 51M133 53Q137 50 141 51" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" fill="none"/><ellipse cx="80" cy="110" rx="9.5" ry="5.5" fill="#F0604A" fill-opacity=".55"/><ellipse cx="160" cy="110" rx="9.5" ry="5.5" fill="#F0604A" fill-opacity=".55"/><g class="sc-occhi"><ellipse cx="99" cy="90" rx="14" ry="16" fill="#FFFFFF"/><circle cx="101" cy="92" r="10.5" fill="url(#ttiride)"/><circle cx="105.2" cy="87" r="4.2" fill="#FFFFFF"/><circle cx="97.2" cy="96.2" r="1.9" fill="#FFFFFF"/><ellipse cx="141" cy="90" rx="14" ry="16" fill="#FFFFFF"/><circle cx="143" cy="92" r="10.5" fill="url(#ttiride)"/><circle cx="147.2" cy="87" r="4.2" fill="#FFFFFF"/><circle cx="139.2" cy="96.2" r="1.9" fill="#FFFFFF"/></g><path d="M114 106h1.5M125 106h1.5" stroke="#10163A" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/><path d="M106 114Q120 126 134 114" fill="none" stroke="#10163A" stroke-width="4" stroke-linecap="round"/></g><g class="sc-gadget"><path d="M196 96Q206 110 196 124M204 88Q220 110 204 132" fill="none" stroke="#FFC83D" stroke-width="4" stroke-linecap="round"/><rect x="156" y="88" width="38" height="38" rx="10" fill="#FFC83D" stroke="#1C2340" stroke-width="3"/><path d="M165 101h6l8-7v26l-8-7h-6Z" fill="#1C2340"/><path d="M183 102Q187 107 183 112" fill="none" stroke="#1C2340" stroke-width="2.6" stroke-linecap="round"/><circle cx="178" cy="128" r="8.5" fill="#24876F"/></g></g></svg></template>
+<template id="pers-eroe"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" class="sc sc--eroe"><defs><radialGradient id="erombra"><stop offset="0" stop-color="#10163A" stop-opacity=".28"/><stop offset="1" stop-color="#10163A" stop-opacity="0"/></radialGradient><radialGradient id="erlucido" cx=".34" cy=".26" r=".62"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".34"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><radialGradient id="erscuro" cx=".42" cy=".36" r=".7"><stop offset=".62" stop-color="#10163A" stop-opacity="0"/><stop offset="1" stop-color="#10163A" stop-opacity=".32"/></radialGradient><radialGradient id="eriride" cx=".5" cy=".62" r=".6"><stop offset=".5" stop-color="#1C2340"/><stop offset="1" stop-color="#3D5BD9"/></radialGradient><radialGradient id="eraura"><stop offset="0" stop-color="#FFC83D" stop-opacity=".45"/><stop offset="1" stop-color="#FFC83D" stop-opacity="0"/></radialGradient></defs><ellipse class="sc-ombra" cx="120" cy="256" rx="50" ry="8" fill="url(#erombra)"/><g class="sc-figura"><path class="sc-mantello" d="M92 138Q62 190 50 240Q86 250 120 244Q156 250 190 240Q178 190 148 138Z" fill="#FFC83D" stroke="#1C2340" stroke-opacity=".55" stroke-width="2.5" stroke-linejoin="round"/><path d="M92 138Q76 196 74 240Q98 246 120 244" fill="#10163A" fill-opacity=".14"/><rect x="100" y="206" width="16" height="30" rx="8" fill="#26305C"/><rect x="124" y="206" width="16" height="30" rx="8" fill="#26305C"/><ellipse cx="106" cy="238" rx="13" ry="8" fill="#10163A"/><ellipse cx="134" cy="238" rx="13" ry="8" fill="#10163A"/><path d="M92 150Q90 196 98 214Q120 222 142 214Q150 196 148 150Q120 138 92 150Z" fill="#26305C"/><path d="M92 150Q90 196 98 214Q120 222 142 214Q150 196 148 150Q120 138 92 150Z" fill="url(#erlucido)"/><path d="M92 150Q90 196 98 214Q120 222 142 214Q150 196 148 150Q120 138 92 150Z" fill="url(#erscuro)"/><path d="M92 150Q90 196 98 214Q120 222 142 214Q150 196 148 150Q120 138 92 150Z" fill="none" stroke="#C9D3FF" stroke-opacity=".45" stroke-width="2"/><path d="M96 200Q120 208 144 200" fill="none" stroke="#FFC83D" stroke-width="6" stroke-linecap="round"/><circle cx="120" cy="172" r="17" fill="#FFFFFF"/><circle cx="120" cy="172" r="17" fill="none" stroke="#FFC83D" stroke-width="4"/><g class="sc-simbolo" transform="translate(108 160)"><path d="M12 1.5L15 8.6L22.6 9.2L16.8 14.2L18.6 21.6L12 17.6L5.4 21.6L7.2 14.2L1.4 9.2L9 8.6Z" fill="#1C2340" stroke="#1C2340" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></g><path d="M96 156Q78 172 82 194" fill="none" stroke="#26305C" stroke-width="12" stroke-linecap="round"/><circle cx="82" cy="196" r="8" fill="#FFEDB5" stroke="#1C2340" stroke-opacity=".35" stroke-width="1.6"/><path d="M144 156Q166 150 172 128" fill="none" stroke="#26305C" stroke-width="12" stroke-linecap="round"/><circle cx="173" cy="122" r="9" fill="#FFEDB5" stroke="#1C2340" stroke-opacity=".35" stroke-width="1.6"/><path d="M166 116l-3-7M172 113v-8M178 114l3-7" stroke="#1C2340" stroke-opacity=".4" stroke-width="7.6" stroke-linecap="round"/><path d="M166 116l-3-7M172 113v-8M178 114l3-7" stroke="#FFEDB5" stroke-width="4.6" stroke-linecap="round"/><circle cx="173" cy="122" r="7.4" fill="#FFEDB5"/><g class="sc-testa"><path class="sc-mantello" d="M64 96C62 54 90 30 120 30C134 30 142 22 150 14C150 26 148 32 158 40C172 52 178 72 176 96C176 128 152 146 120 146C88 146 64 128 64 96Z" fill="#FFC83D" stroke="#1C2340" stroke-opacity=".55" stroke-width="2.5" stroke-linejoin="round"/><path d="M64 96C62 54 90 30 120 30C134 30 142 22 150 14C150 26 148 32 158 40C172 52 178 72 176 96C176 128 152 146 120 146C88 146 64 128 64 96Z" fill="url(#erlucido)"/><ellipse cx="120" cy="96" rx="44" ry="40" fill="#FFEDB5"/><ellipse cx="120" cy="96" rx="44" ry="40" fill="url(#erscuro)" fill-opacity=".5"/><ellipse cx="86" cy="112" rx="8" ry="5" fill="#F0604A" fill-opacity=".45"/><ellipse cx="154" cy="112" rx="8" ry="5" fill="#F0604A" fill-opacity=".45"/><path d="M78 84Q78 70 99 72Q120 76 141 72Q162 70 162 84Q162 102 143 104Q128 104 120 96Q112 104 97 104Q78 102 78 84Z" fill="#26305C"/><g class="sc-occhi"><ellipse cx="99" cy="88" rx="14" ry="16" fill="#FFFFFF"/><circle cx="99" cy="90" r="10.5" fill="url(#eriride)"/><circle cx="103.2" cy="85" r="4.2" fill="#FFFFFF"/><circle cx="95.2" cy="94.2" r="1.9" fill="#FFFFFF"/><ellipse cx="141" cy="88" rx="14" ry="16" fill="#FFFFFF"/><circle cx="141" cy="90" r="10.5" fill="url(#eriride)"/><circle cx="145.2" cy="85" r="4.2" fill="#FFFFFF"/><circle cx="137.2" cy="94.2" r="1.9" fill="#FFFFFF"/></g><path d="M108 116Q120 126 132 116" fill="none" stroke="#1C2340" stroke-width="4" stroke-linecap="round"/></g></g></svg></template>
+<template id="pers-pasticcio"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" class="sc sc--pasticcio"><defs><radialGradient id="ppombra"><stop offset="0" stop-color="#10163A" stop-opacity=".28"/><stop offset="1" stop-color="#10163A" stop-opacity="0"/></radialGradient><radialGradient id="pplucido" cx=".34" cy=".26" r=".62"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".34"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><radialGradient id="ppscuro" cx=".42" cy=".36" r=".7"><stop offset=".62" stop-color="#10163A" stop-opacity="0"/><stop offset="1" stop-color="#10163A" stop-opacity=".32"/></radialGradient><radialGradient id="ppiride" cx=".5" cy=".62" r=".6"><stop offset=".5" stop-color="#1C2340"/><stop offset="1" stop-color="#3D5BD9"/></radialGradient><radialGradient id="ppaura"><stop offset="0" stop-color="#FFC83D" stop-opacity=".45"/><stop offset="1" stop-color="#FFC83D" stop-opacity="0"/></radialGradient></defs><ellipse class="sc-ombra" cx="120" cy="256" rx="50" ry="8" fill="url(#ppombra)"/><g class="sc-figura"><ellipse cx="146" cy="250" rx="12" ry="6" fill="#1C2340"/><path d="M92 140Q74 196 64 248Q120 256 176 248Q166 196 148 140Q120 130 92 140Z" fill="#FFFFFF"/><path d="M92 140Q74 196 64 248Q120 256 176 248Q166 196 148 140Q120 130 92 140Z" fill="url(#ppscuro)"/><path d="M92 140Q74 196 64 248Q120 256 176 248Q166 196 148 140Q120 130 92 140Z" fill="none" stroke="#1C2340" stroke-opacity=".4" stroke-width="2.5" stroke-linejoin="round"/><path d="M66 246Q80 240 92 248Q104 240 116 250" fill="none" stroke="#C9D3FF" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="82" cy="222" rx="7" ry="5" fill="#9FE3CF"/><ellipse cx="160" cy="210" rx="6" ry="8" fill="#4D6CF0"/><ellipse cx="150" cy="238" rx="8" ry="4" fill="#FFC83D"/><ellipse cx="90" cy="190" rx="4" ry="4" fill="#F0604A"/><path d="M108 142L120 176L132 142Z" fill="#FFEDB5"/><path d="M92 140L110 142L118 178L100 160Z M148 140L130 142L122 178L140 160Z" fill="#C9D3FF" fill-opacity=".55"/><path d="M108 146L120 152L108 158Z M132 146L120 152L132 158Z" fill="#4D6CF0"/><circle cx="120" cy="152" r="3.5" fill="#3D5BD9"/><path d="M100 214h22" stroke="#C9D3FF" stroke-width="3" stroke-linecap="round"/><path d="M94 150Q66 160 64 132" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/><path d="M94 150Q66 160 64 132" fill="none" stroke="#1C2340" stroke-opacity=".25" stroke-width="1.5" stroke-linecap="round"/><circle cx="64" cy="126" r="8" fill="#FFB4A6"/><path d="M146 152Q170 166 176 186" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/><path d="M146 152Q170 166 176 186" fill="none" stroke="#1C2340" stroke-opacity=".25" stroke-width="1.5" stroke-linecap="round"/><circle cx="177" cy="190" r="8" fill="#FFB4A6"/><path d="M180 196L196 222" stroke="#1C2340" stroke-width="5" stroke-linecap="round"/><g fill="none" stroke="#1C2340" stroke-width="2.4"><path d="M194 220Q200 246 214 238Q220 226 194 220Z"/><path d="M194 220Q192 244 206 242Q216 236 194 220Z" stroke-opacity=".7"/></g><circle cx="214" cy="206" r="5" fill="#FFC83D"/><circle cx="222" cy="192" r="4" fill="#9FE3CF"/><circle cx="212" cy="180" r="3.5" fill="#F0604A"/><circle cx="200" cy="176" r="3" fill="#4D6CF0"/><path d="M58 120l-3-7M64 117v-8M70 119l3-7" stroke="#FFB4A6" stroke-width="5" stroke-linecap="round"/><g class="sc-testa"><circle cx="70" cy="76" r="18" fill="#C9D3FF"/><circle cx="66" cy="98" r="14" fill="#C9D3FF"/><circle cx="82" cy="52" r="20" fill="#C9D3FF"/><circle cx="108" cy="38" r="20" fill="#C9D3FF"/><circle cx="136" cy="38" r="20" fill="#C9D3FF"/><circle cx="160" cy="52" r="20" fill="#C9D3FF"/><circle cx="172" cy="76" r="18" fill="#C9D3FF"/><circle cx="176" cy="98" r="14" fill="#C9D3FF"/><circle cx="120" cy="90" r="48" fill="#FFB4A6"/><circle cx="120" cy="90" r="48" fill="url(#pplucido)"/><circle cx="120" cy="90" r="48" fill="url(#ppscuro)"/><circle cx="120" cy="90" r="48" fill="none" stroke="#F0604A" stroke-opacity=".45" stroke-width="2"/><path d="M74 66Q120 46 166 66" fill="none" stroke="#1C2340" stroke-width="6" stroke-linecap="round"/><circle cx="104" cy="58" r="12" fill="#9FE3CF" stroke="#1C2340" stroke-width="4"/><circle cx="136" cy="58" r="12" fill="#FFC83D" stroke="#1C2340" stroke-width="4"/><path d="M99 53Q103 50 107 51M131 53Q135 50 139 51" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M86 72Q98 66 110 72M130 72Q142 66 154 72" fill="none" stroke="#26305C" stroke-width="4" stroke-linecap="round"/><g class="sc-occhi"><ellipse cx="100" cy="88" rx="14" ry="16" fill="#FFFFFF"/><circle cx="100" cy="90" r="10.5" fill="url(#ppiride)"/><circle cx="104.2" cy="85" r="4.2" fill="#FFFFFF"/><circle cx="96.2" cy="94.2" r="1.9" fill="#FFFFFF"/><ellipse cx="140" cy="88" rx="14" ry="16" fill="#FFFFFF"/><circle cx="140" cy="90" r="10.5" fill="url(#ppiride)"/><circle cx="144.2" cy="85" r="4.2" fill="#FFFFFF"/><circle cx="136.2" cy="94.2" r="1.9" fill="#FFFFFF"/></g><ellipse cx="82" cy="110" rx="9" ry="5.5" fill="#F0604A" fill-opacity=".5"/><ellipse cx="158" cy="110" rx="9" ry="5.5" fill="#F0604A" fill-opacity=".5"/><path d="M120 110Q108 104 98 110Q94 116 100 116M120 110Q132 104 142 110Q146 116 140 116" fill="none" stroke="#3D5BD9" stroke-opacity=".45" stroke-width="8" stroke-linecap="round"/><path d="M120 110Q108 104 98 110Q94 116 100 116M120 110Q132 104 142 110Q146 116 140 116" fill="none" stroke="#C9D3FF" stroke-width="5" stroke-linecap="round"/><path d="M106 116Q120 118 134 116Q132 134 120 135Q108 134 106 116Z" fill="#10163A" stroke="#10163A" stroke-width="2" stroke-linejoin="round"/><ellipse cx="120" cy="129" rx="7" ry="3.5" fill="#F0604A"/><g class="sc-sbuffi" fill="#FFFFFF" stroke="#C9D3FF" stroke-width="2"><circle cx="184" cy="40" r="7"/><circle cx="198" cy="26" r="5"/><circle cx="208" cy="14" r="3.5"/></g></g></g></svg></template>
 <!-- /SCINTILLA:pers -->
 
 <i class="sky-fly" style="left:12%;top:20%"></i><i class="sky-fly" style="left:85%;top:30%;animation-delay:-3s"></i><i class="sky-fly" style="left:20%;top:78%;animation-delay:-5s"></i><i class="sky-fly" style="left:75%;top:85%;animation-delay:-2s"></i>
@@ -729,27 +775,27 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
       <div class="subview" data-tool="list">
         <h1 id="strumentiTit" tabindex="-1" data-t="strumenti.titolo">Strumenti</h1>
         <div class="parere" id="parereStrumento" hidden></div>
-        <button class="tile y" type="button" data-open-tool="read"><span class="em" aria-hidden="true">🔊</span><span><b data-t="strumento.read.nome">Leggi per me</b><small data-t="strumento.read.descrizione">Lu legge ad alta voce, piano piano.</small></span></button>
-        <button class="tile m" type="button" data-open-tool="ruler"><span class="em" aria-hidden="true">📏</span><span><b data-t="strumento.ruler.nome">Righello di lettura</b><small data-t="strumento.ruler.descrizione">Una riga alla volta, senza perdersi</small></span></button>
-        <button class="tile s" type="button" data-open-tool="pita" data-acc-a><span class="em" aria-hidden="true">▦</span><span><b data-t="strumento.pita.nome">Tavola pitagorica</b><small data-t="strumento.pita.descrizione">Tocca due numeri e trovi il risultato</small></span></button>
-        <button class="tile s" type="button" data-open-tool="calc" data-acc-a><span class="em" aria-hidden="true"><svg class="ico"><use href="#ico-calc"/></svg></span><span><b data-t="strumento.calc.nome">Calcolatrice</b><small data-t="strumento.calc.descrizione">Fa il calcolo e dice i numeri ad alta voce.</small></span></button>
-        <button class="tile s" type="button" data-open-tool="linea"><span class="em" aria-hidden="true"><svg class="ico"><use href="#ico-linea"/></svg></span><span><b data-t="strumento.linea.nome">Linea dei numeri</b><small data-t="strumento.linea.descrizione">I numeri in fila, per contare avanti e indietro a salti.</small></span></button>
-        <button class="tile s" type="button" data-open-tool="colonna" data-acc-a><span class="em" aria-hidden="true"><svg class="ico"><use href="#ico-colonna"/></svg></span><span><b data-t="strumento.colonna.nome">Incolonnare</b><small data-t="strumento.colonna.descrizione">Mette le cifre nella colonna giusta, un passo alla volta.</small></span></button>
-        <button class="tile c" type="button" data-open-tool="font"><span class="em" aria-hidden="true">Aa</span><span><b data-t="strumento.font.nome">Lettere comode</b><small data-t="strumento.font.descrizione">Scegli il carattere che leggi meglio</small></span></button>
-        <button class="tile w" type="button" data-open-tool="lista"><span class="em" aria-hidden="true">✅</span><span><b data-t="strumento.lista.nome">Agenda</b><small data-t="strumento.lista.descrizione">Cosa c'è da fare, per quando e cosa va nello zaino.</small></span></button>
+        <!-- LUC-236 (D): pagina a 4 gruppi e "I miei strumenti", disegnata da js/strumenti/elenco.js. Sofia LUC-223: gruppi 2 × 2 non fissi -->
+        <nav class="stNav" id="stNav" data-t-attr="aria-label=strumenti.gruppi.aria" aria-label="Gruppi di strumenti"></nav>
+        <section class="stMiei" id="stMiei" aria-labelledby="stMieiTit" hidden><h2 id="stMieiTit" data-t="strumenti.miei.titolo">I miei strumenti</h2><div class="stTessere" id="stMieiT"></div></section>
+        <div id="stGruppi"></div>
       </div>
       <div class="subview" data-tool="read" hidden>
         <button class="back" type="button" data-backtool data-t="app.indietro.strumenti">← Strumenti</button>
         <div class="reader">
           <h2 data-t="strumento.read.nome">Leggi per me</h2>
+          <!-- LUC-236 (A6): il testo può arrivare da fuori (Foto che parla) con la miniatura fissa della foto, che si ingrandisce con un tocco -->
+          <div class="rFoto" id="rFoto" hidden><button type="button" id="rFotoBtn" data-t-attr="aria-label=strumento.read.foto.aria" aria-label="Ingrandisci la foto"><img id="rFotoImg" alt=""></button><p class="muted"><span data-t="strumento.read.foto.tocca">Tocca la foto per ingrandirla.</span> <span data-t="strumento.read.foto.nonsalva">La foto non si salva.</span></p></div>
           <label for="rText" class="muted" data-t="strumento.read.etichetta">Scrivi o incolla qui il testo</label>
           <textarea id="rText"></textarea>
           <div class="seg" id="rRate" role="group" data-t-attr="aria-label=strumento.read.velocita.aria" aria-label="Velocità di lettura"><button type="button" data-v="0.7" data-t="strumento.read.velocita.piano">Piano</button><button type="button" data-v="0.85" data-t="strumento.read.velocita.normale">Normale</button><button type="button" data-v="1.05" data-t="strumento.read.velocita.veloce">Svelta</button></div>
-          <button class="btn y" type="button" id="rGo" data-t="strumento.read.vai">Leggi ad alta voce</button>
-          <button class="btn y" type="button" id="rStop" hidden data-t="strumento.read.ferma">Ferma</button>
+          <button class="btn y" type="button" id="rGo"><svg class="ico" aria-hidden="true"><use href="#ico-ascolta"/></svg><span data-t="strumento.read.vai">Leggi ad alta voce</span></button>
+          <button class="btn y" type="button" id="rStop" hidden><svg class="ico" aria-hidden="true"><use href="#stopv"/></svg><span data-t="strumento.read.ferma">Ferma</span></button>
           <p class="note" id="rMsg" role="status" aria-live="polite"></p>
           <div class="spoken" id="rOut"></div>
-          <button class="btn w" type="button" id="rRuler" data-t="strumento.read.righello">Leggi con il righello</button>
+          <button class="btn w" type="button" id="rFrase" hidden data-t="strumento.read.frase">Rileggi la frase</button>
+          <button class="btn w" type="button" id="rRuler"><svg class="ico" aria-hidden="true"><use href="#ico-righello"/></svg><span data-t="strumento.read.righello">Leggi con il righello</span></button>
+          <button class="btn w" type="button" id="rPassi" hidden><svg class="ico" aria-hidden="true"><use href="#ico-problema"/></svg><span data-t="strumento.read.passi">Usa nei Passi del problema</span></button>
         </div>
       </div>
       <div class="subview" data-tool="ruler" hidden>
@@ -811,10 +857,6 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
         <button class="btn y" type="button" id="icAvanti" data-t="strumento.comune.avanti">Avanti</button>
         <div class="icFine" id="icFine" hidden><button class="btn" type="button" id="icControlla" data-t="strumento.colonna.controlla">Controlla con la calcolatrice</button><button class="btn y" type="button" id="icNuova" data-t="strumento.colonna.nuova">Nuova operazione</button></div>
       </div>
-      <div class="subview" data-tool="font" hidden>
-        <button class="back" type="button" data-backtool data-t="app.indietro.strumenti">← Strumenti</button>
-        <div id="fontPanelHost"></div>
-      </div>
       <div class="subview" data-tool="lista" hidden>
         <button class="back" type="button" data-backtool data-t="app.indietro.strumenti">← Strumenti</button>
         <h2 data-t="strumento.lista.nome">Agenda</h2>
@@ -830,9 +872,11 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
       <div class="subview" data-avv="inizio" hidden>
         <h1 data-t="avv.titolo">Squadra Scintilla</h1>
         <div class="hello"><span class="luPosto avvLu" aria-hidden="true"></span>
-          <div class="say"><span id="avvApertura" data-t="avv.apertura">Il Professor Pasticcio ha combinato un pasticcio a Borgo Scintilla! Ci serve un supereroe. Creiamo il tuo?</span><button class="spk" type="button" data-say="#avvApertura" data-t-attr="aria-label=avv.mappa.ascolta.aria" aria-label="Ascolta"><svg aria-hidden="true"><use href="#spk"/></svg></button></div></div>
+          <div class="say"><span id="avvApertura"><span data-t="avv.apertura.1">Ciao! A Borgo Scintilla è successo un bel pasticcio. Il Professor Pasticcio ha acceso il Mescolatutto, la sua macchina. Ha mescolato colori, suoni e oggetti!</span> <span data-t="avv.apertura.2">Ora la campana della torre fa "muuu". E il fornaio vende ombrelli! La Squadra Scintilla cerca un nuovo eroe. Ti va di entrare?</span></span><button class="spk" type="button" data-say="#avvApertura" data-t-attr="aria-label=avv.mappa.ascolta.aria" aria-label="Ascolta"><svg aria-hidden="true"><use href="#spk"/></svg></button></div></div>
         <div class="avvPers" aria-hidden="true" data-pers="pasticcio"></div>
-        <button class="btn y" type="button" id="avvCrea" data-t="avv.crea.via">Sì, creiamolo!</button>
+        <button class="btn y" type="button" id="avvCrea" data-t="avv.entro">Entro nella squadra</button>
+        <button class="btn w" type="button" id="avvNonOra" data-t="avv.nonora">Non ora</button>
+        <p class="hintbox" id="avvNonOraTxt" role="status" hidden data-t="avv.nonora.risposta">Va bene. La squadra è qui quando vuoi.</p>
       </div>
       <div class="subview" data-avv="crea" hidden>
         <h1 id="avvCreaTit" tabindex="-1" data-t="avv.crea.titolo">Il tuo supereroe</h1>
@@ -856,13 +900,13 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
         <button class="back" type="button" data-avv-mappa data-t="avv.indietro">← Mappa</button>
         <div class="stage" id="avvIntro">
           <h2 id="avvT3Tit" tabindex="-1" data-t="avv.t3.titolo">Il giornale di Borgo Scintilla</h2>
-          <div class="avvScena"><div class="avvPers" aria-hidden="true" data-pers="pasticcio"></div><p class="hintbox" id="avvPasticcio" data-t="avv.t3.pasticcio">Il Professor Pasticcio ha bucato il giornale con un'invenzione pasticciona!</p></div>
-          <div class="avvScena"><div class="avvPers" aria-hidden="true" data-pers="tartaruga"></div><p class="hintbox"><span id="avvTart1" data-t="avv.t3.tartaruga.1">Ciao! Sono Tartaruga Turbo. Piano piano, ma ci arrivo.</span> <span id="avvTart2" data-t="avv.t3.tartaruga.2">Quando un titolo è difficile, uso Leggi per me.</span></p></div>
+          <div class="avvScena"><span class="luPosto avvLu" aria-hidden="true"></span><p class="hintbox" id="avvArrivo" data-t="avv.t3.arrivo">Il Mescolatutto ha mescolato gli inchiostri. Ora la macchina del giornale stampa solo coriandoli! Tartaruga scrive i titoli a mano. Ti va di aiutarla a finirli?</p></div>
+          <div class="avvScena"><div class="avvPers" aria-hidden="true" data-pers="tartaruga"></div><p class="hintbox" id="avvTorchio" data-t="avv.t3.torchio">Sono Tartaruga Torchio. Il mio guscio stampa il giornale di Borgo Scintilla. Notizie fresche, notizie belle!</p></div>
           <button class="btn w riascolta" type="button" id="avvIntroAscolta" data-t="gioco.comune.riascolta">🔊 Riascolta</button>
-          <button class="btn y" type="button" id="avvVia" data-t="avv.t3.via">Ripariamo il giornale!</button>
+          <button class="btn y" type="button" id="avvVia" data-t="avv.t3.via">Finiamo i titoli!</button>
         </div>
         <div class="stage" id="avvGioco" hidden>
-          <div class="ghead"><h2 data-t="avv.t3.consegna">Quale pezzo manca? Ascolta e scegli.</h2><span class="prog" id="avvProg" aria-hidden="true"></span></div>
+          <div class="ghead"><h2 id="avvConsegna"></h2><span class="prog" id="avvProg" aria-hidden="true"></span></div>
           <p class="sr" id="avvProva" aria-live="polite"></p>
           <div class="avvGiornale"><div class="emoji" id="avvFig" aria-hidden="true"></div><p class="avvTitolo" id="avvTitolo"></p></div>
           <button class="btn y avvLeggi" type="button" id="avvLeggi" data-t="avv.leggi">🔊 Leggi per me</button>
@@ -871,8 +915,8 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
         </div>
         <div class="stage fine" id="avvFine" hidden>
           <div class="avvGettone grande" aria-hidden="true">IN</div>
-          <h2 id="avvFineTxt" tabindex="-1" data-t="avv.t3.fine">Il giornale è di nuovo intero! Ecco il gettone IN.</h2>
-          <p id="avvFineScintilla" data-t="avv.t3.fine.scintilla">La tua scintilla è cresciuta: hai riparato il giornale.</p>
+          <h2 id="avvFineTxt" tabindex="-1" data-t="avv.t3.fine">Hai finito il giornale! Ecco il gettone IN.</h2>
+          <p id="avvFineScintilla" data-t="avv.t3.fine.scintilla">La tua scintilla è cresciuta.</p>
           <div class="avvEroe mini" id="avvEroeFine" aria-hidden="true"></div>
           <button class="btn y" type="button" data-avv-mappa data-t="avv.fine.mappa">Torna alla mappa</button>
         </div>
@@ -981,6 +1025,11 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
     </div>
   </div>
 
+  <!-- LUC-236 (A6): la foto di Leggi per me ingrandita. Resta solo in memoria, si chiude con un tocco -->
+  <div class="ov sheet" id="rFotoGrande" role="dialog" aria-modal="true" data-t-attr="aria-label=strumento.read.foto.grande" aria-label="Foto ingrandita" tabindex="-1">
+    <div class="panel alto"><img id="rFotoGrandeImg" alt=""><button class="btn y" type="button" id="rFotoChiudi" data-t="strumento.read.foto.chiudi">Chiudi la foto</button></div>
+  </div>
+
   <!-- AB2: area "Per i grandi". Un controllo semplice per adulti (non un PIN), poi collegamento, pareri, scollega -->
   <div class="ov sheet" id="grandi" role="dialog" aria-modal="true" aria-labelledby="gTit" tabindex="-1">
     <div class="panel alto">
@@ -1024,6 +1073,17 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
             </div>
           </div>
         </div>
+        <!-- LUC-236 (E): sezione Strumenti (spec-strumenti-v2 §2). Interruttori dall'elenco unico; toccato dall'adulto = resta, mai toccato = segue la fascia.
+             Le impostazioni di ogni strumento vanno nel suo spazio data-impostazioni (le aggiunge lo strumento con impostazioni(el, LuApp)) -->
+        <details class="card gSez" id="gStrumenti">
+          <summary data-t="grandi.strumenti.titolo">Strumenti</summary>
+          <p class="muted" data-t="grandi.strumenti.spiega">Il bambino vede solo gli strumenti accesi. Gli altri non compaiono, né spenti né grigi.</p>
+          <div class="opts" id="gStLista"></div>
+          <h3 data-t="grandi.miei.titolo">I miei strumenti</h3>
+          <p class="muted" data-t="grandi.miei.spiega">Al massimo 4. Compaiono in alto nella pagina Strumenti.</p>
+          <div class="opts" id="gMiei"></div>
+          <p class="note" id="gMieiMsg" role="status" aria-live="polite"></p>
+        </details>
         <button class="toggle" type="button" id="gPareri" aria-pressed="false" aria-describedby="gPareriNota" data-t="grandi.pareri">Manda a Lucciola i pareri sui giochi, senza nome</button>
         <p class="muted" id="gPareriNota" data-t="grandi.pareri.spiega">Mandiamo solo quante faccine ha ricevuto ogni gioco in una settimana, con la fascia d'età. Niente nome, niente ora. Si spegne quando volete.</p>
         <p class="muted" data-t="grandi.crediti.voce">Voce di Lu: ElevenLabs (Carlotta)</p>
@@ -1039,6 +1099,8 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 <!-- LUC-117: QR e cifratura in locale, nessuna libreria esterna (G5, LUC-110) -->
 <script src="js/qr.js"></script>
 <script src="js/legame.js"></script>
+<!-- LUC-236: elenco unico degli strumenti; gli strumenti nuovi stanno in js/strumenti/<id>.js e si caricano qui sotto -->
+<script src="js/strumenti/elenco.js"></script>
 <script src="js/numeri.js"></script>
 <script src="js/giochi/motore.js"></script>
 <script src="js/strumenti/pita.js"></script>
@@ -1131,8 +1193,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
 
 /* fascia d'età (spec-didattica §3): A 6-7, B 8-9, C 10-11. Si salva solo sul dispositivo */
 let fascia=store.get('fascia',null);
-function setFascia(f){fascia=f;root.dataset.fascia=f;$$('[data-acc-a]').forEach(b=>b.hidden=f==='a'&&!store.get('strumenti-accesi',[]).includes(b.dataset.openTool))}
-/* fascia A: Tavola (§14.2) e Calcolatrice (§6.2) nascoste finché l'adulto non le accende (lu-strumenti-accesi, da Per i grandi) */
+/* la fascia decide solo cosa si vede all'inizio (spec-strumenti-v2 §2): gli strumenti si ridisegnano su lu:fascia (LUC-236) */
+function setFascia(f){fascia=f;root.dataset.fascia=f;document.dispatchEvent(new Event('lu:fascia'))}
 setFascia(fascia||'b');
 
 /* stars: la lucciola si accende a fine partita, mai per le emozioni. Missione del giorno: si azzera ogni giorno */
@@ -1155,28 +1217,36 @@ paintStars();
    Eroe da liste (nome, mantello, simbolo), niente dati: si salva solo sul dispositivo in lu-avventura (SC23), con i gettoni
    e la tappa a metà (si riprende da dove era, SC28). Tappa 3 "Completa la parola": item in testi/giochi.it.json (ortografia),
    aiuti a 3 scalini (l'aiuto di Paolo per la parola, il pezzo si accende, lo mette Lu); niente timer, niente punti, mai parole scritte male */
-const AVV={nomi:8,mantelli:{giallo:'#FFC83D',menta:'#9FE3CF',cielo:'#C9D3FF',corallo:'#FFB4A6',lilla:'#B9A3F0',bosco:'#1F8A6E'},
-  simboli:['stella','fulmine','foglia','cuore','luna','goccia'],tappe:[{n:1,s:'TUT'},{n:2,s:'TI'},{n:3,s:'IN',gioca:true},{n:4,s:'SIE'},{n:5,s:'ME'}]};
+/* nomi: lista di Giorgio (testi §4.1, con "Vela Coraggiosa" di Elena); mantelli e simboli: i 6 + 6 di Sofia (scintilla-disegni.js), concept §2.2 */
+const AVV={nomi:30,mantelli:{giallo:'#FFC83D',salvia:'#24876F',cielo:'#4D6CF0',pesca:'#FFB4A6',menta:'#9FE3CF',pervinca:'#C9D3FF'},
+  simboli:{stella:'M12 1.5L15 8.6L22.6 9.2L16.8 14.2L18.6 21.6L12 17.6L5.4 21.6L7.2 14.2L1.4 9.2L9 8.6Z',cuore:'M12 21C4.5 15.6 1.5 12 1.5 8A5 5 0 0 1 12 5.6A5 5 0 0 1 22.5 8C22.5 12 19.5 15.6 12 21Z',
+    foglia:'M3 21C3 9 10 3 21 3C21 14 15 21 3 21ZM5.5 18.5L15 9',luna:'M15.5 2.5A10 10 0 1 0 21.5 17A8 8 0 0 1 15.5 2.5Z',goccia:'M12 2C12 2 4.5 10.5 4.5 15A7.5 7.5 0 0 0 19.5 15C19.5 10.5 12 2 12 2Z',
+    fiore:'M12 9.2A3.4 3.4 0 1 1 12 2.4A3.4 3.4 0 1 1 12 9.2ZM14.6 11A3.4 3.4 0 1 1 21.4 11A3.4 3.4 0 1 1 14.6 11ZM13.6 14A3.4 3.4 0 1 1 17.8 19.4A3.4 3.4 0 1 1 13.6 14ZM10.4 14A3.4 3.4 0 1 1 6.2 19.4A3.4 3.4 0 1 1 10.4 14ZM9.4 11A3.4 3.4 0 1 1 2.6 11A3.4 3.4 0 1 1 9.4 11Z'},
+  tappe:[{n:1,s:'TUT'},{n:2,s:'TI'},{n:3,s:'IN',gioca:true},{n:4,s:'SIE'},{n:5,s:'ME'}]};
 let avv=store.get('avventura',{}),avvBozza=null,T3=null;
 const avvSalva=()=>store.set('avventura',avv),avvSez=()=>$('[data-s="avventura-prova"]');
 const avvParola=it=>it.leggi||(it.p+it.b+it.d).trim();
-function eroeSvg(el,e){el.innerHTML=$('#pers-eroe').innerHTML;
-  el.querySelectorAll('[fill^="var(--mantello"]').forEach(x=>x.setAttribute('fill',AVV.mantelli[e.mantello]||AVV.mantelli.giallo));
-  const g=el.querySelector('#eroe-simbolo');if(g){g.removeAttribute('id');if(e.simbolo)g.innerHTML=`<use href="#sim-${e.simbolo}" width="36" height="36"/>`}}
+/* ogni copia di un personaggio ha i suoi id (i gradienti di una copia nascosta non si vedrebbero), come luPosa */
+let persN=0;
+function persona(el,k){const n=++persN;el.innerHTML=$('#pers-'+k).innerHTML.replace(/\bid="([^"]+)"/g,`id="$1-p${n}"`).replace(/url\(#([^)]+)\)/g,`url(#$1-p${n})`)}
+const simboloSvg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${AVV.simboli[k]}" fill="#1C2340" stroke="#1C2340" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+function eroeSvg(el,e){persona(el,'eroe');
+  el.querySelectorAll('.sc-mantello').forEach(x=>x.setAttribute('fill',AVV.mantelli[e.mantello]||AVV.mantelli.giallo));
+  const s=el.querySelector('.sc-simbolo path');if(s&&AVV.simboli[e.simbolo])s.setAttribute('d',AVV.simboli[e.simbolo])}
 function avvVista(n){$$('[data-avv]').forEach(d=>d.hidden=d.dataset.avv!==n);avvSez().classList.remove('inPausa');$('#avvPauraBox').hidden=true;$('#main').scrollTop=0}
-function avvApri(){T3=null;$$('.avvLu').forEach(p=>luPosa(p,'base'));$$('[data-pers]').forEach(el=>{if(!el.firstChild)el.innerHTML=$('#pers-'+el.dataset.pers).innerHTML});
+function avvApri(){T3=null;$$('.avvLu').forEach(p=>luPosa(p,'base'));$$('[data-pers]').forEach(el=>{if(!el.firstChild)persona(el,el.dataset.pers)});$('#avvNonOraTxt').hidden=true;
   if(avv.eroe)avvMappa();else avvVista('inizio')}
 /* creazione dell'eroe: al bambino non si chiede mai cosa gli riesce difficile (SC25) */
 function avvCrea(){avvBozza={nome:0,mantello:'giallo',simbolo:'stella',...avv.eroe};avvVista('crea');
   const nomi=$('#avvNomi');nomi.innerHTML='';for(let i=1;i<=AVV.nomi;i++){const b=document.createElement('button');b.type='button';b.dataset.i=i;b.textContent=t('avv.nome.'+i);nomi.appendChild(b)}
   $('#avvMantelli').innerHTML=Object.entries(AVV.mantelli).map(([k,c])=>`<button type="button" data-k="${k}"><span class="tondo" style="background:${c}"></span><span>${t('avv.mantello.'+k)}</span></button>`).join('');
-  $('#avvSimboli').innerHTML=AVV.simboli.map(k=>`<button type="button" data-k="${k}"><svg aria-hidden="true"><use href="#sim-${k}"/></svg><span>${t('avv.simbolo.'+k)}</span></button>`).join('');
+  $('#avvSimboli').innerHTML=Object.keys(AVV.simboli).map(k=>`<button type="button" data-k="${k}">${simboloSvg(k)}<span>${t('avv.simbolo.'+k)}</span></button>`).join('');
   avvCreaPaint();$('#avvCreaTit').focus();di(t('avv.crea.nome'))}
 function avvCreaPaint(){const b=avvBozza;eroeSvg($('#avvEroe'),b);$('#avvPronto').disabled=!b.nome;
   $$('#avvNomi button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.i===b.nome));
   $$('#avvMantelli button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===b.mantello));
   $$('#avvSimboli button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===b.simbolo))}
-$('#avvCrea').onclick=avvCrea;$('#avvCambia').onclick=avvCrea;
+$('#avvCrea').onclick=avvCrea;$('#avvNonOra').onclick=()=>{const p=$('#avvNonOraTxt');p.hidden=false;di(p.textContent)};$('#avvCambia').onclick=avvCrea;
 $('#avvNomi').onclick=e=>{const b=e.target.closest('button');if(!b)return;avvBozza.nome=+b.dataset.i;avvCreaPaint();di(b.textContent)};
 $('#avvMantelli').onclick=e=>{const b=e.target.closest('button');if(!b)return;avvBozza.mantello=b.dataset.k;avvCreaPaint();di(b.textContent)};
 $('#avvSimboli').onclick=e=>{const b=e.target.closest('button');if(!b)return;avvBozza.simbolo=b.dataset.k;avvCreaPaint();di(b.textContent)};
@@ -1190,8 +1260,9 @@ function avvMappa(){avvVista('mappa');const e=avv.eroe,g=avv.gettoni||{};eroeSvg
 $('#avvMappa').onclick=e=>{const b=e.target.closest('[data-tappa="3"]');if(b)avvTappa()};
 $('#avvFascia').onclick=e=>{const b=e.target.closest('button');if(!b)return;setFascia(b.dataset.f);store.set('fascia',fascia);avvMappa()};
 $$('[data-avv-mappa]').forEach(b=>b.onclick=()=>{zitto();T3=null;avvMappa()});
-/* tappa 3 "Il giornale": Tartaruga Turbo guida; il Pasticcio ha bucato il giornale, ma gli errori non sono mai colpa sua (SC19) */
-const avvIntroVoce=()=>['avv.t3.pasticcio','avv.t3.tartaruga.1','avv.t3.tartaruga.2'].map(k=>t(k)).join(' ');
+/* tappa 3 "Il giornale": guida Tartaruga Torchio (nome e frasi di Giorgio ed Elena, concept §2.2: niente velocità o lentezza).
+   La macchina del giornale stampa coriandoli e i titoli si finiscono a mano: il Pasticcio non rovina le parole (SC17), gli errori non sono colpa sua (SC19) */
+const avvIntroVoce=()=>['avv.t3.arrivo','avv.t3.torchio'].map(k=>t(k)).join(' ');
 function avvTappa(){avvVista('tappa');const s=avv.t3;
   if(s&&s.f===fascia&&s.n>0)return itemPronti.then(avvGioca);
   $('#avvIntro').hidden=false;$('#avvGioco').hidden=$('#avvFine').hidden=true;$('#avvT3Tit').focus();di(avvIntroVoce())}
@@ -1205,26 +1276,31 @@ function avvItem(){const s=avv.t3;if(s.n>=s.ordine.length)return avvFineTappa();
   $('#avvProg').innerHTML=s.ordine.map((x,i)=>`<i class="${i<s.n?'ok':''}"></i>`).join('');
   $('#avvProva').textContent=t('gioco.comune.prova.aria',{n:s.n+1,totale:s.ordine.length});
   $('#avvFig').textContent=it.f||''; /* f null: figura ancora da disegnare (Sofia), un'emoji vicina farebbe dire un'altra parola */
-  const v=document.createElement('span');v.className='vuoto';v.textContent=' ';$('#avvTitolo').replaceChildren(it.p,v,it.d);
+  $('#avvConsegna').textContent=t(it.frase?'avv.t3.consegna.frase':'avv.t3.consegna');
+  /* il buco ha la stessa larghezza per tutti i pezzi dell'item (spec-giochi §1.2) */
+  const v=document.createElement('span');v.className='vuoto';v.textContent='\u2003';v.style.width=(Math.max(...it.s.map(x=>x.trim().length))+1)+'ch';
+  $('#avvTitolo').replaceChildren(it.p,v,it.d);
   const ch=$('#avvPezzi');ch.innerHTML='';shuffle(it.s).forEach(x=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.v=x;b.textContent=x.trim();
     b.setAttribute('aria-label',t('avv.pezzo.aria',{pezzo:x.trim()}));ch.appendChild(b)});
   /* SC16: "Leggi per me" proposto una volta con una frase neutra, poi resta lì */
-  if(T3.prima){hint('#avvHint',t('avv.t3.offerta'));di(t('avv.t3.consegna')+' '+avvParola(it)+'. '+t('avv.t3.offerta'));T3.prima=false}
-  else{hint('#avvHint',t('avv.t3.consegna'));di(avvParola(it))}}
+  const cons=$('#avvConsegna').textContent;
+  if(T3.prima){hint('#avvHint',t('avv.t3.offerta'));di(cons+' '+avvParola(it)+' '+t('avv.t3.offerta'));T3.prima=false}
+  else{hint('#avvHint',cons);di(avvParola(it))}}
 $('#avvLeggi').onclick=e=>{if(T3&&T3.it)ascolta(avvParola(T3.it),e.currentTarget,{rate:.8})};
 $('#avvPezzi').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||!T3||!T3.it||T3.fatto)return;const it=T3.it;
   if(b.dataset.v===it.b)return avvMetti(b,false);
   b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');const n=++T3.err,giusto=[...$$('#avvPezzi .chip')].find(x=>x.dataset.v===it.b);
-  if(n===1){const a1=it.a1||t('gioco.syl.aiuto1');hint('#avvHint',a1);di(a1,{rate:.8})}
+  /* aiuto 1 per famiglia (spec-giochi §1.5): doppie e suoni difficili si scandiscono piano, h, apostrofo e accenti hanno il trucco */
+  if(n===1){const a1=t('gioco.parola.aiuto1.'+it.fam),piano=it.fam==='D'||it.fam==='S';hint('#avvHint',a1);di(a1,piano?{onend:()=>speak(avvParola(it),{rate:.55})}:undefined)}
   else if(n===2){hint('#avvHint',t('avv.aiuto2'));di(t('avv.aiuto2'));giusto.classList.add('show')}
   else avvMetti(giusto,true)});
 function avvMetti(b,daLu){const cur=T3,it=cur.it;cur.fatto=true;const v=$('#avvTitolo .vuoto');v.textContent=it.b.trim();v.classList.add('pieno');
   b.classList.add('show');$$('#avvPezzi .chip').forEach(x=>x.disabled=true);
-  const txt=daLu?t('avv.aiuto3'):t('avv.giusto',{parola:avvParola(it)});hint('#avvHint',txt);
+  const txt=daLu?t('gioco.parola.aiuto3',{parola:avvParola(it)}):t(avv.t3.n%2?'gioco.parola.giusto.2':'gioco.parola.giusto.1',{parola:avvParola(it)});hint('#avvHint',txt);
   avv.t3.n++;avvSalva();
   /* avanti quando Lu ha finito di parlare; se il bambino è in pausa o è uscito, si aspetta */
   let via=false;const vai=()=>{if(via||T3!==cur||location.hash!=='#avventura-prova')return;if(avvSez().classList.contains('inPausa')){cur.riprendi=vai;return}via=true;avvItem()};
-  di(daLu?txt+' '+avvParola(it):txt,{onend:()=>setTimeout(vai,600)});setTimeout(vai,daLu?6500:3500)}
+  di(txt,{onend:()=>setTimeout(vai,600)});setTimeout(vai,daLu?6500:3500)}
 function avvFineTappa(){avv.gettoni={...avv.gettoni,3:true};delete avv.t3;avvSalva();T3=null;
   $('#avvGioco').hidden=true;$('#avvFine').hidden=false;eroeSvg($('#avvEroeFine'),avv.eroe);$('#avvFineTxt').focus();
   win($('#avvFine .avvGettone'));di(t('avv.t3.fine')+' '+t('avv.t3.fine.scintilla'))}
@@ -1397,35 +1473,114 @@ games.ten=()=>{const m=livello('ten'),f=$('#tFrames');
   di(t(m==='uno'?'gioco.ten.consegna':m==='due'?'gioco.ten.consegna.due':'gioco.ten.consegna.amici'))};
 
 /* tools */
+/* LUC-236 (D): elenco unico degli strumenti (js/strumenti/elenco.js). Una sola regola decide cosa si vede, ovunque:
+   strumento costruito (ha la sua schermata data-tool) + fascia + scelte toccate dall'adulto in "Per i grandi" (lu-strumenti).
+   Spento vuol dire che non c'è: niente lucchetti, niente icone grigie, niente spazi vuoti (R2, SC2) */
+const ST=window.LuStrumenti;
+let stScelte=store.get('strumenti',{}),stMiei=store.get('miei',[]);
+const stCostruiti=()=>ST.ELENCO.map(s=>s.id).filter(id=>document.querySelector(`[data-tool="${id}"]`));
+const stAcceso=id=>stCostruiti().includes(id)&&ST.acceso(id,fascia,stScelte);
+const stMieiOra=()=>ST.miei(stMiei,fascia,stScelte,stCostruiti());
+/* tessera (R11, Sofia LUC-223): icona a linea, nome, frase sotto solo in fascia A; «ascolta» è un pulsante separato, mai dentro la tessera */
+function stTessera(s,bassa){const d=document.createElement('div');d.className='stT g-'+s.gruppo+(bassa?' bassa':'');
+  const b=document.createElement('button');b.type='button';b.className='stApri';b.dataset.openTool=s.id;
+  b.innerHTML=`<svg class="ico" aria-hidden="true"><use href="#ico-${s.icona}"/></svg><span><b></b><small></small></span>`;
+  b.querySelector('b').textContent=t('strumento.'+s.id+'.nome');b.querySelector('small').textContent=t('strumento.'+s.id+'.descrizione');
+  b.onclick=()=>tool(s.id);
+  const a=document.createElement('button');a.type='button';a.className='spk stAsc';a.setAttribute('aria-label',t('strumenti.ascolta.aria',{nome:t('strumento.'+s.id+'.nome')}));
+  a.innerHTML='<svg aria-hidden="true"><use href="#ico-ascolta"/></svg>';a.onclick=()=>ascolta(t('strumento.'+s.id+'.descrizione'),a,{lu:true});
+  /* nella riga «I miei» le tessere sono basse (62 px): «ascolta» c'è sulla stessa tessera nel suo gruppo (TA2) */
+  d.append(b);if(!bassa)d.append(a);return d}
+function paintStrumenti(){const nav=$('#stNav'),box=$('#stGruppi');nav.innerHTML='';box.innerHTML='';
+  const miei=stMieiOra(),mb=$('#stMieiT');mb.innerHTML='';miei.forEach(id=>mb.appendChild(stTessera(ST.per(id),true)));$('#stMiei').hidden=!miei.length;
+  ST.GRUPPI.forEach(gr=>{const ss=ST.ELENCO.filter(s=>s.gruppo===gr&&stAcceso(s.id));if(!ss.length)return;
+    const sec=document.createElement('section');sec.className='stGruppo g-'+gr;const h=document.createElement('h2');h.id='stG-'+gr;h.tabIndex=-1;h.textContent=t('strumenti.gruppo.'+gr);
+    const tt=document.createElement('div');tt.className='stTessere';ss.forEach(s=>tt.appendChild(stTessera(s)));sec.append(h,tt);box.appendChild(sec);
+    const n=document.createElement('button');n.type='button';n.className='g-'+gr;n.textContent=t('strumenti.gruppo.'+gr);n.onclick=()=>{h.scrollIntoView({block:'start'});h.focus()};nav.appendChild(n)});
+  /* lo strumento aperto che l'adulto ha appena spento si chiude */
+  const ap=strumentoAperto&&strumentoAperto.n;if(ap&&!stAcceso(ap))tool('list')}
+/* seconda riga di ogni strumento (Sofia LUC-223 punto 7): «Cosa fa» e «Tienilo nei miei» (R12, SC11, M8) */
+function stBarra(id){const v=$(`[data-tool="${id}"]`);if(!v||v.querySelector('.stBarra'))return;
+  const bar=document.createElement('div');bar.className='stBarra';
+  const cosa=document.createElement('button');cosa.type='button';cosa.className='btn w';cosa.innerHTML='<svg class="ico" aria-hidden="true"><use href="#ico-ascolta"/></svg><span></span>';
+  cosa.lastChild.textContent=t('strumenti.cosafa');cosa.onclick=()=>ascolta(t('strumento.'+id+'.descrizione'),cosa,{lu:true});
+  const tieni=document.createElement('button');tieni.type='button';tieni.className='btn w stTieni';tieni.onclick=()=>stTieni(id);
+  const msg=document.createElement('div');msg.className='stM8';msg.setAttribute('role','status');
+  bar.append(cosa,tieni);v.querySelector('[data-backtool]').after(bar,msg);stTieniPaint(id)}
+function stTieniPaint(id){const v=$(`[data-tool="${id}"]`),b=v&&v.querySelector('.stTieni');if(!b)return;const si=stMiei.includes(id);
+  b.setAttribute('aria-pressed',si);b.innerHTML=`<svg class="ico" aria-hidden="true"><use href="#ico-${si?'tenuto':'tienilo'}"/></svg><span></span>`;
+  b.lastChild.textContent=t(si?'strumenti.tenuto':'strumenti.tienilo')}
+function stTieni(id){const v=$(`[data-tool="${id}"]`),msg=v.querySelector('.stM8');msg.innerHTML='';
+  if(stMiei.includes(id)){stMiei=stMiei.filter(x=>x!==id)}
+  else{const ora=stMieiOra();stMiei=stMiei.filter(x=>ora.includes(x));
+    /* M8: con 4 già scelti Lu chiede quale togliere, senza bloccare: si può anche lasciare tutto com'è */
+    if(stMiei.length>=ST.MAX_MIEI){const p=document.createElement('p');p.textContent=t('strumenti.miei.pieno');msg.appendChild(p);di(p.textContent);
+      const r=document.createElement('div');r.className='row2 stM8scelte';
+      stMiei.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='btn w';b.textContent=t('strumenti.miei.togli',{nome:t('strumento.'+x+'.nome')});
+        b.onclick=()=>{stMiei=stMiei.filter(y=>y!==x).concat(id);store.set('miei',stMiei);msg.innerHTML='';stTieniPaint(id);paintStrumenti();v.querySelector('.stTieni').focus()};r.appendChild(b)});
+      const no=document.createElement('button');no.type='button';no.className='btn w';no.textContent=t('strumenti.miei.lascia');no.onclick=()=>{msg.innerHTML='';v.querySelector('.stTieni').focus()};r.appendChild(no);
+      msg.appendChild(r);return}
+    stMiei=stMiei.concat(id)}
+  store.set('miei',stMiei);stTieniPaint(id);paintStrumenti()}
 /* riepilogo: tempo per strumento. FB4/FB8: il parere si chiede quando il bambino chiude lo strumento, mai mentre lo usa */
 let strumentoAperto=null;
-function tool(n){$$('[data-tool]').forEach(d=>d.hidden=d.dataset.tool!==n);const box=$('#parereStrumento');box.hidden=true;box.innerHTML='';
-  if(n==='list'){attStop();const s=strumentoAperto;strumentoAperto=null;
+function tool(n){if(n!=='list'&&!stAcceso(n))n='list';
+  $$('[data-tool]').forEach(d=>d.hidden=d.dataset.tool!==n);const box=$('#parereStrumento');box.hidden=true;box.innerHTML='';
+  const prima=strumentoAperto&&ST.registrati[strumentoAperto.n];if(prima&&prima.chiudi&&strumentoAperto.n!==n)prima.chiudi();
+  if(n==='list'){attStop();const s=strumentoAperto;strumentoAperto=null;$$('.stM8').forEach(m=>m.innerHTML='');
     if(s&&Date.now()-s.t0>=15000&&parereChiedibile('tool:'+s.n))mostraParere(box,'tool:'+s.n,false,()=>$('#strumentiTit'))}
-  else{strumentoAperto={n,t0:Date.now()};attVia('tool:'+n)}if(n==='font')$('#fontPanelHost').appendChild($('#fontPanel'));if(n==='ruler')ruleText();if(n==='lista')paintLista();if(alApri[n])alApri[n]()}
-/* strumenti in file a parte (js/strumenti/<id>.js): quello che deve succedere a ogni apertura */
+  else{strumentoAperto={n,t0:Date.now()};attVia(ST.codice(n));stBarra(n);stTieniPaint(n);const r=ST.registrati[n];if(r&&r.apri)r.apri()}
+  if(n==='read')rPassiPaint();else rFotoVia();if(n==='ruler')ruleText();if(n==='lista')paintLista();if(n!=='list'&&alApri[n])alApri[n]()}
+/* strumenti in file a parte (js/strumenti/<id>.js, LuModuli): quello che deve succedere a ogni apertura */
 const alApri={};
-$$('[data-open-tool]').forEach(b=>b.onclick=()=>tool(b.dataset.openTool));
-$$('[data-backtool]').forEach(b=>b.onclick=()=>{zitto();tool('list');$('#sheet').appendChild($('#fontPanel'));if($('#parereStrumento').hidden)$('#strumentiTit').focus()});
+$$('[data-backtool]').forEach(b=>b.onclick=()=>{zitto();tool('list');if($('#parereStrumento').hidden)$('#strumentiTit').focus()});
+document.addEventListener('lu:fascia',paintStrumenti);
 /* Leggi per me (ST1): 3 velocità con un nome, parola colorata se la voce lo permette, altrimenti lo dice */
 const RATE_OK=['0.7','0.85','1.05'];
 let rate=store.get('velocita','0.85');if(!RATE_OK.includes(rate))rate='0.85';
 function paintRate(){$$('#rRate button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===rate))}
 $('#rRate').onclick=e=>{const b=e.target.closest('button');if(b){rate=b.dataset.v;store.set('velocita',rate);paintRate()}};paintRate();
 $('#rText').value=t('strumento.read.esempio');
-function stopRead(){zitto();$('#rGo').hidden=false;$('#rStop').hidden=true;$$('#rOut span').forEach(s=>s.classList.remove('now'))}
+/* LUC-236 (A6): Leggi per me riusabile. leggiPerMe({testo, foto, daFoto}) apre lo strumento con un testo arrivato da fuori:
+   la Foto che parla passa il testo letto e la miniatura (solo in memoria, URL che si libera all'uscita).
+   Il testo scritto dal bambino passa dal controllo delle emozioni (R7); quello letto dalla foto di un libro no (SC8) */
+let rDaFoto=false,rFotoUrl=null,rControllato='',rParole=[],rOra=-1;
+function rFotoVia(){if(rFotoUrl){URL.revokeObjectURL(rFotoUrl);rFotoUrl=null}$('#rFoto').hidden=true;$('#rFotoImg').removeAttribute('src');$('#rFotoGrandeImg').removeAttribute('src')}
+function leggiPerMe(o={}){stopRead();rFotoVia();rDaFoto=!!o.daFoto;rControllato='';$('#rText').value=o.testo||'';$('#rOut').innerHTML='';$('#rMsg').textContent='';$('#rFrase').hidden=true;
+  if(o.foto){rFotoUrl=typeof o.foto==='string'?null:URL.createObjectURL(o.foto);const src=rFotoUrl||o.foto;$('#rFotoImg').src=src;$('#rFotoGrandeImg').src=src;$('#rFoto').hidden=false}
+  tool('read');rPassiPaint();$('#rGo').focus()}
+$('#rText').addEventListener('input',()=>{rDaFoto=false});
+$('#rFotoBtn').onclick=()=>openDlg($('#rFotoGrande'),$('#rFotoChiudi'));
+$('#rFotoChiudi').onclick=()=>closeDlg();$('#rFotoGrande').onclick=e=>{if(e.target.id==='rFotoGrande')closeDlg()};
+/* «Usa nei Passi del problema»: c'è solo se lo strumento c'è ed è acceso; il testo passa a lui (Luca, js/strumenti/problema.js) */
+function rPassiPaint(){const p=ST.registrati.problema;$('#rPassi').hidden=!(p&&p.riceviTesto&&stAcceso('problema'))}
+$('#rPassi').onclick=()=>{const txt=$('#rText').value.trim();if(!txt)return;stopRead();ST.registrati.problema.riceviTesto(txt,{daFoto:rDaFoto});tool('problema')};
+function stopRead(){zitto();$('#rGo').hidden=false;$('#rStop').hidden=true;$$('#rOut span').forEach(s=>s.classList.remove('now'));$('#rFrase').hidden=!rParole.length}
 $('#rStop').onclick=()=>{stopRead();$('#rGo').focus()};
+/* legge txt colorando le parole da i0 in poi (rParole = posizioni delle parole nel testo intero) */
+function rLeggi(txt,da=0){const out=$('#rOut'),msg=$('#rMsg'),sp=[...out.children],base=rParole[da]||0,pezzo=txt.slice(base,fineFrase(txt,da));let colora=false,timer;
+  speak(da||pezzo.length<txt.length?pezzo:txt,{rate:+rate,telefono:true,tocco:true,
+    onstart:()=>{timer=setTimeout(()=>{if(!colora)msg.textContent=t('strumento.read.nocolore')},1500)},
+    onb:e=>{colora=true;const c=base+e.charIndex;let i=rParole.findIndex((w,j)=>c>=w&&(j===rParole.length-1||c<rParole[j+1]));if(i>=0)rOra=i;sp.forEach((s,j)=>s.classList.toggle('now',j===i))},
+    onend:()=>{clearTimeout(timer);stopRead()}});
+  $('#rGo').hidden=true;$('#rStop').hidden=false;$('#rFrase').hidden=true;$('#rStop').focus()}
+/* fine della frase che contiene la parola i: dopo . ! ? o a capo; senza frase iniziata, tutto il testo */
+function fineFrase(txt,i){if(!i&&rOra<0)return txt.length;const m=/[.!?…]+["»”)]?\s|\n/g;m.lastIndex=rParole[i]||0;const r=m.exec(txt);return r?r.index+r[0].length:txt.length}
+const inizioFrase=(txt,i)=>{let j=i;while(j>0&&!/[.!?…]["»”)]?\s*$|\n\s*$/.test(txt.slice(rParole[j-1],rParole[j])))j--;return j};
 $('#rGo').onclick=()=>{const txt=$('#rText').value.trim(),out=$('#rOut'),msg=$('#rMsg');msg.textContent='';
   if(!txt){msg.textContent=t('strumento.read.vuoto');return}
+  /* R7: se il testo scritto fa scattare il controllo, Lu accoglie; il testo resta com'è e «Torna allo strumento» riporta qui (E1).
+     Allo stesso testo non si richiede di nuovo: al secondo «Leggi» Lu legge */
+  if(!rDaFoto&&rControllato!==txt){const r=luControllo(txt);if(r){rControllato=txt;sicurezza('read',r,()=>$('#rGo'));return}}
   const voci='speechSynthesis' in window?speechSynthesis.getVoices():[];
   if(!('speechSynthesis' in window)||(voci.length&&!voci.some(v=>v.lang&&v.lang.startsWith('it')))){msg.textContent=t('strumento.read.novoce');return}
-  const words=[];let html='',re=/\S+/g,m;while((m=re.exec(txt))){words.push(m.index);html+='<span>'+m[0].replace(/[<&]/g,c=>c==='<'?'&lt;':'&amp;')+'</span> '}
-  out.innerHTML=html;const sp=[...out.children];let colora=false,timer;
-  speak(txt,{rate:+rate,telefono:true,tocco:true,
-    onstart:()=>{timer=setTimeout(()=>{if(!colora)msg.textContent=t('strumento.read.nocolore')},1500)},
-    onb:e=>{colora=true;let i=words.findIndex((w,j)=>e.charIndex>=w&&(j===words.length-1||e.charIndex<words[j+1]));sp.forEach((s,j)=>s.classList.toggle('now',j===i))},
-    onend:()=>{clearTimeout(timer);stopRead()}});
-  $('#rGo').hidden=true;$('#rStop').hidden=false;$('#rStop').focus()};
+  rParole=[];let html='',re=/\S+/g,m;while((m=re.exec(txt))){rParole.push(m.index);html+='<span>'+m[0].replace(/[<&]/g,c=>c==='<'?'&lt;':'&amp;')+'</span> '}
+  out.innerHTML=html;rOra=-1;rLeggi(txt,0)};
+/* tocco su una parola: Lu dice solo quella (il resto di Tocca e ascolta lo aggiunge Luca, §14.1) */
+$('#rOut').onclick=e=>{const sp=e.target.closest('#rOut span');if(!sp)return;const i=[...$('#rOut').children].indexOf(sp);rOra=i;
+  $$('#rOut span').forEach(s=>s.classList.toggle('now',s===sp));speak(sp.textContent.replace(/[^\p{L}\p{N}'’-]/gu,''),{rate:+rate,telefono:true,tocco:true});$('#rFrase').hidden=false};
+/* «Rileggi la frase»: la frase dell'ultima parola colorata o toccata */
+$('#rFrase').onclick=()=>{const txt=$('#rText').value.trim();if(!rParole.length)return;rLeggi(txt,inizioFrase(txt,Math.max(0,rOra)))};
 $('#rRuler').onclick=()=>{stopRead();ruleSrc=$('#rText').value.trim();tool('ruler');$('#ruler').focus()};
 /* Righello (ST2): una riga alla volta, altezza regolabile, tocco e tastiera, il testo arriva da Leggi per me */
 const ruler=$('#ruler'),band=$('#band');let line=0,ruleSrc='';
@@ -1490,7 +1645,7 @@ document.addEventListener('keydown',e=>{if(!dlg)return;if(e.key==='Escape'){e.pr
   if(e.key!=='Tab')return;const f=[...dlg.querySelectorAll('button,input')].filter(x=>!x.disabled&&x.getClientRects().length);if(!f.length)return;
   const n=f.length,i=f.indexOf(document.activeElement);e.preventDefault();f[i<0?(e.shiftKey?n-1:0):(i+(e.shiftKey?n-1:1))%n].focus()});
 $('#aaBtn').onclick=()=>{$('#sheet').appendChild($('#fontPanel'));openDlg($('#sheet'),$('#fFam [aria-pressed="true"]'))};
-$('#sheetClose').onclick=()=>{closeDlg();if(!$('[data-tool="font"]').hidden)tool('list')};
+$('#sheetClose').onclick=()=>closeDlg();
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')closeDlg()};
 applyFont();
 /* primo avvio e "Cambia età": scelta della fascia da parte di un adulto */
@@ -1559,6 +1714,12 @@ function luRisposta(t,s){const low=luNorm(t),hit=intents.find(([re])=>re.test(lo
   if(!hit)return{k:'chat.fallback',a:[]};
   if(hit[3]==='feel'&&++s.feel>=3)return{k:'chat.terza_emozione',a:['breathe']};
   return{k:hit[1],a:hit[2]}}
+/* LUC-236 (B5, R7, SC8): lo stesso controllo, sul dispositivo, per i campi dove il bambino scrive negli strumenti
+   (Agenda, Leggi per me, Passi del problema). Scatta solo su pericolo, segreti ed emozioni forti (C3): compiti e materie passano.
+   Niente sessione e niente conteggio: ogni testo si guarda da solo. Il testo letto da una foto non passa di qui (R7) */
+const LU_CONTROLLO=/^chat\.(pericolo\.[a-z_]+|segreto|bullismo|lutto|famiglia|triste|paura|rabbia)$/;
+function luControllo(t){const low=luNorm(String(t||'')),hit=intents.find(([re])=>re.test(low));
+  return hit&&LU_CONTROLLO.test(hit[1])?{k:hit[1],a:hit[2]}:null}
 /* LU-CHAT:FINE */
 const acts={read:()=>{location.hash='strumenti';tool('read')},ruler:()=>{location.hash='strumenti';tool('ruler')},pita:()=>{location.hash='strumenti';tool('pita')},breathe:()=>breathe(),games:()=>{location.hash='giochi';sub('list')},syl:()=>{location.hash='giochi';sub('syl')},help:()=>{location.href='tel:'+LU_NUMERI.telefonoAzzurro},sos:()=>{location.href='tel:'+LU_NUMERI.emergenza}};
 /* per la voce: i numeri di emergenza cifra per cifra, niente emoji */
@@ -1626,6 +1787,10 @@ function attVia(c){attStop();attCorr={c,t0:Date.now()};inviaPresto()}
 document.addEventListener('visibilitychange',()=>{if(!attCorr)return;
   if(document.hidden){if(attCorr.t0)attSalva(attCorr.c,Math.min(Date.now()-attCorr.t0,MAX_SEGMENTO));attCorr.t0=null}else attCorr.t0=Date.now()});
 
+/* LUC-236 (F): con 20 codici un giorno pienissimo (18 attività o più) può superare il pacchetto da 1 KB e riempi() si fermerebbe,
+   bloccando anche gli altri giorni. Mai bloccare l'invio: si lasciano fuori le attività più brevi di quel giorno finché ci sta */
+function serializzaGiorno(data,att){let a=[...att];for(;;){const s=LG.serializza({data,attivita:a});
+  if(new TextEncoder().encode(s).length<=LG.DIM_PACCHETTO-16||a.length<=1)return s;a.splice(a.reduce((m,x,j)=>x.min<a[m].min?j:m,0),1)}}
 /* invio dei giorni già finiti (mai oggi), al massimo 14 giorni; un giorno senza giochi né strumenti non genera nulla */
 let invio=null;
 function inviaPresto(){if(!invio)invio=Promise.all([inviaCoda(),inviaPareri(),riprovaScollega()]).then(r=>r[0]).catch(()=>'errore').finally(()=>{invio=null});return invio}
@@ -1638,7 +1803,7 @@ async function inviaCoda(){if(!RIEPILOGO_GENITORI||!legame)return 'niente';
     giorni.push(d);pacchetti.push(att)}
   if(!giorni.length)return 'niente';
   const [k,tok,pid]=await Promise.all(CHIAVI_IDB.map(LG.leggi));if(!k||!tok||!pid)return 'errore';
-  const p=[];for(let i=0;i<giorni.length;i++)p.push(await LG.cifra(k,LG.riempi(LG.serializza({data:giorni[i],attivita:pacchetti[i]})),LG.deb64u(pid)));
+  const p=[];for(let i=0;i<giorni.length;i++)p.push(await LG.cifra(k,LG.riempi(serializzaGiorno(giorni[i],pacchetti[i])),LG.deb64u(pid)));
   /* una sola richiesta per tutti i giorni finiti (al massimo 14, uno per pacchetto) */
   const r=await api('POST','/legame/'+pid+'/pacchetti',{pacchetti:p},tok);
   /* il grande ha scollegato: è la risposta a un invio, non un comando */
@@ -1671,7 +1836,7 @@ function apriGrandi(){gDomanda();$('#gEntra').hidden=false;$('#gMenu').hidden=tr
 $('#grandiBtn').onclick=apriGrandi;
 $('#gChiudi').onclick=()=>closeDlg();
 $('#gEntra').onsubmit=e=>{e.preventDefault();
-  if(parseInt($('#gRis').value,10)===gRisposta){$('#gEntra').hidden=true;$('#gMenu').hidden=false;$('#gMsg').textContent='';paintGrandi();$('#gTit').focus()}
+  if(parseInt($('#gRis').value,10)===gRisposta){$('#gEntra').hidden=true;$('#gMenu').hidden=false;$('#gMsg').textContent='';paintGrandi();paintGrandiStrumenti();$('#gTit').focus()}
   else{gDomanda();$('#gMsg').textContent=t('grandi.controllo.no');$('#gRis').focus()}};
 function paintGrandi(stato){$('#gLegame').hidden=!RIEPILOGO_GENITORI;
   const s=stato||(legame?'si':'non');['non','abb','fig','si'].forEach(x=>$('#g'+x[0].toUpperCase()+x.slice(1)).hidden=x!==s);
@@ -1768,13 +1933,62 @@ async function inviaPareri(){if(!PARERI_LUCCIOLA||!store.get('pareri-ok',false))
     const r=await api('POST','/pareri',{settimana:w,fascia:FASCIA_PARERI[fascia]||'9-11',conteggi});if(!r.ok&&r.status!==422)return;
     const q=store.get('pareri-invio',{});delete q[w];store.set('pareri-invio',q)}}
 
-/* moduli in file a parte (LUC-237): strumenti in js/strumenti/<id>.js, giochi v2 in js/giochi/<id>.js. Ogni file mette in
-   LuModuli una funzione che riceve LuApp, così non serve toccare app.html per ogni strumento nuovo */
-const LuApp={$,$$,store,t,root,calmo,shuffle,pick,speak,ascolta,zitto,parla,di,hint,voceHa,vocePronta,annuncia,win,luPosa,luVola,
-  attVia,attStop,attConta,alApri:(id,f)=>{alApri[id]=f},filtroVoce:f=>{filtroVoce=f},parereChiedibile,mostraParere,numeri:window.LuNumeri,motore:window.LuMotore,
-  get fascia(){return fascia},item:()=>itemPronti.then(()=>ITEM)};
+/* LUC-236 (E): "Per i grandi" → Strumenti. Le scelte toccate restano in lu-strumenti, anche se poi cambia la fascia (§2, SC2) */
+function paintGrandiStrumenti(){const box=$('#gStLista');box.innerHTML='';
+  ST.ELENCO.filter(s=>stCostruiti().includes(s.id)).forEach(s=>{const ks=ST.interruttori(s.id,fascia);if(!ks.length)return;
+    const d=document.createElement('div');d.className='gSt';
+    ks.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='toggle';b.id='gSt-'+k;
+      b.textContent=ks.length>1?t('grandi.strumenti.interruttore.'+k):t('strumento.'+s.id+'.nome');
+      b.setAttribute('aria-pressed',ST.interruttoreAcceso(s,k,fascia,stScelte));b.setAttribute('aria-describedby','gStS-'+s.id);
+      b.onclick=()=>{stScelte={...stScelte,[k]:!ST.interruttoreAcceso(s,k,fascia,stScelte)};store.set('strumenti',stScelte);paintGrandiStrumenti();paintStrumenti();$('#gSt-'+k).focus()};d.appendChild(b)});
+    const p=document.createElement('p');p.className='muted';p.id='gStS-'+s.id;p.textContent=t('grandi.strumenti.serve.'+s.id);d.appendChild(p);
+    ks.forEach(k=>{if(LuTesti.ha('grandi.strumenti.nota.'+k)){const n=document.createElement('p');n.className='muted';n.textContent=t('grandi.strumenti.nota.'+k);d.appendChild(n)}});
+    /* spazio per le impostazioni dello strumento (divisione, tratto, corsivo, materie, tempo del timer…) */
+    const imp=document.createElement('div');imp.className='opts gStImp';imp.dataset.impostazioni=s.id;d.appendChild(imp);
+    const r=ST.registrati[s.id];if(r&&r.impostazioni)r.impostazioni(imp,LuApp);
+    box.appendChild(d)});
+  const mb=$('#gMiei');mb.innerHTML='';$('#gMieiMsg').textContent='';const ora=stMieiOra();
+  ST.ELENCO.filter(s=>stAcceso(s.id)).forEach(s=>{const b=document.createElement('button');b.type='button';b.className='toggle';b.id='gMiei-'+s.id;b.textContent=t('strumento.'+s.id+'.nome');
+    b.setAttribute('aria-pressed',ora.includes(s.id));
+    b.onclick=()=>{const o=stMieiOra();if(o.includes(s.id))stMiei=o.filter(x=>x!==s.id);
+      else if(o.length>=ST.MAX_MIEI){$('#gMieiMsg').textContent=t('grandi.miei.pieno');return}else stMiei=o.concat(s.id);
+      store.set('miei',stMiei);paintGrandiStrumenti();paintStrumenti();$('#gMiei-'+s.id).focus()};mb.appendChild(b)})}
+/* LUC-236 (B5, E1 di Elena): risposta di sicurezza dentro uno strumento. Il testo del bambino resta dov'era, nessun segno su di esso;
+   «Torna allo strumento» riporta allo stesso punto. Le azioni sono quelle della chat (Respira, numeri di aiuto) */
+function sicurezza(id,r,rientro){const v=$(`[data-tool="${id}"]`);if(!v)return;const vecchio=v.querySelector('.stSicura');if(vecchio)vecchio.remove();
+  const box=document.createElement('div');box.className='stSicura card';box.setAttribute('role','alert');
+  const w=document.createElement('div');w.className='luMsg';const av=document.createElement('span');av.className='luPosto';av.setAttribute('aria-hidden','true');luPosa(av,'vicina');
+  const m=document.createElement('div');m.className='msg lu';const p=document.createElement('p');p.tabIndex=-1;p.textContent=t(r.k);m.appendChild(p);
+  const row=document.createElement('div');row.className='row';(r.a||[]).forEach(k=>{const b=document.createElement('button');b.className='act';b.type='button';b.textContent=t('chat.azione.'+k);b.onclick=acts[k];row.appendChild(b)});
+  m.appendChild(row);w.append(av,m);
+  const torna=document.createElement('button');torna.type='button';torna.className='btn y';torna.textContent=t('strumenti.sicura.torna');
+  torna.onclick=()=>{zitto();box.remove();const f=rientro&&rientro();(f||v.querySelector('[data-backtool]')).focus()};
+  box.append(w,torna);(v.querySelector('.stM8')||v.querySelector('[data-backtool]')).after(box);p.focus();speak(luVoce(t(r.k)),{tocco:true})}
+/* LUC-236: quello che serve agli strumenti nei loro file (js/strumenti/<id>.js). Solo funzioni dell'app, niente dati del bambino.
+   LUC-237: anche i moduli in file a parte (strumenti in js/strumenti/<id>.js, giochi v2 in js/giochi/<id>.js) mettono in LuModuli
+   una funzione che riceve LuApp, così non serve toccare app.html per ogni strumento nuovo */
+/* una scelta dell'adulto in "Per i grandi" (impostazioni degli strumenti): titolo e pulsanti, salvata con store (lu-<chiave>).
+   Un valore salvato che in questa fascia non c'è (un tratto di C, per esempio) vale come quello iniziale */
+function sceltaGrandi(el,titolo,chiave,opzioni,pred){const p=document.createElement('p');p.className='muted';p.id='gImp-'+chiave;p.textContent=titolo;
+  const g=document.createElement('div');g.className='seg';g.setAttribute('role','group');g.setAttribute('aria-labelledby',p.id);
+  const dip=()=>{let ora=String(store.get(chiave,pred));if(!opzioni.some(([v])=>String(v)===ora))ora=String(pred);[...g.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ora))};
+  opzioni.forEach(([v,e])=>{const b=document.createElement('button');b.type='button';b.dataset.v=String(v);b.textContent=e;b.onclick=()=>{store.set(chiave,v);dip()};g.appendChild(b)});
+  el.append(p,g);dip()}
+const LuApp={$,$$,t,store,root,sceltaGrandi,speak,ascolta,zitto,parla,di,hint,tool,leggiPerMe,sicurezza,controllo:luControllo,calmo,openDlg,closeDlg,
+  shuffle,pick,voceHa,vocePronta,annuncia,win,luPosa,luVola,attVia,attStop,attConta,parereChiedibile,mostraParere,
+  alApri:(id,f)=>{alApri[id]=f},filtroVoce:f=>{filtroVoce=f},numeri:window.LuNumeri,motore:window.LuMotore,item:()=>itemPronti.then(()=>ITEM),
+  fascia:()=>fascia,acceso:stAcceso,ridisegna:paintStrumenti};
+window.LuApp=LuApp;
 window.LuModuli=window.LuModuli||[];const avviaModulo=f=>{try{f(LuApp)}catch(e){console.error(e)}};
 window.LuModuli.forEach(avviaModulo);window.LuModuli={push:avviaModulo};
+/* gli strumenti registrati hanno la schermata creata qui, con «← Strumenti», poi init(LuApp, schermata) */
+for(const [id,def] of Object.entries(ST.registrati)){if($(`[data-tool="${id}"]`))continue;
+  const v=document.createElement('div');v.className='subview';v.dataset.tool=id;v.hidden=true;
+  const b=document.createElement('button');b.className='back';b.type='button';b.dataset.backtool='';b.textContent=t('app.indietro.strumenti');
+  b.onclick=()=>{zitto();tool('list');if($('#parereStrumento').hidden)$('#strumentiTit').focus()};
+  v.appendChild(b);$('[data-s="strumenti"]').appendChild(v);if(def.init)def.init(LuApp,v)}
+paintStrumenti();rPassiPaint();
+
 route();
 });
 </script>

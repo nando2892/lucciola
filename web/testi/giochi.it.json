@@ -20,30 +20,30 @@
     "frasi": [["La","lucciola","vola","nel","bosco."],["Il","gatto","dorme","sul","letto."],["Il","cane","mangia","la","pappa."],["La","maestra","legge","un","libro."],["Lu","accende","la","sua","luce."]]
   },
   "ortografia": {
-    "_nota": "Squadra Scintilla, tappa 3 (LUC-231): item di Paolo, dati/completa-la-parola-prova.json (LUC-234). p + b + d = parola giusta; b è il pezzo giusto, s i pezzi tra cui scegliere, leggi è quello che dice Lu, a1 il primo aiuto. f null: figura da disegnare (Sofia). Mai parole scritte male intere.",
+    "_nota": "Squadra Scintilla, tappa 3 (LUC-231): item di Paolo, docs/spec-giochi-v2.md §1.11. p + b + d = parola giusta; b è il pezzo giusto, s i pezzi; fam sceglie l'aiuto 1 (gioco.parola.aiuto1.*, §1.5). Mai parole scritte male intere.",
     "a": [
-      {"id": "A1", "f": "🐱", "p": "GA", "b": "TT", "d": "O", "s": ["T", "TT"], "leggi": "gatto", "a1": "Ascolta piano: gat... to. La T si ferma un attimo. Gat-to."},
-      {"id": "A2", "f": null, "p": "TO", "b": "RR", "d": "E", "s": ["R", "RR"], "leggi": "torre", "a1": "Ascolta piano: tor... re. La R fa un rullo lungo. Tor-re."},
-      {"id": "A3", "f": null, "p": "PIA", "b": "ZZ", "d": "A", "s": ["Z", "ZZ"], "leggi": "piazza", "a1": "Ascolta piano: piaz... za. La Z si sente forte e lunga. Piaz-za."},
-      {"id": "A4", "f": null, "p": "TE", "b": "TT", "d": "O", "s": ["T", "TT"], "leggi": "tetto", "a1": "Ascolta piano: tet... to. La T si ferma un attimo. Tet-to."},
-      {"id": "A5", "f": "🗺️", "p": "MA", "b": "PP", "d": "A", "s": ["P", "PP"], "leggi": "mappa", "a1": "Ascolta piano: map... pa. La P si ferma un attimo. Map-pa."},
-      {"id": "A6", "f": "✉️", "p": "LE", "b": "TT", "d": "ERA", "s": ["T", "TT"], "leggi": "lettera", "a1": "Ascolta piano: let... te... ra. La T si ferma un attimo. Let-te-ra."}
+      {"id": "D1-01", "fam": "D", "f": "⚽", "p": "pa", "b": "ll", "d": "a", "s": ["ll", "l"], "leggi": "palla", "frase": false},
+      {"id": "D1-07", "fam": "D", "f": "🐱", "p": "ga", "b": "tt", "d": "o", "s": ["tt", "t"], "leggi": "gatto", "frase": false},
+      {"id": "D1-14", "fam": "D", "f": "🍎", "p": "me", "b": "l", "d": "a", "s": ["l", "ll"], "leggi": "mela", "frase": false},
+      {"id": "D1-10", "fam": "D", "f": "☕", "p": "ta", "b": "zz", "d": "a", "s": ["zz", "z"], "leggi": "tazza", "frase": false},
+      {"id": "D1-15", "fam": "D", "f": "🌙", "p": "lu", "b": "n", "d": "a", "s": ["n", "nn"], "leggi": "luna", "frase": false},
+      {"id": "D2-01", "fam": "D", "f": "🐴", "p": "cava", "b": "ll", "d": "o", "s": ["ll", "l"], "leggi": "cavallo", "frase": false}
     ],
     "b": [
-      {"id": "B1", "f": "🦢", "p": "ci", "b": "gn", "d": "o", "s": ["gn", "ni"], "leggi": "cigno", "a1": "Ascolta piano: ci... gno. Gno è un suono solo, morbido. Ci-gno."},
-      {"id": "B2", "f": "📄", "p": "fo", "b": "gli", "d": "o", "s": ["gli", "li"], "leggi": "foglio", "a1": "Ascolta piano: fo... glio. Glio è un suono solo, morbido. Fo-glio."},
-      {"id": "B3", "f": "🔑", "p": "", "b": "ch", "d": "iave", "s": ["ch", "c"], "leggi": "chiave", "a1": "Ascolta piano: chia... ve. Chi suona duro, come in casa. Chia-ve."},
-      {"id": "B4", "f": "🍝", "p": "spa", "b": "gh", "d": "etti", "s": ["gh", "g"], "leggi": "spaghetti", "a1": "Ascolta piano: spa... ghet... ti. Ghe suona duro, come in gatto. Spa-ghet-ti."},
-      {"id": "B5", "f": "🐟", "p": "pe", "b": "sc", "d": "e", "s": ["sc", "sci", "s"], "leggi": "pesce", "a1": "Ascolta piano: pe... sce. Sce è un suono solo, come quando dici sssh piano. Pe-sce."},
-      {"id": "B6", "f": "🏫", "p": "", "b": "sc", "d": "uola", "s": ["sc", "sq"], "leggi": "scuola", "a1": "Ascolta piano: scuo... la. Scuola si scrive con la C. Scuo-la."}
+      {"id": "S1-01", "fam": "S", "f": "🕷️", "p": "ra", "b": "gn", "d": "o", "s": ["gn", "ni"], "leggi": "ragno", "frase": false},
+      {"id": "S1-07", "fam": "S", "f": "🍃", "p": "fo", "b": "gli", "d": "a", "s": ["gli", "li"], "leggi": "foglia", "frase": false},
+      {"id": "S1-13", "fam": "S", "f": "🐟", "p": "pe", "b": "sc", "d": "e", "s": ["sc", "sch"], "leggi": "pesce", "frase": false},
+      {"id": "S2-01", "fam": "S", "f": "🔑", "p": "", "b": "ch", "d": "iave", "s": ["ch", "c"], "leggi": "chiave", "frase": false},
+      {"id": "S2-07", "fam": "S", "f": "🍄", "p": "fun", "b": "gh", "d": "i", "s": ["gh", "g"], "leggi": "funghi", "frase": false},
+      {"id": "S2-05", "fam": "S", "f": "🧅", "p": "", "b": "c", "d": "ipolla", "s": ["c", "ch"], "leggi": "cipolla", "frase": false}
     ],
     "c": [
-      {"id": "C1", "f": "🤖🏆", "p": "Il robot ", "b": "ha", "d": " vinto la gara.", "s": ["ha", "a"], "leggi": "Il robot ha vinto la gara.", "a1": "Ascolta piano: il robot ha vinto. Prova a dire: il robot aveva vinto. Funziona? Allora è il verbo avere."},
-      {"id": "C2", "f": "🐱🏠", "p": "Gatta Eco va ", "b": "a", "d": " casa.", "s": ["a", "ha"], "leggi": "Gatta Eco va a casa.", "a1": "Ascolta piano: va a casa. Prova a dire: va aveva casa. Non funziona? Allora non è il verbo avere."},
-      {"id": "C3", "f": null, "p": "Robot Ruggine ripara ", "b": "l'", "d": "orologio.", "s": ["l'", "lo "], "leggi": "Robot Ruggine ripara l'orologio.", "a1": "Ascolta piano: l'orologio. Lo e orologio si toccano. Al posto della O che sparisce va l'apostrofo."},
-      {"id": "C4", "f": "🎉", "p": "In piazza ", "b": "c'", "d": "è la festa.", "s": ["c'", "ci "], "leggi": "In piazza c'è la festa.", "a1": "Ascolta piano: c'è la festa. Ci ed è si toccano. Al posto della I che sparisce va l'apostrofo."},
-      {"id": "C5", "f": "🏙️", "p": "citt", "b": "à", "d": "", "s": ["à", "a"], "leggi": "città", "a1": "Ascolta piano: cit... tà. La voce batte forte alla fine. Lì ci va l'accento."},
-      {"id": "C6", "f": "🐱", "p": "Il gatto ", "b": "è", "d": " sul tetto.", "s": ["è", "e"], "leggi": "Il gatto è sul tetto.", "a1": "Ascolta piano: il gatto è sul tetto. Prova a dire: il gatto sta sul tetto. Funziona? Allora è il verbo essere, con l'accento."}
+      {"id": "H-01", "fam": "H", "f": "🐕", "p": "Io ", "b": "ho", "d": " un cane.", "s": ["ho", "o"], "leggi": "Io ho un cane.", "frase": true},
+      {"id": "H-04", "fam": "H", "f": "🎒", "p": "Vado ", "b": "a", "d": " scuola a piedi.", "s": ["a", "ha"], "leggi": "Vado a scuola a piedi.", "frase": true},
+      {"id": "H-05", "fam": "H", "f": "🐈", "p": "I gatti ", "b": "hanno", "d": " fame.", "s": ["hanno", "anno"], "leggi": "I gatti hanno fame.", "frase": true},
+      {"id": "AP-01", "fam": "AP_un", "f": "🐝", "p": "", "b": "Un'", "d": "ape vola sul fiore.", "s": ["Un'", "Un"], "leggi": "Un'ape vola sul fiore.", "frase": true},
+      {"id": "AP-06", "fam": "AP_ce", "f": "☀️", "p": "Oggi ", "b": "c'è", "d": " il sole.", "s": ["c'è", "ce"], "leggi": "Oggi c'è il sole.", "frase": true},
+      {"id": "AC-06", "fam": "AC_finale", "f": "🏙️", "p": "citt", "b": "à", "d": "", "s": ["à", "a"], "leggi": "città", "frase": false}
     ]
   },
   "suono": {

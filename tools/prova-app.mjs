@@ -20,7 +20,7 @@ pg.on('request',r=>{const u=new URL(r.url());if(u.host!==new URL(URL_APP).host&&
 /* «Metti le cuffie?» (§14.1, M2) già chiesto: la domanda si prova in prova-strumenti2.mjs */
 await pg.evaluateOnNewDocument(()=>{window.__voce=[];window.__mp3=[];localStorage.setItem('lu-cuffie-chieste','true');
   class U{constructor(t){this.text=t}}window.SpeechSynthesisUtterance=U;
-  Object.defineProperty(window,'speechSynthesis',{value:{speaking:false,cancel(){this.speaking=false;window.__voce.push('|')},getVoices(){return[{lang:'it-IT',localService:true,name:'Alice'}]},speak(u){window.__voce.push(u.text);this.speaking=true;setTimeout(()=>{u.onstart&&u.onstart();u.onboundary&&u.onboundary({charIndex:0});setTimeout(()=>{this.speaking=false;u.onend&&u.onend()},300)},10)}}});
+  Object.defineProperty(window,'speechSynthesis',{value:{speaking:false,cancel(){this.speaking=false;window.__voce.push('|')},getVoices(){return[{lang:'it-IT',localService:true,name:'Alice'}]},speak(u){window.__voce.push(u.text);if(location.hash==='#avventura-prova')window.__tel=[...(window.__tel||[]),u.text];this.speaking=true;setTimeout(()=>{u.onstart&&u.onstart();u.onboundary&&u.onboundary({charIndex:0});setTimeout(()=>{this.speaking=false;u.onend&&u.onend()},300)},10)}}});
   window.__rotti=[];
   window.Audio=class{constructor(src){this.src=src;this.paused=true;const f=src.split('/').pop();window.__voce.push('mp3:'+f);window.__mp3.push(this);
       this.rotto=window.__rotti.some(r=>f.startsWith(r));if(this.rotto)setTimeout(()=>this.onerror&&this.onerror(),5)}
@@ -194,7 +194,8 @@ for(const v of ['Leggere pagina 12','Tabellina del 7']){await pg.$eval('#lText',
 await pg.$$eval('#lista .ck2',x=>x[0].click());await pg.$$eval('#lista .del',x=>x[1].click());
 check(JSON.stringify(JSON.parse(await pg.evaluate(()=>localStorage.getItem('lu-lista'))))==='[{"t":"Leggere pagina 12","f":true}]','lista: aggiungi, spunta, cancella');
 check(/Tutto fatto/.test(await pg.$eval('#lMsg',e=>e.textContent)),'lista: tutto fatto');
-await click('[data-tool="lista"] [data-backtool]');await click('[data-open-tool="font"]');
+/* LUC-236: Lettere comode non è più nella lista degli strumenti, resta nel pulsante Aa */
+await click('[data-tool="lista"] [data-backtool]');check(!(await pg.$('[data-open-tool="font"]')),'lettere comode: fuori dalla lista degli strumenti');await click('#aaBtn');await sleep(100);
 await pg.$eval('#fSize',e=>{e.value=28;e.dispatchEvent(new Event('input'))});await pg.$eval('#fLine',e=>{e.value=2;e.dispatchEvent(new Event('input'))});await click('#fFam [data-v="atk"]');await click('#fCalm');
 await pg.reload({waitUntil:'networkidle0'});await sleep(300);
 const st=await pg.evaluate(()=>({fs:getComputedStyle(document.documentElement).getPropertyValue('--fs'),lh:getComputedStyle(document.body).lineHeight,fam:getComputedStyle(document.body).fontFamily,calmo:document.documentElement.classList.contains('calmo')}));
@@ -208,7 +209,7 @@ check(!piccoli.length,'tocchi ≥44px nella lista strumenti '+JSON.stringify(pic
 /* fascia A */
 await pg.evaluate(()=>{localStorage.setItem('lu-fascia','"a"');localStorage.removeItem('lu-font')});await pg.reload({waitUntil:'networkidle0'});await sleep(300);
 await pg.evaluate(()=>location.hash='strumenti');await sleep(100);
-check(await pg.$eval('[data-open-tool="pita"]',e=>e.hidden),'fascia A: tavola nascosta');
+check(!(await pg.$('[data-open-tool="pita"]')),'fascia A: la tavola non c\'è, nemmeno nascosta (SC2, TP1)');
 check(await pg.$eval('.phone',e=>getComputedStyle(e).textTransform)==='uppercase','fascia A: stampato maiuscolo');
 await pg.evaluate(()=>location.hash='giochi');await sleep(100);await click('[data-game="bdpq"]');await sleep(300);
 check(await pg.$$eval('[data-sub="bdpq"] .prog i',x=>x.length)===5,'fascia A: partita da 5 prove');
@@ -230,6 +231,20 @@ if(await pg.evaluate(()=>!!document.querySelector('link[rel="manifest"]'))){
   check(sw.rete[0]===206&&sw.rete[2]===2&&sw.diNuovo,'service worker: un mp3 chiesto a pezzi e non in cache si scarica e resta in cache per l\'offline');
   await pg.setBypassServiceWorker(true)}
 
+/* LUC-245: nella Squadra Scintilla (#avventura-prova) parla solo Carlotta, speechSynthesis non parte mai.
+   Un giro su tutto quello che Lu dice: apertura, "Non ora", nomi/mantelli/simboli, benvenuto, mappa, introduzione, consegne, 3 aiuti, Leggi per me, Mi fa paura, Respira */
+await pg.evaluate(()=>{localStorage.removeItem('lu-avventura');location.hash='avventura-prova'});await sleep(200);
+for(const s of ['[data-say="#avvApertura"]','#avvNonOra','#avvCrea','#avvNomiAscolta'])if(await pg.$(s)){await click(s);await sleep(80)}
+for(const sel of ['#avvNomi button','#avvMantelli button','#avvSimboli button'])for(const h of await pg.$$(sel)){await h.evaluate(e=>e.click());await sleep(20)}
+await click('#avvPronto');await sleep(100);await click('[data-say="#avvMappaVoce"]');await sleep(80);
+await click('#avvMappa [data-tappa="3"]');await sleep(100);await click('#avvIntroAscolta');await sleep(80);await click('#avvVia');await sleep(150);
+for(let i=0;i<3;i++){await pg.evaluate(()=>{const v=document.querySelector('#avvTitolo .vuoto:not(.pieno)')&&[...document.querySelectorAll('#avvPezzi .chip:not(:disabled)')];if(!v)return;
+  const giusto=document.querySelector('#avvTitolo').textContent;v.find(c=>!c.classList.contains('show'))?.click()});await sleep(120)}
+await aspetta(()=>document.querySelector('#avvTitolo .vuoto:not(.pieno)'),8000);await click('#avvLeggi');await sleep(80);
+await click('#avvPaura');await sleep(80);await click('#avvPauraBox [data-breathe]');await sleep(150);await click('#bClose');await sleep(50);
+const telAvv=await pg.evaluate(()=>window.__tel||[]),giro=await pg.evaluate(()=>__voce.filter(x=>x.startsWith('mp3:')).length);
+check(!telAvv.length&&giro>40,'Squadra Scintilla: nessuna frase con la voce del telefono (speechSynthesis), solo Carlotta (LUC-245) '+JSON.stringify(telAvv));
+await pg.evaluate(()=>{location.hash='casa'});await sleep(100);
 /* G8: cambio una frase nel file dei testi e la vedo nell'app senza toccare HTML o JS */
 await pg.setRequestInterception(true);
 pg.on('request',r=>{if(r.url().endsWith('/testi/app.it.json')){fetch(r.url()).then(x=>x.json()).then(j=>{j['home.missione.titolo']='PROVA G8: frase cambiata';j['home.saluto.fatto']='PROVA G8 anche nel JS';r.respond({status:200,contentType:'application/json',body:JSON.stringify(j)})})}else r.continue()});

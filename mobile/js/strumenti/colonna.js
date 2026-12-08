@@ -55,7 +55,7 @@ const SEGNO={'+':'+','-':'−','x':'×'};
 const OPNOME={'+':'strumento.colonna.op.addizione','-':'strumento.colonna.op.sottrazione','x':'strumento.colonna.op.moltiplicazione'};
 const VOCE={piu:'strumento.colonna.voce.piu',meno:'strumento.colonna.voce.meno',per:'strumento.colonna.voce.per',somma:'strumento.colonna.voce.piu'};
 let op=store.get('colonna-op','+'),num=['',''],sel=0,S=null,passo=-1,scritto={},casella=null,salutato=false,fase='numeri';
-const fascia=()=>LIMITI[A.fascia]?A.fascia:'b';
+const fascia=()=>LIMITI[A.fascia()]?A.fascia():'b';
 const msg=(k,dici=true)=>{$('#icMsg').textContent=k?t(k):'';if(k&&dici)speak(t(k),{tocco:true,lu:true})};
 /* ---- 1. operazione e numeri ---- */
 function dipingiOps(){$$('#icOps [data-op]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.op===op);b.hidden=b.dataset.op==='x'&&!LIMITI[fascia()].molt});
@@ -136,9 +136,13 @@ $('#icTasti').addEventListener('click',e=>{const b=e.target.closest('[data-k]');
 $('#icAvanti').onclick=()=>{if(fase==='numeri'){if(sel===0&&num[0]){sel=1;dipingiNumeri();return}if(num[0]&&num[1])costruisciSchema();else{sel=num[0]?1:0;dipingiNumeri()}return}
   if(fase==='passi')vaiPasso(passo+1)};
 $('#icNuova').onclick=()=>{nuova();$('#icA').focus()};
-$('#icControlla').onclick=()=>{const seq=num[0]+op+num[1];$('[data-open-tool="calc"]').click();if(window.LuCalcScrivi)window.LuCalcScrivi(seq)};
+$('#icControlla').onclick=()=>{const seq=num[0]+op+num[1];A.tool('calc');if(window.LuCalcScrivi)window.LuCalcScrivi(seq)};
 addEventListener('resize',()=>{if(fase==='passi'&&S.passi[passo])cornice(S.passi[passo].col)});
 /* apertura: l'operazione resta l'ultima scelta; Lu chiede I1 la prima volta nella sessione; l'operazione sparisce alla chiusura */
+/* Per i grandi: segnaposto nelle moltiplicazioni (trattino o 0, IC5) e «Controlla con la calcolatrice» (IC7) */
+LuStrumenti.registra({id:'colonna',impostazioni:(el,app)=>{
+  app.sceltaGrandi(el,t('grandi.strumenti.colonna.segnaposto'),'colonna-segnaposto',[['-',t('grandi.strumenti.colonna.segnaposto.trattino')],['0',t('grandi.strumenti.colonna.segnaposto.zero')]],'-');
+  app.sceltaGrandi(el,t('grandi.strumenti.colonna.controlla'),'colonna-controlla',[[true,t('grandi.strumenti.si')],[false,t('grandi.strumenti.no')]],true)}});
 A.alApri('colonna',()=>{if(!LIMITI[fascia()].molt&&op==='x')op='+';nuova();
   if(!salutato){salutato=true;speak(t('strumento.colonna.scegli'),{tocco:true,lu:true})}});
 });

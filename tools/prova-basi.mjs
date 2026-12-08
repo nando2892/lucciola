@@ -18,7 +18,7 @@ await pg.mouse.click(5,5);
 const api=await pg.evaluate(()=>{const a=window.__prima;return a&&['speak','ascolta','zitto','t','store','numeri','motore','win','attVia','attConta','voceHa'].filter(k=>!a[k])});
 check(api&&api.length===0,'un modulo in coda prima dell\'avvio riceve LuApp con tutto ('+api+')');
 check(await pg.evaluate(()=>{let x=null;window.LuModuli.push(a=>{x=a});return !!x&&x===window.__prima}),'un modulo che arriva dopo l\'avvio parte subito');
-check(await pg.evaluate(()=>__prima.fascia==='b'),'LuApp.fascia segue la fascia dell\'app');
+check(await pg.evaluate(()=>__prima.fascia()==='b'),'LuApp.fascia segue la fascia dell\'app');
 check(await pg.evaluate(()=>__prima.numeri.inParole(12500)==='dodicimilacinquecento'),'LuApp.numeri: numeri in parole');
 await pg.evaluate(()=>__prima.vocePronta);
 check(await pg.evaluate(()=>__prima.voceHa('numero.7')&&!__prima.voceHa('gioco.inesistente')),'voceHa: c\'è numero.7, non c\'è una chiave inventata');

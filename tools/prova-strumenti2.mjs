@@ -23,16 +23,16 @@ const testo=s=>pg.$eval(s,e=>e.textContent.replace(/\u202F/g,' '));
 const voci=()=>pg.evaluate(()=>__voce.filter(x=>x!=='|').length);
 const aria=s=>pg.$eval(s,e=>e.getAttribute('aria-label'));
 check(await pg.$eval('#voceBtn',e=>!e.hidden)&&await aria('#voceBtn')==='Voce accesa'&&await pg.$eval('#voceBtn use',e=>e.getAttribute('href'))==='#ico-ascolta','TA3: pulsante Voce nella barra in alto, «Voce accesa», icona ascolta');
-check(await pg.$$eval('[data-tool="list"] [data-open-tool]',x=>x.length>0&&x.every(b=>{const w=b.parentElement.querySelector('.ascoltaBtn');return w&&w.querySelector('use').getAttribute('href')==='#ico-ascolta'&&/^Ascolta: /.test(w.getAttribute('aria-label'))})),'TA2: ogni tessera ha accanto «ascolta» (icona a linea, niente emoji)');
-let n0=await voci();await click('[data-open-tool="read"]+.ascoltaBtn');await sleep(60);
+check(await pg.$$eval('#stGruppi [data-open-tool]',x=>x.length>0&&x.every(b=>{const w=b.parentElement.querySelector('.stAsc');return w&&w.querySelector('use').getAttribute('href')==='#ico-ascolta'&&/Ascolta/i.test(w.getAttribute('aria-label'))})),'TA2: ogni tessera ha accanto «ascolta» (icona a linea, niente emoji)');
+let n0=await voci();await click('[data-open-tool="read"]+.stAsc');await sleep(60);
 check(await pg.$eval('.cuffieBox',e=>!e.hidden)&&await voci()===n0&&/cuffie/.test(await testo('#cuffieTesto')),'TA5: alla prima voce Lu chiede «Metti le cuffie?» e intanto non parla');
 check(await pg.evaluate(()=>document.activeElement.id)==='cuffieOk','M2: il fuoco va su «Ok»');
 await click('#cuffieOk');await sleep(60);
 check(await pg.$eval('.cuffieBox',e=>e.hidden)&&/Lu legge ad alta voce/.test(await ultima()),'TA5: con «Ok» Lu dice la frase della tessera');
-await sleep(60);await click('[data-open-tool="ruler"]+.ascoltaBtn');await sleep(60);
+await sleep(60);await click('[data-open-tool="ruler"]+.stAsc');await sleep(60);
 check(await pg.$eval('.cuffieBox',e=>e.hidden)&&await ultima()!==''&&!/cuffie/.test(await ultima()),'TA5: la domanda delle cuffie compare una volta sola');
 await click('[data-open-tool="pita"]');await sleep(50);
-await click('[data-tool="pita"] .cosaFa');await sleep(40);
+await click('[data-tool="pita"] .stBarra .btn');await sleep(40);
 check(/Tocca due numeri/.test(await ultima()),'TA2: «Cosa fa» nello strumento, Lu dice a cosa serve');
 await sleep(60);await pg.$eval('#pStep',e=>e.click());
 check(await pg.$eval('#pStep',e=>e.classList.contains('ascoltato'))&&await ultima()==='Tocca un numero a sinistra.','TA1: tocco su un testo, Lu lo legge e il pezzo si accende');
@@ -73,7 +73,7 @@ await click('#voceBtn');await sleep(30);
 check(await aria('#voceBtn')==='Voce accesa','TA6: sul web il pulsante ha solo 2 stati, niente «solo con le cuffie»');
 /* «Togli la voce» */
 await pg.evaluate(()=>localStorage.removeItem('lu-cuffie-chieste'));await pg.reload({waitUntil:'networkidle0'});await pg.mouse.click(5,5);
-n0=await voci();await click('[data-open-tool="read"]+.ascoltaBtn');await sleep(40);await click('#cuffieTogli');await sleep(40);
+n0=await voci();await click('[data-open-tool="read"]+.stAsc');await sleep(40);await click('#cuffieTogli');await sleep(40);
 check(await aria('#voceBtn')==='Voce spenta'&&await voci()===n0&&/Lu legge ad alta voce/.test(await testo('[data-tool="list"] .fumettoLu')),'TA5: «Togli la voce» mette Voce no e la frase compare scritta');
 await click('#voceBtn');
 await pg.evaluate(()=>{location.hash='giochi'});await sleep(40);
@@ -160,14 +160,14 @@ check(await pg.$$eval('#cStriscia button',x=>x.length)===0&&await testo('#cNum')
 check(!/grandi usano/.test(await ultima()),'C1 una volta sola per sessione');
 check(JSON.stringify((await pg.evaluate(()=>Object.keys(localStorage))).filter(k=>/calc/.test(k)).sort())==='["lu-calc-divisione","lu-calc-ognitasto"]','privacy: si salva solo «Dimmi ogni tasto» (e la scelta dell\'adulto)');
 await click('[data-tool="calc"] [data-backtool]');
-await pg.evaluate(()=>{localStorage.setItem('lu-fascia','"a"');localStorage.removeItem('lu-strumenti-accesi')});await pg.reload({waitUntil:'networkidle0'});
-check(await pg.$eval('[data-open-tool="calc"]',e=>e.hidden&&getComputedStyle(e.parentElement).display==='none'),'CA8: in fascia A la calcolatrice non compare');
-await pg.evaluate(()=>localStorage.setItem('lu-strumenti-accesi','["calc"]'));await pg.reload({waitUntil:'networkidle0'});
-check(!(await pg.$eval('[data-open-tool="calc"]',e=>e.hidden))&&await pg.$eval('[data-open-tool="pita"]',e=>e.hidden),'CA8: in fascia A compare quando l\'adulto la accende (e solo lei)');
+await pg.evaluate(()=>{localStorage.setItem('lu-fascia','"a"');localStorage.removeItem('lu-strumenti')});await pg.reload({waitUntil:'networkidle0'});
+check(!(await pg.$$('[data-open-tool="calc"]')).length,'CA8: in fascia A la calcolatrice non compare');
+await pg.evaluate(()=>localStorage.setItem('lu-strumenti','{"calc":true}'));await pg.reload({waitUntil:'networkidle0'});
+check((await pg.$$('[data-open-tool="calc"]')).length===1&&!(await pg.$$('[data-open-tool="pita"]')).length,'CA8: in fascia A compare quando l\'adulto la accende (e solo lei)');
 
 
 /* ---- Linea dei numeri §7 ---- */
-const fascia=async f=>{await pg.evaluate(f=>{localStorage.setItem('lu-fascia',JSON.stringify(f));localStorage.removeItem('lu-linea-tratto');localStorage.removeItem('lu-strumenti-accesi')},f);await pg.reload({waitUntil:'networkidle0'});await pg.mouse.click(5,5)};
+const fascia=async f=>{await pg.evaluate(f=>{localStorage.setItem('lu-fascia',JSON.stringify(f));localStorage.removeItem('lu-linea-tratto');localStorage.removeItem('lu-strumenti')},f);await pg.reload({waitUntil:'networkidle0'});await pg.mouse.click(5,5)};
 const apriLinea=async()=>{await click('[data-open-tool="linea"]');await sleep(60)};
 const premuto=()=>pg.$eval('#lTratti [aria-pressed="true"]',e=>e.textContent);
 const pos=()=>pg.$eval('#lSvg',e=>+e.getAttribute('aria-valuenow'));
@@ -307,8 +307,17 @@ await click('#icNuova');await icTasti('1234,');
 check((await testo('#icMsg'))==='Questo numero non ci sta nelle mie colonne.'&&(await testo('#icA .icVal'))==='1234','IC9: in C 1234,5 non si scrive con la virgola e compare I7');
 await pg.setViewport({width:390,height:844,isMobile:true,hasTouch:true});
 await fasciaC('a');
-check(await pg.$eval('[data-open-tool="colonna"]',e=>e.closest('.tileAscolta').offsetParent===null||e.offsetParent===null),'in A la tessera Incolonnare resta nascosta finché l\'adulto non la accende');
+check(!(await pg.$$('[data-open-tool="colonna"]')).length,'in A la tessera Incolonnare resta nascosta finché l\'adulto non la accende');
 await fasciaC('b');
+/* Per i grandi: le impostazioni dei miei strumenti stanno nello spazio data-impostazioni (LUC-236) */
+await pg.evaluate(()=>location.hash='casa');await sleep(150);await click('#grandiBtn');await sleep(150);
+{const [x,y]=(await pg.$eval('#gDom',e=>e.textContent)).match(/\d+/g).map(Number);await pg.$eval('#gRis',(e,v)=>e.value=v,String(x*y));}
+await click('#gEntra button[type="submit"]');await sleep(150);await pg.$eval('#gStrumenti',e=>e.open=true);
+const imp=await pg.evaluate(()=>['calc','linea','colonna'].map(id=>[...document.querySelectorAll(`[data-impostazioni="${id}"] .seg`)].map(g=>[...g.children].map(b=>b.textContent+(b.getAttribute('aria-pressed')==='true'?'*':'')).join('|'))));
+check(JSON.stringify(imp)===JSON.stringify([['Con il resto*|Con la virgola'],['da 0 a 10|da 0 a 20|da 0 a 100*'],['Trattino*|0','Sì*|No']]),'Per i grandi: divisione, tratto iniziale, segnaposto e «Controlla» '+JSON.stringify(imp));
+await pg.$$eval('[data-impostazioni="colonna"] .seg',g=>{g[0].children[1].click();g[1].children[1].click()});
+check(await pg.evaluate(()=>localStorage.getItem('lu-colonna-segnaposto')==='"0"'&&localStorage.getItem('lu-colonna-controlla')==='false'),'Per i grandi: le scelte di Incolonnare si salvano sul dispositivo');
+await pg.evaluate(()=>{localStorage.removeItem('lu-colonna-segnaposto');localStorage.removeItem('lu-colonna-controlla')});
 
 check(!errs.length,'nessun errore '+JSON.stringify(errs));
 await b.close();
