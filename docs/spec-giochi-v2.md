@@ -352,6 +352,41 @@ Note per chi genera gli audio:
 - [ ] **PA8.** Il genitore vede solo "ha giocato a Completa la parola" (§0, punto 8).
 - [ ] **PA9.** Consegne ≤ 12 parole, aiuti ≤ 10, tutte ascoltabili; regole GI1–GI6 rispettate.
 
+### 1.11 Selezione per il primo prototipo (LUC-231)
+
+Sottoinsieme degli item di §1.8, già approvato, per il prototipo di Matteo: 6 per fascia, una partita per fascia. Divisione chiesta da Chiara: A doppie, B suoni difficili, C h, apostrofo e accenti (nella versione completa B e C hanno anche le doppie, §1.4). `pezzi[0]` è il giusto; `buco` è [inizio, fine) sulle lettere di `parola`; in fascia A si mostra in maiuscolo.
+
+```json
+{
+  "a": [
+    {"id":"D1-01","parola":"palla","buco":[2,4],"pezzi":["ll","l"],"fig":"palla","emoji":"⚽"},
+    {"id":"D1-07","parola":"gatto","buco":[2,4],"pezzi":["tt","t"],"fig":"gatto","emoji":"🐱"},
+    {"id":"D1-14","parola":"mela","buco":[2,3],"pezzi":["l","ll"],"fig":"mela","emoji":"🍎"},
+    {"id":"D1-10","parola":"tazza","buco":[2,4],"pezzi":["zz","z"],"fig":"tazza","emoji":"☕"},
+    {"id":"D1-15","parola":"luna","buco":[2,3],"pezzi":["n","nn"],"fig":"luna","emoji":"🌙"},
+    {"id":"D2-01","parola":"cavallo","buco":[4,6],"pezzi":["ll","l"],"fig":"cavallo","emoji":"🐴"}
+  ],
+  "b": [
+    {"id":"S1-01","parola":"ragno","buco":[2,4],"pezzi":["gn","ni"],"fig":"ragno","emoji":"🕷️"},
+    {"id":"S1-07","parola":"foglia","buco":[2,5],"pezzi":["gli","li"],"fig":"foglia","emoji":"🍃"},
+    {"id":"S1-13","parola":"pesce","buco":[2,4],"pezzi":["sc","sch"],"fig":"pesce","emoji":"🐟"},
+    {"id":"S2-01","parola":"chiave","buco":[0,2],"pezzi":["ch","c"],"fig":"chiave","emoji":"🔑"},
+    {"id":"S2-07","parola":"funghi","buco":[3,5],"pezzi":["gh","g"],"fig":"funghi","emoji":"🍄"},
+    {"id":"S2-05","parola":"cipolla","buco":[0,1],"pezzi":["c","ch"],"fig":"cipolla","emoji":"🧅"}
+  ],
+  "c": [
+    {"id":"H-01","frase":"Io ▢ un cane.","pezzi":["ho","o"],"fig":"bambino con un cane","emoji":"🐕"},
+    {"id":"H-04","frase":"Vado ▢ scuola a piedi.","pezzi":["a","ha"],"fig":"zaino","emoji":"🎒"},
+    {"id":"H-05","frase":"I gatti ▢ fame.","pezzi":["hanno","anno"],"fig":"due gatti con le ciotole","emoji":"🐈"},
+    {"id":"AP-01","frase":"▢ape vola sul fiore.","pezzi":["Un'","Un"],"fig":"ape","emoji":"🐝"},
+    {"id":"AP-06","frase":"Oggi ▢ il sole.","pezzi":["c'è","ce"],"fig":"sole","emoji":"☀️"},
+    {"id":"AC-06","parola":"città","buco":[4,5],"pezzi":["à","a"],"fig":"città","emoji":"🏙️"}
+  ]
+}
+```
+
+Per il prototipo bastano le regole di §1.2 (un pezzo non giusto non entra mai nel buco; buco della stessa larghezza per tutti i pezzi), le consegne di §1.5 e gli aiuti di §1.6. Lu legge sempre la parola o la frase **giusta** (voce del dispositivo va bene per il prototipo). Nelle frasi di C la parola di `pezzi[0]` va scritta così com'è, con maiuscola e apostrofo.
+
 ---
 
 ## 2. Pesca il suono
