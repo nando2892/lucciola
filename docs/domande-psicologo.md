@@ -77,9 +77,9 @@ Testi proposti per Giorgio (chiavi in `testi/genitori-app.it.json`, G8). Giorgio
 
 Nessun "Grazie per la tua domanda, ti aiuteremo!": niente promesse di risultato.
 
-**Regola sul tempo** (Titolare, 8 dicembre 2026). Il genitore legge "3 giorni" come giorni di calendario, quindi è così che li contiamo: **72 ore dall'invio**, compresi sabato, domenica e festivi. Una domanda tornata dalla coda P0 per falso allarme (§3.3 punto 5) le conta dalla data di invio originale. Anche il rifiuto (§4.5) arriva entro 3 giorni: è una risposta. Se dopo **3 giorni** la domanda è ancora senza risposta, il genitore riceve subito un messaggio onesto (`genitori.app.domande.ritardo`: "Ci scusiamo: la risposta sta tardando. La domanda non conta nel tuo limite del mese.") e la domanda non conta nel limite mensile. La risposta arriva comunque, il prima possibile. Ogni ritardo va nel report mensile.
+**Regola sul tempo** (Titolare, 8 dicembre 2026). Il genitore legge "3 giorni" come giorni di calendario, quindi è così che li contiamo: **72 ore dall'invio**, compresi sabato, domenica e festivi. Una domanda tornata dalla coda P0 per falso allarme (§3.3 punto 5) le conta dalla data di invio originale. Anche il rifiuto (§4.5) arriva entro 3 giorni: è una risposta. Se dopo **3 giorni** la domanda è ancora senza risposta, il genitore riceve subito un messaggio onesto (`genitori.app.domande.ritardo`: "Ci scusiamo: la risposta sta tardando. La domanda non conta nel tuo limite del mese.") e la domanda non conta nel limite mensile. La risposta arriva comunque, il prima possibile. Ogni ritardo va nel report mensile. Non c'è più un obiettivo interno diverso da quello scritto al genitore (i vecchi 5 giorni lavorativi e l'avviso a 10 giorni non valgono più): il tempo che leggiamo noi è quello che legge lui.
 
-Il tempo vale solo per le domande normali. Per un'urgenza 3 giorni sono troppi: per questo il riquadro `genitori.app.domande.urgenza` sta **subito sotto** la frase sul tempo, e la Lista A ha i suoi tempi (§3.3).
+Il tempo vale solo per le domande normali. Le domande **"delicate"** (Lista B, §3.3) restano **entro 24 ore**, anche queste di calendario. Per un'urgenza 3 giorni sono troppi: per questo il riquadro `genitori.app.domande.urgenza` sta **subito sotto** la frase sul tempo, e la Lista A ha i suoi tempi (§3.3).
 
 ---
 
@@ -226,7 +226,7 @@ Si rifiuta quando la domanda è tutta in §1.2 e non resta niente da dire in gen
 - Nessun legame con i dati d'uso dell'app del bambino né con il riepilogo (§0.1): lo psicologo **non vede** quali giochi usa il bambino.
 - Lo psicologo non può esportare le domande fuori dal backend; nessuna copia per email.
 - Il registro (come `moderazione/`): data, coda, stato, chi ha risposto, tempo di risposta. Mai il testo.
-- Report mensile per il Titolare: numero di domande per coda, tempi medi, rifiuti per motivo, P0 (solo numeri).
+- Report mensile per il Titolare: numero di domande per coda, tempi medi, rifiuti per motivo, P0, **ogni ritardo** (normali oltre 72 ore, delicate oltre 24 ore, con le ore in più) (solo numeri).
 
 ---
 
@@ -333,7 +333,7 @@ Il segnaposto è il nome che il genitore dà al profilo (§0.1, inventario §9.5
 
 | # | Cosa | Chi |
 |---|---|---|
-| A1 | Nomina dello psicologo e del sostituto, accordo scritto | Titolare, D3 (a) |
+| A1 | Nomina dello psicologo e del sostituto, accordo scritto. **Nota per l'accordo:** "3 giorni di calendario" vuol dire coprire anche sabato, domenica, festivi e ferie, con il sostituto quando lo psicologo non c'è (turno scritto, §4.1); lo stesso per le 24 ore delle delicate | Titolare, D3 (a) |
 | A2 | Base giuridica, ruolo dello psicologo, consenso di uno o due genitori, conservazione e obblighi deontologici, obblighi di referto | legale, D3 (c) |
 | A3 | ~~Tempo di risposta~~ **Deciso** l'8 dicembre 2026: "entro 3 giorni" (commit 7e2b391). Resta da scrivere il turno nell'accordo (A1) | Titolare; turno: D3 (a) |
 | A4 | Costante unica dei numeri nell'app genitori con il 1522 | Luca, Matteo |
