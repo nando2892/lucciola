@@ -8,7 +8,8 @@
 //   risposta, la domanda è in ritardo: non conta più nel limite del mese e lo psicologo può comunque rispondere.
 //   Il ritardo si registra alla prima lettura dopo la scadenza (stato, elenco, coda, report): nessun processo a parte.
 // - Per mantenere la promessa (LUC-181), controllaScadenze() ogni 10 minuti: dopo ORE_PROMEMORIA (48) ore senza risposta
-//   un promemoria agli psicologi, dopo ORE_SOSTITUTO (60) la domanda passa anche al sostituto e lo sa il responsabile
+//   un promemoria agli psicologi, dopo ORE_SOSTITUTO (60) la domanda passa anche al sostituto (se non c'è, alla persona
+//   reperibile) e lo sa il responsabile
 //   della moderazione. Le delicate nella stessa proporzione delle loro 24 ore. Email senza il testo della domanda.
 // - Interruttori: DOMANDE_PSICOLOGO (spento in produzione) e FAMIGLIA_PLUS (attivo per tutti nella prova).
 //   Da spenti non si inviano domande e la coda dello psicologo è chiusa; leggere, cancellare e revocare il consenso
@@ -253,7 +254,8 @@ export class Domande {
     const c = this.config;
     const passi = [
       ['promemoria', 'promemoria_il', c.orePromemoria, c.psicologi],
-      ['sostituto', 'sostituto_il', c.oreSostituto, [...c.sostitutiPsicologo, ...c.responsabili]],
+      // Senza un sostituto nominato la domanda passa alla persona reperibile (REPERIBILI_EMAIL), sempre con il responsabile.
+      ['sostituto', 'sostituto_il', c.oreSostituto, [...(c.sostitutiPsicologo.length ? c.sostitutiPsicologo : c.reperibili), ...c.responsabili]],
     ];
     for (const [passo, colonna, ore, indirizzi] of passi) {
       const adesso = this.adesso();
@@ -272,7 +274,8 @@ export class Domande {
             link: `${c.urlSito}/psicologo/`,
           };
           for (const a of destinatari) {
-            await this.posta.invia({ a, oggetto: t(`piazza.email.domanda.${passo}.oggetto`), testo: t(`piazza.email.domanda.${passo}.corpo`, valori) });
+            const chiave = passo === 'sostituto' && !c.sostitutiPsicologo.length ? 'reperibile' : passo;
+            await this.posta.invia({ a, oggetto: t(`piazza.email.domanda.${chiave}.oggetto`), testo: t(`piazza.email.domanda.${chiave}.corpo`, valori) });
           }
           await this.db.query(`update domanda_psicologo set ${colonna} = $2 where id = $1 and ${colonna} is null`, [d.id, adesso]);
           partite[passo].push(d.id);

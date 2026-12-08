@@ -83,7 +83,7 @@ function voce(d){
     if(sc<=0)s.className='ritardo';meta.appendChild(s)}
   meta.appendChild(el('span',null,t('mod.dom.attesa',{ore:d.ore_attesa})));
   if(d.caso_delicato)meta.appendChild(el('span',null,t('mod.dom.delicata')));
-  /* dopo 60 ore (20 le delicate) la vede anche il sostituto (LUC-181) */
+  /* dopo 60 ore (20 le delicate) la vede anche il sostituto, o il reperibile se non c'è (LUC-181) */
   if(d.al_sostituto)meta.appendChild(el('strong',null,t('mod.dom.sostituto')));
   meta.appendChild(el('span',null,d.presa_da?t('mod.coda.presada',{nome:d.presa_da}):t('mod.coda.libera')));
   meta.appendChild(el('span',null,t(d.consenso_faq?'mod.dom.faq.si':'mod.dom.faq.no')));

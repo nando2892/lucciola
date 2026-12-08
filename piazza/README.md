@@ -88,7 +88,7 @@ Lo script stampa un indirizzo `otpauth://` da aggiungere a un'app di autenticazi
 | `DOMANDE_AL_MESE` | `2` | domande allo psicologo al mese per famiglia |
 | `ORE_RISPOSTA_DOMANDE`, `ORE_RISPOSTA_DELICATE` | `72`, `24` | tempo di risposta in ore dall'invio. **72 ore sono i 3 giorni promessi** al genitore ("Rispondiamo entro 3 giorni.", decisione del Titolare, 8 dic): se cambiate uno, cambiate anche il testo. Le delicate (Lista B) entro 24 ore |
 | `ORE_PROMEMORIA` | `48` | ore senza risposta prima del promemoria agli psicologi (`PSICOLOGI_EMAIL`), una volta per domanda. Per le delicate la stessa proporzione: 16 ore |
-| `ORE_SOSTITUTO` | `60` | ore senza risposta prima che la domanda passi anche al sostituto: email a `SOSTITUTI_PSICOLOGO_EMAIL` e a `RESPONSABILI_EMAIL`. Per le delicate 20 ore |
+| `ORE_SOSTITUTO` | `60` | ore senza risposta prima che la domanda passi anche al sostituto: email a `SOSTITUTI_PSICOLOGO_EMAIL` (se è vuota, a `REPERIBILI_EMAIL`) e a `RESPONSABILI_EMAIL`. Per le delicate 20 ore |
 | `SOSTITUTI_PSICOLOGO_EMAIL` | — | il sostituto dello psicologo (D3 a, Reg. §5.3). Le email di promemoria e sostituto non contengono il testo della domanda; se non partono, si riprova ogni 10 minuti |
 | `CONSERVAZIONE_DOMANDE_MESI` | `12` | provvisorio, finché Elena non dà le regole (LUC-160) |
 

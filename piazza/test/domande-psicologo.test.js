@@ -480,6 +480,26 @@ test('promemoria e sostituto: le delicate a 16 e 20 ore; senza indirizzi o con l
   }
 });
 
+test('sostituto: se non è nominato, a 60 ore la domanda passa alla persona reperibile, con il responsabile', async () => {
+  const o = orologio();
+  const amb = await avviaAmbiente({ ...ACCESE, adesso: o.adesso, sostitutiPsicologo: [] });
+  try {
+    const g = await amb.iscrivi('dom-reper@esempio.it', 'Genitore Reperibile');
+    const TESTO = 'Come lo aiuto con le tabelline?';
+    const a = (await g.post('/api/domande', { testo: TESTO })).body.id;
+    o.avanti(60);
+    assert.deepEqual(await amb.app.domande.controllaScadenze(), { promemoria: [a], sostituto: [a] });
+    const avvisi = amb.posta.inviate.filter((m) => /Manca il sostituto/.test(m.oggetto));
+    assert.deepEqual(avvisi.map((m) => m.a).sort(), ['reperibile@lucciola.test', 'responsabile@lucciola.test']);
+    assert.match(avvisi[0].testo, /persona reperibile/);
+    assert.equal(avvisi.some((m) => m.testo.includes(TESTO)), false);
+    const p = await psicologo(amb);
+    assert.equal((await p.get('/api/psicologo/domande')).body.domande[0].al_sostituto, true);
+  } finally {
+    await amb.chiudi();
+  }
+});
+
 test('promemoria e sostituto: niente con le domande spente', async () => {
   const o = orologio();
   const amb = await avviaAmbiente({ ...ACCESE, adesso: o.adesso });
