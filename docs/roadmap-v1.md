@@ -421,7 +421,9 @@ Si lavora di seguito e in parallelo dove si può. Una riga parte quando sono chi
 | 0 | Piano QA esteso: app genitori, abbinamento, community, area Professionisti | Davide | — |
 | 0 | **Giochi e strumenti v2 (§10.1):** mini-spec e item (LUC-220 strumenti, LUC-221 giochi) | Paolo | — |
 | 0 | Revisioni delle mini-spec (LUC-222, LUC-223) e stime (LUC-224, LUC-225); poi Chiara decide i tagli e apre i task di costruzione | Elena, Sofia, Matteo, Luca, Chiara | LUC-220, LUC-221 |
-| 1 | **Costruzione di A4 e A5** (strumenti, migliorie, giochi), testi rifiniti da Giorgio, audio con la voce di Lu | Matteo, Luca, Giorgio | revisioni e stime del passo 0 |
+| 0 | ~~Revisioni e stime~~ **fatte** l'8 dicembre: nessun taglio (§10.1) | — | — |
+| 1 | **Prototipo Squadra Scintilla** (LUC-231), davanti a tutto il resto | Matteo, Sofia, Elena | — |
+| 1 | **Costruzione di A4 e A5** (strumenti, migliorie, giochi), testi rifiniti da Giorgio, audio con la voce di Lu, figure di Sofia, pre-QA di Davide | Matteo, Luca, Sofia, Giorgio, Paolo, Davide | LUC-231 per Matteo |
 | **1** | **App del bambino:** area "Per i grandi", QR, riepilogo cifrato dietro interruttore, feedback a faccine (§7.4) | Matteo | LUC-110 |
 | 1 | **Backend in locale:** passaggio cifrato del riepilogo e abbinamento (stima di Luca: circa 17 giornate); poi presenza e discussioni dal vivo, Ritrovo, feedback, guide e notizie, candidature, notifiche email e push (stima della community in LUC-116: circa 48 giornate, 58 con margine, dopo lo scheletro dell'app genitori) | Luca (+ aiuto di LUC-116 sul carico, lo segue Alessandro) | LUC-110, LUC-112 |
 | 1 | **App genitori PWA:** schermate di §7.2, a partire da "Il mio bambino" | Matteo | LUC-110; per le parti community LUC-112 |
@@ -481,6 +483,7 @@ Valgono i default sotto. **Senza il nome dello specialista o il fornitore IA non
 | Account | **Account** Scaleway, Brevo, dominio, Google Play (Apple dopo) e fornitore IA, creati dal Titolare | Nessun agente crea account o usa chiavi | Tutto in locale |
 | D3 (d) | **Email e tempi di risposta** per professionisti ed enti | Per i contatti nei testi di `professionisti.html` | Nei testi niente email e niente tempi: si usa solo il modulo |
 | D3 (g) | Ok a canali e testo degli **inviti alla prova chiusa**, quando Sara li prepara | Primo contatto con persone esterne | Nessun invito, nessuna prova chiusa |
+| D6 | **Personaggio della tappa 3 della Squadra Scintilla:** Lontra Notizia (consigliata da Elena) o Tartaruga Torchio (§10.2). Tartaruga Turbo non si può usare (veto di Elena) | Il personaggio va nel prototipo e nella prova con le famiglie | Tartaruga Torchio, con il disegno che c'è già |
 | D4 | **Nuova Lu e nuova icona dell'app** (LUC-105, Sofia): anteprima in `design/lu/anteprima.html`, scheda in `design/lu-identita.md`, tono già validato da Elena (LUC-115). Chiesta da Alessandro in una scheda a parte su LUC-103 | Cambia l'immagine del brand e l'icona negli store | Luca e Matteo preparano l'integrazione (LUC-106), ma la Lu nuova non va online. Se il Titolare chiede modifiche, si apre un task per Sofia |
 
 ---
@@ -514,9 +517,29 @@ Unisce l'analisi di Paolo (`docs/giochi-strumenti-v2.md`, LUC-185) e le avventur
 
 **Non si tagliano mai:** Foto che parla, Calcolatrice che parla, Linea dei numeri, Alfabetiere.
 
+**Esito di revisioni e stime (8 dicembre):**
+- Elena (LUC-222) e Sofia (LUC-223): **ok a tutte le schede, con correzioni**. Nessuna blocca lo sviluppo. Le correzioni sono in fondo a `docs/spec-strumenti-v2.md` e `docs/spec-giochi-v2.md` ("Note di Elena", "Note di Sofia") e valgono come parte della spec.
+- Stime: Matteo **38,5 giornate, 44 con margine** (LUC-224); Luca **circa 43 giornate** con le correzioni dopo il QA (LUC-225). In parallelo sono circa 9 settimane, più le figure di Sofia (161 obbligatorie, 63–83 ore, più corsivo e alfabetiere).
+- **Nessun taglio.** Il Titolare ha deciso il 7 dicembre: nessuna data e tutto il pacchetto (§8). L'ordine di taglio qui sopra resta solo come riserva, se il Titolare fissa una data.
+- **Ordine dei giochi nella costruzione:** Completa la parola (serve anche al pilota) → Salta sulla linea → Calcolo con i trucchi → Pesca il suono per ultimo, perché dipende dai suoni isolati della voce (rischio 2 di Luca).
+- **Prima le basi comuni:** Matteo fa l'elenco unico degli strumenti, lo spazio in "Per i grandi" e "Leggi per me" riusabile; Luca divide il codice in file `js/` separati, il motore dei giochi v2, la voce per chiave e i numeri in parole (li fa Luca, non Matteo). Gli strumenti nuovi vanno in `js/strumenti/<id>.js`, per non litigare su `app.html`.
+- **Voce:** nei 2 giochi di matematica gli aiuti 1 e 3 usano la voce del telefono nella prima versione (circa 290 audio in meno). Prima di generare gli audio con ElevenLabs, Luca scrive quanti caratteri servono e il Titolare dà l'ok.
+- **Librerie (via di Chiara, con condizioni):** Tesseract.js e il modello italiano **salvati nel progetto**, senza CDN, con la verifica di rete di Davide. ML Kit su Android **solo se** la prova del traffico di Matteo mostra zero chiamate a Google. Se ne fa anche una sola, nell'app Android si usa Tesseract (circa 90 parole giuste su 100 invece di 95): in un'app per bambini niente metriche a terzi.
+- **iPhone nativo** (Apple Vision) resta fuori, come gli store Apple (§8, passo 7). Su iPhone la foto funziona nella PWA con Tesseract.
+- Le scelte marcate **[decidere]** nelle note di Sofia (Incolonnare in C, parole dell'alfabetiere che non si disegnano, tacche fitte di Salta sulla linea, cornice del trucco, figure di Pesca il suono) le decide **Paolo** prima che parta il pezzo che le usa.
+
+**Task di costruzione:** vedi i sotto-task di LUC-219 aperti l'8 dicembre (Matteo, Luca, Sofia, Giorgio, Paolo, Davide).
+
 ### 10.2 Fase 2 — subito dopo il lancio: avventura pilota "La Squadra Scintilla"
 
-Concept in LUC-226 (Elena), con le regole di Elena (LUC-227), eroi e tappe di Paolo (LUC-228), testi di Giorgio (LUC-229) e 2 personaggi di prova di Sofia (LUC-230). Per ora **solo concept**: niente codice e niente illustrazioni finali.
+Concept in LUC-226 (Elena), con le regole di Elena (LUC-227), eroi e tappe di Paolo (LUC-228), testi di Giorgio (LUC-229) e 2 personaggi di prova di Sofia (LUC-230). Per ora **solo concept**: niente codice e niente illustrazioni finali. Il concept è chiuso: `docs/avventure/squadra-scintilla-concept.md`.
+
+**Prototipo giocabile (LUC-231, chiesto dal Titolare l'8 dicembre, passa davanti a tutto):** creazione del supereroe e tappa 3 "Il giornale" con Completa la parola, da `app/#avventura-prova`. Con il veto di Elena (concept §2.2), anche nel prototipo:
+- **niente "Tartaruga Turbo"** e niente "Piano piano, ma ci arrivo". Il personaggio finale lo sceglie il Titolare: **Lontra Notizia** (consigliata da Elena) o **Tartaruga Torchio** (accettata da Elena senza parole né segni di velocità o lentezza). Intanto il prototipo usa Tartaruga Torchio, perché ha già il disegno;
+- **il Pasticcio non buca il giornale**: la macchina stampa solo coriandoli, e il bambino aiuta a finire i titoli scritti a mano;
+- gli item sono quelli di Paolo (`docs/spec-giochi-v2.md` §1.11).
+
+**Tappa giocabile nella prova con le famiglie:** la **3** (decisione di Chiara con Matteo), perché usa il gioco della fase 1 che si costruisce per primo e il prototipo esiste già.
 
 Decisioni del Titolare:
 - **I supereroi hanno anche loro un DSA**, mostrato con cose concrete e **mai con l'etichetta** (es. uno legge piano e usa "Leggi per me", una confonde b e d e usa il trucco della forma, uno non ricorda le tabelline e usa la tavola pitagorica). Restano supereroi; i gadget sono gli strumenti di Lucciola. Messaggio: usare gli strumenti è normale, anche gli eroi lo fanno.
