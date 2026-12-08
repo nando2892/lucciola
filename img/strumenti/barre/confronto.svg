@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 168" width="320" height="168" role="img" aria-labelledby="t-confronto d-confronto"><title id="t-confronto">Confronto: due barre, la differenza è il pezzo che manca</title><desc id="d-confronto">Due barre allineate a sinistra, una più corta; il pezzo che manca è tratteggiato con una doppia freccia. Tre caselle vuote.</desc>
+<rect width="320" height="168" rx="16" fill="#FFF4D6"/>
+<text x="16" y="26" font-family="Lexend,Verdana,sans-serif" font-size="17" font-weight="600" fill="#1C2340" text-anchor="start">Confronto</text>
+<rect x="24" y="40" width="272" height="44" rx="6" fill="#C9D3FF" stroke="#1C2340" stroke-width="2.5" />
+<rect x="138" y="47" width="44" height="30" rx="8" fill="#FFFFFF" stroke="#1C2340" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="24" y="104" width="168" height="44" rx="6" fill="#9FE3CF" stroke="#1C2340" stroke-width="2.5" />
+<rect x="86" y="111" width="44" height="30" rx="8" fill="#FFFFFF" stroke="#1C2340" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="192" y="104" width="104" height="44" rx="6" fill="none" stroke="#1C2340" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M194 92H294" stroke="#1C2340" stroke-width="2"/><path d="m201 87-7 5 7 5M287 87l7 5-7 5" fill="none" stroke="#1C2340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="222" y="111" width="44" height="30" rx="8" fill="#FFFFFF" stroke="#1C2340" stroke-width="2" stroke-dasharray="5 4"/>
+</svg>

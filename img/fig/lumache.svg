@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>lumache</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(-4 -6) scale(.62)">
+<path d="M10 100C10 94 16 92 24 92H78L84 70C86 64 94 64 96 70L94 92C92 100 86 104 76 104H16C12 104 10 102 10 100Z" fill="#FFEDB5"/>
+<path d="M88 66L84 50M94 66L100 50" stroke-width="3"/>
+<circle cx="84" cy="48" r="3.5" fill="#1C2340" stroke="none"/>
+<circle cx="100" cy="48" r="3.5" fill="#1C2340" stroke="none"/>
+<circle cx="48" cy="70" r="24" fill="#D49A6A"/>
+<path d="M48 70C48 66 54 66 54 70C54 77 43 79 41 70C39 60 54 56 60 64C67 74 57 88 44 86" stroke-width="3"/>
+</g>
+<g transform="translate(44 42) scale(.62)">
+<path d="M10 100C10 94 16 92 24 92H78L84 70C86 64 94 64 96 70L94 92C92 100 86 104 76 104H16C12 104 10 102 10 100Z" fill="#FFEDB5"/>
+<path d="M88 66L84 50M94 66L100 50" stroke-width="3"/>
+<circle cx="84" cy="48" r="3.5" fill="#1C2340" stroke="none"/>
+<circle cx="100" cy="48" r="3.5" fill="#1C2340" stroke="none"/>
+<circle cx="48" cy="70" r="24" fill="#F0604A"/>
+<path d="M48 70C48 66 54 66 54 70C54 77 43 79 41 70C39 60 54 56 60 64C67 74 57 88 44 86" stroke-width="3"/>
+</g>
+</g></svg>

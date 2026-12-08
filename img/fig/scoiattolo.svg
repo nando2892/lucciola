@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>scoiattolo</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M62 92C96 96 112 70 102 44C96 26 74 20 68 34C64 46 82 50 80 64C78 76 68 84 60 88Z" fill="#9C6640"/>
+<path d="M88 40C94 50 94 62 88 74" stroke-width="2"/>
+<path d="M38 64C32 76 32 96 40 104H70C74 94 72 76 66 64Z" fill="#D49A6A"/>
+<path d="M42 104H34M66 104H74" stroke-width="3"/>
+<path d="M41 36L38 22L50 32Z" fill="#D49A6A"/>
+<circle cx="50" cy="50" r="16" fill="#D49A6A"/>
+<path d="M56 36L62 24L64 38Z" fill="#D49A6A"/>
+<circle cx="44" cy="47" r="2.8" fill="#1C2340" stroke="none"/>
+<circle cx="35" cy="54" r="2" fill="#1C2340" stroke="none"/>
+<ellipse cx="46" cy="80" rx="8" ry="10" fill="#9C6640"/>
+<path d="M38 74C42 68 50 68 54 74" fill="#D49A6A"/>
+</g></svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>acquario</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<rect x="12" y="28" width="96" height="74" rx="6" fill="#FFFFFF"/>
+<path d="M15 40H105V96C105 98 104 99 102 99H18C16 99 15 98 15 96Z" fill="#A8DBF5" stroke="none"/>
+<path d="M15 88H105V96C105 98 104 99 102 99H18C16 99 15 98 15 96Z" fill="#D49A6A" stroke-width="2"/>
+<path d="M28 88C24 76 32 68 28 56M34 88C38 76 32 70 38 62" stroke="#24876F" stroke-width="3"/>
+<path d="M78 62L88 54V70Z" fill="#FFC83D" stroke-width="2"/>
+<path d="M54 62C60 52 74 52 80 62C74 72 60 72 54 62Z" fill="#FFC83D" stroke-width="2"/>
+<circle cx="61" cy="60" r="2" fill="#1C2340" stroke="none"/>
+<circle cx="50" cy="48" r="2.5" stroke-width="2"/>
+<circle cx="46" cy="36" r="2" stroke-width="2"/>
+<rect x="12" y="28" width="96" height="74" rx="6"/>
+<path d="M15 40H105" stroke-width="2"/>
+<path d="M8 104H112" stroke-width="3"/>
+</g></svg>

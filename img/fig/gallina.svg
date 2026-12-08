@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>gallina</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M52 96V108M66 96V108M46 108H56M62 108H72" stroke-width="7"/>
+<path d="M52 96V108M66 96V108M46 108H56M62 108H72" stroke="#FFC83D" stroke-width="2"/>
+<path d="M76 26C74 16 82 14 84 20C86 14 94 16 91 26Z" fill="#E2483B"/>
+<path d="M14 50L28 60C34 52 48 48 62 52C66 46 68 40 70 34C72 24 82 22 89 26C96 30 96 38 94 44C102 56 102 74 92 86C80 98 44 100 30 88C20 80 14 66 14 50Z" fill="#D49A6A"/>
+<path d="M95 34L106 39L95 44Z" fill="#FFC83D"/>
+<path d="M93 46C96 52 92 56 89 50Z" fill="#E2483B" stroke-width="2"/>
+<circle cx="85" cy="34" r="2.8" fill="#1C2340" stroke="none"/>
+<path d="M40 66C52 58 70 60 74 70C68 82 50 84 40 76Z" fill="#9C6640" stroke-width="2"/>
+</g></svg>

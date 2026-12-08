@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 168" width="320" height="168" role="img" aria-labelledby="t-tolgo-resta d-tolgo-resta"><title id="t-tolgo-resta">Tolgo o resta: dal tutto si toglie una parte</title><desc id="d-tolgo-resta">Una barra lunga per il tutto; sotto, la parte che resta piena e la parte tolta tratteggiata. Tre caselle vuote.</desc>
+<rect width="320" height="168" rx="16" fill="#FFF4D6"/>
+<text x="16" y="26" font-family="Lexend,Verdana,sans-serif" font-size="17" font-weight="600" fill="#1C2340" text-anchor="start">Tolgo o resta</text>
+<rect x="24" y="38" width="272" height="44" rx="6" fill="#FFEDB5" stroke="#1C2340" stroke-width="2.5" />
+<rect x="138" y="45" width="44" height="30" rx="8" fill="#FFFFFF" stroke="#1C2340" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="24" y="104" width="160" height="44" rx="6" fill="#9FE3CF" stroke="#1C2340" stroke-width="2.5" />
+<rect x="82" y="111" width="44" height="30" rx="8" fill="#FFFFFF" stroke="#1C2340" stroke-width="2" stroke-dasharray="5 4"/>
+<defs><pattern id="tg" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V10" stroke="#5B6280" stroke-width="2"/></pattern></defs><rect x="184" y="104" width="112" height="44" rx="6" fill="url(#tg)" stroke="#1C2340" stroke-width="2.5" stroke-dasharray="7 5"/>
+<rect x="218" y="111" width="44" height="30" rx="8" fill="#FFFFFF"/>
+<rect x="218" y="111" width="44" height="30" rx="8" fill="#FFFFFF" stroke="#1C2340" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M244 156c10 6 24 6 34 0" fill="none" stroke="#1C2340" stroke-width="2" stroke-linecap="round"/><path d="m272 151 7 5-6 6" fill="none" stroke="#1C2340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

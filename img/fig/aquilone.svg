@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>aquilone</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M60 78C56 86 66 92 60 100C54 108 64 112 60 116" stroke-width="2"/>
+<path d="M52 86L60 90L52 94ZM68 86L60 90L68 94Z" fill="#F0604A" stroke-width="2"/>
+<path d="M52 102L60 106L52 110ZM68 102L60 106L68 110Z" fill="#4D6CF0" stroke-width="2"/>
+<path d="M60 6L92 40L60 78L28 40Z" fill="#FFC83D"/>
+<path d="M60 6L92 40H60Z" fill="#F0604A"/>
+<path d="M28 40H60V78Z" fill="#4D6CF0"/>
+<path d="M60 6L92 40L60 78L28 40Z"/>
+<path d="M60 6V78M28 40H92" stroke-width="2"/>
+</g></svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>cuoio</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M40 46C40 20 80 20 80 46" stroke-width="11"/>
+<path d="M40 46C40 20 80 20 80 46" stroke="#9C6640" stroke-width="5"/>
+<path d="M22 50C22 46 26 44 30 44H90C94 44 98 46 98 50L104 98C104 102 100 104 96 104H24C20 104 16 102 16 98Z" fill="#D49A6A"/>
+<path d="M22 50C22 46 26 44 30 44H90C94 44 98 46 98 50L100 70C80 76 40 76 20 70Z" fill="#9C6640"/>
+<path d="M26 56L24 68M94 56L96 68M24 96H96" stroke="#FFF4D6" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="54" y="66" width="12" height="12" rx="3" fill="#FFC83D" stroke-width="2"/>
+</g></svg>

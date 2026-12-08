@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 90" width="170" height="90" role="img"><title>Banconota da 5 euro</title>
+<rect x="25.0" y="14.0" width="120" height="62" rx="5" fill="#C3C9D6" stroke="#1C2340" stroke-width="2.5"/>
+<path d="M87.4 68.0V45.0a19.2 19.2 0 0 1 38.4 0V68.0" fill="none" stroke="#1C2340" stroke-width="2" opacity=".55"/>
+<path d="M87.4 68.0H125.8" stroke="#1C2340" stroke-width="2" opacity=".55"/>
+<text x="34.0" y="31.0" font-family="Atkinson Hyperlegible,Lexend,Verdana,sans-serif" font-size="12" font-weight="700" fill="#1C2340" text-anchor="start">5 €</text>
+<text x="59.8" y="67.0" font-family="Atkinson Hyperlegible,Lexend,Verdana,sans-serif" font-size="34" font-weight="700" fill="#1C2340" text-anchor="middle">5</text>
+</svg>

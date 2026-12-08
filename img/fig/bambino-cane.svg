@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>io ho un cane</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M32 62H48L52 104H44L40 84L36 104H28Z" fill="#4D6CF0"/>
+<path d="M26 40C26 34 30 32 34 32H46C50 32 54 34 54 40L56 66H24Z" fill="#FFC83D"/>
+<path d="M54 42L66 56" stroke-width="7"/>
+<path d="M54 42L66 56" stroke="#FFC83D" stroke-width="2"/>
+<circle cx="40" cy="20" r="12" fill="#F7CDAE"/>
+<path d="M28 18C28 10 34 6 40 6C47 6 53 10 52 18C46 16 40 12 36 12C34 14 30 17 28 18Z" fill="#9C6640"/>
+<circle cx="36" cy="21" r="2.2" fill="#1C2340" stroke="none"/>
+<circle cx="45" cy="21" r="2.2" fill="#1C2340" stroke="none"/>
+<path d="M37 26C39 28 42 28 44 26" stroke-width="2"/>
+<path d="M104 92C112 88 112 78 108 74" stroke-width="9"/>
+<path d="M104 92C112 88 112 78 108 74" stroke="#FFF4D6" stroke-width="3"/>
+<path d="M72 74C68 86 68 98 70 104H104C106 96 104 84 96 74Z" fill="#FFF4D6"/>
+<path d="M80 90V104M92 90V104" stroke-width="2"/>
+<path d="M70 62C70 52 76 46 84 46C92 46 98 52 98 62C98 72 92 78 84 78C76 78 70 72 70 62Z" fill="#FFF4D6"/>
+<path d="M72 52C64 54 62 66 66 72C70 70 72 62 74 56Z" fill="#9C6640"/>
+<path d="M96 52C104 54 106 66 102 72C98 70 96 62 94 56Z" fill="#9C6640"/>
+<circle cx="79" cy="60" r="2.4" fill="#1C2340" stroke="none"/>
+<circle cx="89" cy="60" r="2.4" fill="#1C2340" stroke="none"/>
+<path d="M81 68H87L84 71Z" fill="#1C2340" stroke-width="2"/>
+<path d="M68 58L66 56" stroke="none"/>
+</g></svg>

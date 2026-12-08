@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>chitarra</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(35 60 62)">
+<rect x="55" y="-4" width="10" height="44" rx="2" fill="#9C6640"/>
+<rect x="52" y="-10" width="16" height="10" rx="3" fill="#9C6640"/>
+<path d="M60 34C72 34 78 42 78 52C78 58 74 62 74 64C82 68 86 76 86 84C86 98 74 108 60 108C46 108 34 98 34 84C34 76 38 68 46 64C46 62 42 58 42 52C42 42 48 34 60 34Z" fill="#D49A6A"/>
+<circle cx="60" cy="70" r="8" fill="#26305C"/>
+<rect x="51" y="90" width="18" height="6" rx="2" fill="#9C6640" stroke-width="2"/>
+<path d="M57 -4V92M63 -4V92" stroke-width="1.5"/>
+</g>
+</g></svg>

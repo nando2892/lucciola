@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 90" width="170" height="90" role="img"><title>Banconota da 50 euro</title>
+<rect x="15.0" y="6.5" width="140" height="77" rx="5" fill="#FFC83D" stroke="#1C2340" stroke-width="2.5"/>
+<path d="M87.8 75.5V45.0a22.400000000000002 22.400000000000002 0 0 1 44.800000000000004 0V75.5" fill="none" stroke="#1C2340" stroke-width="2" opacity=".55"/>
+<path d="M87.8 75.5H132.6" stroke="#1C2340" stroke-width="2" opacity=".55"/>
+<text x="24.0" y="23.5" font-family="Atkinson Hyperlegible,Lexend,Verdana,sans-serif" font-size="12" font-weight="700" fill="#1C2340" text-anchor="start">50 €</text>
+<text x="55.599999999999994" y="74.5" font-family="Atkinson Hyperlegible,Lexend,Verdana,sans-serif" font-size="34" font-weight="700" fill="#1C2340" text-anchor="middle">50</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>cuoco</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 108C26 88 40 76 60 76C80 76 94 88 94 108Z" fill="#FFFFFF"/>
+<path d="M52 78L60 92L68 78Z" fill="#F0604A" stroke-width="2"/>
+<circle cx="50" cy="96" r="2.5" fill="#1C2340" stroke="none"/>
+<circle cx="70" cy="96" r="2.5" fill="#1C2340" stroke="none"/>
+<circle cx="50" cy="104" r="2.5" fill="#1C2340" stroke="none"/>
+<circle cx="70" cy="104" r="2.5" fill="#1C2340" stroke="none"/>
+<circle cx="60" cy="58" r="17" fill="#B97A55"/>
+<circle cx="54" cy="57" r="2.4" fill="#1C2340" stroke="none"/>
+<circle cx="66" cy="57" r="2.4" fill="#1C2340" stroke="none"/>
+<path d="M55 64C58 67 62 67 65 64" stroke-width="2"/>
+<path d="M42 42H78V34H42Z" fill="#FFFFFF"/>
+<path d="M42 36C32 36 26 28 30 20C33 13 42 12 46 16C48 8 58 4 64 9C70 5 80 8 82 16C88 14 94 20 92 27C90 33 84 36 78 36Z" fill="#FFFFFF"/>
+</g></svg>

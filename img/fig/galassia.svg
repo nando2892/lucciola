@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>galassia</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="60" cy="60" r="50" fill="#26305C"/>
+<path d="M60 60C60 52 72 52 72 62C72 76 50 78 46 62C42 44 66 34 80 46C94 58 88 84 66 90C42 96 24 76 28 54" stroke="#C9D3FF" stroke-width="7"/>
+<circle cx="60" cy="61" r="7" fill="#FFC83D" stroke="none"/>
+<path d="M30 30L32 35L37 37L32 39L30 44L28 39L23 37L28 35Z" fill="#FFC83D" stroke="none"/>
+<path d="M92 28L93.5 32L97.5 33.5L93.5 35L92 39L90.5 35L86.5 33.5L90.5 32Z" fill="#FFC83D" stroke="none"/>
+<path d="M90 88L91.5 92L95.5 93.5L91.5 95L90 99L88.5 95L84.5 93.5L88.5 92Z" fill="#FFEDB5" stroke="none"/>
+<circle cx="24" cy="80" r="2" fill="#FFEDB5" stroke="none"/>
+<circle cx="102" cy="62" r="2" fill="#FFEDB5" stroke="none"/>
+<circle cx="60" cy="60" r="50"/>
+</g></svg>

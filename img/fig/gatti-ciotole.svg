@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>i gatti hanno fame</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(-6 18) scale(.62)">
+<path d="M44 56C34 72 32 92 36 104H84C88 92 86 72 76 56Z" fill="#D49A6A"/>
+<path d="M40 36L38 14L54 26C58 25 62 25 66 26L82 14L80 36C84 44 82 54 76 58C70 63 50 63 44 58C38 54 36 44 40 36Z" fill="#D49A6A"/>
+<circle cx="51" cy="42" r="3.5" fill="#1C2340" stroke="none"/>
+<circle cx="69" cy="42" r="3.5" fill="#1C2340" stroke="none"/>
+<path d="M56 49H64L60 53Z" fill="#FFB4A6" stroke-width="2"/>
+</g>
+<g transform="translate(46 18) scale(.62)">
+<path d="M44 56C34 72 32 92 36 104H84C88 92 86 72 76 56Z" fill="#C3C9D6"/>
+<path d="M40 36L38 14L54 26C58 25 62 25 66 26L82 14L80 36C84 44 82 54 76 58C70 63 50 63 44 58C38 54 36 44 40 36Z" fill="#C3C9D6"/>
+<circle cx="51" cy="42" r="3.5" fill="#1C2340" stroke="none"/>
+<circle cx="69" cy="42" r="3.5" fill="#1C2340" stroke="none"/>
+<path d="M56 49H64L60 53Z" fill="#FFB4A6" stroke-width="2"/>
+</g>
+<path d="M10 92H50L46 104H14Z" fill="#F0604A"/>
+<path d="M70 92H110L106 104H74Z" fill="#4D6CF0"/>
+<path d="M6 106H114" stroke-width="2"/>
+</g></svg>

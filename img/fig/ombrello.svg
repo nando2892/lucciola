@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>ombrello</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M60 62V98C60 108 46 108 46 98" stroke-width="5"/>
+<path d="M60 18V10"/>
+<path d="M10 62C10 34 34 18 60 18C86 18 110 34 110 62C102 55 94 55 85 62C77 55 68 55 60 62C52 55 43 55 35 62C26 55 18 55 10 62Z" fill="#F0604A"/>
+<path d="M60 18V62M60 18C46 30 38 46 35 60M60 18C74 30 82 46 85 60" stroke-width="2"/>
+<path d="M24 42C28 34 34 28 42 24" stroke="#FFFFFF" stroke-width="3"/>
+</g></svg>
