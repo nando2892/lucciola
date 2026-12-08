@@ -223,8 +223,31 @@ DESCR = {
     "fischio": ("fischio", "fischietto"),
     "sci": ("sci", "un paio di sci"),
     "asciugamano": ("asciugamano", "asciugamano piegato"),
-    "quindici": ("quindici", "QUINDICI: da decidere con Paolo (un numero non si disegna senza cifre)"),
-    "cuore-2": None,  # segnaposto: non usato
+    "quindici": ("quindici", "quindici lucciole: una cornice da dieci piena e cinque accanto, senza cifre"),
+    # --- decisioni di Paolo (LUC-240): Alfabetiere §8.5
+    "gnu": ("gnu", "gnu, l'animale con le corna e la barba"),
+    "biglietto": ("biglietto", "biglietto del treno"),
+    "conigli": ("conigli", "due conigli"),
+    "quercia": ("quercia", "quercia con le ghiande"),
+    "cassa": ("cassa", "cassa del supermercato"),
+    "sera": ("sera", "cielo di sera con il sole che tramonta"),
+    "serra": ("serra", "serra di vetro con le piantine"),
+    # --- decisioni di Paolo (LUC-240): Pesca il suono B1 e riserve
+    "tromba": ("tromba", "tromba"),
+    "gamba": ("gamba", "gamba con il ginocchio e il piede"),
+    "ruota": ("ruota", "ruota di bicicletta"),
+    "panda": ("panda", "panda"),
+    "tenda": ("tenda", "tenda da campeggio"),
+    "fiamma": ("fiamma", "fiamma di una candela"),
+    "spugna": ("spugna", "spugna gialla con i buchi"),
+    "mosca": ("mosca", "mosca"),
+    "flauto": ("flauto", "flauto dolce"),
+    "scarpa": ("scarpa", "scarpa da ginnastica"),
+    "piuma": ("piuma", "piuma"),
+    "piede": ("piede", "piede"),
+    "puma": ("puma", "puma"),
+    "tigre": ("tigre", "tigre"),
+    "capra": ("capra", "capra"),
     "bambino": ("bambino", "bambino"),
     "campo": ("campo", "campo coltivato a righe"),
     "lampada": ("lampada", "lampada da scrivania"),
@@ -248,23 +271,30 @@ USO = {
                 "squalo cuore cuoco scuola acqua acquario subacqueo aquilone aquila geranio scienziata "
                 "ascensore conchiglia cuoio squadra ingegnere medaglia ape orso arancia albero amica sole "
                 "salita aereo ago lago citta caffe colibri venerdi te",
-    "pesca": "cane casa nave luna lupo pane mela mare vela topo torta sole sedia rana rosa lana vaso "
-             "naso pera gatto gallo tetto fata foca patata farfalla formica palla pallone limone mano "
-             "sale uva oca ape treno trono prato porta piatto bruco barca bosco palma pala lama fiore "
-             "fiume fieno volpe polpo pollo drago ragno spada spago casco cesto tasca freno strada "
-             "stella letto botte notte bocca moto foto mucca",
+    # figure di spec-giochi-v2 §2.6 (A1, A2, A3, B1, B3) dopo LUC-240: 70
+    "pesca": "ape barca bocca botte bruco cane casa casco cesto cuore drago farfalla fata fiamma fiore "
+             "flauto foca formica foto gallo gamba gatto lana letto limone luna lupo mano mare mela "
+             "mosca moto mucca naso nave notte oca pala palla pallone panda pane patata pera pollo "
+             "polpo porta ragno rana rosa ruota sale scala scarpa sciarpa sedia sole spada spugna "
+             "tenda tetto topo torta treno tromba trono uva vaso vela volpe",
+    # le 2 riserve di B1 (R1, R2): entrano solo se un item non passa la prova
+    "riserve": "piuma piede puma tigre topo capra",
     "alfabetiere": "ape barca casa dado erba foca gufo hotel isola luna mela nave oca pera quadro rana "
                    "sole topo uva vaso zaino jeans koala wafer xilofono yogurt",
     "suoni": "casa cono cubo chiodo oche cipolla cena ciabatta ciondolo ciuffo gatto gomma gufo ghiro "
-             "ghepardo giraffa gelato giacca giostra giubbotto lavagna castagne ragni gnomo foglia "
-             "coniglio scala scopa scudo fischio maschera sci pesce sciarpa asciugamano quaderno "
-             "quindici cuore cuoco scuola acqua bambino ombrello campo lampada pala palla nonno carro "
-             "sette penna coppia",
+             "ghepardo giraffa gelato giacca giostra giubbotto lavagna castagne ragni gnomo gnu foglia "
+             "biglietto conigli aglio scala scopa scudo fischio maschera sci pesce sciarpa asciugamano "
+             "quaderno quercia quindici quota cuore cuoco scuola acqua bambino ombrello campo lampada "
+             "pala palla note notte tori torri capello cappello casa cassa sera serra",
 }
-# Pesca il suono ha 69 figure secondo immagini-giochi.md: verificato sotto.
-RISCHIO = "freno fieno spago prato strada bosco fiume sale lama palma tasca".split()
-# Parole di §8.5 senza figura chiara (decide Paolo, Note di Sofia §8): la casella mostra solo la parola
-SENZA_FIGURA = "ognuno moglie figli questo quota nono caro sete sette pena copia quindici".split()
+# Prova delle figure (spec-giochi-v2 §2.6, LUC-240): le giuste di A1, A3, B1, le incerte di A2 e B3
+# (sale, botte, lana) e le riserve. Passa se almeno 3 bambini su 4 la indicano subito.
+DA_PROVARE = ("cane luna mela topo sole rana vaso pera gatto fata farfalla pallone patata nave "
+              "naso mare ape uva oca lupo "
+              "treno tromba bruco panda fiore volpe polpo drago spada casco flauto scarpa "
+              "sale botte lana piuma tigre").split()
+# §8.5, Nota 3 (LUC-240): solo quota resta senza figura (sola parola, stessa cornice)
+SENZA_FIGURA = ["quota"]
 
 
 def main():
@@ -284,7 +314,7 @@ def main():
         figure[k] = {"alt": parola, "cosa": cosa, "usi": usi[k],
                      "file": f"img/fig/{k}.svg",
                      "pronta": os.path.exists(os.path.join(cartella, k + ".svg"))}
-        if k in RISCHIO:
+        if k in DA_PROVARE:
             figure[k]["da_provare"] = True
     pesca = {p for p in USO["pesca"].split()}
     comp = {p for p in USO["completa"].split()}
