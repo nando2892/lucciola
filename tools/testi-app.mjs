@@ -9,8 +9,12 @@ import {fileURLToPath} from 'node:url';
 
 const ROOT=join(dirname(fileURLToPath(import.meta.url)),'..');
 const PAGINA=join(ROOT,'app.html'),FILE_TESTI=join(ROOT,'testi','app.it.json');
-/* chiavi pronte in copy-app per i giochi che arrivano dopo la v1 (spec-didattica §4) */
-const DOPO=['gioco.orecchio.','gioco.pezzetti.','gioco.rana.'];
+/* chiavi pronte per gli strumenti v2 e i 4 giochi nuovi della fase 1 (LUC-219, LUC-239), non ancora nel codice */
+const DOPO=['strumento.comune.','strumento.foto.','strumento.calc.','strumento.linea.','strumento.alfa.','strumento.colonna.',
+  'strumento.timer.','strumento.misure.','strumento.problema.','strumento.pita.nascondi','strumento.pita.copri','strumento.pita.domanda.',
+  'strumento.pita.riga.','strumento.lista.gruppo.','strumento.lista.passo.','strumento.lista.materia.','strumento.lista.cosa.',
+  'strumento.lista.giorno.','strumento.lista.rilegge.','strumento.lista.passato','strumento.lista.zaino','grandi.strumenti.','grandi.giochi.',
+  'gioco.comune.toste','gioco.comune.ripasso','gioco.parola.','gioco.suono.','gioco.linea.','gioco.trucchi.'];
 /* chiavi di copy-app che il codice non usa, con il motivo */
 const NON_USATE={};
 const cmd=process.argv[2]||'controlla';
@@ -61,12 +65,16 @@ const inHtml=new Set([...html.keys()].map(k=>k.split('@')[0]));
 const orfane=Object.keys(testi).filter(k=>!inHtml.has(k)&&!usate.has(k)&&!citate.has(k)&&![...prefissi].some(p=>k.startsWith(p))&&!(k in NON_USATE));
 for(const k of orfane)(DOPO.some(p=>k.startsWith(p))?avvisi:errori).push(`chiave mai usata: ${k}`);
 
+/* SC7 di spec-strumenti-v2 (con E2 di Elena): parole che non compaiono mai nei testi di strumenti e giochi */
+const VIETATE=/(?<![\p{L}])(errore|sbagliat\p{L}*|sbagli|non valido|aiutino|facile|speciale|DSA|dislessia|PDP|scaduto|ritardo|veloce|presto|record|brav[oaie]|bravissim\p{L}*|lent[oaie]|sbrigati|piccolo|piccoli)(?![\p{L}])/iu;
+for(const [k,v] of Object.entries(testi))if(/^(strumento|gioco)\./.test(k)&&VIETATE.test(v))errori.push(`parola vietata (SC7) in ${k}: ${JSON.stringify(v)}`);
+
 /* frasi scritte a mano nell'HTML (fuori da data-t, script, style, svg): ce ne devono essere zero */
 const nudo=src.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>|<title>[\s\S]*?<\/title>/g,'').replace(RE_EL,'');
 for(const m of nudo.matchAll(/>([^<>]*[A-Za-zÀ-ÿ]{3,}[^<>]*)</g))errori.push(`testo scritto nell'HTML fuori da data-t: ${JSON.stringify(m[1].trim())}`);
 /* G8 (LUC-42): la chat di Lu legge le frasi con t('chat.…'), nessun catalogo scritto nel codice */
 if(/\bLU_CHAT\b/.test(js))errori.push('catalogo LU_CHAT scritto in app.html: le frasi della chat vanno in testi/app.it.json');
 
-if(avvisi.length)console.log(`ℹ ${avvisi.length} chiavi pronte per i giochi dopo la v1 (${DOPO.join(' ')})`);
+if(avvisi.length)console.log(`ℹ ${avvisi.length} chiavi pronte per strumenti e giochi della fase 1, non ancora nel codice`);
 if(errori.length){console.error(errori.map(e=>'✗ '+e).join('\n'));console.error(`\n${errori.length} problemi`);process.exit(1)}
 console.log(`✓ ${Object.keys(testi).length} testi dell'app, tutti usati e allineati (app.html)`);

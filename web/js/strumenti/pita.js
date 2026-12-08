@@ -37,7 +37,7 @@ g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.classList.contains('col')){if(pa)pitaRis(pa,+b.dataset.c);else{speak(b.textContent)}return}
   pitaRis(+b.dataset.r,+b.dataset.c)});
 $('#pNascondi').onclick=()=>{nascosta=nascosta?false:'tutte';scoperte.clear();chiesta=null;pa=null;dipingi();
-  if(nascosta)speak(t('strumento.pita.nascondi.voce'),{tocco:true})};
+  if(nascosta)speak(t('strumento.pita.nascondi.spiega'),{tocco:true})};
 $('#pCopri').onclick=()=>{scoperte.clear();chiesta=null;dipingi()};
 /* ogni volta che si apre lo strumento i risultati si vedono (TP4) */
 A.alApri('pita',()=>{nascosta=false;scoperte.clear();chiesta=null;pa=null;$('#pRes').textContent='';$('#pTrick').textContent='';
