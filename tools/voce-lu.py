@@ -10,6 +10,7 @@ Uso:
   python3 tools/voce-lu.py genera --prova 5 genera le prime 5 frasi che mancano (oppure --prova id1,id2,...)
   python3 tools/voce-lu.py genera           genera tutte le frasi che mancano (salta gli mp3 già fatti)
   python3 tools/voce-lu.py indice           rifà web/app/voce/indice.json (lo fa anche "genera")
+  python3 tools/voce-lu.py conta            caratteri ancora da generare, per lotto (prima di generare, ok del Titolare)
 
 La chiave sta solo in ~/.config/lucciola/elevenlabs.env (ELEVENLABS_API_KEY): non va mai nel repo, nei log o nell'app.
 Tetto: 30.000 caratteri in tutto (frasi.json). Se le frasi superano il tetto lo script si ferma.
@@ -48,14 +49,17 @@ def frasi():
     G = json.loads((ROOT / 'testi/giochi.it.json').read_text())
     out, visti = [], {}
 
-    def add(id, testo, dire=None):
+    def add(id, testo, dire=None, per_chiave=False):
         k = chiave_norm(testo)
-        if not k or k in visti:
+        if not k or (k in visti and not per_chiave):
             return
-        visti[k] = id
+        if not per_chiave:
+            visti[k] = id
         f = {'id': id, 'testo': testo}
         if dire and dire != testo:
             f['dire'] = dire
+        if per_chiave:  # voce per chiave (LUC-237): l'app la cerca per id, non per testo ("gatto" e "gatto" detto piano)
+            f['chiave'] = True
         out.append(f)
 
     # chat a pulsanti: l'app legge luVoce(testo), cioè i numeri di aiuto cifra per cifra ("1 9 6 9 6")
@@ -173,7 +177,9 @@ def indice(elenco):
     def url(f):
         mp3 = OUT / (f['id'] + '.mp3')
         return mp3.name + '?v=' + hashlib.sha1(mp3.read_bytes()).hexdigest()[:8]
-    idx = {chiave_norm(f['testo']): url(f) for f in elenco if (OUT / (f['id'] + '.mp3')).exists()}
+    # le frasi per chiave stanno nell'indice come "#id": non si mescolano con quelle cercate per testo
+    idx = {('#' + f['id']) if f.get('chiave') else chiave_norm(f['testo']): url(f)
+           for f in elenco if (OUT / (f['id'] + '.mp3')).exists()}
     (OUT / 'indice.json').write_text(json.dumps(idx, ensure_ascii=False, separators=(',', ':'), sort_keys=True) + '\n')
     print('indice: %d frasi su %d' % (len(idx), len(elenco)))
 
@@ -189,6 +195,18 @@ def main():
             sys.exit('oltre il tetto: fermarsi e chiedere prima di generare')
         return
     el = json.loads(FRASI.read_text())
+    if cmd == 'conta':  # caratteri da generare per lotto (prefisso dell'id), da scrivere su LUC-219 prima di generare
+        lotti = {}
+        for f in el:
+            if (OUT / (f['id'] + '.mp3')).exists():
+                continue
+            lotto = '.'.join(f['id'].split('.')[:2])
+            n, c = lotti.get(lotto, (0, 0))
+            lotti[lotto] = (n + 1, c + len(f.get('dire', f['testo'])))
+        for lotto, (n, c) in sorted(lotti.items()):
+            print('%-28s %5d file %7d caratteri' % (lotto, n, c))
+        print('%-28s %5d file %7d caratteri' % ('totale', sum(n for n, c in lotti.values()), sum(c for n, c in lotti.values())))
+        return
     if cmd == 'indice':
         return indice(el)
     if cmd != 'genera':

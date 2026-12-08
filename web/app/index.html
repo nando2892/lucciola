@@ -879,6 +879,8 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 <!-- LUC-117: QR e cifratura in locale, nessuna libreria esterna (G5, LUC-110) -->
 <script src="../js/qr.js"></script>
 <script src="../js/legame.js"></script>
+<script src="../js/numeri.js"></script>
+<script src="../js/giochi/motore.js"></script>
 <script>
 LuTesti.pronto.then(()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -905,8 +907,11 @@ addEventListener('online',rete);addEventListener('offline',rete);rete();
    in fase di sviluppo (tools/voce-lu.py) e messi in cache dal service worker: l'app non contatta mai ElevenLabs.
    speak() ricompone la frase con i pezzi dell'indice (es. consegna + parola); se ne manca uno usa la voce del telefono.
    "Leggi per me" (il testo del bambino) passa {telefono:true} e resta sempre sulla voce del telefono */
-const VOCE_DIR=root.dataset.voce||'voce/';let VOCE={};
-fetch(VOCE_DIR+'indice.json').then(r=>r.json()).then(j=>{VOCE=j}).catch(()=>{});
+const VOCE_DIR=root.dataset.voce||'voce/';let VOCE={},VOCE_K={};
+/* voce per chiave (LUC-237): il file si chiama come la chiave (gioco.parola.piano.gatto.mp3), così "gatto" e "gatto detto piano",
+   che hanno lo stesso testo, restano due audio diversi */
+const vocePronta=fetch(VOCE_DIR+'indice.json').then(r=>r.json()).then(j=>{VOCE=j;VOCE_K={};for(const f of Object.values(j))VOCE_K[f.replace(/\.mp3(\?.*)?$/,'')]=f}).catch(()=>{});
+const voceHa=k=>!!VOCE_K[k];
 /* stessa regola di chiave_norm() in tools/voce-lu.py: minuscole, senza punteggiatura né emoji */
 const voceChiave=s=>String(s).normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 function vocePezzi(text){const w=voceChiave(text).split(' ');if(!w[0])return null;const out=[];
@@ -939,15 +944,18 @@ function speak(text,opt={}){
   if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return false;
   if(!opt.tocco&&!leggeDaSola)return false;
   zitto();voceOra=text;
-  const pezzi=!opt.telefono&&vocePezzi(text);
-  if(!pezzi)return telefono(text,opt);
+  /* {chiavi:[...]}: gli mp3 per chiave, in fila (frase fissa + parola in fondo, spec-giochi-v2 §0.1). Se ne manca uno parla il telefono,
+     tranne con {senzaRipiego:true} (suoni isolati di Pesca il suono): lì Lu non dice niente */
+  const pezzi=opt.chiavi?(opt.chiavi.every(voceHa)?opt.chiavi.map((k,i)=>({f:VOCE_K[k],t:(opt.testi||[])[i]||''})):null):!opt.telefono&&vocePezzi(text);
+  if(!pezzi){if(opt.senzaRipiego){voceOra='';return false}return telefono(text,opt)}
   /* la velocità resta quella di prima: 0,9 era la velocità normale della voce del telefono */
   const v=Math.min(1.2,Math.max(.6,(opt.rate||.9)/.9)),la=clip=pezzi.map(p=>{const a=new Audio(VOCE_DIR+p.f);a.preload='auto';a.defaultPlaybackRate=a.playbackRate=v;return a});
   let ora=0,partita=false;
   /* un pezzo che non si carica (offline e non in cache, iOS che ha svuotato i dati): Lu non resta muta,
      il resto della frase passa alla voce del telefono (LUC-158) */
   const cade=i=>{if(clip!==la)return;clip=null;la.forEach(a=>{a.onended=a.onerror=null;a.pause()});
-    telefono(i===0?text:pezzi.slice(i).map(p=>p.t).join(' '),{...opt,onstart:partita?null:opt.onstart})};
+    if(opt.senzaRipiego){opt.onend&&opt.onend();return}
+    telefono(i===0?text:pezzi.slice(i).map(p=>p.t).join(' ').trim()||text,{...opt,onstart:partita?null:opt.onstart})};
   const suona=i=>{ora=i;if(la[i].rotto)return cade(i);la[i].play().then(()=>{if(clip===la&&!partita){partita=true;opt.onstart&&opt.onstart()}}).catch(()=>cade(i))};
   la.forEach((a,i)=>{a.onerror=()=>{if(i>ora)a.rotto=true;else cade(i)};
     a.onended=()=>{if(clip!==la)return;if(la[i+1])suona(i+1);else{clip=null;opt.onend&&opt.onend()}}});
@@ -1609,6 +1617,13 @@ async function inviaPareri(){if(!PARERI_LUCCIOLA||!store.get('pareri-ok',false))
     const r=await api('POST','/pareri',{settimana:w,fascia:FASCIA_PARERI[fascia]||'9-11',conteggi});if(!r.ok&&r.status!==422)return;
     const q=store.get('pareri-invio',{});delete q[w];store.set('pareri-invio',q)}}
 
+/* moduli in file a parte (LUC-237): strumenti in js/strumenti/<id>.js, giochi v2 in js/giochi/<id>.js. Ogni file mette in
+   LuModuli una funzione che riceve LuApp, così non serve toccare app.html per ogni strumento nuovo */
+const LuApp={$,$$,store,t,root,calmo,shuffle,pick,speak,ascolta,zitto,parla,di,hint,voceHa,vocePronta,annuncia,win,luPosa,luVola,
+  attVia,attStop,attConta,parereChiedibile,mostraParere,numeri:window.LuNumeri,motore:window.LuMotore,
+  get fascia(){return fascia},item:()=>itemPronti.then(()=>ITEM)};
+window.LuModuli=window.LuModuli||[];const avviaModulo=f=>{try{f(LuApp)}catch(e){console.error(e)}};
+window.LuModuli.forEach(avviaModulo);window.LuModuli={push:avviaModulo};
 route();
 });
 </script>
