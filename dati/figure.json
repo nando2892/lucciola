@@ -3,18 +3,7 @@
  "fonte": "design/figure/elenco.py (LUC-238)",
  "regole": "SVG 120 x 120, nessun testo dentro; testo alternativo = alt",
  "senza_figura": [
-  "ognuno",
-  "moglie",
-  "figli",
-  "questo",
-  "quota",
-  "nono",
-  "caro",
-  "sete",
-  "sette",
-  "pena",
-  "copia",
-  "quindici"
+  "quota"
  ],
  "figure": {
   "accappatoio": {
@@ -24,7 +13,7 @@
     "completa"
    ],
    "file": "img/fig/accappatoio.svg",
-   "pronta": false
+   "pronta": true
   },
   "acqua": {
    "alt": "acqua",
@@ -34,7 +23,7 @@
     "suoni"
    ],
    "file": "img/fig/acqua.svg",
-   "pronta": false
+   "pronta": true
   },
   "acquario": {
    "alt": "acquario",
@@ -43,7 +32,7 @@
     "completa"
    ],
    "file": "img/fig/acquario.svg",
-   "pronta": false
+   "pronta": true
   },
   "aereo": {
    "alt": "aereo",
@@ -52,16 +41,17 @@
     "completa"
    ],
    "file": "img/fig/aereo.svg",
-   "pronta": false
+   "pronta": true
   },
   "aglio": {
    "alt": "aglio",
    "cosa": "testa d'aglio",
    "usi": [
-    "completa"
+    "completa",
+    "suoni"
    ],
    "file": "img/fig/aglio.svg",
-   "pronta": false
+   "pronta": true
   },
   "ago": {
    "alt": "ago",
@@ -70,7 +60,7 @@
     "completa"
    ],
    "file": "img/fig/ago.svg",
-   "pronta": false
+   "pronta": true
   },
   "albero": {
    "alt": "albero",
@@ -79,7 +69,7 @@
     "completa"
    ],
    "file": "img/fig/albero.svg",
-   "pronta": false
+   "pronta": true
   },
   "amica": {
    "alt": "amica",
@@ -88,7 +78,7 @@
     "completa"
    ],
    "file": "img/fig/amica.svg",
-   "pronta": false
+   "pronta": true
   },
   "ape": {
    "alt": "ape",
@@ -100,7 +90,8 @@
     "alfabetiere"
    ],
    "file": "img/fig/ape.svg",
-   "pronta": true
+   "pronta": true,
+   "da_provare": true
   },
   "aquila": {
    "alt": "aquila",
@@ -109,7 +100,7 @@
     "completa"
    ],
    "file": "img/fig/aquila.svg",
-   "pronta": false
+   "pronta": true
   },
   "aquilone": {
    "alt": "aquilone",
@@ -118,7 +109,7 @@
     "completa"
    ],
    "file": "img/fig/aquilone.svg",
-   "pronta": false
+   "pronta": true
   },
   "arancia": {
    "alt": "arancia",
@@ -127,7 +118,7 @@
     "completa"
    ],
    "file": "img/fig/arancia.svg",
-   "pronta": false
+   "pronta": true
   },
   "ascensore": {
    "alt": "ascensore",
@@ -136,7 +127,7 @@
     "completa"
    ],
    "file": "img/fig/ascensore.svg",
-   "pronta": false
+   "pronta": true
   },
   "asciugamano": {
    "alt": "asciugamano",
@@ -145,7 +136,7 @@
     "suoni"
    ],
    "file": "img/fig/asciugamano.svg",
-   "pronta": false
+   "pronta": true
   },
   "bambino": {
    "alt": "bambino",
@@ -154,7 +145,7 @@
     "suoni"
    ],
    "file": "img/fig/bambino.svg",
-   "pronta": false
+   "pronta": true
   },
   "bambino-cane": {
    "alt": "io ho un cane",
@@ -173,7 +164,16 @@
     "alfabetiere"
    ],
    "file": "img/fig/barca.svg",
-   "pronta": false
+   "pronta": true
+  },
+  "biglietto": {
+   "alt": "biglietto",
+   "cosa": "biglietto del treno",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/biglietto.svg",
+   "pronta": true
   },
   "bocca": {
    "alt": "bocca",
@@ -182,17 +182,7 @@
     "pesca"
    ],
    "file": "img/fig/bocca.svg",
-   "pronta": false
-  },
-  "bosco": {
-   "alt": "bosco",
-   "cosa": "bosco: tre alberi insieme",
-   "usi": [
-    "pesca"
-   ],
-   "file": "img/fig/bosco.svg",
-   "pronta": false,
-   "da_provare": true
+   "pronta": true
   },
   "botte": {
    "alt": "botte",
@@ -201,7 +191,8 @@
     "pesca"
    ],
    "file": "img/fig/botte.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
   },
   "bottiglia": {
    "alt": "bottiglia",
@@ -210,7 +201,7 @@
     "completa"
    ],
    "file": "img/fig/bottiglia.svg",
-   "pronta": false
+   "pronta": true
   },
   "bottone": {
    "alt": "bottone",
@@ -219,7 +210,7 @@
     "completa"
    ],
    "file": "img/fig/bottone.svg",
-   "pronta": false
+   "pronta": true
   },
   "bruco": {
    "alt": "bruco",
@@ -228,7 +219,8 @@
     "pesca"
    ],
    "file": "img/fig/bruco.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
   },
   "caffe": {
    "alt": "caffè",
@@ -237,7 +229,7 @@
     "completa"
    ],
    "file": "img/fig/caffe.svg",
-   "pronta": false
+   "pronta": true
   },
   "cammello": {
    "alt": "cammello",
@@ -246,7 +238,7 @@
     "completa"
    ],
    "file": "img/fig/cammello.svg",
-   "pronta": false
+   "pronta": true
   },
   "campo": {
    "alt": "campo",
@@ -255,7 +247,7 @@
     "suoni"
    ],
    "file": "img/fig/campo.svg",
-   "pronta": false
+   "pronta": true
   },
   "cane": {
    "alt": "cane",
@@ -265,25 +257,37 @@
     "pesca"
    ],
    "file": "img/fig/cane.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
   },
   "capello": {
    "alt": "capello",
    "cosa": "un capello lungo su un pettine",
    "usi": [
-    "completa"
+    "completa",
+    "suoni"
    ],
    "file": "img/fig/capello.svg",
-   "pronta": false
+   "pronta": true
   },
   "cappello": {
    "alt": "cappello",
    "cosa": "cappello",
    "usi": [
-    "completa"
+    "completa",
+    "suoni"
    ],
    "file": "img/fig/cappello.svg",
-   "pronta": false
+   "pronta": true
+  },
+  "capra": {
+   "alt": "capra",
+   "cosa": "capra",
+   "usi": [
+    "riserve"
+   ],
+   "file": "img/fig/capra.svg",
+   "pronta": true
   },
   "carota": {
    "alt": "carota",
@@ -292,16 +296,7 @@
     "completa"
    ],
    "file": "img/fig/carota.svg",
-   "pronta": false
-  },
-  "carro": {
-   "alt": "carro",
-   "cosa": "carro di legno",
-   "usi": [
-    "suoni"
-   ],
-   "file": "img/fig/carro.svg",
-   "pronta": false
+   "pronta": true
   },
   "casa": {
    "alt": "casa",
@@ -309,10 +304,11 @@
    "usi": [
     "pesca",
     "alfabetiere",
+    "suoni",
     "suoni"
    ],
    "file": "img/fig/casa.svg",
-   "pronta": false
+   "pronta": true
   },
   "casco": {
    "alt": "casco",
@@ -321,7 +317,17 @@
     "pesca"
    ],
    "file": "img/fig/casco.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
+  },
+  "cassa": {
+   "alt": "cassa",
+   "cosa": "cassa del supermercato",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/cassa.svg",
+   "pronta": true
   },
   "castagna": {
    "alt": "castagna",
@@ -330,7 +336,7 @@
     "completa"
    ],
    "file": "img/fig/castagna.svg",
-   "pronta": false
+   "pronta": true
   },
   "castagne": {
    "alt": "castagne",
@@ -339,7 +345,7 @@
     "suoni"
    ],
    "file": "img/fig/castagne.svg",
-   "pronta": false
+   "pronta": true
   },
   "cavallo": {
    "alt": "cavallo",
@@ -358,7 +364,7 @@
     "suoni"
    ],
    "file": "img/fig/cena.svg",
-   "pronta": false
+   "pronta": true
   },
   "cesto": {
    "alt": "cesto",
@@ -367,7 +373,7 @@
     "pesca"
    ],
    "file": "img/fig/cesto.svg",
-   "pronta": false
+   "pronta": true
   },
   "chiave": {
    "alt": "chiave",
@@ -386,7 +392,7 @@
     "suoni"
    ],
    "file": "img/fig/chiodo.svg",
-   "pronta": false
+   "pronta": true
   },
   "chitarra": {
    "alt": "chitarra",
@@ -395,7 +401,7 @@
     "completa"
    ],
    "file": "img/fig/chitarra.svg",
-   "pronta": false
+   "pronta": true
   },
   "ciabatta": {
    "alt": "ciabatta",
@@ -404,7 +410,7 @@
     "suoni"
    ],
    "file": "img/fig/ciabatta.svg",
-   "pronta": false
+   "pronta": true
   },
   "cigno": {
    "alt": "cigno",
@@ -413,7 +419,7 @@
     "completa"
    ],
    "file": "img/fig/cigno.svg",
-   "pronta": false
+   "pronta": true
   },
   "ciliegia": {
    "alt": "ciliegia",
@@ -422,7 +428,7 @@
     "completa"
    ],
    "file": "img/fig/ciliegia.svg",
-   "pronta": false
+   "pronta": true
   },
   "ciondolo": {
    "alt": "ciondolo",
@@ -431,7 +437,7 @@
     "suoni"
    ],
    "file": "img/fig/ciondolo.svg",
-   "pronta": false
+   "pronta": true
   },
   "cipolla": {
    "alt": "cipolla",
@@ -461,7 +467,7 @@
     "suoni"
    ],
    "file": "img/fig/ciuffo.svg",
-   "pronta": false
+   "pronta": true
   },
   "coccodrillo": {
    "alt": "coccodrillo",
@@ -470,7 +476,7 @@
     "completa"
    ],
    "file": "img/fig/coccodrillo.svg",
-   "pronta": false
+   "pronta": true
   },
   "colibri": {
    "alt": "colibrì",
@@ -479,7 +485,7 @@
     "completa"
    ],
    "file": "img/fig/colibri.svg",
-   "pronta": false
+   "pronta": true
   },
   "conchiglia": {
    "alt": "conchiglia",
@@ -488,17 +494,25 @@
     "completa"
    ],
    "file": "img/fig/conchiglia.svg",
-   "pronta": false
+   "pronta": true
+  },
+  "conigli": {
+   "alt": "conigli",
+   "cosa": "due conigli",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/conigli.svg",
+   "pronta": true
   },
   "coniglio": {
    "alt": "coniglio",
    "cosa": "coniglio",
    "usi": [
-    "completa",
-    "suoni"
+    "completa"
    ],
    "file": "img/fig/coniglio.svg",
-   "pronta": false
+   "pronta": true
   },
   "cono": {
    "alt": "cono",
@@ -507,16 +521,7 @@
     "suoni"
    ],
    "file": "img/fig/cono.svg",
-   "pronta": false
-  },
-  "coppia": {
-   "alt": "coppia",
-   "cosa": "due bambini che si tengono per mano",
-   "usi": [
-    "suoni"
-   ],
-   "file": "img/fig/coppia.svg",
-   "pronta": false
+   "pronta": true
   },
   "cubo": {
    "alt": "cubo",
@@ -525,7 +530,7 @@
     "suoni"
    ],
    "file": "img/fig/cubo.svg",
-   "pronta": false
+   "pronta": true
   },
   "cuoco": {
    "alt": "cuoco",
@@ -535,7 +540,7 @@
     "suoni"
    ],
    "file": "img/fig/cuoco.svg",
-   "pronta": false
+   "pronta": true
   },
   "cuoio": {
    "alt": "cuoio",
@@ -544,17 +549,18 @@
     "completa"
    ],
    "file": "img/fig/cuoio.svg",
-   "pronta": false
+   "pronta": true
   },
   "cuore": {
    "alt": "cuore",
    "cosa": "cuore",
    "usi": [
     "completa",
+    "pesca",
     "suoni"
    ],
    "file": "img/fig/cuore.svg",
-   "pronta": false
+   "pronta": true
   },
   "cuscino": {
    "alt": "cuscino",
@@ -563,7 +569,7 @@
     "completa"
    ],
    "file": "img/fig/cuscino.svg",
-   "pronta": false
+   "pronta": true
   },
   "dado": {
    "alt": "dado",
@@ -572,7 +578,7 @@
     "alfabetiere"
    ],
    "file": "img/fig/dado.svg",
-   "pronta": false
+   "pronta": true
   },
   "drago": {
    "alt": "drago",
@@ -581,7 +587,8 @@
     "pesca"
    ],
    "file": "img/fig/drago.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
   },
   "elefante": {
    "alt": "elefante",
@@ -590,7 +597,7 @@
     "completa"
    ],
    "file": "img/fig/elefante.svg",
-   "pronta": false
+   "pronta": true
   },
   "erba": {
    "alt": "erba",
@@ -599,7 +606,7 @@
     "alfabetiere"
    ],
    "file": "img/fig/erba.svg",
-   "pronta": false
+   "pronta": true
   },
   "farfalla": {
    "alt": "farfalla",
@@ -609,7 +616,8 @@
     "pesca"
    ],
    "file": "img/fig/farfalla.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
   },
   "fata": {
    "alt": "fata",
@@ -618,17 +626,17 @@
     "pesca"
    ],
    "file": "img/fig/fata.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
   },
-  "fieno": {
-   "alt": "fieno",
-   "cosa": "balla di fieno",
+  "fiamma": {
+   "alt": "fiamma",
+   "cosa": "fiamma di una candela",
    "usi": [
     "pesca"
    ],
-   "file": "img/fig/fieno.svg",
-   "pronta": false,
-   "da_provare": true
+   "file": "img/fig/fiamma.svg",
+   "pronta": true
   },
   "finestra": {
    "alt": "finestra",
@@ -637,7 +645,7 @@
     "completa"
    ],
    "file": "img/fig/finestra.svg",
-   "pronta": false
+   "pronta": true
   },
   "fiore": {
    "alt": "fiore",
@@ -646,7 +654,8 @@
     "pesca"
    ],
    "file": "img/fig/fiore.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
   },
   "fischio": {
    "alt": "fischio",
@@ -655,16 +664,16 @@
     "suoni"
    ],
    "file": "img/fig/fischio.svg",
-   "pronta": false
+   "pronta": true
   },
-  "fiume": {
-   "alt": "fiume",
-   "cosa": "fiume tra due rive",
+  "flauto": {
+   "alt": "flauto",
+   "cosa": "flauto dolce",
    "usi": [
     "pesca"
    ],
-   "file": "img/fig/fiume.svg",
-   "pronta": false,
+   "file": "img/fig/flauto.svg",
+   "pronta": true,
    "da_provare": true
   },
   "foca": {
@@ -675,7 +684,7 @@
     "alfabetiere"
    ],
    "file": "img/fig/foca.svg",
-   "pronta": false
+   "pronta": true
   },
   "foglia": {
    "alt": "foglia",
@@ -695,7 +704,7 @@
     "completa"
    ],
    "file": "img/fig/forchetta.svg",
-   "pronta": false
+   "pronta": true
   },
   "formica": {
    "alt": "formica",
@@ -704,7 +713,7 @@
     "pesca"
    ],
    "file": "img/fig/formica.svg",
-   "pronta": false
+   "pronta": true
   },
   "foto": {
    "alt": "foto",
@@ -713,17 +722,7 @@
     "pesca"
    ],
    "file": "img/fig/foto.svg",
-   "pronta": false
-  },
-  "freno": {
-   "alt": "freno",
-   "cosa": "manubrio della bici con il freno in evidenza",
-   "usi": [
-    "pesca"
-   ],
-   "file": "img/fig/freno.svg",
-   "pronta": false,
-   "da_provare": true
+   "pronta": true
   },
   "funghi": {
    "alt": "funghi",
@@ -742,7 +741,7 @@
     "completa"
    ],
    "file": "img/fig/galassia.svg",
-   "pronta": false
+   "pronta": true
   },
   "gallina": {
    "alt": "gallina",
@@ -751,7 +750,7 @@
     "completa"
    ],
    "file": "img/fig/gallina.svg",
-   "pronta": false
+   "pronta": true
   },
   "gallo": {
    "alt": "gallo",
@@ -761,7 +760,16 @@
     "pesca"
    ],
    "file": "img/fig/gallo.svg",
-   "pronta": false
+   "pronta": true
+  },
+  "gamba": {
+   "alt": "gamba",
+   "cosa": "gamba con il ginocchio e il piede",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/gamba.svg",
+   "pronta": true
   },
   "gatti-ciotole": {
    "alt": "i gatti hanno fame",
@@ -782,7 +790,8 @@
     "suoni"
    ],
    "file": "img/fig/gatto.svg",
-   "pronta": true
+   "pronta": true,
+   "da_provare": true
   },
   "gelato": {
    "alt": "gelato",
@@ -792,7 +801,7 @@
     "suoni"
    ],
    "file": "img/fig/gelato.svg",
-   "pronta": false
+   "pronta": true
   },
   "geranio": {
    "alt": "geranio",
@@ -801,7 +810,7 @@
     "completa"
    ],
    "file": "img/fig/geranio.svg",
-   "pronta": false
+   "pronta": true
   },
   "ghepardo": {
    "alt": "ghepardo",
@@ -810,7 +819,7 @@
     "suoni"
    ],
    "file": "img/fig/ghepardo.svg",
-   "pronta": false
+   "pronta": true
   },
   "ghianda": {
    "alt": "ghianda",
@@ -819,7 +828,7 @@
     "completa"
    ],
    "file": "img/fig/ghianda.svg",
-   "pronta": false
+   "pronta": true
   },
   "ghiro": {
    "alt": "ghiro",
@@ -828,7 +837,7 @@
     "suoni"
    ],
    "file": "img/fig/ghiro.svg",
-   "pronta": false
+   "pronta": true
   },
   "giacca": {
    "alt": "giacca",
@@ -837,7 +846,7 @@
     "suoni"
    ],
    "file": "img/fig/giacca.svg",
-   "pronta": false
+   "pronta": true
   },
   "giostra": {
    "alt": "giostra",
@@ -846,7 +855,7 @@
     "suoni"
    ],
    "file": "img/fig/giostra.svg",
-   "pronta": false
+   "pronta": true
   },
   "giraffa": {
    "alt": "giraffa",
@@ -856,7 +865,7 @@
     "suoni"
    ],
    "file": "img/fig/giraffa.svg",
-   "pronta": false
+   "pronta": true
   },
   "giubbotto": {
    "alt": "giubbotto",
@@ -865,7 +874,7 @@
     "suoni"
    ],
    "file": "img/fig/giubbotto.svg",
-   "pronta": false
+   "pronta": true
   },
   "gnomo": {
    "alt": "gnomo",
@@ -874,7 +883,16 @@
     "suoni"
    ],
    "file": "img/fig/gnomo.svg",
-   "pronta": false
+   "pronta": true
+  },
+  "gnu": {
+   "alt": "gnu",
+   "cosa": "gnu, l'animale con le corna e la barba",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/gnu.svg",
+   "pronta": true
   },
   "gomma": {
    "alt": "gomma",
@@ -883,7 +901,7 @@
     "suoni"
    ],
    "file": "img/fig/gomma.svg",
-   "pronta": false
+   "pronta": true
   },
   "gufo": {
    "alt": "gufo",
@@ -893,7 +911,7 @@
     "suoni"
    ],
    "file": "img/fig/gufo.svg",
-   "pronta": false
+   "pronta": true
   },
   "hotel": {
    "alt": "hotel",
@@ -902,7 +920,7 @@
     "alfabetiere"
    ],
    "file": "img/fig/hotel.svg",
-   "pronta": false
+   "pronta": true
   },
   "ingegnere": {
    "alt": "ingegnere",
@@ -911,7 +929,7 @@
     "completa"
    ],
    "file": "img/fig/ingegnere.svg",
-   "pronta": false
+   "pronta": true
   },
   "ippopotamo": {
    "alt": "ippopotamo",
@@ -920,7 +938,7 @@
     "completa"
    ],
    "file": "img/fig/ippopotamo.svg",
-   "pronta": false
+   "pronta": true
   },
   "isola": {
    "alt": "isola",
@@ -929,7 +947,7 @@
     "alfabetiere"
    ],
    "file": "img/fig/isola.svg",
-   "pronta": false
+   "pronta": true
   },
   "italia": {
    "alt": "Italia",
@@ -938,7 +956,7 @@
     "completa"
    ],
    "file": "img/fig/italia.svg",
-   "pronta": false
+   "pronta": true
   },
   "jeans": {
    "alt": "jeans",
@@ -947,7 +965,7 @@
     "alfabetiere"
    ],
    "file": "img/fig/jeans.svg",
-   "pronta": false
+   "pronta": true
   },
   "koala": {
    "alt": "koala",
@@ -956,7 +974,7 @@
     "alfabetiere"
    ],
    "file": "img/fig/koala.svg",
-   "pronta": false
+   "pronta": true
   },
   "lago": {
    "alt": "lago",
@@ -965,17 +983,7 @@
     "completa"
    ],
    "file": "img/fig/lago.svg",
-   "pronta": false
-  },
-  "lama": {
-   "alt": "lama",
-   "cosa": "lama, l'animale",
-   "usi": [
-    "pesca"
-   ],
-   "file": "img/fig/lama.svg",
-   "pronta": false,
-   "da_provare": true
+   "pronta": true
   },
   "lampada": {
    "alt": "lampada",
@@ -984,7 +992,7 @@
     "suoni"
    ],
    "file": "img/fig/lampada.svg",
-   "pronta": false
+   "pronta": true
   },
   "lana": {
    "alt": "lana",
@@ -993,7 +1001,8 @@
     "pesca"
    ],
    "file": "img/fig/lana.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
   },
   "latte": {
    "alt": "latte",
@@ -1002,7 +1011,7 @@
     "completa"
    ],
    "file": "img/fig/latte.svg",
-   "pronta": false
+   "pronta": true
   },
   "lavagna": {
    "alt": "lavagna",
@@ -1012,7 +1021,7 @@
     "suoni"
    ],
    "file": "img/fig/lavagna.svg",
-   "pronta": false
+   "pronta": true
   },
   "legno": {
    "alt": "legno",
@@ -1021,7 +1030,7 @@
     "completa"
    ],
    "file": "img/fig/legno.svg",
-   "pronta": false
+   "pronta": true
   },
   "letto": {
    "alt": "letto",
@@ -1030,7 +1039,7 @@
     "pesca"
    ],
    "file": "img/fig/letto.svg",
-   "pronta": false
+   "pronta": true
   },
   "lezione": {
    "alt": "lezione",
@@ -1039,7 +1048,7 @@
     "completa"
    ],
    "file": "img/fig/lezione.svg",
-   "pronta": false
+   "pronta": true
   },
   "limone": {
    "alt": "limone",
@@ -1048,7 +1057,7 @@
     "pesca"
    ],
    "file": "img/fig/limone.svg",
-   "pronta": false
+   "pronta": true
   },
   "lumache": {
    "alt": "lumache",
@@ -1057,7 +1066,7 @@
     "completa"
    ],
    "file": "img/fig/lumache.svg",
-   "pronta": false
+   "pronta": true
   },
   "luna": {
    "alt": "luna",
@@ -1069,7 +1078,8 @@
     "alfabetiere"
    ],
    "file": "img/fig/luna.svg",
-   "pronta": true
+   "pronta": true,
+   "da_provare": true
   },
   "lupo": {
    "alt": "lupo",
@@ -1078,7 +1088,8 @@
     "pesca"
    ],
    "file": "img/fig/lupo.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
   },
   "mano": {
    "alt": "mano",
@@ -1087,7 +1098,7 @@
     "pesca"
    ],
    "file": "img/fig/mano.svg",
-   "pronta": false
+   "pronta": true
   },
   "mare": {
    "alt": "mare",
@@ -1096,7 +1107,8 @@
     "pesca"
    ],
    "file": "img/fig/mare.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
   },
   "maschera": {
    "alt": "maschera",
@@ -1106,7 +1118,7 @@
     "suoni"
    ],
    "file": "img/fig/maschera.svg",
-   "pronta": false
+   "pronta": true
   },
   "matita": {
    "alt": "matita",
@@ -1115,7 +1127,7 @@
     "completa"
    ],
    "file": "img/fig/matita.svg",
-   "pronta": false
+   "pronta": true
   },
   "medaglia": {
    "alt": "medaglia",
@@ -1124,7 +1136,7 @@
     "completa"
    ],
    "file": "img/fig/medaglia.svg",
-   "pronta": false
+   "pronta": true
   },
   "mela": {
    "alt": "mela",
@@ -1136,7 +1148,8 @@
     "alfabetiere"
    ],
    "file": "img/fig/mela.svg",
-   "pronta": true
+   "pronta": true,
+   "da_provare": true
   },
   "montagna": {
    "alt": "montagna",
@@ -1145,7 +1158,16 @@
     "completa"
    ],
    "file": "img/fig/montagna.svg",
-   "pronta": false
+   "pronta": true
+  },
+  "mosca": {
+   "alt": "mosca",
+   "cosa": "mosca",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/mosca.svg",
+   "pronta": true
   },
   "moto": {
    "alt": "moto",
@@ -1154,7 +1176,7 @@
     "pesca"
    ],
    "file": "img/fig/moto.svg",
-   "pronta": false
+   "pronta": true
   },
   "mozzarella": {
    "alt": "mozzarella",
@@ -1163,7 +1185,7 @@
     "completa"
    ],
    "file": "img/fig/mozzarella.svg",
-   "pronta": false
+   "pronta": true
   },
   "mucca": {
    "alt": "mucca",
@@ -1173,7 +1195,7 @@
     "pesca"
    ],
    "file": "img/fig/mucca.svg",
-   "pronta": false
+   "pronta": true
   },
   "naso": {
    "alt": "naso",
@@ -1182,7 +1204,8 @@
     "pesca"
    ],
    "file": "img/fig/naso.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
   },
   "nave": {
    "alt": "nave",
@@ -1192,35 +1215,29 @@
     "alfabetiere"
    ],
    "file": "img/fig/nave.svg",
-   "pronta": false
-  },
-  "nonno": {
-   "alt": "nonno",
-   "cosa": "nonno con gli occhiali",
-   "usi": [
-    "suoni"
-   ],
-   "file": "img/fig/nonno.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
   },
   "note": {
    "alt": "note",
    "cosa": "due note musicali",
    "usi": [
-    "completa"
+    "completa",
+    "suoni"
    ],
    "file": "img/fig/note.svg",
-   "pronta": false
+   "pronta": true
   },
   "notte": {
    "alt": "notte",
    "cosa": "luna e stelle sopra una casa",
    "usi": [
     "completa",
-    "pesca"
+    "pesca",
+    "suoni"
    ],
    "file": "img/fig/notte.svg",
-   "pronta": false
+   "pronta": true
   },
   "oca": {
    "alt": "oca",
@@ -1230,7 +1247,8 @@
     "alfabetiere"
    ],
    "file": "img/fig/oca.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
   },
   "occhiali": {
    "alt": "occhiali",
@@ -1239,7 +1257,7 @@
     "completa"
    ],
    "file": "img/fig/occhiali.svg",
-   "pronta": false
+   "pronta": true
   },
   "oche": {
    "alt": "oche",
@@ -1248,7 +1266,7 @@
     "suoni"
    ],
    "file": "img/fig/oche.svg",
-   "pronta": false
+   "pronta": true
   },
   "olio": {
    "alt": "olio",
@@ -1257,7 +1275,7 @@
     "completa"
    ],
    "file": "img/fig/olio.svg",
-   "pronta": false
+   "pronta": true
   },
   "ombrello": {
    "alt": "ombrello",
@@ -1267,7 +1285,7 @@
     "suoni"
    ],
    "file": "img/fig/ombrello.svg",
-   "pronta": false
+   "pronta": true
   },
   "orso": {
    "alt": "orso",
@@ -1276,7 +1294,7 @@
     "completa"
    ],
    "file": "img/fig/orso.svg",
-   "pronta": false
+   "pronta": true
   },
   "pala": {
    "alt": "pala",
@@ -1287,7 +1305,7 @@
     "suoni"
    ],
    "file": "img/fig/pala.svg",
-   "pronta": false
+   "pronta": true
   },
   "palla": {
    "alt": "palla",
@@ -1309,16 +1327,17 @@
     "pesca"
    ],
    "file": "img/fig/pallone.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
   },
-  "palma": {
-   "alt": "palma",
-   "cosa": "palma su un'isoletta",
+  "panda": {
+   "alt": "panda",
+   "cosa": "panda",
    "usi": [
     "pesca"
    ],
-   "file": "img/fig/palma.svg",
-   "pronta": false,
+   "file": "img/fig/panda.svg",
+   "pronta": true,
    "da_provare": true
   },
   "pane": {
@@ -1328,7 +1347,7 @@
     "pesca"
    ],
    "file": "img/fig/pane.svg",
-   "pronta": false
+   "pronta": true
   },
   "pappagallo": {
    "alt": "pappagallo",
@@ -1337,7 +1356,7 @@
     "completa"
    ],
    "file": "img/fig/pappagallo.svg",
-   "pronta": false
+   "pronta": true
   },
   "patata": {
    "alt": "patata",
@@ -1347,7 +1366,8 @@
     "pesca"
    ],
    "file": "img/fig/patata.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
   },
   "pattini": {
    "alt": "pattini",
@@ -1356,17 +1376,16 @@
     "completa"
    ],
    "file": "img/fig/pattini.svg",
-   "pronta": false
+   "pronta": true
   },
   "penna": {
    "alt": "penna",
    "cosa": "penna",
    "usi": [
-    "completa",
-    "suoni"
+    "completa"
    ],
    "file": "img/fig/penna.svg",
-   "pronta": false
+   "pronta": true
   },
   "pera": {
    "alt": "pera",
@@ -1376,7 +1395,8 @@
     "alfabetiere"
    ],
    "file": "img/fig/pera.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
   },
   "pesce": {
    "alt": "pesce",
@@ -1396,16 +1416,16 @@
     "completa"
    ],
    "file": "img/fig/pesche.svg",
-   "pronta": false
+   "pronta": true
   },
-  "piatto": {
-   "alt": "piatto",
-   "cosa": "piatto vuoto",
+  "piede": {
+   "alt": "piede",
+   "cosa": "piede",
    "usi": [
-    "pesca"
+    "riserve"
    ],
-   "file": "img/fig/piatto.svg",
-   "pronta": false
+   "file": "img/fig/piede.svg",
+   "pronta": true
   },
   "piramide": {
    "alt": "piramide",
@@ -1414,7 +1434,7 @@
     "completa"
    ],
    "file": "img/fig/piramide.svg",
-   "pronta": false
+   "pronta": true
   },
   "piscina": {
    "alt": "piscina",
@@ -1423,7 +1443,17 @@
     "completa"
    ],
    "file": "img/fig/piscina.svg",
-   "pronta": false
+   "pronta": true
+  },
+  "piuma": {
+   "alt": "piuma",
+   "cosa": "piuma",
+   "usi": [
+    "riserve"
+   ],
+   "file": "img/fig/piuma.svg",
+   "pronta": true,
+   "da_provare": true
   },
   "pollo": {
    "alt": "pollo",
@@ -1432,7 +1462,7 @@
     "pesca"
    ],
    "file": "img/fig/pollo.svg",
-   "pronta": false
+   "pronta": true
   },
   "polpo": {
    "alt": "polpo",
@@ -1441,7 +1471,8 @@
     "pesca"
    ],
    "file": "img/fig/polpo.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
   },
   "porta": {
    "alt": "porta",
@@ -1450,7 +1481,7 @@
     "pesca"
    ],
    "file": "img/fig/porta.svg",
-   "pronta": false
+   "pronta": true
   },
   "pozione": {
    "alt": "pozione",
@@ -1459,17 +1490,16 @@
     "completa"
    ],
    "file": "img/fig/pozione.svg",
-   "pronta": false
+   "pronta": true
   },
-  "prato": {
-   "alt": "prato",
-   "cosa": "prato con i fiori",
+  "puma": {
+   "alt": "puma",
+   "cosa": "puma",
    "usi": [
-    "pesca"
+    "riserve"
    ],
-   "file": "img/fig/prato.svg",
-   "pronta": false,
-   "da_provare": true
+   "file": "img/fig/puma.svg",
+   "pronta": true
   },
   "quaderno": {
    "alt": "quaderno",
@@ -1479,7 +1509,7 @@
     "suoni"
    ],
    "file": "img/fig/quaderno.svg",
-   "pronta": false
+   "pronta": true
   },
   "quadro": {
    "alt": "quadro",
@@ -1489,7 +1519,25 @@
     "alfabetiere"
    ],
    "file": "img/fig/quadro.svg",
-   "pronta": false
+   "pronta": true
+  },
+  "quercia": {
+   "alt": "quercia",
+   "cosa": "quercia con le ghiande",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/quercia.svg",
+   "pronta": true
+  },
+  "quindici": {
+   "alt": "quindici",
+   "cosa": "quindici lucciole: una cornice da dieci piena e cinque accanto, senza cifre",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/quindici.svg",
+   "pronta": true
   },
   "ragni": {
    "alt": "ragni",
@@ -1498,7 +1546,7 @@
     "suoni"
    ],
    "file": "img/fig/ragni.svg",
-   "pronta": false
+   "pronta": true
   },
   "ragno": {
    "alt": "ragno",
@@ -1519,7 +1567,8 @@
     "alfabetiere"
    ],
    "file": "img/fig/rana.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
   },
   "rosa": {
    "alt": "rosa",
@@ -1529,7 +1578,16 @@
     "pesca"
    ],
    "file": "img/fig/rosa.svg",
-   "pronta": false
+   "pronta": true
+  },
+  "ruota": {
+   "alt": "ruota",
+   "cosa": "ruota di bicicletta",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/ruota.svg",
+   "pronta": true
   },
   "sale": {
    "alt": "sale",
@@ -1538,7 +1596,7 @@
     "pesca"
    ],
    "file": "img/fig/sale.svg",
-   "pronta": false,
+   "pronta": true,
    "da_provare": true
   },
   "salita": {
@@ -1548,7 +1606,7 @@
     "completa"
    ],
    "file": "img/fig/salita.svg",
-   "pronta": false
+   "pronta": true
   },
   "sasso": {
    "alt": "sasso",
@@ -1557,16 +1615,27 @@
     "completa"
    ],
    "file": "img/fig/sasso.svg",
-   "pronta": false
+   "pronta": true
   },
   "scala": {
    "alt": "scala",
    "cosa": "scala a pioli",
    "usi": [
+    "pesca",
     "suoni"
    ],
    "file": "img/fig/scala.svg",
-   "pronta": false
+   "pronta": true
+  },
+  "scarpa": {
+   "alt": "scarpa",
+   "cosa": "scarpa da ginnastica",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/scarpa.svg",
+   "pronta": true,
+   "da_provare": true
   },
   "sci": {
    "alt": "sci",
@@ -1575,17 +1644,18 @@
     "suoni"
    ],
    "file": "img/fig/sci.svg",
-   "pronta": false
+   "pronta": true
   },
   "sciarpa": {
    "alt": "sciarpa",
    "cosa": "sciarpa a righe",
    "usi": [
     "completa",
+    "pesca",
     "suoni"
    ],
    "file": "img/fig/sciarpa.svg",
-   "pronta": false
+   "pronta": true
   },
   "scienziata": {
    "alt": "scienziata",
@@ -1594,7 +1664,7 @@
     "completa"
    ],
    "file": "img/fig/scienziata.svg",
-   "pronta": false
+   "pronta": true
   },
   "scoiattolo": {
    "alt": "scoiattolo",
@@ -1603,7 +1673,7 @@
     "completa"
    ],
    "file": "img/fig/scoiattolo.svg",
-   "pronta": false
+   "pronta": true
   },
   "scopa": {
    "alt": "scopa",
@@ -1612,7 +1682,7 @@
     "suoni"
    ],
    "file": "img/fig/scopa.svg",
-   "pronta": false
+   "pronta": true
   },
   "scudo": {
    "alt": "scudo",
@@ -1621,7 +1691,7 @@
     "suoni"
    ],
    "file": "img/fig/scudo.svg",
-   "pronta": false
+   "pronta": true
   },
   "scuola": {
    "alt": "scuola",
@@ -1631,7 +1701,7 @@
     "suoni"
    ],
    "file": "img/fig/scuola.svg",
-   "pronta": false
+   "pronta": true
   },
   "sedia": {
    "alt": "sedia",
@@ -1640,7 +1710,25 @@
     "pesca"
    ],
    "file": "img/fig/sedia.svg",
-   "pronta": false
+   "pronta": true
+  },
+  "sera": {
+   "alt": "sera",
+   "cosa": "cielo di sera con il sole che tramonta",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/sera.svg",
+   "pronta": true
+  },
+  "serra": {
+   "alt": "serra",
+   "cosa": "serra di vetro con le piantine",
+   "usi": [
+    "suoni"
+   ],
+   "file": "img/fig/serra.svg",
+   "pronta": true
   },
   "sole": {
    "alt": "sole",
@@ -1652,7 +1740,8 @@
     "alfabetiere"
    ],
    "file": "img/fig/sole.svg",
-   "pronta": true
+   "pronta": true,
+   "da_provare": true
   },
   "spada": {
    "alt": "spada",
@@ -1661,7 +1750,8 @@
     "pesca"
    ],
    "file": "img/fig/spada.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
   },
   "spaghetti": {
    "alt": "spaghetti",
@@ -1670,17 +1760,7 @@
     "completa"
    ],
    "file": "img/fig/spaghetti.svg",
-   "pronta": false
-  },
-  "spago": {
-   "alt": "spago",
-   "cosa": "gomitolo di spago",
-   "usi": [
-    "pesca"
-   ],
-   "file": "img/fig/spago.svg",
-   "pronta": false,
-   "da_provare": true
+   "pronta": true
   },
   "spazzolino": {
    "alt": "spazzolino",
@@ -1689,7 +1769,16 @@
     "completa"
    ],
    "file": "img/fig/spazzolino.svg",
-   "pronta": false
+   "pronta": true
+  },
+  "spugna": {
+   "alt": "spugna",
+   "cosa": "spugna gialla con i buchi",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/spugna.svg",
+   "pronta": true
   },
   "squadra": {
    "alt": "squadra",
@@ -1698,7 +1787,7 @@
     "completa"
    ],
    "file": "img/fig/squadra.svg",
-   "pronta": false
+   "pronta": true
   },
   "squalo": {
    "alt": "squalo",
@@ -1707,7 +1796,7 @@
     "completa"
    ],
    "file": "img/fig/squalo.svg",
-   "pronta": false
+   "pronta": true
   },
   "stazione": {
    "alt": "stazione",
@@ -1716,26 +1805,7 @@
     "completa"
    ],
    "file": "img/fig/stazione.svg",
-   "pronta": false
-  },
-  "stella": {
-   "alt": "stella",
-   "cosa": "stella",
-   "usi": [
-    "pesca"
-   ],
-   "file": "img/fig/stella.svg",
-   "pronta": false
-  },
-  "strada": {
-   "alt": "strada",
-   "cosa": "strada con le strisce",
-   "usi": [
-    "pesca"
-   ],
-   "file": "img/fig/strada.svg",
-   "pronta": false,
-   "da_provare": true
+   "pronta": true
   },
   "subacqueo": {
    "alt": "subacqueo",
@@ -1744,17 +1814,7 @@
     "completa"
    ],
    "file": "img/fig/subacqueo.svg",
-   "pronta": false
-  },
-  "tasca": {
-   "alt": "tasca",
-   "cosa": "pantaloni con la tasca in evidenza",
-   "usi": [
-    "pesca"
-   ],
-   "file": "img/fig/tasca.svg",
-   "pronta": false,
-   "da_provare": true
+   "pronta": true
   },
   "tazza": {
    "alt": "tazza",
@@ -1773,7 +1833,16 @@
     "completa"
    ],
    "file": "img/fig/te.svg",
-   "pronta": false
+   "pronta": true
+  },
+  "tenda": {
+   "alt": "tenda",
+   "cosa": "tenda da campeggio",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/tenda.svg",
+   "pronta": true
   },
   "tetto": {
    "alt": "tetto",
@@ -1782,7 +1851,17 @@
     "pesca"
    ],
    "file": "img/fig/tetto.svg",
-   "pronta": false
+   "pronta": true
+  },
+  "tigre": {
+   "alt": "tigre",
+   "cosa": "tigre",
+   "usi": [
+    "riserve"
+   ],
+   "file": "img/fig/tigre.svg",
+   "pronta": true,
+   "da_provare": true
   },
   "topo": {
    "alt": "topo",
@@ -1790,28 +1869,32 @@
    "usi": [
     "completa",
     "pesca",
+    "riserve",
     "alfabetiere"
    ],
    "file": "img/fig/topo.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
   },
   "tori": {
    "alt": "tori",
    "cosa": "due tori in un prato",
    "usi": [
-    "completa"
+    "completa",
+    "suoni"
    ],
    "file": "img/fig/tori.svg",
-   "pronta": false
+   "pronta": true
   },
   "torri": {
    "alt": "torri",
    "cosa": "due torri di un castello",
    "usi": [
-    "completa"
+    "completa",
+    "suoni"
    ],
    "file": "img/fig/torri.svg",
-   "pronta": false
+   "pronta": true
   },
   "torta": {
    "alt": "torta",
@@ -1820,7 +1903,7 @@
     "pesca"
    ],
    "file": "img/fig/torta.svg",
-   "pronta": false
+   "pronta": true
   },
   "treno": {
    "alt": "treno",
@@ -1829,7 +1912,18 @@
     "pesca"
    ],
    "file": "img/fig/treno.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
+  },
+  "tromba": {
+   "alt": "tromba",
+   "cosa": "tromba",
+   "usi": [
+    "pesca"
+   ],
+   "file": "img/fig/tromba.svg",
+   "pronta": true,
+   "da_provare": true
   },
   "trono": {
    "alt": "trono",
@@ -1838,7 +1932,7 @@
     "pesca"
    ],
    "file": "img/fig/trono.svg",
-   "pronta": false
+   "pronta": true
   },
   "uva": {
    "alt": "uva",
@@ -1848,7 +1942,8 @@
     "alfabetiere"
    ],
    "file": "img/fig/uva.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
   },
   "vaso": {
    "alt": "vaso",
@@ -1858,7 +1953,8 @@
     "alfabetiere"
    ],
    "file": "img/fig/vaso.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
   },
   "vela": {
    "alt": "vela",
@@ -1867,7 +1963,7 @@
     "pesca"
    ],
    "file": "img/fig/vela.svg",
-   "pronta": false
+   "pronta": true
   },
   "venerdi": {
    "alt": "venerdì",
@@ -1876,7 +1972,7 @@
     "completa"
    ],
    "file": "img/fig/venerdi.svg",
-   "pronta": false
+   "pronta": true
   },
   "volpe": {
    "alt": "volpe",
@@ -1885,7 +1981,8 @@
     "pesca"
    ],
    "file": "img/fig/volpe.svg",
-   "pronta": false
+   "pronta": true,
+   "da_provare": true
   },
   "wafer": {
    "alt": "wafer",
@@ -1894,7 +1991,7 @@
     "alfabetiere"
    ],
    "file": "img/fig/wafer.svg",
-   "pronta": false
+   "pronta": true
   },
   "xilofono": {
    "alt": "xilofono",
@@ -1903,7 +2000,7 @@
     "alfabetiere"
    ],
    "file": "img/fig/xilofono.svg",
-   "pronta": false
+   "pronta": true
   },
   "yogurt": {
    "alt": "yogurt",
@@ -1912,7 +2009,7 @@
     "alfabetiere"
    ],
    "file": "img/fig/yogurt.svg",
-   "pronta": false
+   "pronta": true
   },
   "zaino": {
    "alt": "zaino",

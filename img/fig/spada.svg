@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>spada</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(45 60 60)">
+<path d="M52 82V22L60 4L68 22V82Z" fill="#C3C9D6"/>
+<path d="M60 20V78" stroke-width="2"/>
+<path d="M32 82H88V91H32Z" fill="#FFC83D"/>
+<path d="M55 91H65V110H55Z" fill="#9C6640"/>
+<circle cx="60" cy="113" r="5" fill="#FFC83D"/>
+</g>
+</g></svg>

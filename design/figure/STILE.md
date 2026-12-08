@@ -21,7 +21,7 @@
 ## Coppie che devono distinguersi a colpo d'occhio
 
 Si disegnano insieme e si guardano una accanto all'altra (`design/figure/anteprima.html`, in alto):
-pala / palla · note / notte · torri / tori · cappello / capello · pesce / pesche · lago / l'ago · volpe / polpo / pollo · treno / trono / freno · vela / mela / vaso / naso · lana / rana · letto / tetto · torta / porta · foto / moto · palla / pallone.
+pala / palla · note / notte · torri / tori · cappello / capello · pesce / pesche · lago / l'ago · volpe / polpo / pollo · treno / trono / freno · vela / mela / vaso / naso · lana / rana · letto / tetto · torta / porta · foto / moto · palla / pallone · casa / cassa · sera / serra · scala / scarpa / sciarpa · spada / spugna · piuma / puma.
 
 - **palla** = palla da gioco a spicchi colorati; **pallone** = pallone da calcio bianco e navy, più grande.
 - **pala** = pala da giardino con il manico lungo.
@@ -30,5 +30,8 @@ pala / palla · note / notte · torri / tori · cappello / capello · pesce / pe
 
 ## Figure da provare (⚑ in anteprima)
 
-In Pesca il suono la figura *è* la risposta. Queste rischiano di far dire un'altra parola: si provano con 3–4 bambini (o con Paolo ed Elena) prima di usarle; se non si capiscono, Paolo cambia l'item.
-freno · fieno · spago · prato · strada · bosco · fiume · sale · lama · palma · tasca.
+In Pesca il suono la figura *è* la risposta. Paolo (LUC-240, spec giochi §2.6) ha già tolto da B1 *prato, palma, freno, strada, bosco, fiume, fieno, spago, tasca, lama*. Si provano le figure giuste di A1, A3 e B1, quelle incerte di A2 e B3 (*sale* = saliera, *botte*, *lana* = gomitolo) e le riserve (*piuma, tigre*): un adulto dice la parola, il bambino indica la figura tra le 3 dell'item. **Passa** se almeno 3 bambini su 4 la indicano subito (con soli adulti: tutti, senza esitare). Se non passa, la ridisegno una volta; se ancora non passa, l'item si toglie e in B1 entra una riserva. L'elenco è `DA_PROVARE` in `design/figure/elenco.py`.
+
+## Alfabetiere: caselle senza figura
+
+Solo *quota* (spec strumenti §8.5, Nota 3): sola parola, stessa cornice delle altre caselle, icona ascolta, testo alternativo = la parola. Coppie delle doppie con due figure: pala/palla, note/notte, tori/torri, capello/cappello, casa/cassa, sera/serra.

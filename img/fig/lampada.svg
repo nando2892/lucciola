@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>lampada</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 110H112" stroke-width="2"/>
+<path d="M34 100L50 56L82 30" stroke-width="10"/>
+<path d="M34 100L50 56L82 30" stroke="#4D6CF0" stroke-width="4"/>
+<path d="M14 108C14 100 22 98 34 98C46 98 54 100 54 108Z" fill="#4D6CF0"/>
+<circle cx="50" cy="56" r="5" fill="#C3C9D6"/>
+<path d="M88 64C86 72 92 76 98 74C102 72 104 66 100 60" fill="#FFC83D"/>
+<path d="M76 30L88 22L112 56L72 72Z" fill="#4D6CF0"/>
+<circle cx="82" cy="30" r="5" fill="#C3C9D6"/>
+<path d="M80 84L76 92M94 82L96 92M106 74L112 80" stroke="#FFC83D" stroke-width="3"/>
+</g></svg>

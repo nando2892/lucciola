@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>torta</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="60" cy="98" rx="52" ry="9" fill="#C3C9D6"/>
+<path d="M20 62V94C20 100 38 104 60 104C82 104 100 100 100 94V62Z" fill="#FFB4A6"/>
+<path d="M20 78C20 84 38 88 60 88C82 88 100 84 100 78" stroke="#FFFFFF" stroke-width="5"/>
+<path d="M20 62C20 46 100 46 100 62V66Q96 74 90 68Q84 78 76 72Q68 78 60 74Q52 78 44 72Q36 78 30 70Q24 74 20 66Z" fill="#FFFFFF"/>
+<path d="M37 32H43V56H37ZM57 28H63V54H57ZM77 32H83V56H77Z" fill="#4D6CF0"/>
+<path d="M40 30C35 24 40 18 40 14C44 20 46 24 40 30ZM60 26C55 20 60 14 60 10C64 16 66 20 60 26ZM80 30C75 24 80 18 80 14C84 20 86 24 80 30Z" fill="#FFC83D" stroke-width="2"/>
+</g></svg>

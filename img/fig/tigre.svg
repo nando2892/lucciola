@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>tigre</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M82 100C100 100 104 84 96 74" stroke-width="11"/>
+<path d="M82 100C100 100 104 84 96 74" stroke="#FFC83D" stroke-width="5"/>
+<path d="M44 58C34 74 32 92 36 104H84C88 92 86 74 76 58Z" fill="#FFC83D"/>
+<path d="M40 74L50 76M38 86L50 87M80 74L70 76M82 86L70 87" stroke-width="3"/>
+<path d="M52 88V104M68 88V104" stroke-width="2"/>
+<circle cx="40" cy="24" r="8" fill="#FFC83D"/>
+<circle cx="80" cy="24" r="8" fill="#FFC83D"/>
+<path d="M34 44C34 28 46 18 60 18C74 18 86 28 86 44C86 56 74 64 60 64C46 64 34 56 34 44Z" fill="#FFC83D"/>
+<ellipse cx="60" cy="53" rx="13" ry="8" fill="#FFFFFF"/>
+<path d="M60 22V30M51 24L53 30M69 24L67 30M35 42H44M36 50L44 49M85 42H76M84 50L76 49" stroke-width="3"/>
+<circle cx="50" cy="40" r="2.8" fill="#1C2340" stroke="none"/>
+<circle cx="70" cy="40" r="2.8" fill="#1C2340" stroke="none"/>
+<path d="M56 47H64L60 51Z" fill="#FFB4A6" stroke-width="2"/>
+</g></svg>

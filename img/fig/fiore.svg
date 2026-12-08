@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>fiore</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M60 56V112" stroke-width="11"/>
+<path d="M60 56V112" stroke="#24876F" stroke-width="5"/>
+<path d="M60 96C54 82 40 78 30 82C34 94 48 100 60 96Z" fill="#24876F"/>
+<path d="M60 88C66 74 80 72 90 76C86 88 72 92 60 88Z" fill="#24876F"/>
+<circle cx="80" cy="40" r="12" fill="#F0604A"/><circle cx="70" cy="57" r="12" fill="#F0604A"/><circle cx="50" cy="57" r="12" fill="#F0604A"/><circle cx="40" cy="40" r="12" fill="#F0604A"/><circle cx="50" cy="23" r="12" fill="#F0604A"/><circle cx="70" cy="23" r="12" fill="#F0604A"/>
+<circle cx="60" cy="40" r="11" fill="#FFC83D"/>
+</g></svg>

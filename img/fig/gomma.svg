@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>gomma</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 56L30 42H68L52 56Z" fill="#FFB4A6"/>
+<path d="M52 56L68 42H106L90 56Z" fill="#C9D3FF"/>
+<path d="M14 56H52V84H14Z" fill="#E2483B"/>
+<path d="M52 56H90V84H52Z" fill="#4D6CF0"/>
+<path d="M90 56L106 42V70L90 84Z" fill="#26305C"/>
+<path d="M22 50C26 47 30 46 34 46" stroke="#FFFFFF" stroke-width="2.5"/>
+<g fill="#FFB4A6" stroke-width="2"><circle cx="24" cy="98" r="3"/><circle cx="36" cy="102" r="2.5"/><circle cx="16" cy="106" r="2"/></g>
+</g></svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>nave</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<rect x="64" y="22" width="16" height="30" fill="#F0604A"/>
+<path d="M64 30H80" stroke-width="6"/>
+<rect x="26" y="50" width="64" height="20" rx="2" fill="#FFFFFF"/>
+<path d="M34 56H44M52 56H62M70 56H80" stroke-width="3"/>
+<path d="M6 70H114L100 98H22Z" fill="#4D6CF0"/>
+<path d="M14 86H106L100 98H22Z" fill="#E2483B"/>
+<circle cx="32" cy="78" r="3" fill="#FFFFFF" stroke-width="2"/><circle cx="48" cy="78" r="3" fill="#FFFFFF" stroke-width="2"/><circle cx="64" cy="78" r="3" fill="#FFFFFF" stroke-width="2"/><circle cx="80" cy="78" r="3" fill="#FFFFFF" stroke-width="2"/><circle cx="96" cy="78" r="3" fill="#FFFFFF" stroke-width="2"/>
+<path d="M8 106C16 102 24 102 32 106C40 110 48 110 56 106C64 102 72 102 80 106C88 110 96 110 104 106" stroke="#4D6CF0" stroke-width="3"/>
+</g></svg>

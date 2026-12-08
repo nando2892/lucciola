@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>scopa</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(18 60 60)">
+<path d="M60 4V66" stroke-width="11"/>
+<path d="M60 4V66" stroke="#D49A6A" stroke-width="5"/>
+<path d="M46 72H74L92 112H28Z" fill="#FFC83D"/>
+<path d="M50 80L44 110M56 80L54 110M64 80L66 110M70 80L76 110" stroke-width="2"/>
+<rect x="44" y="62" width="32" height="12" rx="4" fill="#E2483B"/>
+</g>
+</g></svg>

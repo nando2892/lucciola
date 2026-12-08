@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>trono</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M32 70V30C32 20 40 14 48 16C52 6 68 6 72 16C80 14 88 20 88 30V70Z" fill="#FFC83D"/>
+<path d="M40 66V34C40 28 46 26 52 28C55 22 65 22 68 28C74 26 80 28 80 34V66Z" fill="#E2483B"/>
+<path d="M50 54L48 38L55 44L60 34L65 44L72 38L70 54Z" fill="#FFC83D" stroke-width="2"/>
+<path d="M28 90H38V108H28ZM82 90H92V108H82Z" fill="#FFC83D"/>
+<path d="M24 66H96V80H24Z" fill="#E2483B"/>
+<path d="M24 80H96V92H24Z" fill="#FFC83D"/>
+<path d="M14 56H32V84H14ZM88 56H106V84H88Z" fill="#FFC83D"/>
+<circle cx="60" cy="10" r="4" fill="#4D6CF0" stroke-width="2"/>
+</g></svg>

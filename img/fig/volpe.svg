@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>volpe</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M80 100C104 100 112 74 100 56C96 72 88 84 74 86Z" fill="#F0604A"/>
+<path d="M100 56C104 62 106 70 104 78C100 74 98 66 100 56Z" fill="#FFFFFF" stroke-width="2"/>
+<path d="M44 60C34 76 34 94 38 106H82C86 94 86 76 76 60Z" fill="#F0604A"/>
+<path d="M50 66C48 80 54 96 60 98C66 96 72 80 70 66Z" fill="#FFFFFF"/>
+<path d="M52 94V106M68 94V106" stroke-width="2"/>
+<path d="M34 30L34 8L52 22H68L86 8L86 30C86 40 76 50 64 58C62 60 58 60 56 58C44 50 34 40 34 30Z" fill="#F0604A"/>
+<path d="M38 18L39 12L45 17ZM82 18L81 12L75 17Z" fill="#1C2340" stroke-width="2"/>
+<path d="M37 38C46 40 54 46 60 58C66 46 74 40 83 38C78 46 70 52 64 58C62 60 58 60 56 58C50 52 42 46 37 38Z" fill="#FFFFFF"/>
+<circle cx="50" cy="34" r="2.8" fill="#1C2340" stroke="none"/>
+<circle cx="70" cy="34" r="2.8" fill="#1C2340" stroke="none"/>
+<circle cx="60" cy="56" r="3" fill="#1C2340" stroke="none"/>
+</g></svg>

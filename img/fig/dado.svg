@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>dado</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M18 36L60 58V106L18 84Z" fill="#FFF4D6"/>
+<path d="M60 58L102 36V84L60 106Z" fill="#C3C9D6"/>
+<path d="M60 14L102 36L60 58L18 36Z" fill="#FFFFFF"/>
+<g fill="#1C2340" stroke="none">
+<ellipse cx="60" cy="36" rx="7" ry="4"/>
+<circle cx="29" cy="54" r="5"/><circle cx="49" cy="88" r="5"/>
+<circle cx="70" cy="65" r="5"/><circle cx="81" cy="71" r="5"/><circle cx="92" cy="77" r="5"/>
+</g>
+</g></svg>

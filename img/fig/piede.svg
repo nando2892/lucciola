@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>piede</title>
+<g fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="46" cy="28" r="10" fill="#F7CDAE"/>
+<circle cx="63" cy="23" r="6.5" fill="#F7CDAE"/>
+<circle cx="75" cy="25" r="6" fill="#F7CDAE"/>
+<circle cx="85" cy="31" r="5.5" fill="#F7CDAE"/>
+<circle cx="92" cy="40" r="5" fill="#F7CDAE"/>
+<path d="M38 44C36 34 50 30 62 32C76 32 92 36 92 48C92 60 82 72 80 84C78 100 72 110 60 110C48 110 42 100 46 88C48 76 48 66 42 58C38 54 38 50 38 44Z" fill="#F7CDAE"/>
+<path d="M42 26C42 22 46 20 50 22" stroke="#FFFFFF" stroke-width="3"/>
+</g></svg>
