@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 920" width="1060" height="920" role="img" aria-labelledby="t d">
+<title id="t">Linea dei numeri: salti +10 da 23 a 53 su 0-100 (LUC-223)</title>
+<desc id="d">Schermata in fascia B con la linea piccola intera, i salti e la striscia.</desc>
+<defs>
+<style>
+  .i{fill:none;stroke:#1C2340;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .dot{fill:#1C2340;stroke:none}
+  text{font-family:Lexend,Verdana,sans-serif;fill:#1C2340;letter-spacing:.02em}
+  .t18{font-size:18px} .t16{font-size:16px} .t14{font-size:14px} .t20{font-size:20px}
+  .t24{font-size:24px} .t28{font-size:28px} .t40{font-size:40px} .t48{font-size:48px}
+  .b{font-weight:600} .m{fill:#5B6280}
+  .disp{font-family:"Bricolage Grotesque",Lexend,sans-serif;font-weight:700}
+  .nota{font-size:14px;fill:#1C2340} .notah{font-size:16px;font-weight:600}
+  .lett{font-family:"Atkinson Hyperlegible",Lexend,Verdana,sans-serif}
+  .tit{font-family:"Bricolage Grotesque",Lexend,sans-serif;font-weight:700;font-size:26px}
+</style>
+<symbol id="ico-leggi" viewBox="0 0 24 24"><g class="i">
+      <path d="M4 4h9l4 4v12H4z"/><path d="M13 4v4h4"/>
+      <path d="M7 11h6M7 14h6M7 17h4"/>
+      <path d="M19.5 12.5a3 3 0 0 1 0 4M21.5 10.5a6 6 0 0 1 0 8"/></g></symbol>
+<symbol id="ico-foto" viewBox="0 0 24 24"><g class="i">
+      <path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l1.5-2.5h7L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/>
+      <path d="M9 11.5h6M9 14.5h4"/></g></symbol>
+<symbol id="ico-righello" viewBox="0 0 24 24"><g class="i">
+      <path d="M4 5h16M4 19h16"/>
+      <rect x="2.5" y="9" width="19" height="6" rx="1.5"/>
+      <path d="M6 9v2.5M10 9v2.5M14 9v2.5M18 9v2.5"/></g></symbol>
+<symbol id="ico-alfabeto" viewBox="0 0 24 24"><g class="i">
+      <path d="M3 19 8 5l5 14M5.2 14h5.6"/>
+      <circle cx="17.5" cy="15.5" r="3"/><path d="M20.5 12.5V19"/></g></symbol>
+<symbol id="ico-calc" viewBox="0 0 24 24"><g class="i">
+      <rect x="5" y="2.5" width="14" height="19" rx="2.5"/>
+      <rect x="8" y="5.5" width="8" height="4" rx="1"/></g>
+      <g class="dot"><circle cx="9" cy="13" r="1.1"/><circle cx="12" cy="13" r="1.1"/><circle cx="15" cy="13" r="1.1"/>
+      <circle cx="9" cy="16.5" r="1.1"/><circle cx="12" cy="16.5" r="1.1"/><circle cx="15" cy="16.5" r="1.1"/></g></symbol>
+<symbol id="ico-linea" viewBox="0 0 24 24"><g class="i">
+      <path d="M2.5 17h19"/><path d="M4 15v4M9 15.5v3M14 15.5v3M19 15v4"/>
+      <path d="M9 13c0-5 10-5 10 0"/><path d="m17 11.2 2 1.8 1.6-2.2"/></g></symbol>
+<symbol id="ico-colonna" viewBox="0 0 24 24"><g class="i">
+      <rect x="7" y="3" width="4.5" height="18" rx="1"/><rect x="11.5" y="3" width="4.5" height="18" rx="1"/><rect x="16" y="3" width="4.5" height="18" rx="1"/>
+      <path d="M2.5 11h3M4 9.5v3M6 16h15"/></g></symbol>
+<symbol id="ico-tavola" viewBox="0 0 24 24"><g class="i">
+      <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></g>
+      <rect x="9" y="9" width="6" height="6" class="dot" opacity=".18"/></symbol>
+<symbol id="ico-misure" viewBox="0 0 24 24"><g class="i">
+      <path d="M4 3v17h17z"/><path d="M4 8h2.5M4 12h3.5M4 16h2.5"/><path d="M8.5 15.5h4l-4-4z"/></g></symbol>
+<symbol id="ico-problema" viewBox="0 0 24 24"><g class="i">
+      <circle cx="5" cy="17" r="2.5"/><circle cx="12" cy="17" r="2.5"/><circle cx="19" cy="17" r="2.5"/>
+      <path d="M7.5 17h2M14.5 17h2"/>
+      <path d="M9.8 5.5a2.3 2.3 0 1 1 3.2 2.1c-.7.3-1 .8-1 1.5v.4"/></g>
+      <circle cx="12" cy="12" r="1.1" class="dot"/></symbol>
+<symbol id="ico-agenda" viewBox="0 0 24 24"><g class="i">
+      <rect x="4" y="4.5" width="16" height="16.5" rx="2"/><path d="M8 2.5v4M16 2.5v4M4 9.5h16"/>
+      <path d="m8 15 2 2 4-4.5"/></g></symbol>
+<symbol id="ico-timer" viewBox="0 0 24 24"><g class="i">
+      <circle cx="12" cy="13.5" r="8"/><path d="M10 2.5h4M12 2.5v3"/>
+      <path d="M12 13.5V8.5a5 5 0 0 1 5 5z"/></g></symbol>
+<symbol id="ico-ascolta" viewBox="0 0 24 24"><g class="i">
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></g></symbol>
+<symbol id="ico-voce-no" viewBox="0 0 24 24"><g class="i">
+      <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></g></symbol>
+<symbol id="ico-cuffie" viewBox="0 0 24 24"><g class="i">
+      <path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/></g></symbol>
+<symbol id="ico-tienilo" viewBox="0 0 24 24"><g class="i">
+      <path d="M6 3.5h12v17l-6-4-6 4z"/><path d="M12 7.5v6M9 10.5h6"/></g></symbol>
+<symbol id="ico-tenuto" viewBox="0 0 24 24"><g class="i">
+      <path d="M6 3.5h12v17l-6-4-6 4z" fill="#FFC83D"/><path d="m9 10.5 2 2 4-4"/></g></symbol>
+<symbol id="ico-indietro" viewBox="0 0 24 24"><g class="i"><path d="M15 5l-7 7 7 7"/></g></symbol>
+<symbol id="ico-libro" viewBox="0 0 24 24"><g class="i">
+      <path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></g></symbol>
+<symbol id="ico-domanda" viewBox="0 0 24 24"><g class="i">
+      <circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1.9-1.1 1.6v.4"/></g>
+      <circle cx="12" cy="17" r="1.1" class="dot"/></symbol>
+<marker id="punta" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#1C2340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="1060" height="920" fill="#F2F6F0"/>
+<g transform="translate(40 40)">
+<rect x="-8" y="-8" width="376" height="856" rx="40" fill="#1C2340"/>
+<rect width="360" height="840" rx="32" fill="#FFF4D6"/>
+<clipPath id="c4040"><rect width="360" height="840" rx="32"/></clipPath><g clip-path="url(#c4040)">
+<use href="#ico-indietro" x="18" y="22" width="24" height="24"/>
+<text x="60" y="41" class="t20 b" text-anchor="start" >Linea dei numeri</text>
+<circle cx="282" cy="36" r="22" fill="#FFFFFF" stroke="#1C2340" stroke-width="2"/>
+<use href="#ico-ascolta" x="270" y="24" width="24" height="24"/>
+<circle cx="334" cy="36" r="20" fill="#26305C"/><circle cx="334" cy="36" r="7" fill="#FFC83D"/>
+<rect x="12" y="66" width="140" height="44" rx="22" fill="#FFFFFF" stroke="#1C2340" stroke-width="2"/><use href="#ico-ascolta" x="24" y="76" width="24" height="24"/><text x="54" y="94" class="t16" text-anchor="start" >Cosa fa</text>
+<rect x="160" y="66" width="188" height="44" rx="22" fill="#FFFFFF" stroke="#1C2340" stroke-width="2"/><use href="#ico-tienilo" x="172" y="76" width="24" height="24"/><text x="202" y="94" class="t16" text-anchor="start" >Tienilo nei miei</text>
+<text x="16" y="140" class="t14 m" text-anchor="start" >0</text><text x="344" y="140" class="t14 m" text-anchor="end" >100</text>
+<rect x="12" y="148" width="336" height="44" rx="10" fill="#FFFFFF" stroke="#D7E0D4" stroke-width="2"/>
+<path d="M28 170h304" stroke="#1C2340" stroke-width="2"/>
+<path d="M28.0 164v12" stroke="#1C2340" stroke-width="2"/>
+<path d="M58.4 164v12" stroke="#1C2340" stroke-width="2"/>
+<path d="M88.8 164v12" stroke="#1C2340" stroke-width="2"/>
+<path d="M119.2 164v12" stroke="#1C2340" stroke-width="2"/>
+<path d="M149.6 164v12" stroke="#1C2340" stroke-width="2"/>
+<path d="M180.0 164v12" stroke="#1C2340" stroke-width="2"/>
+<path d="M210.4 164v12" stroke="#1C2340" stroke-width="2"/>
+<path d="M240.8 164v12" stroke="#1C2340" stroke-width="2"/>
+<path d="M271.2 164v12" stroke="#1C2340" stroke-width="2"/>
+<path d="M301.6 164v12" stroke="#1C2340" stroke-width="2"/>
+<path d="M332.0 164v12" stroke="#1C2340" stroke-width="2"/>
+<rect x="88.8" y="156" width="121.6" height="28" rx="6" fill="#FFEDB5" stroke="#1C2340" stroke-width="2.5"/>
+<path d="M189.12 158l-5-7h10z" fill="#1C2340"/>
+<rect x="0" y="380" width="360" height="72" fill="#FFFFFF" opacity=".6"/>
+<path d="M0 420h360" stroke="#1C2340" stroke-width="3"/>
+<path d="M4 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M12 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M20 409.0v22" stroke="#1C2340" stroke-width="3"/>
+<text x="20" y="458" class="t18" text-anchor="middle" >20</text>
+<path d="M28 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M36 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M44 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M52 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M60 413.0v14" stroke="#1C2340" stroke-width="2"/>
+<path d="M68 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M76 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M84 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M92 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M100 409.0v22" stroke="#1C2340" stroke-width="3"/>
+<text x="100" y="458" class="t18" text-anchor="middle" >30</text>
+<path d="M108 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M116 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M124 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M132 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M140 413.0v14" stroke="#1C2340" stroke-width="2"/>
+<path d="M148 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M156 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M164 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M172 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M180 409.0v22" stroke="#1C2340" stroke-width="3"/>
+<text x="180" y="458" class="t18" text-anchor="middle" >40</text>
+<path d="M188 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M196 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M204 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M212 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M220 413.0v14" stroke="#1C2340" stroke-width="2"/>
+<path d="M228 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M236 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M244 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M252 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M260 409.0v22" stroke="#1C2340" stroke-width="3"/>
+<text x="260" y="458" class="t18" text-anchor="middle" >50</text>
+<path d="M268 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M276 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M284 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M292 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M300 413.0v14" stroke="#1C2340" stroke-width="2"/>
+<path d="M308 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M316 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M324 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M332 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M340 409.0v22" stroke="#1C2340" stroke-width="3"/>
+<text x="340" y="458" class="t18" text-anchor="middle" >60</text>
+<path d="M348 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M356 416.0v8" stroke="#1C2340" stroke-width="2"/>
+<path d="M44 408C52 358 116 358 124 406" fill="none" stroke="#1C2340" stroke-width="2" marker-end="url(#punta)"/>
+<rect x="58" y="342" width="52" height="28" rx="14" fill="#FFFFFF" stroke="#1C2340" stroke-width="1.5"/>
+<text x="84" y="362" class="t16 b" text-anchor="middle" >+10</text>
+<path d="M124 408C132 358 196 358 204 406" fill="none" stroke="#1C2340" stroke-width="2" marker-end="url(#punta)"/>
+<rect x="138" y="342" width="52" height="28" rx="14" fill="#FFFFFF" stroke="#1C2340" stroke-width="1.5"/>
+<text x="164" y="362" class="t16 b" text-anchor="middle" >+10</text>
+<path d="M204 408C212 358 276 358 284 406" fill="none" stroke="#1C2340" stroke-width="2" marker-end="url(#punta)"/>
+<rect x="218" y="342" width="52" height="28" rx="14" fill="#FFFFFF" stroke="#1C2340" stroke-width="1.5"/>
+<text x="244" y="362" class="t16 b" text-anchor="middle" >+10</text>
+<path d="M273 390h22l-11 16z" fill="#1C2340"/>
+<text x="284" y="324" class="t40 b" text-anchor="middle" >53</text>
+<path d="M44 408v-6" stroke="#1C2340" stroke-width="2"/><circle cx="44" cy="420" r="5" fill="#FFFFFF" stroke="#1C2340" stroke-width="2"/>
+<rect x="12" y="476" width="44" height="44" rx="22" fill="#FFFFFF" stroke="#1C2340" stroke-width="2"/>
+<path d="M30 0l-10 10 10 10" transform="translate(12 488)" class="i" stroke-width="2.5"/>
+<rect x="304" y="476" width="44" height="44" rx="22" fill="#FFFFFF" stroke="#1C2340" stroke-width="2"/>
+<path d="M14 0l10 10-10 10" transform="translate(304 488)" class="i" stroke-width="2.5"/>
+<rect x="68" y="480" width="224" height="44" rx="22" fill="#1C2340" opacity=".22"/>
+<rect x="68" y="476" width="224" height="44" rx="22" fill="#FFFFFF" stroke="#1C2340" stroke-width="2"/>
+<text x="180.0" y="504.0" class="t16" text-anchor="middle" >Scrivi il numero</text>
+<text x="16" y="574" class="t18" text-anchor="start" >Salto</text>
+<rect x="80" y="544" width="60" height="48" rx="14" fill="#FFFFFF" stroke="#1C2340" stroke-width="2"/>
+<text x="110" y="575" class="t18" text-anchor="middle" >+1</text>
+<rect x="148" y="544" width="60" height="48" rx="14" fill="#FFFFFF" stroke="#1C2340" stroke-width="2"/>
+<text x="178" y="575" class="t18" text-anchor="middle" >+2</text>
+<rect x="216" y="544" width="60" height="48" rx="14" fill="#FFFFFF" stroke="#1C2340" stroke-width="2"/>
+<text x="246" y="575" class="t18" text-anchor="middle" >+5</text>
+<rect x="284" y="544" width="60" height="48" rx="14" fill="#FFC83D" stroke="#1C2340" stroke-width="3"/>
+<text x="314" y="575" class="t18 b" text-anchor="middle" >+10</text>
+<rect x="12" y="612" width="162" height="56" rx="16" fill="#1C2340" opacity=".22"/>
+<rect x="12" y="608" width="162" height="56" rx="16" fill="#FFFFFF" stroke="#1C2340" stroke-width="2"/>
+<text x="93.0" y="642.0" class="t18" text-anchor="middle" >Indietro</text>
+<rect x="186" y="612" width="162" height="56" rx="16" fill="#1C2340" opacity=".22"/>
+<rect x="186" y="608" width="162" height="56" rx="16" fill="#FFC83D" stroke="#1C2340" stroke-width="2"/>
+<text x="267.0" y="642.0" class="t18 b" text-anchor="middle" >Avanti</text>
+<rect x="12" y="680" width="336" height="56" rx="14" fill="#FFFFFF" stroke="#1C2340" stroke-width="2"/>
+<text x="24" y="715" class="t16" text-anchor="start" >23 → +10 → +10 → +10 → 53</text>
+<use href="#ico-ascolta" x="316" y="696" width="24" height="24"/>
+<rect x="12" y="754" width="150" height="44" rx="22" fill="#1C2340" opacity=".22"/>
+<rect x="12" y="750" width="150" height="44" rx="22" fill="#FFFFFF" stroke="#1C2340" stroke-width="2"/>
+<text x="87.0" y="778.0" class="t16" text-anchor="middle" >Ricomincia</text>
+</g></g><text x="460" y="70" class="notah" text-anchor="start" >Linea (Sofia §6.5)</text>
+<text x="460" y="92" class="nota" text-anchor="start" >Solo navy, nessun colore della tavolozza: la linea è una sola.</text>
+<text x="460" y="111" class="nota" text-anchor="start" >Tacche: ogni 1 alte 8, ogni 5 alte 14, ogni 10 alte 22 e più</text>
+<text x="460" y="130" class="nota" text-anchor="start" >spesse; numeri ogni 10, 18 px, sotto la linea.</text>
+<text x="460" y="149" class="nota" text-anchor="start" >Su 0-100 si vede un pezzo di 40 numeri (8 px a numero);</text>
+<text x="460" y="168" class="nota" text-anchor="start" >su 0-20 tutta la linea (16 px a numero); su 0-1000 un pezzo</text>
+<text x="460" y="187" class="nota" text-anchor="start" >di 400 (tacche ogni 10, numeri ogni 100).</text>
+<text x="460" y="218" class="notah" text-anchor="start" >Linea piccola intera (§7.3, «Sofia decide come»)</text>
+<text x="460" y="240" class="nota" text-anchor="start" >Striscia alta 44 px in alto: tutta la linea con le tacche</text>
+<text x="460" y="259" class="nota" text-anchor="start" >delle decine e un riquadro giallo chiaro bordato navy</text>
+<text x="460" y="278" class="nota" text-anchor="start" >sul pezzo che si vede. Toccarla porta lì; il triangolino</text>
+<text x="460" y="297" class="nota" text-anchor="start" >mostra il segnaposto. Per il lettore di schermo è un</text>
+<text x="460" y="316" class="nota" text-anchor="start" >cursore (slider) «Pezzo di linea da 20 a 60».</text>
+<text x="460" y="347" class="notah" text-anchor="start" >Segnaposto e salti</text>
+<text x="460" y="369" class="nota" text-anchor="start" >Triangolo navy, mai una lucciola (R3). Il numero grande</text>
+<text x="460" y="388" class="nota" text-anchor="start" >sopra (40 px) è quello del segnaposto.</text>
+<text x="460" y="407" class="nota" text-anchor="start" >Ogni salto è un arco con la punta e l'etichetta «+10»</text>
+<text x="460" y="426" class="nota" text-anchor="start" >in un ovale bianco: restano tutti visibili fino a</text>
+<text x="460" y="445" class="nota" text-anchor="start" >«Ricomincia», così si contano i salti fatti.</text>
+<text x="460" y="464" class="nota" text-anchor="start" >Arco disegnato in 300 ms dopo il tocco; con movimento</text>
+<text x="460" y="483" class="nota" text-anchor="start" >ridotto compare già intero e il triangolo è subito lì.</text>
+<text x="460" y="514" class="notah" text-anchor="start" >Tocco</text>
+<text x="460" y="536" class="nota" text-anchor="start" >Tutta la striscia della linea (72 px) è toccabile; il tocco</text>
+<text x="460" y="555" class="nota" text-anchor="start" >va alla tacca più vicina. Frecce ‹ › 44 px e tastiera:</text>
+<text x="460" y="574" class="nota" text-anchor="start" >frecce = 1 passo, Pagina su/giù = un pezzo di linea.</text>
+<text x="460" y="593" class="nota" text-anchor="start" >Salti «+1 +2 +5 +10»: 60 × 48; Avanti e Indietro 56 alti.</text>
+<text x="460" y="612" class="nota" text-anchor="start" >Il salto scelto ha bordo spesso e sfondo giallo:</text>
+<text x="460" y="631" class="nota" text-anchor="start" >non solo il colore.</text>
+<text x="460" y="662" class="notah" text-anchor="start" >−20…+20 (C)</text>
+<text x="460" y="684" class="nota" text-anchor="start" >Lo zero ha la tacca più alta (30 px) e un cerchietto;</text>
+<text x="460" y="703" class="nota" text-anchor="start" >i negativi si scrivono con il segno «−» vero, non il trattino.</text>
+</svg>

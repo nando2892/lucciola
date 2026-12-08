@@ -868,3 +868,100 @@ A 32 kbps mono (`design/voce-lu/README.md`) sono circa 8–10 MB. Si può ridurr
 1. **Tolleranze di "Salta sulla linea"** e **pausa tra i suoni di "Pesca il suono"**: valori di partenza, da provare con bambini veri (nella prova con 4–5 famiglie di LUC-219, fase 2, o prima se si può).
 2. **Figure:** circa 190 disegni diversi tra i 4 giochi (molti in comune tra Completa la parola e Pesca il suono). Lista per Sofia: le colonne "Figura" di §1.8 e §2.6. Fino ad allora emoji segnaposto dove esistono; gli item senza figura non si usano.
 3. **Revisioni:** Elena (aspetto emotivo, età, frasi di H e AP), Sofia (come si vedono), stime di Matteo e Luca. Partono alla chiusura di questo task.
+
+---
+
+## Note di Elena (LUC-222)
+
+> Elena (Psicologa dell'età evolutiva), 8 dicembre 2026. Revisione di aspetto emotivo, età e frasi di Lu, sulle regole di `docs/giochi-strumenti-v2.md` §5. Le frasi tra «…» sono **pronte**: Giorgio può rifinirle senza cambiarne il senso.
+
+**Verdetto generale: ok con correzioni.** La regola più delicata, **mai una parola scritta male** in Completa la parola, è scritta bene ed è verificabile (PA1): la approvo così. Aiuti a 3 scalini, nessun tempo, "Puoi contare anche con le dita", figure non infantili in B e C, riepilogo solo uso: tutto in linea con §5. Le correzioni riguardano la fatica dentro una partita e tre frasi di fine.
+
+| Scheda | Verdetto | Correzioni |
+|---|---|---|
+| §0 Regole comuni | ok con correzioni | G1, G2 |
+| §1 Completa la parola | ok con correzioni | G3, G4, G5 |
+| §1.8 Frasi di H e AP (richiesta di Paolo) | **ok** | G5 (solo l'aiuto di "l'ago / lago") |
+| §1.11 Selezione per il prototipo | ok | G4 (figura del ragno) |
+| §2 Pesca il suono | ok con correzioni | G2 (frase di fine) |
+| §3 Salta sulla linea | ok con correzioni | G2 (frase di fine), G6 |
+| §4 Calcolo con i trucchi | ok | — |
+
+### G1. Quando la partita pesa: Lu propone, non decide (§0)
+
+Il gioco non ha un campo di testo, quindi la regola delle emozioni forti (§0.7) qui scatta poco. Il segnale di fatica che abbiamo è un altro: **lo scalino 3 tante volte di fila**. Regola per tutti e 4 i giochi:
+- Se **3 prove di fila** della stessa partita finiscono con lo scalino 3, prima della prova dopo Lu propone una scelta. Il bambino può anche continuare.
+  - Lu: «Queste oggi sono toste. Pausa, o cambiamo gioco?» (pulsanti **«Pausa»** · **«Cambia gioco»** · **«Continuo»**)
+- La proposta compare **una volta sola** per partita. Non si scende di livello da soli (§0.6) e Lu non nomina il Ripasso come "più facile".
+- Non si registra e non va nel riepilogo.
+
+Criterio in più per Davide (GI): chiudere 3 prove di fila con lo scalino 3 fa comparire la frase una volta; con «Continuo» la partita va avanti normale.
+
+### G2. Le frasi di fine devono essere vere anche dopo tanti aiuti (§2.4, §3.4)
+
+Se Lu ha fatto lei metà delle prove, "Che orecchio!" e "Hai trovato tutti i posti!" suonano false, e il bambino lo sente. Poi "che orecchio" loda un talento, non l'impegno. Frasi nuove:
+- Pesca il suono, `fine`: «Hai ascoltato fino in fondo. Accendi la lucciola.»
+- Salta sulla linea, `fine`: «Ogni numero ha trovato il suo posto. Accendi la lucciola.»
+
+"Parole complete!" e "Trucchi usati!" vanno bene: sono vere comunque.
+
+### G3. Il pezzo che non entra torna giù piano (§1.2, §1.3)
+
+La regola "il pezzo non entra" è giusta. Va detto anche **come** torna: il pezzo torna al suo posto **piano, senza tremare**, senza suono e senza cambiare colore. Un pezzo che vibra o "rimbalza" è un "no" detto con il corpo. Lo stesso vale per i pezzi, le figure e le risposte degli altri 3 giochi.
+
+Criterio in più (PA1): con un pezzo non giusto non c'è nessun movimento di scossa, nessun suono e nessun colore nuovo.
+
+### G4. Nomi e figure in fascia C e nel prototipo
+
+- Il nome della famiglia D3 che vede il bambino è solo **"Doppie"**: "da grandi" resta un nome interno, come "Ripasso" non diventa mai "facile".
+- La figura del **ragno** (S1-01, anche nel prototipo) va disegnata simpatica e a linea, non realistica: tanti bambini hanno paura dei ragni. Nel prototipo l'emoji 🕷️ va bene solo come segnaposto.
+
+### G5. Frasi di H e AP (richiesta di Paolo)
+
+Le frasi sono **tutte ok**: concrete, neutre, nessun bambino "che sbaglia", e "Ce l'ho fatta!" con il bambino in cima alla salita è una bella frase da far scrivere giusta. Unica correzione nell'aiuto di "l'ago / lago" (AP l'/l): "è una cosa o due parole?" mescola due idee diverse. Con l'articolo indeterminativo le due parole si sentono diverse:
+- Lu: «Guarda la figura: è un ago o un lago?» (`aiuto1.AP.lago`)
+
+### G6. Salta sulla linea: il segno giusto non anticipa la risposta (§3.2)
+
+In §3.2 dopo ogni tocco "compare un segno sul posto giusto", ma subito dopo, fuori dalla tolleranza, il bambino riprova sullo stesso numero: se il segno c'è già, la nuova prova è solo copiare e diventa un piccolo "te l'avevo detto". Proposta: il segno sul posto giusto compare solo **quando il bambino ci arriva** (dentro la tolleranza) o allo **scalino 3**. Fuori dalla tolleranza Lu resta dove ha toccato il bambino, senza commenti, e parte lo scalino 1. (Decisione didattica finale a Paolo.)
+
+## Note di Sofia (LUC-223)
+
+> Sofia (UI/Motion), 8 dicembre 2026. Revisione di **come si vedono** i 4 giochi. Item e didattica non li tocco.
+> Disegno della schermata di Completa la parola: `design/strumenti-v2/gioco-completa-la-parola.svg`. Lista e stima delle figure: `design/strumenti-v2/immagini-giochi.md`.
+> **Verdetto: ok ai 4 giochi, con correzioni.** Quelle segnate **[decidere]** chiedono una scelta a Paolo.
+
+### Regole comuni (§0)
+
+- **Scalino 2 «la risposta si accende»:** giallo 6 px dentro + **filo navy 2 px fuori** + stellina ferma (giallo con bordo navy) in alto a destra. Il giallo da solo su bianco ha contrasto 1,6:1 (WCAG 1.4.11 chiede 3:1).
+- **🔊 Riascolta:** pulsante di 44 px con l'icona **ascolta** a linea e la scritta «Riascolta», non l'emoji (stessa icona degli strumenti).
+- **Pallini della partita** in alto: dicono a che prova sei; fermi, senza numero, mai un punteggio.
+- **Lettere nei giochi** in Atkinson Hyperlegible (`--lc-f-letter`, come oggi), spaziatura .08em; con Lettere comode vale il carattere scelto.
+- **Figure (punto 10):** propongo **un solo stile per tutte le fasce** (linea navy, tinte piatte, niente faccine sugli oggetti, animali con occhi a punto). Così le 17 figure in comune tra i giochi non si disegnano due volte e in B e C niente sembra da piccoli.
+
+### Schede
+
+- **§1 Completa la parola — ok, con correzioni.** Disegno: prova, scalino 2, giusto, frase di C.
+  - **Buco:** tratteggiato navy, largo come il pezzo più lungo dell'item **+ 24 px** e alto come le lettere; per *TT / T* in fascia A 108 × 64. Vale PA2.
+  - **Pezzi:** 120 × 88 (100 × 88 quando sono 3), in fila, ombra «fisica» dell'app.
+  - **Trascinamento e PA1:** mentre il bambino trascina un pezzo sopra il buco, il pezzo **non deve mai comparire dentro il buco** (niente aggancio provvisorio, niente anteprima): resta sopra, un po' spostato, finché non si lascia. Se è giusto entra, se no torna giù (250 ms, subito con movimento ridotto). Altrimenti per un attimo si vede una parola scritta male.
+  - **Giusto:** la parola intera con il pezzo **sottolineato** (riga navy 4 px); nessun lampo.
+  - **Frasi lunghe (H, AP, AC):** a 28 px «La maestra ▢ un libro sui pianeti.» va su due righe. Il buco non resta mai da solo a inizio riga: sta attaccato alla parola dopo.
+  - **Figura:** riquadro 200 × 200 in A, 140 × 140 in B e C; nelle frasi è facoltativa (come dice la spec). Testo alternativo = la parola giusta.
+- **§2 Pesca il suono — ok, con correzioni.**
+  - **Laghetto in fascia A:** «le figure galleggiano» non deve voler dire che si muovono. Le figure stanno **ferme** su ninfee; si muove solo la luce di Lu che «pesca» la figura toccata, dopo il tocco (300 ms, niente con movimento ridotto). Niente che dondola in attesa (regola GI6 e Elena §5).
+  - **B2 · carte con i pallini:** 3 carte 104 × 120, pallini da 16 px **in fila** da sinistra a destra (non come sul dado: si contano nell'ordine dei suoni). Nell'aiuto il pallino acceso diventa giallo con bordo navy.
+  - **Testo alternativo e SU5:** se le figure avessero il loro nome come testo alternativo, il lettore di schermo darebbe la risposta nei livelli di fusione. Per A1, A3, B1 propongo «figura 1, 2, 3» prima della risposta e il nome dopo: è l'eccezione «test o esercizio» di WCAG 1.1.1. Da controllare con Davide.
+  - **Figure difficili da riconoscere [decidere, Paolo]:** qui la figura *è* la risposta. *freno, fieno, spago, prato, strada, bosco, fiume, palma, tasca, lama* rischiano di essere scambiate. Le disegno per prime e le proviamo; se non si capiscono, Paolo cambia l'item (elenco in `immagini-giochi.md`).
+- **§3 Salta sulla linea — ok, con una correzione [decidere].** Stessa grafica dello strumento (`linea-numeri.svg`), striscia toccabile alta 72 px (più dei 64 chiesti).
+  - **Tacca esatta con tacche fitte:** in A2 (0–20) a 360 px c'è una tacca ogni **16 px**; in C3 (−10…+10) ogni 16 px; in C2 0,25 va colpito con ± 10 px. Un dito di 6 anni è largo circa 40 px: il bambino «sbaglia» per la mano, non perché non sa dove sta il numero. Proposta: in **A2, C2 e C3** il tocco mette un **segnaposto senza numero**, si aggiusta con ‹ › da 44 px e si conferma con **«Salta qui»**; in A1, B e C1 (tacche larghe o tolleranza ampia) il tocco fa saltare subito. Serve comunque per usare il gioco con la tastiera.
+  - Il salto di Lu (arco della lucciola) qui va bene: è un gioco, R3 vale per gli strumenti.
+- **§4 Calcolo con i trucchi — ok, con una correzione.**
+  - **Cornice del 10:** 2 righe da 5 pallini (24 px), pallini delle unità blu `#7E95F7` con bordo navy; cornice piena = **decina**: bordo pesca spesso + filo navy + lettera **da**. In C1 le file di cornici una sotto l'altra (6 file stanno in 300 px).
+  - Risposte: 3 pulsanti 100 × 64 in fila, cifre 32 px.
+  - **«La cornice mostra il trucco per un momento» [decidere]:** una cosa che sparisce da sola mette fretta a chi legge e capisce più piano. Propongo che dopo la risposta giusta la cornice con il trucco **resti** finché il bambino tocca «Avanti» (o almeno 4 secondi, se si vuole tenere il passaggio automatico).
+  - +9 come +10 −1: il pallino che torna indietro si muove in 300 ms dopo la risposta; con movimento ridotto si vede fermo con una freccia.
+
+### Figure
+
+**161 figure obbligatorie** (109 Completa la parola + 69 Pesca il suono − 17 in comune), **19 facoltative** (scene di H e AC), 2 sfondi. Salta sulla linea e Calcolo con i trucchi non hanno figure. Stima del mio lavoro: **63–83 ore** per le obbligatorie. Dettaglio, coppie da distinguere e ordine di lavoro in `design/strumenti-v2/immagini-giochi.md`.
