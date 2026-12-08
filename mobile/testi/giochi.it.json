@@ -45,5 +45,51 @@
       {"f": "🏙️", "p": "citt", "b": "à", "d": "", "s": ["a", "à"]},
       {"f": "☕", "p": "caff", "b": "è", "d": "", "s": ["e", "è"]}
     ]
+  },
+  "suono": {
+    "_nota": "Pesca il suono B1 (spec-giochi-v2 §2.6, decisione LUC-240). Prima figura = giusta. Le riserve R1 e R2 entrano solo se un item non passa la prova delle figure di Sofia. Audio: gioco.suono.fon.<parola> e gioco.suono.w.<parola>.",
+    "B1": [
+      {"id": "B1-1", "suoni": ["t", "r", "e", "n", "o"], "figure": ["treno", "trono", "tetto"]},
+      {"id": "B1-2", "suoni": ["t", "r", "o", "m", "b", "a"], "figure": ["tromba", "torta", "gamba"]},
+      {"id": "B1-3", "suoni": ["b", "r", "u", "c", "o"], "figure": ["bruco", "barca", "ruota"]},
+      {"id": "B1-4", "suoni": ["p", "a", "n", "d", "a"], "figure": ["panda", "pane", "tenda"]},
+      {"id": "B1-5", "suoni": ["f", "i", "o", "r", "e"], "figure": ["fiore", "fiamma", "cuore"]},
+      {"id": "B1-6", "suoni": ["v", "o", "l", "p", "e"], "figure": ["volpe", "vela", "polpo"]},
+      {"id": "B1-7", "suoni": ["p", "o", "l", "p", "o"], "figure": ["polpo", "volpe", "pollo"]},
+      {"id": "B1-8", "suoni": ["d", "r", "a", "g", "o"], "figure": ["drago", "ragno", "trono"]},
+      {"id": "B1-9", "suoni": ["s", "p", "a", "d", "a"], "figure": ["spada", "spugna", "pala"]},
+      {"id": "B1-10", "suoni": ["c", "a", "s", "c", "o"], "figure": ["casco", "cesto", "mosca"]},
+      {"id": "B1-11", "suoni": ["f", "l", "a", "u", "t", "o"], "figure": ["flauto", "foca", "lupo"]},
+      {"id": "B1-12", "suoni": ["s", "c", "a", "r", "p", "a"], "figure": ["scarpa", "scala", "sciarpa"]}
+    ],
+    "B1_riserve": [
+      {"id": "R1", "suoni": ["p", "i", "u", "m", "a"], "figure": ["piuma", "piede", "puma"]},
+      {"id": "R2", "suoni": ["t", "i", "g", "r", "e"], "figure": ["tigre", "topo", "capra"]}
+    ]
+  },
+  "alfa_suoni": {
+    "_nota": "Alfabetiere, Suoni difficili (spec-strumenti-v2 §8.5, nota 3, decisione LUC-240). Una parola per sillaba, sempre scritta e da ascoltare. null = casella vuota (scio, gliu). solo: true = sola parola, senza figura (quota). Le doppie: Lu dice le due parole, la doppia allungata.",
+    "famiglie": [
+      {"id": "c", "nome": "C dura e C dolce", "caselle": [["ca", "casa"], ["co", "cono"], ["cu", "cubo"], ["chi", "chiodo"], ["che", "oche"], ["ci", "cipolla"], ["ce", "cena"], ["cia", "ciabatta"], ["cio", "ciondolo"], ["ciu", "ciuffo"]],
+       "trucco": ["Davanti a i ed e, per il suono duro serve l'acca."]},
+      {"id": "g", "nome": "G dura e G dolce", "caselle": [["ga", "gatto"], ["go", "gomma"], ["gu", "gufo"], ["ghi", "ghiro"], ["ghe", "ghepardo"], ["gi", "giraffa"], ["ge", "gelato"], ["gia", "giacca"], ["gio", "giostra"], ["giu", "giubbotto"]],
+       "trucco": ["Come per la c: per il suono duro davanti a i ed e serve l'acca."]},
+      {"id": "gn", "nome": "GN", "caselle": [["gna", "lavagna"], ["gne", "castagne"], ["gni", "ragni"], ["gno", "gnomo"], ["gnu", "gnu", {"voce": "lo gnu"}]],
+       "trucco": ["Dopo gn di solito non si scrive la i."]},
+      {"id": "gli", "nome": "GLI", "caselle": [["glia", "foglia"], ["glie", "biglietto"], ["gli", "conigli"], ["glio", "aglio"], ["gliu", null]],
+       "trucco": ["Il suono di foglia si scrive gli."]},
+      {"id": "sc", "nome": "SC", "caselle": [["sca", "scala"], ["sco", "scopa"], ["scu", "scudo"], ["schi", "fischio"], ["sche", "maschera"], ["sci", "sci"], ["sce", "pesce"], ["scia", "sciarpa"], ["scio", null], ["sciu", "asciugamano"]],
+       "trucco": ["Davanti a i ed e, per il suono duro serve l'acca: schi, sche."]},
+      {"id": "qu", "nome": "QU, CU, CQU", "caselle": [["qua", "quaderno"], ["que", "quercia"], ["qui", "quindici"], ["quo", "quota", {"solo": true}], ["cuo", "cuore"], ["cuo", "cuoco"], ["cuo", "scuola"], ["cqua", "acqua"]],
+       "trucco": ["Di solito si scrive qu. Cuore, cuoco e scuola si scrivono con la c.", "Acqua si scrive con cq."]},
+      {"id": "mbp", "nome": "M prima di B e P", "caselle": [["mb", "bambino"], ["mb", "ombrello"], ["mp", "campo"], ["mp", "lampada"]],
+       "trucco": ["Prima di b e di p si scrive m, non n."]},
+      {"id": "doppie", "nome": "Doppie", "coppie": [["pala", "palla"], ["note", "notte"], ["tori", "torri"], ["capello", "cappello"], ["casa", "cassa"], ["sera", "serra"]],
+       "trucco": ["Ascolta: nella doppia il suono dura di più."]},
+      {"id": "acca", "nome": "Ho, ha, hanno", "coppie": [["Io ho un cane.", "Pane o pizza?"], ["Tu hai sete.", "Lo dico ai bambini."], ["Lei ha un libro.", "Vado a casa."], ["Loro hanno fame.", "Ho nove anni."]],
+       "trucco": ["Se puoi dire avevo, avevi, aveva o avevano, ci vuole l'acca."]},
+      {"id": "accento", "nome": "Accento e apostrofo", "fascia": "C", "esempi": ["Il cane è nero.", "Il cane e il gatto.", "Perché ridi?", "l'ape", "un'amica", "un amico"],
+       "trucco": ["Se puoi dire era, ci vuole l'accento.", "Un' con l'apostrofo solo davanti a parole femminili che cominciano con una vocale."]}
+    ]
   }
 }
