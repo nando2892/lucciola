@@ -1,4 +1,4 @@
-# Squadra Scintilla: personaggi (LUC-231)
+# Squadra Scintilla: personaggi (LUC-231, LUC-230)
 
 8 dicembre 2026 · Sofia · per il prototipo di Matteo (LUC-231), poi base per LUC-230.
 
@@ -6,6 +6,8 @@
 
 | File | Cosa |
 |---|---|
+| `robot-ruggine.svg` | Robot Ruggine con la **Tavola pitagorica** sul petto: eroe di prova per le famiglie (LUC-230) |
+| `scheda-prova.md` | Scheda dei 2 personaggi di prova: stile, palette G6, regole, controllo diritti (LUC-230) |
 | `tartaruga-turbo.svg` | Tartaruga Turbo con il gadget **Leggi per me** in mano |
 | `professor-pasticcio.svg` | Professor Pasticcio con il frullino dei colori |
 | `eroe-base.svg` | Supereroe del bambino, versione base (mantello giallo, stella) |

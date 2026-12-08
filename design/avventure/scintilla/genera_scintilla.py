@@ -1,4 +1,4 @@
-"""Squadra Scintilla (LUC-231, poi LUC-230): Tartaruga Turbo, il supereroe del bambino, il Professor Pasticcio.
+"""Squadra Scintilla (LUC-231, LUC-230): Robot Ruggine, Tartaruga Turbo, il supereroe del bambino, il Professor Pasticcio.
 
 Fonte unica delle forme: se cambi una misura qui, rigenera tutto con
     python3 -I design/avventure/scintilla/genera_scintilla.py
@@ -8,7 +8,7 @@ niente filtri, niente testo dentro i disegni.
 
 Regole di Elena (docs/avventure/squadra-scintilla-regole.md) che toccano il disegno:
 - SC5/SC6: l'eroe con una cosa difficile non e' piu' piccolo, triste o in secondo piano;
-- SC12: il gadget e' lo strumento vero, con la sua icona (Leggi per me = altoparlante), ben in vista;
+- SC12: il gadget e' lo strumento vero, con la sua icona (Leggi per me = altoparlante, Tavola = griglia), ben in vista;
 - SC17/SC20: il Pasticcio non fa paura, non e' un insegnante, mescola solo colori, suoni e oggetti;
 - SC23: mantello e simbolo del bambino solo da lista. Nessuna lettera sul petto, niente fulmine sul petto.
 """
@@ -129,7 +129,61 @@ def tartaruga(p="tt"):
 
 
 # --------------------------------------------------------------------------------------------
-# Supereroe del bambino: cappuccio e mantello del colore scelto, simbolo nel distintivo.
+# Robot Ruggine (LUC-230, eroe di prova scelto da Paolo in LUC-228): ripara tutto, guida la tappa 4.
+# Gadget = Tavola pitagorica sul petto, con l'icona vera (griglia 3x3) e riga/colonna accese come
+# nell'app (ST3). Rame lucido, mai arrugginito o rotto: niente macchie, bulloni storti, segni di cigolio (SC3, SC6).
+# --------------------------------------------------------------------------------------------
+def robot(p="rr"):
+    rame, rame_chiaro = CORALLO, PESCA
+    bordo = f'stroke="{NAVY}" stroke-opacity=".5" stroke-width="2.5" stroke-linejoin="round"'
+    mantello = (f'<path d="M88 140Q56 190 44 240Q82 250 120 244Q158 250 196 240Q184 190 152 140Z" fill="{FOGLIA}" {bordo}/>'
+                f'<path d="M88 140Q70 196 66 240Q94 247 120 244" fill="{NOTTE}" fill-opacity=".16"/>')
+    gambe = (f'<rect x="96" y="208" width="19" height="28" rx="8" fill="{rame}" {bordo}/>'
+             f'<rect x="125" y="208" width="19" height="28" rx="8" fill="{rame}" {bordo}/>'
+             f'<ellipse cx="105" cy="238" rx="15" ry="9" fill="{CORPO}"/><ellipse cx="135" cy="238" rx="15" ry="9" fill="{CORPO}"/>')
+    tronco = '<rect x="76" y="138" width="88" height="78" rx="22"/>'
+    busto = (tronco.replace("/>", f' fill="{rame}"/>') + volume(tronco, p, NAVY)
+             + f'<path d="M84 150Q90 142 104 142" fill="none" stroke="{rame_chiaro}" stroke-width="4" stroke-linecap="round"/>')
+    # gadget: la Tavola pitagorica, schermo bianco con la griglia dell'icona e una casella accesa
+    gadget = (f'<g class="sc-gadget">'
+              f'<rect x="94" y="152" width="52" height="52" rx="9" fill="{BIANCO}" stroke="{NAVY}" stroke-width="3.5"/>'
+              f'<rect x="128" y="155" width="15.5" height="46" fill="{GLOW_SOFT}"/>'
+              f'<rect x="97" y="170" width="46" height="16" fill="{GLOW_SOFT}"/>'
+              f'<rect x="128" y="170" width="16" height="16" fill="{GLOW}"/>'
+              f'<path d="M112 154V202M128 154V202M96 170H144M96 186H144" stroke="{NAVY}" stroke-width="2.6"/>'
+              f'</g>')
+    # braccio sinistro: mano sul fianco. Braccio destro alzato con la chiave inglese (la sua forza: riparare)
+    braccia = (f'<path d="M80 154Q58 168 70 192" fill="none" stroke="{NAVY}" stroke-opacity=".5" stroke-width="16" stroke-linecap="round"/>'
+               f'<path d="M80 154Q58 168 70 192" fill="none" stroke="{rame}" stroke-width="11" stroke-linecap="round"/>'
+               f'<circle cx="70" cy="194" r="9" fill="{CORPO}" stroke="{PERVINCA}" stroke-opacity=".6" stroke-width="1.6"/>'
+               f'<path d="M160 154Q180 150 180 128" fill="none" stroke="{NAVY}" stroke-opacity=".5" stroke-width="16" stroke-linecap="round"/>'
+               f'<path d="M160 154Q180 150 180 128" fill="none" stroke="{rame}" stroke-width="11" stroke-linecap="round"/>'
+               # chiave inglese: contorno pervinca sotto, cosi' si vede anche sul cielo di notte
+               + "".join(f'<path d="M182 128L198 94M190 84A11 11 0 1 0 209 90" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round"/>'
+                         for c, w in ((PERVINCA, 11), (NAVY, 7)))
+               + f'<circle cx="181" cy="126" r="8.5" fill="{CORPO}" stroke="{PERVINCA}" stroke-opacity=".6" stroke-width="1.6"/>')
+    testa_forma = '<rect x="64" y="40" width="112" height="96" rx="34"/>'
+    testa = (f'<g class="sc-testa">'
+             f'<rect x="110" y="130" width="20" height="14" rx="4" fill="{CORPO}"/>'
+             # antenna con la lampadina: luce di squadra, ferma (si muove solo con il respiro della figura)
+             f'<path d="M120 42V22" stroke="{NAVY}" stroke-width="4" stroke-linecap="round"/>'
+             f'<circle cx="120" cy="18" r="14" fill="url(#{p}aura)"/><circle cx="120" cy="18" r="7" fill="{GLOW}" stroke="{NAVY}" stroke-width="2.5"/>'
+             # orecchie tonde (non quadrate, niente binocolo: lontano da Wall-E)
+             f'<circle cx="62" cy="88" r="11" fill="{CORPO}"/><circle cx="178" cy="88" r="11" fill="{CORPO}"/>'
+             + testa_forma.replace("/>", f' fill="{rame}"/>') + volume(testa_forma, p, NAVY)
+             + f'<ellipse cx="90" cy="54" rx="14" ry="6" transform="rotate(-18 90 54)" fill="{BIANCO}" fill-opacity=".35"/>'
+             # viso: schermo navy con gli occhi di Lu, guance e sorriso di luce
+             f'<rect x="78" y="58" width="84" height="66" rx="24" fill="{CORPO}"/>'
+             f'{occhi(p, xs=(101, 139), y=86)}'
+             f'<ellipse cx="88" cy="108" rx="7.5" ry="4.5" fill="{CORALLO}" fill-opacity=".8"/>'
+             f'<ellipse cx="152" cy="108" rx="7.5" ry="4.5" fill="{CORALLO}" fill-opacity=".8"/>'
+             f'<path d="M108 108Q120 118 132 108" fill="none" stroke="{GLOW_SOFT}" stroke-width="4" stroke-linecap="round"/>'
+             f'</g>')
+    return svg(p, mantello + gambe + busto + gadget + braccia + testa, "Robot Ruggine", "sc--robot")
+
+
+# --------------------------------------------------------------------------------------------
+# Supereroe del bambino:cappuccio e mantello del colore scelto, simbolo nel distintivo.
 # Viso chiaro "di luce" (niente colore di pelle da scegliere), mascherina semplice.
 # Inline: colore con la variabile CSS --sc-mantello, simbolo nel gruppo .sc-simbolo.
 # --------------------------------------------------------------------------------------------
@@ -238,6 +292,7 @@ def modulo_js():
     import json
     dati = {
         "tartaruga": tartaruga("sctt"),
+        "robot": robot("scrr"),
         "pasticcio": pasticcio("scpp"),
         "eroe": eroe("scer", inline=True).replace('role="img" aria-label="Il tuo supereroe"', 'aria-hidden="true" focusable="false"'),
         "mantelli": MANTELLI,
@@ -250,12 +305,12 @@ def modulo_js():
 
 def anteprima():
     css = (QUI / "scintilla-motion.css").read_text()
-    figure = [("Tartaruga Turbo", tartaruga("at")), ("Professor Pasticcio", pasticcio("ap"))]
+    figure = [("Robot Ruggine", robot("ar")), ("Tartaruga Turbo", tartaruga("at")), ("Professor Pasticcio", pasticcio("ap"))]
     figure += [(f"Eroe · {n} · {s}", eroe(f"ae{n}", c, s)) for (n, c), s in zip(MANTELLI.items(), SIMBOLI)]
     schede = "".join(f'<figure><div class="stage">{s}</div><figcaption>{n}</figcaption></figure>' for n, s in figure)
     return f"""<!doctype html><html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Squadra Scintilla - personaggi (LUC-231)</title>
+<title>Squadra Scintilla - personaggi (LUC-231, LUC-230)</title>
 <style>
 body{{margin:0;font:18px/1.6 Lexend,Verdana,system-ui,sans-serif;background:#FFF4D6;color:#1C2340}}
 header,main{{max-width:1100px;margin:0 auto;padding:24px 16px}}
@@ -269,14 +324,15 @@ figcaption{{font-weight:600}}
 {css}
 </style></head><body>
 <header><h1>Squadra Scintilla: personaggi</h1>
-<p>Anteprima interna (LUC-231). Stile della nuova Lu. Da far vedere a Elena prima della prova con le famiglie.</p></header>
+<p>Anteprima interna (LUC-231, LUC-230). Stile della nuova Lu. Per la prova con le famiglie: Robot Ruggine e il supereroe del bambino (scheda-prova.md). Da far vedere a Elena prima.</p></header>
 <main><h2>Su crema</h2><div class="griglia">{schede}</div>
 <h2>Sul cielo di notte</h2><div class="griglia notte">{schede.replace('id="a', 'id="n').replace('url(#a', 'url(#n')}</div>
-<h2>A 64 px (mappa, gettoni)</h2><div class="piccoli">{tartaruga("st")}{pasticcio("sp")}{eroe("se")}</div>
+<h2>A 64 px (mappa, gettoni)</h2><div class="piccoli">{robot("sr")}{tartaruga("st")}{pasticcio("sp")}{eroe("se")}</div>
 </main></body></html>"""
 
 
 if __name__ == "__main__":
+    (QUI / "robot-ruggine.svg").write_text(robot() + "\n")
     (QUI / "tartaruga-turbo.svg").write_text(tartaruga() + "\n")
     (QUI / "professor-pasticcio.svg").write_text(pasticcio() + "\n")
     (QUI / "eroe-base.svg").write_text(eroe() + "\n")
