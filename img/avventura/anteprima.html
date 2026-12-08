@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Squadra Scintilla · personaggi (anteprima)</title>
+<style>
+  body{margin:0;padding:24px;background:#FFF4D6;color:#1C2340;font:18px/1.6 Lexend,system-ui,sans-serif;letter-spacing:.02em}
+  h1{font-size:24px;margin:0 0 16px}
+  .riga{display:flex;flex-wrap:wrap;gap:24px}
+  figure{margin:0;width:240px;text-align:center}
+  figure svg{width:240px;height:270px;display:block}
+  fieldset{border:2px solid #8A7F5C;border-radius:12px;margin:16px 0;padding:8px 12px}
+  button{font:inherit;min-height:44px;padding:4px 12px;margin:4px;border:2px solid #1C2340;border-radius:10px;background:#FFFFFF;color:#1C2340;cursor:pointer}
+  button[aria-pressed="true"]{background:#FFEDB5;font-weight:700}
+  button:focus-visible{outline:3px solid #4D6CF0;outline-offset:2px}
+  .tinta{display:inline-block;width:18px;height:18px;border:2px solid #1C2340;border-radius:50%;vertical-align:-3px;margin-right:6px}
+</style>
+</head>
+<body>
+<h1>Squadra Scintilla: i personaggi</h1>
+<div class="riga">
+  <figure data-svg="tartaruga-turbo.svg"><figcaption>Tartaruga Turbo</figcaption></figure>
+  <figure data-svg="eroe-base.svg" id="eroe"><figcaption>Il tuo supereroe</figcaption></figure>
+  <figure data-svg="professor-pasticcio.svg"><figcaption>Professor Pasticcio</figcaption></figure>
+</div>
+<fieldset id="mantelli"><legend>Colore del mantello</legend></fieldset>
+<fieldset id="simboli"><legend>Simbolo</legend></fieldset>
+<script>
+  // Colori del mantello: tutti dalla palette di lucciola-tokens.css
+  const MANTELLI = [
+    ['Cielo', '#3D5BD9'], ['Foglia', '#24876F'], ['Lucciola', '#FFC83D'],
+    ['Corallo', '#F0604A'], ['Menta', '#9FE3CF'], ['Glicine', '#C9D3FF']
+  ];
+  const SIMBOLI = ['fulmine', 'stella', 'cuore', 'foglia', 'onda', 'lucciola'];
+
+  // Gli SVG vanno inseriti nella pagina (non come <img>), altrimenti variabili CSS e simbolo non cambiano
+  Promise.all([...document.querySelectorAll('[data-svg]')].map(async f => {
+    const testo = await (await fetch(f.dataset.svg)).text();
+    f.insertAdjacentHTML('afterbegin', testo);
+  })).then(() => {
+    const eroe = document.querySelector('#eroe svg');
+    const gruppo = (id, voci, applica) => {
+      const box = document.getElementById(id);
+      voci.forEach(([nome, valore], i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.innerHTML = (id === 'mantelli' ? `<span class="tinta" style="background:${valore}"></span>` : '') + nome;
+        b.setAttribute('aria-pressed', i === 0);
+        b.onclick = () => {
+          box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+          applica(valore);
+        };
+        box.append(b);
+      });
+    };
+    gruppo('mantelli', MANTELLI, c => eroe.style.setProperty('--eroe-mantello', c));
+    gruppo('simboli', SIMBOLI.map(s => [s[0].toUpperCase() + s.slice(1), s]), s => { eroe.dataset.simbolo = s; });
+    eroe.dataset.simbolo = 'fulmine';
+  });
+</script>
+</body>
+</html>

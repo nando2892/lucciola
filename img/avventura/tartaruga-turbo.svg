@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" role="img" aria-labelledby="tt-titolo"><title id="tt-titolo">Tartaruga Turbo, supereroina con il mantello blu e le cuffie che leggono</title><defs>
+<radialGradient id="tt-ombra"><stop offset="0" stop-color="#10163A" stop-opacity=".28"/><stop offset="1" stop-color="#10163A" stop-opacity="0"/></radialGradient>
+<radialGradient id="tt-lucido" cx=".34" cy=".26" r=".62"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".45"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+<radialGradient id="tt-iride" cx=".5" cy=".62" r=".6"><stop offset=".5" stop-color="#1C2340"/><stop offset="1" stop-color="#3D5BD9"/></radialGradient>
+</defs><ellipse cx="120" cy="256" rx="62" ry="8" fill="url(#tt-ombra)"/>
+<path class="tt-mantello" d="M100 128C66 140 42 190 48 238Q64 228 78 236Q90 224 104 228Z" fill="#3D5BD9" stroke="#1C2340" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M90 146Q68 186 66 230" fill="none" stroke="#1C2340" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/>
+<g class="tt-turbo"><path d="M185 230Q178 244 185 252Q192 244 185 230Z" fill="#FFC83D" stroke="#1C2340" stroke-width="2"/><rect x="178" y="198" width="14" height="32" rx="7" fill="#C9D3FF" stroke="#1C2340" stroke-width="2.5"/><path d="M178 212H192" stroke="#1C2340" stroke-width="2"/></g>
+<g fill="#9FE3CF" stroke="#1D6F5B" stroke-width="2.5"><ellipse cx="100" cy="240" rx="15" ry="12"/><ellipse cx="140" cy="240" rx="15" ry="12"/></g>
+<ellipse cx="120" cy="182" rx="64" ry="58" fill="#1D6F5B"/><ellipse cx="120" cy="180" rx="58" ry="53" fill="#24876F"/>
+<path d="M66 168Q74 150 88 140M174 168Q166 150 152 140M64 200Q70 220 84 230M176 200Q170 220 156 230" fill="none" stroke="#9FE3CF" stroke-opacity=".6" stroke-width="2.5" stroke-linecap="round"/>
+<ellipse cx="120" cy="186" rx="40" ry="44" fill="#FFEDB5" stroke="#C99A2E" stroke-width="2"/>
+<path d="M83 172H157M82.5 196H157.5" stroke="#E3B44A" stroke-width="2"/>
+<circle cx="120" cy="184" r="11" fill="#3D5BD9"/><path d="M114 179L119 184L114 189M121 179L126 184L121 189" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M98 128Q120 137 142 128" fill="none" stroke="#3D5BD9" stroke-width="6" stroke-linecap="round"/>
+<g fill="none" stroke-linecap="round"><path d="M84 160Q70 178 72 196M156 160Q176 146 182 126" stroke="#1D6F5B" stroke-width="15"/><path d="M84 160Q70 178 72 196M156 160Q176 146 182 126" stroke="#9FE3CF" stroke-width="10"/></g>
+<g class="tt-giornale" transform="rotate(-8 66 202)"><rect x="50" y="190" width="32" height="24" rx="2" fill="#FFFFFF" stroke="#1C2340" stroke-width="2"/><path d="M55 197H77M55 203H68M55 208H72" stroke="#7A8396" stroke-width="2" stroke-linecap="round"/><circle cx="74" cy="205" r="3.5" fill="#FFF4D6" stroke="#1C2340" stroke-width="1.6"/></g>
+<g fill="#9FE3CF" stroke="#1D6F5B" stroke-width="2.5"><circle cx="72" cy="200" r="8"/><circle cx="183" cy="121" r="8"/></g>
+<g class="tt-testa"><circle cx="120" cy="86" r="44" fill="#9FE3CF" stroke="#1D6F5B" stroke-width="3"/><circle cx="120" cy="86" r="44" fill="url(#tt-lucido)"/>
+<ellipse cx="90" cy="106" rx="8" ry="5" fill="#FFB4A6" fill-opacity=".9"/><ellipse cx="150" cy="106" rx="8" ry="5" fill="#FFB4A6" fill-opacity=".9"/>
+<g class="tt-occhi"><ellipse cx="102" cy="88" rx="12" ry="13" fill="#FFFFFF"/><circle cx="102" cy="90" r="8.5" fill="url(#tt-iride)"/><circle cx="105.4" cy="86" r="3.4" fill="#FFFFFF"/><circle cx="99" cy="94" r="1.5" fill="#FFFFFF"/><ellipse cx="138" cy="88" rx="12" ry="13" fill="#FFFFFF"/><circle cx="138" cy="90" r="8.5" fill="url(#tt-iride)"/><circle cx="141.4" cy="86" r="3.4" fill="#FFFFFF"/><circle cx="135" cy="94" r="1.5" fill="#FFFFFF"/></g>
+<path d="M110 110Q120 119 130 110" fill="none" stroke="#1C2340" stroke-width="3.5" stroke-linecap="round"/>
+<g class="tt-cuffie"><path d="M71 88C71 26 169 26 169 88" fill="none" stroke="#1C2340" stroke-width="7" stroke-linecap="round"/><rect x="62" y="70" width="18" height="34" rx="9" fill="#FFC83D" stroke="#1C2340" stroke-width="3"/><rect x="160" y="70" width="18" height="34" rx="9" fill="#FFC83D" stroke="#1C2340" stroke-width="3"/><g fill="#1C2340"><circle cx="169" cy="81" r="1.8"/><circle cx="169" cy="87" r="1.8"/><circle cx="169" cy="93" r="1.8"/></g></g>
+<g class="tt-onde" fill="none" stroke="#3D5BD9" stroke-width="3.5" stroke-linecap="round"><path d="M186 78Q192 87 186 96"/><path d="M195 71Q204 87 195 103"/></g></g>
+</svg>

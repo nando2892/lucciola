@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" role="img" aria-labelledby="pp-titolo"><title id="pp-titolo">Il Professor Pasticcio inciampa nel camice e ride, con in mano un giornale pieno di buchi</title><defs>
+<radialGradient id="pp-ombra"><stop offset="0" stop-color="#10163A" stop-opacity=".28"/><stop offset="1" stop-color="#10163A" stop-opacity="0"/></radialGradient>
+<radialGradient id="pp-lucido" cx=".34" cy=".26" r=".62"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".4"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+</defs><ellipse cx="120" cy="256" rx="64" ry="8" fill="url(#pp-ombra)"/>
+<g class="pp-corpo" transform="rotate(5 120 250)">
+<ellipse cx="94" cy="249" rx="13" ry="7" fill="#26305C"/>
+<path d="M84 122Q120 112 156 122L172 242Q120 254 68 244Z" fill="#FFFFFF" stroke="#1C2340" stroke-width="3" stroke-linejoin="round"/>
+<path d="M120 150V240" stroke="#1C2340" stroke-width="2" stroke-opacity=".35"/>
+<path d="M106 120L120 150L134 120Z" fill="#C9D3FF" stroke="#1C2340" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M112 126L120 131L128 126V136L120 131L112 136Z" fill="#FFC83D" stroke="#1C2340" stroke-width="2" stroke-linejoin="round"/>
+<g fill="#C9D3FF" stroke="#1C2340" stroke-width="1.6"><circle cx="112" cy="168" r="3"/><circle cx="112" cy="190" r="3"/></g>
+<g class="pp-penne" stroke-width="4" stroke-linecap="round"><path d="M141 170V158" stroke="#3D5BD9"/><path d="M147 170V155" stroke="#24876F"/><path d="M153 170V160" stroke="#F0604A"/></g>
+<rect x="137" y="166" width="20" height="16" rx="3" fill="#FFFFFF" stroke="#1C2340" stroke-width="2"/>
+<g class="pp-toppa"><rect x="82" y="204" width="16" height="15" rx="3" transform="rotate(-10 90 211)" fill="#9FE3CF" stroke="#1D6F5B" stroke-width="2"/><path d="M84 209l3 1M86 216l3 1M93 206l3 1M95 213l3 1" stroke="#1D6F5B" stroke-width="1.5" stroke-linecap="round"/></g>
+<path d="M140 241Q140 231 150 231Q160 231 166 240Q170 248 160 249H144Q140 249 140 241Z" fill="#26305C" stroke="#1C2340" stroke-width="2" stroke-linejoin="round"/><path d="M147 236L153 234M148 241L155 239" stroke="#C9D3FF" stroke-width="2" stroke-linecap="round"/><path d="M128 236Q136 230 141 238M158 228Q164 222 170 226" fill="none" stroke="#1C2340" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+<g fill="none" stroke-linecap="round"><path d="M90 132Q66 120 56 92M150 132Q176 134 182 116" stroke="#1C2340" stroke-width="21"/><path d="M90 132Q66 120 56 92M150 132Q176 134 182 116" stroke="#FFFFFF" stroke-width="15"/></g>
+<g class="pp-invenzione"><path d="M50 66q-5-5 0-10q5-5 0-10" fill="none" stroke="#1C2340" stroke-width="2.2" stroke-linecap="round"/><circle cx="50" cy="42" r="4.5" fill="#F0604A" stroke="#1C2340" stroke-width="1.8"/><rect x="22" y="72" width="14" height="12" rx="3" fill="#C9D3FF" stroke="#1C2340" stroke-width="2.2"/><rect x="34" y="66" width="34" height="22" rx="10" fill="#FFC83D" stroke="#1C2340" stroke-width="2.5"/><circle cx="58" cy="77" r="3.5" fill="#3D5BD9"/><g class="pp-pof" fill="#FFEDB5" stroke="#1C2340" stroke-width="1.6"><circle cx="15" cy="74" r="3.5"/><circle cx="10" cy="83" r="2.5"/></g></g>
+<circle cx="54" cy="90" r="8" fill="#F4C7A1" stroke="#1C2340" stroke-width="2.2"/>
+<g class="pp-giornale" transform="translate(-8 4) rotate(6 200 92)"><rect x="176" y="70" width="50" height="38" rx="2" fill="#FFFFFF" stroke="#1C2340" stroke-width="2.5"/><rect x="181" y="75" width="40" height="7" rx="2" fill="#7A8396"/><path d="M181 89H200M181 95H196M181 101H204" stroke="#7A8396" stroke-width="2" stroke-linecap="round"/><g fill="#FFF4D6" stroke="#1C2340" stroke-width="2"><circle cx="212" cy="93" r="6"/><circle cx="200" cy="78" r="4"/><circle cx="191" cy="98" r="3.5"/></g><path d="M207.5 89.5Q212 87 216 90" fill="none" stroke="#1C2340" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/></g>
+<circle cx="180" cy="115" r="8" fill="#F4C7A1" stroke="#1C2340" stroke-width="2.2"/>
+<g class="pp-testa"><g fill="#1C2340"><circle cx="84" cy="70" r="18.5"/><circle cx="92" cy="50" r="18.5"/><circle cx="114" cy="40" r="19.5"/><circle cx="138" cy="42" r="18.5"/><circle cx="156" cy="56" r="17.5"/><circle cx="160" cy="76" r="16.5"/></g><g fill="#EEF1FF"><circle cx="84" cy="70" r="16"/><circle cx="92" cy="50" r="16"/><circle cx="114" cy="40" r="17"/><circle cx="138" cy="42" r="16"/><circle cx="156" cy="56" r="15"/><circle cx="160" cy="76" r="14"/></g>
+<path d="M118 22q-6-10 4-16" fill="none" stroke="#1C2340" stroke-width="2.5" stroke-linecap="round"/>
+<g fill="#F4C7A1" stroke="#1C2340" stroke-width="2.5"><circle cx="85" cy="92" r="8"/><circle cx="155" cy="92" r="8"/><circle cx="120" cy="88" r="36"/></g><circle cx="120" cy="88" r="36" fill="url(#pp-lucido)"/>
+<ellipse cx="96" cy="106" rx="8" ry="5" fill="#F0604A" fill-opacity=".45"/><ellipse cx="144" cy="106" rx="8" ry="5" fill="#F0604A" fill-opacity=".45"/>
+<path d="M95 66Q104 60 113 66M127 66Q136 60 145 66" fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round"/>
+<g class="pp-occhiali" transform="rotate(-6 120 84)"><circle cx="105" cy="84" r="5" fill="#1C2340"/><circle cx="106.6" cy="82.4" r="1.8" fill="#FFFFFF"/><circle cx="135" cy="84" r="5" fill="#1C2340"/><circle cx="136.6" cy="82.4" r="1.8" fill="#FFFFFF"/><g fill="#C9D3FF" fill-opacity=".3" stroke="#1C2340" stroke-width="3.5"><circle cx="104" cy="84" r="13"/><circle cx="136" cy="84" r="13"/></g><path d="M117 83Q120 79 123 83" fill="none" stroke="#1C2340" stroke-width="3"/></g>
+<ellipse cx="120" cy="99" rx="6" ry="5" fill="#FFB4A6"/>
+<path d="M111 112Q120 125 129 112Z" fill="#1C2340" stroke="#1C2340" stroke-width="2" stroke-linejoin="round"/><path d="M115 118Q120 115 125 118Q120 122 115 118Z" fill="#F0604A"/>
+<path d="M103 108Q111 101 120 105Q129 101 137 108Q129 114 120 110Q111 114 103 108Z" fill="#EEF1FF" stroke="#1C2340" stroke-width="2.2" stroke-linejoin="round"/></g>
+</g>
+<g class="pp-inciampo" fill="none" stroke="#1C2340" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"><path d="M188 176Q194 186 188 196"/><path d="M196 170Q204 186 196 202"/></g>
+</svg>

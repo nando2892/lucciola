@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" role="img" aria-labelledby="eroe-titolo" data-simbolo="stella"><title id="eroe-titolo">Il tuo supereroe, con il mantello e il simbolo sul petto</title><style>
+.eroe-mantello{fill:var(--eroe-mantello,#3D5BD9)}.eroe-anello{stroke:var(--eroe-mantello,#3D5BD9)}.eroe-pelle{fill:var(--eroe-pelle,#F4C7A1)}
+.eroe-s{display:none}
+[data-simbolo="fulmine"] .eroe-s-fulmine,[data-simbolo="stella"] .eroe-s-stella,[data-simbolo="cuore"] .eroe-s-cuore,[data-simbolo="foglia"] .eroe-s-foglia,[data-simbolo="onda"] .eroe-s-onda,[data-simbolo="lucciola"] .eroe-s-lucciola{display:inline}
+</style><defs>
+<radialGradient id="eroe-ombra"><stop offset="0" stop-color="#10163A" stop-opacity=".28"/><stop offset="1" stop-color="#10163A" stop-opacity="0"/></radialGradient>
+<radialGradient id="eroe-lucido" cx=".34" cy=".26" r=".62"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".3"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+<linearGradient id="eroe-piega" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10163A" stop-opacity=".3"/><stop offset=".5" stop-color="#10163A" stop-opacity=".05"/><stop offset="1" stop-color="#10163A" stop-opacity=".2"/></linearGradient>
+</defs><ellipse cx="120" cy="256" rx="58" ry="8" fill="url(#eroe-ombra)"/>
+<g class="eroe-mantello-g"><path class="eroe-mantello" d="M88 128C70 170 58 214 52 246Q120 258 188 246C182 214 170 170 152 128Z" stroke="#1C2340" stroke-width="3" stroke-linejoin="round"/><path d="M88 128C70 170 58 214 52 246Q120 258 188 246C182 214 170 170 152 128Z" fill="url(#eroe-piega)"/><path d="M98 150Q88 200 80 244M142 150Q152 200 160 244" fill="none" stroke="#1C2340" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/></g>
+<g fill="#26305C"><rect x="100" y="190" width="17" height="46" rx="8"/><rect x="123" y="190" width="17" height="46" rx="8"/></g>
+<g fill="#FFC83D" stroke="#1C2340" stroke-width="2.5"><rect x="95" y="228" width="24" height="18" rx="8"/><rect x="121" y="228" width="24" height="18" rx="8"/></g>
+<rect x="92" y="126" width="56" height="76" rx="24" fill="#26305C"/><rect x="92" y="126" width="56" height="76" rx="24" fill="url(#eroe-lucido)"/>
+<rect x="92" y="186" width="56" height="9" fill="#FFC83D"/><rect x="114" y="184" width="12" height="13" rx="3" fill="#FFEDB5" stroke="#1C2340" stroke-width="2"/>
+<g fill="none" stroke="#26305C" stroke-width="13" stroke-linecap="round"><path d="M97 140Q78 160 92 181"/><path d="M143 140Q162 160 148 181"/></g>
+<g fill="#FFC83D" stroke="#1C2340" stroke-width="2"><circle cx="93" cy="183" r="7.5"/><circle cx="147" cy="183" r="7.5"/></g>
+<circle class="eroe-anello" cx="120" cy="158" r="17" fill="#FFF4D6" stroke-width="4"/>
+<g class="eroe-simbolo" fill="#1C2340">
+<path class="eroe-s eroe-s-fulmine" d="M124 145L111 160H119L115 171L129 155H121Z" stroke="#1C2340" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="eroe-s eroe-s-stella" d="M120 146.5L122.8 154.1L130.9 154.5L124.6 159.5L126.8 167.3L120 162.8L113.2 167.3L115.4 159.5L109.1 154.5L117.2 154.1Z" stroke="#1C2340" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="eroe-s eroe-s-cuore" d="M120 169C108 161 107 149 114.5 149C117.5 149 120 151 120 154C120 151 122.5 149 125.5 149C133 149 132 161 120 169Z"/>
+<g class="eroe-s eroe-s-foglia"><path d="M111 166C111 155 118 149 129 149C129 160 122 166 111 166Z"/><path d="M113 164L124 153" stroke="#FFF4D6" stroke-width="1.8" stroke-linecap="round"/></g>
+<path class="eroe-s eroe-s-onda" d="M109 154Q111.75 150 114.5 154T120 154T125.5 154T131 154M109 162Q111.75 158 114.5 162T120 162T125.5 162T131 162" fill="none" stroke="#1C2340" stroke-width="3" stroke-linecap="round"/>
+<g class="eroe-s eroe-s-lucciola"><path d="M118.5 148Q117.5 145 115 144.5M121.5 148Q122.5 145 125 144.5" fill="none" stroke="#1C2340" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="113.5" cy="155" rx="5.5" ry="3.2" transform="rotate(-30 113.5 155)" fill="#FFFFFF" stroke="#1C2340" stroke-width="1.6"/><ellipse cx="126.5" cy="155" rx="5.5" ry="3.2" transform="rotate(30 126.5 155)" fill="#FFFFFF" stroke="#1C2340" stroke-width="1.6"/><circle cx="120" cy="151" r="3.8"/><ellipse cx="120" cy="162" rx="5" ry="6" fill="#FFC83D" stroke="#1C2340" stroke-width="1.8"/></g>
+</g>
+<g class="eroe-testa"><circle cx="120" cy="86" r="44" fill="#26305C"/><circle cx="120" cy="86" r="44" fill="url(#eroe-lucido)"/>
+<ellipse class="eroe-pelle" cx="120" cy="96" rx="32" ry="30"/>
+<ellipse cx="97" cy="107" rx="7" ry="4.5" fill="#F0604A" fill-opacity=".45"/><ellipse cx="143" cy="107" rx="7" ry="4.5" fill="#F0604A" fill-opacity=".45"/>
+<path class="eroe-mantello" d="M88 88Q90 76 104 78Q120 82 136 78Q150 76 152 88Q150 100 136 100Q120 96 104 100Q90 100 88 88Z" stroke="#1C2340" stroke-width="2.5" stroke-linejoin="round"/>
+<g class="eroe-occhi"><ellipse cx="105" cy="89" rx="8" ry="9" fill="#FFFFFF" stroke="#1C2340" stroke-width="1.5"/><circle cx="106" cy="90" r="5.5" fill="#1C2340"/><circle cx="107.8" cy="87.6" r="2" fill="#FFFFFF"/><ellipse cx="135" cy="89" rx="8" ry="9" fill="#FFFFFF" stroke="#1C2340" stroke-width="1.5"/><circle cx="136" cy="90" r="5.5" fill="#1C2340"/><circle cx="137.8" cy="87.6" r="2" fill="#FFFFFF"/></g>
+<path d="M111 111Q120 119 129 111" fill="none" stroke="#1C2340" stroke-width="3.5" stroke-linecap="round"/></g>
+</svg>
