@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Voci dei personaggi: le prove</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../lucciola-tokens.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--lc-cream);color:var(--lc-navy);font:var(--lc-fs-base)/1.6 var(--lc-f-read);letter-spacing:var(--lc-ls-read)}
+  main{max-width:860px;margin:0 auto;padding:32px 20px 64px}
+  h1,h2,h3{font-family:var(--lc-f-display);line-height:1.1;margin:0 0 12px}
+  h1{font-size:2.4rem}
+  h2{font-size:1.6rem}
+  h3{font-size:1.2rem;margin-top:16px}
+  p{max-width:var(--lc-measure)}
+  .pers{background:var(--lc-white);border:2px solid var(--lc-navy);border-radius:20px;padding:20px;margin:24px 0}
+  .pers .chi,.voce .perche{color:var(--lc-muted-app);margin:0 0 12px}
+  .voci{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .voce{border:2px dashed var(--lc-navy);border-radius:16px;padding:12px 16px}
+  button{font:inherit;color:var(--lc-navy);cursor:pointer;border:2px solid var(--lc-navy);border-radius:16px;min-height:56px;padding:10px 18px;background:var(--lc-glow-soft);text-align:left}
+  button:focus-visible{outline:4px solid var(--lc-sky);outline-offset:3px}
+  button[aria-pressed="true"]{background:var(--lc-glow)}
+  .tutte{display:block;width:100%;font-weight:700;font-size:1.15rem;min-height:64px;background:var(--lc-glow);margin-bottom:10px}
+  ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  ol button{width:100%;background:var(--lc-white)}
+  .barra{position:sticky;top:0;background:var(--lc-cream);padding:12px 0;display:flex;gap:12px;flex-wrap:wrap;align-items:center;z-index:1}
+  .barra button{background:var(--lc-white)}
+  #stato{margin:0;font-weight:700}
+  .nota{background:var(--lc-glow-soft);border-radius:12px;padding:12px 16px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Voci dei personaggi: le prove</h1>
+  <p>Ogni personaggio della Squadra Scintilla ha 2 voci da provare. Ascolta le 3 battute con la voce 1 e con la voce 2, poi scegli quella che ti piace di più. Puoi anche dire "nessuna delle due".</p>
+  <p class="nota">Sono solo prove: nell'app per ora parla solo Lu, con la voce di Carlotta. Le voci vengono dalla libreria di ElevenLabs e non sono state aggiunte al tuo account. Per confronto, qui sotto c'è anche Lu.</p>
+
+  <div class="barra">
+    <button type="button" id="lu">🔊 Lu (Carlotta), per confronto</button>
+    <button type="button" id="ferma">■ Ferma</button>
+    <p id="stato" role="status" aria-live="polite"></p>
+  </div>
+
+  <div id="prove"></div>
+</main>
+
+<script src="dati.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const stato = $("#stato");
+const audio = new Audio();
+let coda = [], gen = 0, premuto = null;
+
+function ferma(){ gen++; coda = []; audio.pause(); stato.textContent = ""; if (premuto) premuto.setAttribute("aria-pressed", "false"); premuto = null; }
+function suona(file, etichetta, btn){
+  ferma(); suonaCoda([[file, etichetta]], btn);
+}
+function suonaCoda(lista, btn){
+  const g = ++gen; coda = lista.slice(); premuto = btn; if (btn) btn.setAttribute("aria-pressed", "true");
+  const avanti = () => {
+    if (g !== gen) return;
+    const x = coda.shift();
+    if (!x){ stato.textContent = ""; if (btn) btn.setAttribute("aria-pressed", "false"); premuto = null; return; }
+    stato.textContent = "Ascolti: " + x[1];
+    audio.src = x[0]; audio.onended = () => setTimeout(avanti, 500);
+    audio.play().catch(() => { stato.textContent = "Non riesco a suonare " + x[0]; });
+  };
+  avanti();
+}
+
+const box = $("#prove");
+for (const p of PERSONAGGI){
+  const sez = document.createElement("section"); sez.className = "pers"; sez.setAttribute("aria-labelledby", "t-" + p.id);
+  sez.innerHTML = `<h2 id="t-${p.id}"></h2><p class="chi"></p><div class="voci"></div>`;
+  sez.querySelector("h2").textContent = p.nome; sez.querySelector(".chi").textContent = p.chi;
+  p.voci.forEach((v, i) => {
+    const n = i + 1, d = document.createElement("div"); d.className = "voce";
+    d.innerHTML = `<h3></h3><p class="perche"></p><button type="button" class="tutte" aria-pressed="false"></button><ol></ol>`;
+    d.querySelector("h3").textContent = `Voce ${n}: ${v.nome}`;
+    d.querySelector(".perche").textContent = v.perche;
+    const file = b => `audio/${p.id}-${n}-${b + 1}.mp3`, et = b => `${p.nome}, voce ${n}, battuta ${b + 1}`;
+    const tutte = d.querySelector(".tutte"); tutte.textContent = `🔊 Ascolta le ${p.battute.length} battute`;
+    tutte.onclick = () => { if (premuto === tutte){ ferma(); return; } ferma(); suonaCoda(p.battute.map((_, b) => [file(b), et(b)]), tutte); };
+    p.battute.forEach((testo, b) => {
+      const li = document.createElement("li"), bt = document.createElement("button");
+      bt.type = "button"; bt.setAttribute("aria-pressed", "false"); bt.textContent = "🔊 " + testo;
+      bt.onclick = () => premuto === bt ? ferma() : suona(file(b), et(b), bt);
+      li.appendChild(bt); d.querySelector("ol").appendChild(li);
+    });
+    sez.querySelector(".voci").appendChild(d);
+  });
+  box.appendChild(sez);
+}
+$("#ferma").onclick = ferma;
+$("#lu").onclick = () => suona("../voce-lu-carlotta/carlotta-1-saluto.mp3", "Lu, voce di Carlotta", $("#lu"));
+</script>
+</body>
+</html>
