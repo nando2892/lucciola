@@ -983,3 +983,69 @@ Il testo del problema, le carte e la risposta restano **solo in memoria** e si c
 ### 15.4 Cosa non è in questo documento
 
 I 4 giochi della fase 1 (Doppie/Completa la parola, Pesca il suono, Salta sulla linea, Calcolo con i trucchi) hanno una loro mini-spec. Gli item dei suoni difficili di §8.5 si possono **riusare** nel gioco unico Doppie + Completa la parola (LUC-219): le parole sono già approvate, ma le alternative tra cui scegliere vanno approvate a parte (per il gioco servono pezzi sbagliati da scartare, qui no).
+
+---
+
+## Note di Sofia (LUC-223)
+
+> Sofia (UI/Motion), 8 dicembre 2026. Revisione di **come si vedono** le schede. Gli item e la didattica non li tocco.
+> Disegni in `design/strumenti-v2/` (anteprima: `design/strumenti-v2/anteprima.html`; si rigenerano con `python3 -I design/strumenti-v2/genera.py`).
+> **Verdetto: ok a tutte le 11 schede, con correzioni.** Nessuna correzione blocca lo sviluppo; quelle segnate **[decidere]** chiedono una scelta a Paolo.
+
+### Correzioni che valgono per tutti gli strumenti (§1, §4, §14.1)
+
+1. **Niente emoji, nemmeno 🔊.** La spec usa 🔊 per «ascolta» (§8.3, §14.1, «Cosa fa») e nei testi di oggi ci sono ancora emoji negli strumenti («📏 Leggi con il righello», `strumento.read.righello`). Al loro posto l'icona a linea **ascolta** di `icone.svg`. Per Giorgio: togliere le emoji dalle chiavi `strumento.*`. Vale per SC10.
+2. **Contorno giallo sempre con il filo navy.** Il giallo `#FFC83D` su bianco ha contrasto 1,6:1 e non basta per WCAG 1.4.11 (3:1). Ovunque la spec dice "contorno giallo" (blocchi della foto, colonna di Incolonnare, pezzo acceso nei giochi): **giallo 4 px dentro + filo navy 2 px fuori**. Il giallo resta il segno di Lu, il navy lo fa vedere.
+3. **R10 · pulsanti dei gruppi:** a 360 px «Organizzarmi» non entra in una riga da 4. Diventano **2 × 2**, alti 48, **non fissi** in alto (fissi coprirebbero 100 px dello schermo). Disegno: `schermata-strumenti.svg`.
+4. **R11 · nomi:** «2 parole al massimo» diventa **«al massimo 2 righe a 18 px, mai tagliato»**. *Linea dei numeri*, *Passi del problema*, *Righello di lettura* ci stanno così come sono; nessun nome da cambiare.
+5. **R12 · I miei strumenti:** a 360 px 4 tessere in una riga sarebbero larghe 78 px, troppo poco per il nome. Diventano **2 colonne × 2 righe**, tessere basse (62 px), stesso ordine della pagina.
+6. **Pulsante Voce (§14.1):** tondo da 44 px nella barra in alto, **sempre allo stesso posto**, a sinistra del pulsante di Lu. L'icona dice lo stato: **ascolta** (Voce sì), **voce no**, **cuffie** (solo cuffie, app Android). Il lettore di schermo dice «Voce accesa / spenta / solo con le cuffie». Risponde alla domanda di §15.3 sullo stato «solo cuffie».
+7. **Seconda riga di ogni strumento:** «Cosa fa» e «Tienilo nei miei» (icona segnalibro con il più; acceso = segnalibro giallo con la spunta e la scritta «Nei miei»). Non stella né cuore: non è un premio (R3).
+8. **Lettere e formule in Atkinson Hyperlegible** (`--lc-f-letter`, già usato per le lettere dei giochi). In Lexend la **l** minuscola è un'asta uguale alla **I** maiuscola e simile all'**1**: in «P = l × 4» o nelle carte delle gemelle è un problema vero. Il testo normale resta Lexend.
+9. **Colori dei gruppi e tavolozza h-da-u:** pervinca (Contare) è anche la tinta di **u**, pesca (Organizzarmi) quella di **da**. Dentro gli strumenti di matematica la tinta del gruppo resta **solo sulla tessera della pagina Strumenti**, mai nell'area di lavoro.
+10. **Fascia C, «Lu compare solo quando parla» (R13):** sparisce la figura di Lu; il **pulsante** di Lu nella barra resta sempre (R8).
+11. **Velocità di Leggi per me:** oggi il testo è «Veloce», che SC7 vieta. Propongo **«Piano · Normale · Svelta»** (per Giorgio, da confermare con Elena).
+12. **Tocca e ascolta (§14.1):** il pezzo toccato ha sfondo giallo chiaro e sottolineatura navy mentre Lu parla. Con «Voce no» il pezzo si **ingrandisce in una nuvoletta ferma** sopra (×1,5), che si chiude con un tocco fuori: niente zoom animato.
+13. **Schermi bassi:** su telefoni con meno di 740 px di altezza utile (es. iPhone SE) gli strumenti con molti comandi non stanno in una schermata. Si scorre **in verticale** (mai in orizzontale); le eccezioni sono nelle schede sotto.
+
+### Schede
+
+- **§5 Foto che parla — ok, con correzioni.** Disegno: `foto-che-parla.svg`.
+  - Indicatore dei 3 passi in alto (cerchi con numero e nome, il passo fatto ha la spunta): il bambino sa dove si trova.
+  - Passo 1: angoli guida **bianchi con bordo navy** (si vedono su pagine chiare e scure); scatto 80 px giallo con la scritta «Fai la foto» sotto. «Usa una foto che hai» è più piccolo ma comunque alto 48.
+  - Passo 2: blocco scelto = giallo + navy (punto 2) e numero in un tondo giallo da 28 px; blocco non scelto = tratteggio navy sottile, **senza numero** (il colore non è l'unico segno). Ogni blocco ha un'area di tocco di almeno 44 px di altezza anche se il blocco è più basso (es. la didascalia).
+  - Passo 3: miniatura 96 × 96 fissa; accanto «Tocca la foto per ingrandirla» e «La foto non si salva».
+  - Puntini di «Sto leggendo la foto»: uno ogni 400 ms, fermi; con movimento ridotto solo la frase.
+  - «La foto non si salva» lo metto **anche nel passo 1**, prima dello scatto: è lì che il bambino (e il genitore) se lo chiede.
+- **§6 Calcolatrice — ok, con correzioni.** Disegno: `calcolatrice.svg`.
+  - **Disposizione (§6.3, decisa):** `7 8 9 :` · `4 5 6 ×` · `1 2 3 −` · `, 0 ⌫ +` · riga larga `C` + `=` largo 3 tasti. Rispetto alla spec **⌫ entra nella griglia** accanto allo 0 (toglie una cifra sola, se lo si tocca per sbaglio si perde poco) e **C va nella riga larga**, in basso a sinistra, lontano dalle cifre e dall'=. Griglia 4 × 64 + 3 × 8 = 280 px.
+  - Tasti delle cifre bianchi, operazioni e C su salvia chiaro, = giallo. Calcolatrice neutra; con l'opzione «cifre colorate» si colorano solo le cifre del risultato, con **h da u** sopra.
+  - **«Dimmi ogni tasto»:** interruttore sotto lo schermo, alto 44, con la scritta.
+  - Su schermi bassi la striscia delle ultime 3 mostra **solo l'ultima** (44 px) e si apre con un tocco: i tasti da 64 non si rimpiccioliscono mai.
+- **§7 Linea dei numeri — ok.** Disegno: `linea-numeri.svg`. Decido io la **linea piccola intera** (§7.3): striscia alta 44 px con il riquadro del pezzo visibile; toccarla porta lì; per il lettore di schermo è un cursore. Tacche 8 / 14 / 22 px; archi con etichetta «+10» in un ovale bianco, restano visibili fino a «Ricomincia». Su 0–20 una tacca ogni 16 px: il tocco va alla più vicina e le frecce ‹ › da 44 px (e la tastiera) permettono di aggiustare di 1: è il controllo equivalente che serve per WCAG 2.5.8.
+- **§8 Alfabetiere — ok, con correzioni.** Disegno del modello: `corsivo-frecce.svg` (a, o, e, l, b, d).
+  - Frecce numerate: lettera navy 7 px sul rigo di scuola, filo giallo con la punta per il verso, tondo giallo con il numero vicino al punto di partenza. Animazione solo dopo il tocco su «Guarda come si scrive», 900 ms a tratto, niente con movimento ridotto.
+  - Per le 52 carte propongo di partire da **Playwrite IT Moderna** (Google Fonts, licenza OFL, corsivo della scuola italiana), da verificare in `docs/librerie-esterne.md`: forme uguali in tutte le carte. **[decidere, Paolo]** è il modello di corsivo che si usa nelle scuole a cui pensiamo?
+  - **Gemelle:** in Lexend **b** e **d** sono quasi a specchio (regola GI4). Le carte delle gemelle in **Atkinson Hyperlegible** (punto 8), stessa grandezza e stessa linea di base come chiede §8.6.
+  - **Parole non disegnabili in §8.5** **[decidere, Paolo]:** *ognuno, questo, quota, caro, pena, copia* non hanno una figura chiara; *moglie* e *figli* sono persone che un bambino non riconosce come tali. Propongo: la casella mostra **solo la parola** (con «ascolta») senza figura, oppure Paolo sceglie parole disegnabili. La regola «una parola con immagine per ogni sillaba» per queste caselle va allentata.
+  - Caselle vuote (*scio, gliu*): stessa cornice delle altre, vuota, senza trattino; il lettore di schermo dice «nessuna parola comune».
+- **§9 Incolonnare — ok, con una correzione da decidere.** Disegno: `incolonnare.svg`.
+  - **Decimali (domanda di §15.3):** colonne **d** e **c** in salvia (`#D7E0D4`, `#F2F6F0`), fuori dalla tavolozza h-da-u, con le lettere sopra; la virgola ha una colonna stretta senza tinta. Zero leggero in grigio `#5B6280` non grassetto; cifra vecchia del prestito barrata sottile, ancora leggibile.
+  - Colonna attiva: giallo 4 px + navy 2 px (punto 2), ferma.
+  - **Larghezza [decidere, Paolo]:** a 360 px stanno il segno e **5 colonne da 56**. In C (fino a 999 999 più la colonna nuova del riporto) servono **7 colonne**: o le caselle scendono a **44 × 44** sopra le 5 colonne (minimo G4, cifre sempre 24 px), o il limite di C diventa 99 999. Mai lo scorrimento in orizzontale. Io preferisco le caselle da 44.
+  - Moltiplicazione a due cifre: lo schema è alto (fino a 9 righe); il tastierino resta in basso e lo schema scorre in verticale.
+- **§10 Agenda — ok.** Icone di materie, attività e zaino (27) nello stile di `icone.svg`: sono nel prossimo lotto. La «piccola luce» della spunta è un **alone giallo fermo** sulla casella, non una lucciola (R3). Nello zaino la casella accesa ha **giallo + spunta** (non solo colore). Compito passato: nessun colore diverso, come scritto.
+- **§11 Timer — ok.** Disco con bordo navy che si riempie di giallo in senso orario, partendo dall'alto; nessun numero. Disco piccolo nella barra: 28 px disegnato, 44 px toccabile. Con movimento ridotto a scalini di un ottavo, come scritto.
+- **§12 Misure e formule — ok.** Figure **fatte**: `formule.svg` (8 figure, area pervinca, lati con le lettere, altezza tratteggiata con l'angolo retto, 3,14). Scala a scalini: unità principale con sfondo giallo chiaro **e** bordo navy spesso (non solo colore). Monete e banconote disegnate semplici, non fotografiche.
+- **§13 Passi del problema — ok, con una correzione.**
+  - Numeri: sfondo pervinca chiaro + sottolineatura navy 2 px. Domanda: sfondo giallo chiaro + icona **domanda** a linea di `icone.svg`.
+  - **5 cerchi dei passi:** a 360 px i 5 nomi non stanno in una riga. Cerchi numerati da 44 px, sotto **solo il nome del passo in corso**; tutti i nomi li legge il lettore di schermo.
+  - Le 4 barre (Metto insieme, Tolgo o resta, Confronto, Gruppi uguali) sono nel prossimo lotto.
+- **§14.1 Tocca e ascolta e modo silenzioso — ok** con i punti 1, 6, 12.
+- **§14.2 Tavola pitagorica — ok.** Caselle nascoste stesso colore, vuote; la riga scelta ha il numero in testa con contorno giallo + navy.
+
+### Disegni consegnati (LUC-223)
+
+`icone.svg` (20 icone a linea) · `schermata-strumenti.svg` (4 gruppi + I miei strumenti, fasce A e C) · `calcolatrice.svg` · `linea-numeri.svg` · `incolonnare.svg` · `formule.svg` · `corsivo-frecce.svg` · `foto-che-parla.svg` · `gioco-completa-la-parola.svg` · `immagini-giochi.md` (lista e stima delle figure).
+
+**Ancora da disegnare** (lotti successivi): 52 carte del corsivo, 26 + ~55 figure dell'Alfabetiere, 4 barre dei problemi, monete e banconote, 27 icone dell'Agenda.

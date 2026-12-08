@@ -868,3 +868,46 @@ A 32 kbps mono (`design/voce-lu/README.md`) sono circa 8–10 MB. Si può ridurr
 1. **Tolleranze di "Salta sulla linea"** e **pausa tra i suoni di "Pesca il suono"**: valori di partenza, da provare con bambini veri (nella prova con 4–5 famiglie di LUC-219, fase 2, o prima se si può).
 2. **Figure:** circa 190 disegni diversi tra i 4 giochi (molti in comune tra Completa la parola e Pesca il suono). Lista per Sofia: le colonne "Figura" di §1.8 e §2.6. Fino ad allora emoji segnaposto dove esistono; gli item senza figura non si usano.
 3. **Revisioni:** Elena (aspetto emotivo, età, frasi di H e AP), Sofia (come si vedono), stime di Matteo e Luca. Partono alla chiusura di questo task.
+
+---
+
+## Note di Sofia (LUC-223)
+
+> Sofia (UI/Motion), 8 dicembre 2026. Revisione di **come si vedono** i 4 giochi. Item e didattica non li tocco.
+> Disegno della schermata di Completa la parola: `design/strumenti-v2/gioco-completa-la-parola.svg`. Lista e stima delle figure: `design/strumenti-v2/immagini-giochi.md`.
+> **Verdetto: ok ai 4 giochi, con correzioni.** Quelle segnate **[decidere]** chiedono una scelta a Paolo.
+
+### Regole comuni (§0)
+
+- **Scalino 2 «la risposta si accende»:** giallo 6 px dentro + **filo navy 2 px fuori** + stellina ferma (giallo con bordo navy) in alto a destra. Il giallo da solo su bianco ha contrasto 1,6:1 (WCAG 1.4.11 chiede 3:1).
+- **🔊 Riascolta:** pulsante di 44 px con l'icona **ascolta** a linea e la scritta «Riascolta», non l'emoji (stessa icona degli strumenti).
+- **Pallini della partita** in alto: dicono a che prova sei; fermi, senza numero, mai un punteggio.
+- **Lettere nei giochi** in Atkinson Hyperlegible (`--lc-f-letter`, come oggi), spaziatura .08em; con Lettere comode vale il carattere scelto.
+- **Figure (punto 10):** propongo **un solo stile per tutte le fasce** (linea navy, tinte piatte, niente faccine sugli oggetti, animali con occhi a punto). Così le 17 figure in comune tra i giochi non si disegnano due volte e in B e C niente sembra da piccoli.
+
+### Schede
+
+- **§1 Completa la parola — ok, con correzioni.** Disegno: prova, scalino 2, giusto, frase di C.
+  - **Buco:** tratteggiato navy, largo come il pezzo più lungo dell'item **+ 24 px** e alto come le lettere; per *TT / T* in fascia A 108 × 64. Vale PA2.
+  - **Pezzi:** 120 × 88 (100 × 88 quando sono 3), in fila, ombra «fisica» dell'app.
+  - **Trascinamento e PA1:** mentre il bambino trascina un pezzo sopra il buco, il pezzo **non deve mai comparire dentro il buco** (niente aggancio provvisorio, niente anteprima): resta sopra, un po' spostato, finché non si lascia. Se è giusto entra, se no torna giù (250 ms, subito con movimento ridotto). Altrimenti per un attimo si vede una parola scritta male.
+  - **Giusto:** la parola intera con il pezzo **sottolineato** (riga navy 4 px); nessun lampo.
+  - **Frasi lunghe (H, AP, AC):** a 28 px «La maestra ▢ un libro sui pianeti.» va su due righe. Il buco non resta mai da solo a inizio riga: sta attaccato alla parola dopo.
+  - **Figura:** riquadro 200 × 200 in A, 140 × 140 in B e C; nelle frasi è facoltativa (come dice la spec). Testo alternativo = la parola giusta.
+- **§2 Pesca il suono — ok, con correzioni.**
+  - **Laghetto in fascia A:** «le figure galleggiano» non deve voler dire che si muovono. Le figure stanno **ferme** su ninfee; si muove solo la luce di Lu che «pesca» la figura toccata, dopo il tocco (300 ms, niente con movimento ridotto). Niente che dondola in attesa (regola GI6 e Elena §5).
+  - **B2 · carte con i pallini:** 3 carte 104 × 120, pallini da 16 px **in fila** da sinistra a destra (non come sul dado: si contano nell'ordine dei suoni). Nell'aiuto il pallino acceso diventa giallo con bordo navy.
+  - **Testo alternativo e SU5:** se le figure avessero il loro nome come testo alternativo, il lettore di schermo darebbe la risposta nei livelli di fusione. Per A1, A3, B1 propongo «figura 1, 2, 3» prima della risposta e il nome dopo: è l'eccezione «test o esercizio» di WCAG 1.1.1. Da controllare con Davide.
+  - **Figure difficili da riconoscere [decidere, Paolo]:** qui la figura *è* la risposta. *freno, fieno, spago, prato, strada, bosco, fiume, palma, tasca, lama* rischiano di essere scambiate. Le disegno per prime e le proviamo; se non si capiscono, Paolo cambia l'item (elenco in `immagini-giochi.md`).
+- **§3 Salta sulla linea — ok, con una correzione [decidere].** Stessa grafica dello strumento (`linea-numeri.svg`), striscia toccabile alta 72 px (più dei 64 chiesti).
+  - **Tacca esatta con tacche fitte:** in A2 (0–20) a 360 px c'è una tacca ogni **16 px**; in C3 (−10…+10) ogni 16 px; in C2 0,25 va colpito con ± 10 px. Un dito di 6 anni è largo circa 40 px: il bambino «sbaglia» per la mano, non perché non sa dove sta il numero. Proposta: in **A2, C2 e C3** il tocco mette un **segnaposto senza numero**, si aggiusta con ‹ › da 44 px e si conferma con **«Salta qui»**; in A1, B e C1 (tacche larghe o tolleranza ampia) il tocco fa saltare subito. Serve comunque per usare il gioco con la tastiera.
+  - Il salto di Lu (arco della lucciola) qui va bene: è un gioco, R3 vale per gli strumenti.
+- **§4 Calcolo con i trucchi — ok, con una correzione.**
+  - **Cornice del 10:** 2 righe da 5 pallini (24 px), pallini delle unità blu `#7E95F7` con bordo navy; cornice piena = **decina**: bordo pesca spesso + filo navy + lettera **da**. In C1 le file di cornici una sotto l'altra (6 file stanno in 300 px).
+  - Risposte: 3 pulsanti 100 × 64 in fila, cifre 32 px.
+  - **«La cornice mostra il trucco per un momento» [decidere]:** una cosa che sparisce da sola mette fretta a chi legge e capisce più piano. Propongo che dopo la risposta giusta la cornice con il trucco **resti** finché il bambino tocca «Avanti» (o almeno 4 secondi, se si vuole tenere il passaggio automatico).
+  - +9 come +10 −1: il pallino che torna indietro si muove in 300 ms dopo la risposta; con movimento ridotto si vede fermo con una freccia.
+
+### Figure
+
+**161 figure obbligatorie** (109 Completa la parola + 69 Pesca il suono − 17 in comune), **19 facoltative** (scene di H e AC), 2 sfondi. Salta sulla linea e Calcolo con i trucchi non hanno figure. Stima del mio lavoro: **63–83 ore** per le obbligatorie. Dettaglio, coppie da distinguere e ordine di lavoro in `design/strumenti-v2/immagini-giochi.md`.
