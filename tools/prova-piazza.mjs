@@ -201,8 +201,9 @@ try{
   check('registro: mostra azioni con motivo dalla lista',/Sospensione/.test(righe)&&/mancanza di rispetto/.test(righe),righe.slice(0,300));
   check('registro: nessun testo dei messaggi',!/morire|compiti durano/.test(righe));
   await M2.ev("document.querySelector('[data-scheda=report]').click();document.getElementById('mReportForm').requestSubmit()");
-  await M2.aspetta("document.querySelectorAll('#mReport table').length===7");
-  check('report: 7 tabelle di soli numeri (con i colloqui)',await M2.ev("return document.querySelectorAll('#mReport table').length")===7);
+  await M2.aspetta("document.querySelectorAll('#mReport table').length===8");
+  check('report: 8 tabelle di soli numeri (con colloqui e domande)',await M2.ev("return document.querySelectorAll('#mReport table').length")===8);
+  check('report: tabella Domande con la riga dei ritardi (§4 domande-psicologo)',await M2.ev("const t=[...document.querySelectorAll('#mReport table')].find(x=>x.caption?.textContent==='Domande allo psicologo');return !!t&&[...t.querySelectorAll('th')].some(h=>h.textContent==='In ritardo (oltre 3 giorni, o oltre 24 ore se delicate)')"));
 
   // 10. A cancella la discussione con la risposta di B (approvata prima) → segnaposto
   await M.ev("document.querySelector('[data-scheda=coda]').click()");await ricaricaCoda(M);

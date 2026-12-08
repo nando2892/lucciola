@@ -614,8 +614,9 @@ async function elencoDomande(){
     p.append(el('span',null,(k==='risposta'?(nuova?'● ':'✓ '):'○ ')),t('genitori.app.domande.mie.voce',{data:dataDi(x.creata_il),stato:t('genitori.app.domande.stato.'+k)}));
     p.firstChild.setAttribute('aria-hidden','true');
     a.append(p,el('p',null,x.testo.length>80?x.testo.slice(0,78)+'…':x.testo));
-    /* oltre i 3 giorni (24 ore le delicate) senza risposta: lo diciamo subito, già nell'elenco (LUC-183) */
-    if(k==='attesa'&&x.in_ritardo)a.appendChild(el('p','note',t('genitori.app.domande.ritardo')));
+    /* oltre i 3 giorni (24 ore le delicate) senza risposta: lo diciamo subito, già nell'elenco (LUC-183),
+       a grandezza e colore del testo normale e in grassetto, non come nota piccola e grigia (LUC-202) */
+    if(k==='attesa'&&x.in_ritardo)a.appendChild(el('p','ag-scuse',t('genitori.app.domande.ritardo')));
     li.appendChild(a);ul.appendChild(li);
   }
 }

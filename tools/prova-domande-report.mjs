@@ -121,6 +121,27 @@ await ok('invio: conferma con il tempo di risposta, contatore a 1',async()=>{
   assert.match(await testo('#agDomMie'),/In attesa di risposta/);
   assert.match(await testo('#agDomRestano'),/ancora 1 domanda/);
 });
+await ok('domanda in ritardo nell\'elenco: scuse a grandezza normale, in grassetto, contrasto 4,5:1 (LUC-202)',async()=>{
+  /* il server segna in_ritardo dopo 72 ore: qui lo simula la risposta dell'API dell'elenco */
+  await page.evaluate(()=>{const f=window.fetch;window.__fetch=f;window.fetch=async(u,o)=>{const r=await f(u,o);
+    if(!/\/api\/domande$/.test(String(u))||(o&&o.method&&o.method!=='GET'))return r;
+    const j=await r.json();for(const d of j.domande)if(!d.risposta)d.in_ritardo=true;return new Response(JSON.stringify(j),{status:r.status,headers:r.headers})}});
+  await vai('#oggi');await vai('#domande');
+  assert.match(await testo('#agDomMie'),/Ci scusiamo: la risposta sta tardando\. La domanda non conta nel tuo limite del mese\./);
+  const s=await page.$eval('#agDomMie .ag-scuse',e=>{
+    const lum=c=>{const v=c.match(/[\d.]+/g).slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+    const cs=getComputedStyle(e),testo=getComputedStyle(e.closest('a').querySelector('p:not(.ag-stato)'));
+    const fondo=getComputedStyle(e.closest('a')).backgroundColor,[a,b]=[lum(cs.color),lum(fondo)].sort((x,y)=>y-x);
+    return {px:cs.fontSize,pxTesto:testo.fontSize,colore:cs.color,coloreTesto:testo.color,peso:+cs.fontWeight,contrasto:(a+.05)/(b+.05)}});
+  assert.equal(s.px,s.pxTesto,'stessa grandezza del testo della domanda');
+  assert.equal(s.colore,s.coloreTesto,'stesso colore del testo della domanda');
+  assert.ok(s.peso>=700,'in grassetto: si distingue anche senza colore');
+  assert.ok(s.contrasto>=4.5,'contrasto '+s.contrasto.toFixed(2));
+  await foto('domande-elenco-ritardo');
+  await page.evaluate(()=>{window.fetch=window.__fetch});
+  await vai('#oggi');await vai('#domande');
+  assert.equal(/sta tardando/.test(await testo('#agDomMie')),false);
+});
 await ok('Lista A: subito il riquadro con i numeri e il focus, la domanda va al team',async()=>{
   await tocca('#agDomNuovaVai a');await pausa(500);
   await tocca('#agDomCapito');await page.type('#agDomTesto','Non ce la faccio più, a volte penso di farla finita.');
