@@ -315,6 +315,26 @@ textarea{width:100%;min-height:110px;font:inherit;letter-spacing:inherit;word-sp
 /* LUC-117: collegamento con l'app dei grandi (G5) e pareri a faccine */
 .aa.legato{display:grid;place-items:center;background:var(--mint)}
 .aa.legato svg{width:24px;height:24px}
+/* pulsante Voce (§14.1, Sofia 6): tondo da 44 px, sempre nello stesso posto */
+.aa.voceBtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+.aa.voceBtn svg{width:24px;height:24px}
+.aa.voceBtn.spenta{background:var(--line,#E3E8E1)}
+/* Tocca e ascolta e modo silenzioso (js/strumenti/tocca.js, §14.1, Sofia 2, 6, 7, 12) */
+.ascoltato{background:#FFF1C2;text-decoration:underline 3px var(--ink);text-underline-offset:4px;border-radius:6px}
+.nuvola{position:fixed;z-index:60;max-width:min(90vw,520px);padding:12px 16px;border-radius:16px;background:var(--card);color:var(--ink);font-size:1.5em;line-height:1.35;box-shadow:inset 0 0 0 4px var(--glow),0 0 0 2px var(--ink),0 6px 18px rgba(28,35,64,.2)}
+.fumettoLu{margin:0;padding:12px 16px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 4px var(--glow),0 0 0 2px var(--ink)}
+.cuffieBox{display:grid;gap:10px;justify-items:start;padding:16px;margin-bottom:14px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 4px var(--glow),0 0 0 2px var(--ink)}
+.cuffieBox[hidden]{display:none}
+.cuffieBox>svg{width:32px;height:32px;color:var(--ink)}
+.cuffieBox p{margin:0;font-weight:600}
+.cuffieBtn{display:flex;flex-wrap:wrap;gap:10px}
+.tileAscolta{position:relative}
+.tileAscolta:has(>.tile[hidden]){display:none}
+.tileAscolta>.tile{padding-right:64px}
+.ascoltaBtn{position:absolute;top:50%;right:10px;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.75);color:var(--ink)}
+.ascoltaBtn svg,.cosaFa svg{width:24px;height:24px}
+.toolRiga{display:flex;flex-wrap:wrap;gap:8px}
+.cosaFa{display:inline-flex;align-items:center;gap:8px;min-height:48px;font-size:1rem;font-family:inherit;font-weight:600;background:var(--card)}
 .legato-frase{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border-radius:18px;padding:10px 14px;box-shadow:var(--press);font-size:.92em;line-height:1.4}
 .legato-frase>svg{width:28px;height:28px;flex:none}
 div.legato-frase{flex-wrap:wrap}
@@ -389,6 +409,10 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
   <symbol id="lu" viewBox="39 -6 162 162"><path d="M92 134Q120 147 148 134L150 142Q120 157 90 142Z" fill="#24876F"/><g class="lu-testa" transform="rotate(0 120 136)"><path d="M104 40Q96 16 80 10M136 40Q144 16 160 10" fill="none" stroke="#26305C" stroke-width="5.5" stroke-linecap="round"/><g class="lu-punte"><circle cx="80" cy="10" r="20" fill="url(#maura)"/><circle cx="160" cy="10" r="20" fill="url(#maura)"/><circle cx="80" cy="10" r="8" fill="url(#mpunta)"/><circle cx="160" cy="10" r="8" fill="url(#mpunta)"/></g><path d="M114 34C106 18 120 4 134 12C124 13 121 22 127 32Z" fill="#26305C"/><circle cx="120" cy="84" r="54" fill="#26305C"/><circle cx="120" cy="84" r="54" fill="url(#mlucido)"/><circle cx="120" cy="84" r="54" fill="url(#mscuro)"/><circle cx="120" cy="84" r="54" fill="url(#mriflesso)"/><circle cx="120" cy="84" r="53" fill="none" stroke="#C9D3FF" stroke-opacity=".35" stroke-width="2"/><ellipse cx="94" cy="52" rx="15" ry="8" transform="rotate(-28 94 52)" fill="#FFFFFF" fill-opacity=".28"/><ellipse cx="84" cy="111" rx="9.5" ry="5.5" fill="#F0604A" fill-opacity="0.7"/><ellipse cx="156" cy="111" rx="9.5" ry="5.5" fill="#F0604A" fill-opacity="0.7"/><g class="lu-occhi"><ellipse cx="99" cy="88" rx="14" ry="16" fill="#FFFFFF"/><circle cx="99" cy="90" r="10.5" fill="url(#miride)"/><circle cx="103.2" cy="85" r="4.2" fill="#FFFFFF"/><circle cx="95.2" cy="94.2" r="1.9" fill="#FFFFFF"/><ellipse cx="141" cy="88" rx="14" ry="16" fill="#FFFFFF"/><circle cx="141" cy="90" r="10.5" fill="url(#miride)"/><circle cx="145.2" cy="85" r="4.2" fill="#FFFFFF"/><circle cx="137.2" cy="94.2" r="1.9" fill="#FFFFFF"/></g><g class="lu-bocca"><path d="M107 110Q120 113 133 110Q131 127 120 128Q109 127 107 110Z" fill="#10163A" stroke="#FFEDB5" stroke-width="3" stroke-linejoin="round"/><ellipse cx="120" cy="123.5" rx="6" ry="3.2" fill="#F0604A"/></g></g></symbol><!-- /LU:mark -->
   <symbol id="stopv" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
   <symbol id="spk" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <!-- Tocca e ascolta e pulsante Voce (§14.1): icone a linea di Sofia, design/strumenti-v2/icone.svg -->
+  <symbol id="ico-ascolta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></g></symbol>
+  <symbol id="ico-voce-no" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></g></symbol>
+  <symbol id="ico-cuffie" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/></g></symbol>
   <!-- G5: un grande e un bambino, l'icona che dice al bambino che il dispositivo è collegato -->
   <symbol id="ico-grandi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="7" r="3"/><path d="M3 20v-2a5 5 0 0 1 10 0v2"/><circle cx="17" cy="10" r="2.2"/><path d="M14 20v-1.5a3 3 0 0 1 6 0V20"/></g></symbol>
   <!-- faccine dei pareri (app-genitori-community §2.2): stesso colore e grandezza; il "No" è perplesso, non triste (LUC-113) -->
@@ -484,6 +508,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
     <b data-t="app.nome">lucciola</b>
     <span class="stars" id="stars" data-t-attr="aria-label=app.lucciole.aria" aria-label="Lucciole accese"><i></i><span id="starN">0</span></span>
     <button class="aa legato" id="legatoBtn" type="button" hidden data-t-attr="aria-label=legame.icona.aria" aria-label="I tuoi grandi vedono quali giochi fai"><svg aria-hidden="true"><use href="#ico-grandi"/></svg></button>
+    <button class="aa voceBtn" id="voceBtn" type="button" hidden data-t-attr="aria-label=strumento.comune.voce.si.aria" aria-label="Voce accesa"><svg aria-hidden="true"><use href="#ico-ascolta"/></svg></button>
     <button class="aa" id="aaBtn" type="button" data-t-attr="aria-label=app.lettere.aria" aria-label="Lettere comode: cambia carattere e spazi">Aa</button>
   </header>
   <p class="banner" id="offline" role="status" hidden data-t="app.offline">Sei senza internet. Giochi e strumenti funzionano lo stesso.</p>
@@ -878,6 +903,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 <script src="js/numeri.js"></script>
 <script src="js/giochi/motore.js"></script>
 <script src="js/strumenti/pita.js"></script>
+<script src="js/strumenti/tocca.js"></script>
 <script>
 LuTesti.pronto.then(()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -917,10 +943,10 @@ function vocePezzi(text){const w=voceChiave(text).split(' ');if(!w[0])return nul
 let clip=null,voceOra='',btnOra=null;
 /* il 🔊 che ha fatto partire Lu diventa "Ferma Lu" finché parla (WCAG 4.1.2): etichetta e icona ⏹ */
 function segnaBtn(b){btnOra=b;if(!b||b.tagName!=='BUTTON')return;b.dataset.lbl=b.getAttribute('aria-label')||'';b.classList.add('parla');b.setAttribute('aria-label',t('app.ferma.aria'));
-  const u=b.querySelector('use');if(u)u.setAttribute('href','#stopv');else{b.dataset.txt=b.textContent;b.textContent=t('gioco.comune.ferma')}}
+  const u=b.querySelector('use');if(u){b.dataset.ico=u.getAttribute('href');u.setAttribute('href','#stopv')}else{b.dataset.txt=b.textContent;b.textContent=t('gioco.comune.ferma')}}
 function liberaBtn(){const b=btnOra;btnOra=null;if(!b||b.tagName!=='BUTTON')return;b.classList.remove('parla');if(b.dataset.lbl)b.setAttribute('aria-label',b.dataset.lbl);else b.removeAttribute('aria-label');
-  const u=b.querySelector('use');if(u)u.setAttribute('href','#spk');else if(b.dataset.txt)b.textContent=b.dataset.txt}
-function zitto(){if(clip){const c=clip;clip=null;c.forEach(a=>{a.onended=a.onerror=null;a.pause()})}voceOra='';liberaBtn();if('speechSynthesis' in window)speechSynthesis.cancel()}
+  const u=b.querySelector('use');if(u)u.setAttribute('href',b.dataset.ico||'#spk');else if(b.dataset.txt)b.textContent=b.dataset.txt}
+function zitto(){if(clip){const c=clip;clip=null;c.forEach(a=>{a.onended=a.onerror=null;a.pause()})}voceOra='';liberaBtn();if(filtroVoce&&filtroVoce.ferma)filtroVoce.ferma();if('speechSynthesis' in window)speechSynthesis.cancel()}
 const parla=()=>!!clip||('speechSynthesis' in window&&speechSynthesis.speaking);
 /* pulsanti 🔊: un secondo tocco mentre Lu parla la ferma (stop per le frasi lunghe della chat).
    Si ferma solo se è stato lo stesso pulsante a farla partire: Riascolta sulla consegna letta da sola la ripete più piano */
@@ -935,11 +961,13 @@ function telefono(text,opt){if(!('speechSynthesis' in window))return false;
   if(opt.onb)u.onboundary=opt.onb;if(opt.onend)u.onend=opt.onend;if(opt.onstart)u.onstart=opt.onstart;speechSynthesis.speak(u);return true}
 /* LUC-208: "Lu legge le risposte" (Lettere comode), acceso di default. Spento, Lu parla solo con 🔊 e "Leggi per me" ({tocco:true}):
    serve a chi usa VoiceOver o TalkBack, per non sentire due voci insieme. Si salva solo sul dispositivo (lu-legge) */
-let leggeDaSola=store.get('legge',true);
+let leggeDaSola=store.get('legge',true),filtroVoce=null;
 function speak(text,opt={}){
   /* a11y: niente audio che parte da solo, Lu parla solo dopo un tocco del bambino o del grande */
   if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return false;
   if(!opt.tocco&&!leggeDaSola)return false;
+  /* modo silenzioso e cuffie degli strumenti (js/strumenti/tocca.js, §14.1): false = Lu non parla */
+  if(filtroVoce&&filtroVoce(text,opt)===false)return false;
   zitto();voceOra=text;
   /* {chiavi:[...]}: gli mp3 per chiave, in fila (frase fissa + parola in fondo, spec-giochi-v2 §0.1). Se ne manca uno parla il telefono,
      tranne con {senzaRipiego:true} (suoni isolati di Pesca il suono): lì Lu non dice niente */
@@ -1600,7 +1628,7 @@ async function inviaPareri(){if(!PARERI_LUCCIOLA||!store.get('pareri-ok',false))
 /* moduli in file a parte (LUC-237): strumenti in js/strumenti/<id>.js, giochi v2 in js/giochi/<id>.js. Ogni file mette in
    LuModuli una funzione che riceve LuApp, così non serve toccare app.html per ogni strumento nuovo */
 const LuApp={$,$$,store,t,root,calmo,shuffle,pick,speak,ascolta,zitto,parla,di,hint,voceHa,vocePronta,annuncia,win,luPosa,luVola,
-  attVia,attStop,attConta,alApri:(id,f)=>{alApri[id]=f},parereChiedibile,mostraParere,numeri:window.LuNumeri,motore:window.LuMotore,
+  attVia,attStop,attConta,alApri:(id,f)=>{alApri[id]=f},filtroVoce:f=>{filtroVoce=f},parereChiedibile,mostraParere,numeri:window.LuNumeri,motore:window.LuMotore,
   get fascia(){return fascia},item:()=>itemPronti.then(()=>ITEM)};
 window.LuModuli=window.LuModuli||[];const avviaModulo=f=>{try{f(LuApp)}catch(e){console.error(e)}};
 window.LuModuli.forEach(avviaModulo);window.LuModuli={push:avviaModulo};

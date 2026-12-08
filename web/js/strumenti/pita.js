@@ -26,7 +26,7 @@ function pitaRis(r,c){illumina(r,c);
       speak(t('strumento.pita.domanda.voce',{a:r,b:c}));pa=null;$('#pStep').textContent=t('strumento.pita.passo1');return}
     scoperte.add(r+'x'+c);dipingi();casella(r,c).classList.add('pick')}
   chiesta=null;
-  $('#pRes').textContent=t('strumento.pita.risultato',{a:r,b:c,ris:r*c});let voce=t('strumento.pita.risultato.voce',{a:r,b:c,ris:r*c});
+  $('#pRes').textContent=t('strumento.pita.risultato',{a:r,b:c,ris:r*c});$('#pRes').dataset.ascolta=t('strumento.pita.risultato.voce',{a:r,b:c,ris:r*c});let voce=t('strumento.pita.risultato.voce',{a:r,b:c,ris:r*c});
   /* aiuto commutativo: al massimo una volta per sessione, quando tocca il contrario di una coppia già vista */
   $('#pTrick').textContent='';if(!trucco&&r!==c&&visti.has(c+'x'+r)){trucco=true;const s=t('strumento.pita.trucco',{a:r,b:c});$('#pTrick').textContent=s;voce+='. '+s}
   visti.add(r+'x'+c);speak(voce);pa=null;$('#pStep').textContent=t('strumento.pita.passo1')}
@@ -37,7 +37,7 @@ g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.classList.contains('col')){if(pa)pitaRis(pa,+b.dataset.c);else{speak(b.textContent)}return}
   pitaRis(+b.dataset.r,+b.dataset.c)});
 $('#pNascondi').onclick=()=>{nascosta=nascosta?false:'tutte';scoperte.clear();chiesta=null;pa=null;dipingi();
-  if(nascosta)speak(t('strumento.pita.nascondi.spiega'),{tocco:true})};
+  if(nascosta)speak(t('strumento.pita.nascondi.spiega'),{tocco:true,lu:true})};
 $('#pCopri').onclick=()=>{scoperte.clear();chiesta=null;dipingi()};
 /* ogni volta che si apre lo strumento i risultati si vedono (TP4) */
 A.alApri('pita',()=>{nascosta=false;scoperte.clear();chiesta=null;pa=null;$('#pRes').textContent='';$('#pTrick').textContent='';

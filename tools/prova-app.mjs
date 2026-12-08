@@ -17,7 +17,8 @@ pg.on('request',r=>{const u=new URL(r.url());if(u.host!==new URL(URL_APP).host&&
 /* voce finta: registra cosa direbbe Lu. "|" = Lu si ferma (cancel); "mp3:file" = pezzo con la voce di Carlotta; il resto = voce del telefono.
    Ogni pezzo mp3 finto dura 400 ms (window.__dura per cambiarlo), così si può provare il secondo tocco che ferma Lu.
    __rotti: prefissi di mp3 che non si caricano (offline e non in cache): errore come nel browser vero */
-await pg.evaluateOnNewDocument(()=>{window.__voce=[];window.__mp3=[];
+/* «Metti le cuffie?» (§14.1, M2) già chiesto: la domanda si prova in prova-strumenti2.mjs */
+await pg.evaluateOnNewDocument(()=>{window.__voce=[];window.__mp3=[];localStorage.setItem('lu-cuffie-chieste','true');
   class U{constructor(t){this.text=t}}window.SpeechSynthesisUtterance=U;
   Object.defineProperty(window,'speechSynthesis',{value:{speaking:false,cancel(){this.speaking=false;window.__voce.push('|')},getVoices(){return[{lang:'it-IT',localService:true,name:'Alice'}]},speak(u){window.__voce.push(u.text);this.speaking=true;setTimeout(()=>{u.onstart&&u.onstart();u.onboundary&&u.onboundary({charIndex:0});setTimeout(()=>{this.speaking=false;u.onend&&u.onend()},300)},10)}}});
   window.__rotti=[];
