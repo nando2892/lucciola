@@ -68,9 +68,11 @@ check(colorate===1&&await voci()===n0,'TA4: Leggi per me con «Voce no» colora 
 await click('[data-tool="read"] [data-backtool]');await sleep(20);
 await pg.reload({waitUntil:'networkidle0'});await pg.mouse.click(5,5);
 check(await aria('#voceBtn')==='Voce spenta','TA3: «Voce no» resta dopo la chiusura');
+check(await pg.evaluate(()=>LuApp.silenzioso()===true),'LuApp.silenzioso() dice true con «Voce no» (il Timer non suona)');
 check(JSON.stringify((await pg.evaluate(()=>Object.keys(localStorage))).filter(k=>/voce|cuffie/.test(k)).sort())==='["lu-cuffie-chieste","lu-voce-strumenti"]','privacy: si salvano solo la scelta Voce e «cuffie già chieste»');
 await click('#voceBtn');await sleep(30);
 check(await aria('#voceBtn')==='Voce accesa','TA6: sul web il pulsante ha solo 2 stati, niente «solo con le cuffie»');
+check(await pg.evaluate(()=>LuApp.silenzioso()===false),'LuApp.silenzioso() dice false con la voce accesa');
 /* «Togli la voce» */
 await pg.evaluate(()=>localStorage.removeItem('lu-cuffie-chieste'));await pg.reload({waitUntil:'networkidle0'});await pg.mouse.click(5,5);
 n0=await voci();await click('[data-open-tool="read"]+.stAsc');await sleep(40);await click('#cuffieTogli');await sleep(40);

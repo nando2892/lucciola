@@ -143,6 +143,10 @@ Chat con Lu (testi, pulsanti, durata, anche solo il fatto che sia stata usata) �
 | `lu-coda` | riepiloghi giornalieri non ancora inviati | massimo 14 giorni, poi cancellati |
 | `lu-strumenti` | interruttori degli strumenti toccati dall'adulto in "Per i grandi" (`{"pita":true}`) | solo sul dispositivo, mai nel riepilogo (LUC-236) |
 | `lu-miei` | "I miei strumenti" scelti (al massimo 4 id, es. `["read","lista"]`) | solo sul dispositivo, mai nel riepilogo (LUC-236) |
+| `lu-agenda` | compiti dell'Agenda (materia, cosa fare, giorno, pagina, esercizio, nota, spunta) e zaino di domani | solo sul dispositivo, mai nel riepilogo; i fatti si tolgono dopo 3 giorni, i passati dopo 7 (LUC-236) |
+| `lu-agenda-imp` | impostazioni dell'Agenda scelte dall'adulto (materie, sabato, nota scritta, oggetti fissi, orario) | solo sul dispositivo (LUC-236) |
+| `lu-timer-ora` | solo il pezzo o la pausa in corso (`{"f":"lavoro","t0":…,"d":10,"m":10}`), per ritrovarlo se l'app si chiude | si cancella con «Ferma» e «Ho finito»; nessuno storico delle durate, mai nel riepilogo (LUC-236) |
+| `lu-timer-imp` | quale dei due tempi della fascia il Timer suggerisce per primo (`{"b":15}`) | solo sul dispositivo (LUC-236) |
 
 L'app del bambino **non** chiede il permesso della fotocamera se è lei a mostrare il QR (soluzione consigliata).
 

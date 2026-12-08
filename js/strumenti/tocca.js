@@ -15,6 +15,8 @@ const nativo=!!(window.LuNativo&&typeof window.LuNativo.cuffie==='function');
 let voce=store.get('voce-strumenti','si'),cuffie=false;if(voce==='cuffie'&&!nativo)voce='si';
 if(nativo){window.LuNativo.cuffie().then(c=>{cuffie=!!c}).catch(()=>{});addEventListener('lu-cuffie',e=>{cuffie=!!e.detail;if(muto())zitto()})}
 const muto=()=>voce==='no'||(voce==='cuffie'&&!cuffie);
+/* LuApp.silenzioso(): gli altri strumenti (il suono finale del Timer) chiedono qui se possono fare rumore */
+A.silenzioso=muto;
 const ICO={si:'#ico-ascolta',no:'#ico-voce-no',cuffie:'#ico-cuffie'},
   ARIA={si:'strumento.comune.voce.si.aria',no:'strumento.comune.voce.no.aria',cuffie:'strumento.comune.voce.cuffie.aria'};
 function dipingi(){btn.querySelector('use').setAttribute('href',ICO[voce]);btn.setAttribute('aria-label',t(ARIA[voce]));
