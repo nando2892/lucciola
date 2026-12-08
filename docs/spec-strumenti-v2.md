@@ -983,3 +983,79 @@ Il testo del problema, le carte e la risposta restano **solo in memoria** e si c
 ### 15.4 Cosa non è in questo documento
 
 I 4 giochi della fase 1 (Doppie/Completa la parola, Pesca il suono, Salta sulla linea, Calcolo con i trucchi) hanno una loro mini-spec. Gli item dei suoni difficili di §8.5 si possono **riusare** nel gioco unico Doppie + Completa la parola (LUC-219): le parole sono già approvate, ma le alternative tra cui scegliere vanno approvate a parte (per il gioco servono pezzi sbagliati da scartare, qui no).
+
+---
+
+## Note di Elena (LUC-222)
+
+> Elena (Psicologa dell'età evolutiva), 8 dicembre 2026. Revisione di aspetto emotivo, età e frasi di Lu, sulle regole di `docs/giochi-strumenti-v2.md` §5. Le frasi tra «…» sono **pronte**: Giorgio può rifinirle senza cambiarne il senso.
+
+**Verdetto generale: ok con correzioni.** Le regole di §5 sono rispettate quasi ovunque: nomi neutri, nessuna etichetta, modo silenzioso, timer che si riempie, agenda senza "in ritardo", colpa della macchina, riepilogo solo uso. Le correzioni sono poche e piccole: nessuna blocca lo sviluppo.
+
+| Scheda | Verdetto | Correzioni |
+|---|---|---|
+| §1–§4 Regole comuni e criteri | ok con correzioni | E1, E2 |
+| §5 Foto che parla | **ok** | E3 (da non cambiare) |
+| §6 Calcolatrice che parla | ok | — |
+| §7 Linea dei numeri | ok | — |
+| §8 Alfabetiere | ok | — |
+| §9 Incolonnare | ok | E4 (facoltativa) |
+| §10 Agenda dei compiti | ok con correzioni | E5 |
+| §11 Timer con pause | ok | — |
+| §12 Misure e formule | ok | — |
+| §13 Passi del problema | ok con correzioni | E6, E7, E8 |
+| §14.1 Tocca e ascolta e modo silenzioso | ok | — |
+| §14.2 Tavola pitagorica, "Nascondi i risultati" | ok con correzioni | E9 |
+
+### E1. La risposta di sicurezza non chiude lo strumento (R7, SC8)
+
+In "Leggi per me" e nei Passi del problema il bambino può **copiare un testo del libro** che contiene parole come "morire". Meglio un falso allarme che un silenzio, quindi il controllo resta. Ma la risposta di sicurezza **non deve far perdere il lavoro** né far sentire il bambino "scoperto":
+- il testo scritto resta dov'era;
+- sotto la risposta della chat c'è il pulsante **«Torna allo strumento»**;
+- nessun segno sul testo che ha fatto scattare il controllo.
+
+Criterio in più per Davide (SC8): dopo la risposta di sicurezza, «Torna allo strumento» riporta allo stesso punto con il testo intatto.
+
+### E2. Parole vietate in più (SC7)
+
+Aggiungere alla lista di SC7: *lento, sbrigati, piccolo, piccoli*. Sono le parole che i bambini con DSA sentono più spesso a scuola e a casa; "piccolo" vale anche per la regola "niente da piccoli in C".
+
+### E3. Foto che parla: la frase sulla scrittura a mano va bene così (§5.4)
+
+F10 + F11 sono giuste e vanno dette **anche** per le foto senza nessuna scritta (il giocattolo di FT6). **Non aggiungete** una frase come "Non vedo lettere" o "Non c'è niente da leggere": la macchina non sa distinguere bene un giocattolo da un quaderno scritto a mano, e su un quaderno quella frase direbbe al bambino che la sua scrittura non sembra nemmeno scrittura. Meglio una frase un po' strana sul giocattolo che una ferita sul quaderno.
+
+### E4. Incolonnare, frase I6 (facoltativa)
+
+I6 va bene, ma è più gentile se la macchina fa la cosa invece di chiederla al bambino. Proposta: pulsante **«Scambia»** e frase:
+- Lu: «In colonna il numero più grande va sopra. Li scambio?» (I6)
+
+### E5. Agenda: compito passato in fondo a "Per oggi", uno alla volta (§10.3, AG3)
+
+Paolo me l'ha chiesto: la frase G2 «Lo togliamo dalla lista?» va bene così, ed è giusto che **Lu non commenti** né «Toglilo» né «Tienilo». Due correzioni sul posto:
+1. Il compito passato va **in fondo** a "Per oggi", non in cima. In cima, ogni volta che apre l'agenda il bambino vede prima di tutto quello che non ha fatto: è un "in ritardo" senza la parola. I compiti di oggi vengono prima.
+2. Se i compiti passati sono più di uno, la domanda G2 compare **su uno alla volta** (il più vecchio). Gli altri restano in fondo a "Per oggi" senza domanda e senza segni. Una fila di domande uguali diventa un elenco di debiti.
+
+AG3 diventa: "compare **in fondo** a Per oggi con lo stesso colore; la domanda G2 c'è su un solo compito alla volta".
+
+### E6. Passi del problema: la fine (§13.3, passo 5)
+
+Lu non dice "giusto", e va bene. Ma senza una frase la fine resta muta, e un bambino insicuro la legge come "allora ho sbagliato". Frase di chiusura, uguale per tutti i problemi:
+- Lu: «Hai fatto tutti i passi. Il ragionamento è tutto tuo.» (P10)
+
+### E7. Passi del problema: dalla terza richiesta di aiuto (§13.4)
+
+P8 e P9 vanno bene e rispettano la mia regola §5.11. Manca la terza volta:
+- Dalla terza richiesta in poi Lu **ripropone P9**, senza commenti. Mai "Hai già chiesto aiuto" o "Ancora?".
+- Se il bambino sceglie "chiediamo a un grande": lo strumento **resta aperto** con le carte e il passo dov'erano.
+  - Lu: «Chiama un grande: lo guardate insieme. Io aspetto qui.» (P11)
+
+Criterio in più (PP4): alla terza e quarta richiesta compare di nuovo P9; dopo «chiediamo a un grande» il problema e le carte sono ancora lì.
+
+### E8. Passi del problema in fascia A
+
+Accendibile dall'adulto in A: ok, la scelta di Paolo (§15.2, punto 1) va bene anche per me. Nessuna frase diversa per l'età.
+
+### E9. Tavola pitagorica, "Nascondi i risultati" (§14.2)
+
+Paolo me l'ha chiesto: **va bene**. È il bambino che sceglie, niente si conta, niente si salva, e la tavola torna una tabella ogni volta che si riapre. Unico rischio: un bambino che non ricorda il risultato può sentirsi interrogato. TP1 deve dire che guardare va bene:
+- Lu: «Pensa il risultato, poi tocca ancora. Se non viene, guardalo pure.» (TP1)
