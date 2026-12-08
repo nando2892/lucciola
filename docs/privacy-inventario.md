@@ -150,6 +150,8 @@ Chat con Lu (testi, pulsanti, durata, anche solo il fatto che sia stata usata) �
 
 L'app del bambino **non** chiede il permesso della fotocamera se è lei a mostrare il QR (soluzione consigliata).
 
+**Fotocamera e plugin Android (LUC-236).** La fotocamera la chiede solo la **Foto che parla**, quando il bambino tocca «Fai la foto», dopo che Lu ha spiegato a cosa serve (F2). La foto resta solo in memoria: non va in galleria, su disco o fuori dal telefono (§5.7 della spec strumenti). Nell'app Android il permesso `CAMERA` è l'unico che aggiunge il plugin `native/lucciola-nativo`, che fa solo due cose: tiene acceso lo schermo mentre va il Timer e dice se ci sono le cuffie. Niente rete, niente dati salvati, nessun permesso per le cuffie.
+
 Limite da scrivere nell'informativa: Safari può cancellare il `localStorage` di una PWA **non installata** dopo 7 giorni senza uso. In quel caso l'abbinamento si perde e va rifatto.
 
 ### 9.4 Cosa vede il server

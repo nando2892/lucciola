@@ -321,6 +321,19 @@ await pg.$$eval('[data-impostazioni="colonna"] .seg',g=>{g[0].children[1].click(
 check(await pg.evaluate(()=>localStorage.getItem('lu-colonna-segnaposto')==='"0"'&&localStorage.getItem('lu-colonna-controlla')==='false'),'Per i grandi: le scelte di Incolonnare si salvano sul dispositivo');
 await pg.evaluate(()=>{localStorage.removeItem('lu-colonna-segnaposto');localStorage.removeItem('lu-colonna-controlla')});
 
+/* TA6 nell'app Android: plugin finto come quello di Matteo (LuApp.cuffie, LuApp.nativo.addListener('cuffie')) */
+{const p2=await b.newPage();await p2.setViewport({width:390,height:844,isMobile:true,hasTouch:true});p2.on('pageerror',e=>errs.push(e.message));
+  await p2.evaluateOnNewDocument(()=>{localStorage.setItem('lu-fascia','"b"');localStorage.setItem('lu-cuffie-chieste','true');
+    window.__cuffie=null;window.Capacitor={Plugins:{LucciolaNativo:{cuffie:()=>Promise.resolve({cuffie:false}),addListener:(n,f)=>{if(n==='cuffie')window.__cuffie=f}}}}});
+  await p2.goto(URL_APP+'#strumenti',{waitUntil:'networkidle0'});await p2.mouse.click(5,5);
+  const stati=[];for(let i=0;i<3;i++){await p2.$eval('#voceBtn',e=>e.click());await sleep(20);stati.push(await p2.$eval('#voceBtn',e=>e.getAttribute('aria-label')))}
+  check(stati.length===3&&new Set(stati).size===3&&stati[2]==='Voce accesa','TA6: nell\'app Android il pulsante Voce ha 3 stati '+JSON.stringify(stati));
+  await p2.$eval('#voceBtn',e=>e.click());await p2.$eval('#voceBtn',e=>e.click());await sleep(20);
+  const senza=await p2.evaluate(()=>LuApp.silenzioso());await p2.evaluate(()=>window.__cuffie({cuffie:true}));const con=await p2.evaluate(()=>LuApp.silenzioso());
+  check(senza===true&&con===false,'TA6: «solo con le cuffie» tace senza cuffie e parla quando si attaccano');
+  await p2.reload({waitUntil:'networkidle0'});await sleep(50);
+  check(await p2.$eval('#voceBtn use',e=>e.getAttribute('href'))==='#ico-cuffie','TA6: «solo con le cuffie» resta dopo la riapertura');
+  await p2.close()}
 check(!errs.length,'nessun errore '+JSON.stringify(errs));
 await b.close();
 for(const m of ok)console.log('✓',m);for(const m of ko)console.log('✗',m);console.log(`\n${ok.length} ok, ${ko.length} ko`);process.exit(ko.length?1:0);

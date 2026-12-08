@@ -262,7 +262,7 @@ dlgForm.addEventListener('submit',async e=>{
    poi [Cambia il messaggio] [Chiedi a una persona] e la nota sul controllo automatico.
    "Chiedi a una persona" lo rimanda con chiedi_persona:true: il messaggio resta salvato finché una persona lo legge */
 /* dove sta il dato da togliere (§9.3): il backend dice solo che tipo di dato è, la posizione la cerca il telefono con le
-   stesse regole del controllo prima dell'invio. Si mostra sottolineata con l'etichetta "Parte da togliere"; "Cambia il
+   stesse regole del controllo prima dell'invio. Si mostra evidenziata (<mark>, non sottolineata: sembrerebbe un link) con l'etichetta "Parte da togliere"; "Cambia il
    messaggio" la seleziona nel campo. Il genitore la toglie da solo: niente viene riscritto */
 function parteDaTogliere(err,testo){
   if(err.motivo!=='dati_bambino')return null;
@@ -274,7 +274,7 @@ function nonUscito(st,err,campo,rimanda){
   const tit=el('p');tit.appendChild(el('strong',null,t('piazza.esito.blocca.titolo')));st.appendChild(tit);
   const k=motivoBlocco(err);if(k)st.appendChild(el('p',null,t(k)));
   const parte=parteDaTogliere(err,campo.value);
-  if(parte){const p=el('p');p.append(t('piazza.esito.blocca.parte')+': ',el('u',null,parte.testo));st.appendChild(p)}
+  if(parte){const p=el('p');p.append(t('piazza.esito.blocca.parte')+': ',el('mark','pz-parte',parte.testo));st.appendChild(p)}
   st.appendChild(el('p',null,t('piazza.esito.blocca.comune')));
   const row=el('p','pz-azioni');
   const cambia=el('button','btn btn-glow btn-small',t('piazza.esito.blocca.cambia'));cambia.type='button';

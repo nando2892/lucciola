@@ -4,7 +4,8 @@
    Parte 1 senza browser (elenco e controllo); parte 2 con Chrome e puppeteer-core (npm i --no-save puppeteer-core):
    1. PORTA=8099 node tools/server-locale.mjs     2. node tools/prova-strumenti.mjs [url dell'app]
    Solo la parte 1: node tools/prova-strumenti.mjs --senza-browser */
-import {readFileSync} from 'node:fs';
+import {readFileSync,mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import vm from 'node:vm';
@@ -37,7 +38,7 @@ const NUOVI=['tool:foto','tool:calc','tool:linea','tool:alfa','tool:colonna','to
 check(NUOVI.every(c=>L.CODICI.includes(c)),'F: codici nuovi nella lista fissa di js/legame.js');
 check(ST.ELENCO.every(s=>L.CODICI.includes(s.codice)),'F: ogni strumento dell\'elenco ha il codice nella lista fissa');
 check(ST.codice('lista')==='tool:lista','§3: l\'Agenda tiene tool:lista');
-for(const f of ['mobile/js/legame.js','web/js/legame.js',...['elenco','lista','timer'].flatMap(x=>['mobile/js/strumenti/'+x+'.js','web/js/strumenti/'+x+'.js'])])
+for(const f of ['mobile/js/legame.js','web/js/legame.js',...['elenco','lista','timer','foto'].flatMap(x=>['mobile/js/strumenti/'+x+'.js','web/js/strumenti/'+x+'.js'])])
   check(readFileSync(join(ROOT,f),'utf8')===readFileSync(join(ROOT,f.replace(/^(mobile|web)\//,'')),'utf8'),f+' uguale all\'originale (rilancia tools/sync-app.mjs)');
 const TG=JSON.parse(readFileSync(join(ROOT,'testi/genitori.it.json'),'utf8')),TA=JSON.parse(readFileSync(join(ROOT,'testi/genitori-app.it.json'),'utf8'));
 for(const c of L.CODICI){check(TG[`genitori.attivita.${c}.nome`]&&TG[`genitori.attivita.${c}.serve`],`F: nome e frase "a cosa serve" per ${c}`);
@@ -83,13 +84,50 @@ check(TM.scalino(.3)===.25&&TM.scalino(.99)===.875,'§11.5: con movimento ridott
   check(['t1','t2','t3','inizio','meta','poco'].every(k=>TX['strumento.timer.'+k].split(/\s+/).length<=12),'SC7: frasi di Lu del timer al massimo 12 parole');
   check(TM.COSE.every(k=>TX['strumento.timer.pausa.'+k]),'§11.4: le 5 cose da fare in pausa')}
 
+/* 2d. Foto che parla (§5): pulizia del testo e giudizio sulla foto */
+vm.runInContext(readFileSync(join(ROOT,'js/strumenti/foto.js'),'utf8'),ctx);const FO=ctx.LuFoto;
+check(FO.paragrafo(['L\'acqua diventa la conden-','sazione. Poi piove.'])==='L\'acqua diventa la condensazione. Poi piove.','§5.3: «conden-» + «sazione» diventa «condensazione»; le righe del blocco diventano un paragrafo');
+check(FO.testo([{testo:'è la conden-'},{testo:'sazione. Quando'}])==='è la condensazione. Quando','FT4: la parola spezzata si riunisce anche tra due colonne');
+check(FO.paragrafo(['Nord-','Est'])==='Nord- Est'&&FO.testo([{testo:'Uno.'},{testo:'Due.'}])==='Uno.\n\nDue.','§5.3: si riunisce solo se la riga dopo comincia minuscola; i pezzi restano paragrafi');
+check(FO.numeroPagina({testo:'27',y0:1660,y1:1690},1240,1754)&&!FO.numeroPagina({testo:'27',y0:800,y1:830},1240,1754)&&!FO.numeroPagina({testo:'Figura 1.',y0:1660,y1:1690},1240,1754),'§5.3: il numero di pagina in un angolo si toglie, il resto no');
+{const buone=[...'abcd'].map(()=>({t:'parola',c:90}));
+  check(FO.giudica({parole:buone,luce:200,nitido:500})==='ok'&&FO.giudica({parole:buone,luce:20,nitido:5})==='ok','§5.4: con testo stampato chiaro la foto va bene, anche se scura');
+  check(FO.giudica({parole:[],luce:20,nitido:500})==='scura'&&FO.giudica({parole:[],luce:200,nitido:5})==='mossa'&&FO.giudica({parole:[{t:'~~',c:20}],luce:200,nitido:500})==='mano','§5.4: scura (F8), mossa (F9), niente testo stampato (F10+F11)');
+  const W=20,H=20,px=new Uint8ClampedArray(W*H*4).fill(255),m1=FO.misura(px,W,H);for(let i=0;i<W*H;i++)if((i%W)%4<2)px.fill(0,i*4,i*4+3);const m2=FO.misura(px,W,H);
+  check(m1.luce===255&&m1.nitido===0&&m2.luce<200&&m2.nitido>1000,'§5.4: luce media e nitidezza misurate sulla foto')}
+check(FO.TENTATIVI===2,'§5.4: dopo 2 tentativi non riusciti, F14');
+{const TX=JSON.parse(readFileSync(join(ROOT,'testi/app.it.json'),'utf8'));
+  check([...Array(14)].every((_,i)=>TX['strumento.foto.f'+(i+1)]&&TX['strumento.foto.f'+(i+1)].split(/\s+/).length<=12),'SC7: frasi F1–F14 presenti, al massimo 12 parole');
+  check(Object.keys(TX).filter(k=>k.startsWith('strumento.foto.')).every(k=>!/\b(errore|sbagliat|scadut|veloce|presto|bravo|non valid)/i.test(TX[k])),'SC7: nella Foto che parla nessuna parola vietata');
+  check(!/non vedo lettere|niente da leggere/i.test(JSON.stringify(TX)),'E3: nessuna frase "non vedo lettere" o "niente da leggere"')}
+/* Tesseract nel progetto: file e impronte della verifica di Davide (LUC-241), modello best_int, una riga in docs/librerie-esterne.md */
+{const {createHash}=await import('node:crypto'),sha=f=>createHash('sha256').update(readFileSync(join(ROOT,'js/vendor/tesseract-7.0.0',f))).digest('hex');
+  const IMP={'tesseract.min.js':'000c27d9cd0def655f77b36c72a389c0ab13793aa31cb4d7aab56d09c0afbc7e','worker.min.js':'576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d',
+    'core/tesseract-core-lstm.wasm.js':'eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680','core/tesseract-core-simd-lstm.wasm.js':'c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38',
+    'core/tesseract-core-relaxedsimd-lstm.wasm.js':'861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3','lang/ita.traineddata.gz':'f702fcfad297ce028ede3626d1467b67939f23ff23595f9badd54681cf25a4d3'};
+  check(Object.entries(IMP).every(([f,h])=>sha(f)===h),'A2: i 6 file di Tesseract hanno le impronte SHA-256 della verifica di Davide');
+  const lib=readFileSync(join(ROOT,'docs/librerie-esterne.md'),'utf8');check(Object.values(IMP).every(h=>lib.includes(h))&&/Tesseract\.js \| 7\.0\.0/.test(lib),'A2 (condizione 5): riga e impronte in docs/librerie-esterne.md');
+  const fo=readFileSync(join(ROOT,'js/strumenti/foto.js'),'utf8');
+  check(/workerBlobURL:false/.test(fo)&&/cacheMethod:'none'/.test(fo)&&/workerPath:BASE/.test(fo)&&/corePath:BASE/.test(fo)&&/langPath:BASE/.test(fo),'A2 (condizioni 1 e 4): percorsi locali, workerBlobURL false, cacheMethod none');
+  for(const sw of ['web/app/sw.js','mobile/sw.js']){const t=readFileSync(join(ROOT,sw),'utf8');check(/O='lucciola-ocr-1'/.test(t)&&!/F=\[[^\]]*tesseract/.test(t),sw+': Tesseract in una cache a parte, non nella cache iniziale (condizione 4)')}
+  check(['mobile','web'].every(d=>sha('lang/ita.traineddata.gz')===createHash('sha256').update(readFileSync(join(ROOT,d,'js/vendor/tesseract-7.0.0/lang/ita.traineddata.gz'))).digest('hex')),'A2: i file di Tesseract sono anche in mobile/ e web/')}
+
+/* 2e. Android (G): plugin in native/, solo schermo acceso e cuffie (decisione di Chiara) */
+{const pk=JSON.parse(readFileSync(join(ROOT,'native/lucciola-nativo/package.json'),'utf8')),app=JSON.parse(readFileSync(join(ROOT,'package.json'),'utf8'));
+  check(pk.capacitor&&pk.capacitor.android&&pk.capacitor.android.src==='android'&&app.dependencies['lucciola-nativo']==='file:native/lucciola-nativo','G: il plugin sta in native/ ed è una dipendenza dell\'app (npx cap add android lo trova)');
+  const java=readFileSync(join(ROOT,'native/lucciola-nativo/android/src/main/java/it/lucciola/nativo/LucciolaNativoPlugin.java'),'utf8');
+  check(JSON.stringify([...java.matchAll(/@PluginMethod\s+public void (\w+)/g)].map(m=>m[1]))==='["tieniAcceso","cuffie"]','G: il plugin fa solo due cose: schermo acceso e cuffie');
+  check(!/java\.net|okhttp|HttpURLConnection|SharedPreferences|openFileOutput|getExternal/.test(java),'G: nel plugin niente rete e niente dati salvati');
+  const man=readFileSync(join(ROOT,'native/lucciola-nativo/android/src/main/AndroidManifest.xml'),'utf8');
+  check(JSON.stringify([...man.matchAll(/uses-permission android:name="([^"]+)"/g)].map(m=>m[1]))==='["android.permission.CAMERA"]','G: un solo permesso, la fotocamera per la Foto che parla')}
+
 /* 3. Nel browser */
 if(!process.argv.includes('--senza-browser')){
   const {default:puppeteer}=await import('puppeteer-core');
   const URL_APP=process.argv.slice(2).find(x=>!x.startsWith('--'))||'http://localhost:8099/app.html';
   const br=await puppeteer.launch({executablePath:process.env.CHROME||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:'new',args:['--no-sandbox']});
   const pg=await br.newPage();await pg.setViewport({width:360,height:740,isMobile:true,hasTouch:true});
-  const errs=[],rete=[];pg.on('pageerror',e=>errs.push(e.message));pg.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource/.test(m.text()))errs.push(m.text())});pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))errs.push('HTTP '+r.status()+' '+r.url())});
+  const errs=[],rete=[];pg.on('pageerror',e=>errs.push(e.message));pg.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|Estimating resolution|ita\.special-words|Warning: Invalid resolution|Image too small to scale|Line cannot be recognized/.test(m.text()))errs.push(m.text())});pg.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))errs.push('HTTP '+r.status()+' '+r.url())});
   pg.on('request',r=>{const u=new URL(r.url());if(u.host!==new URL(URL_APP).host&&!/^(data|blob):/.test(u.protocol))rete.push(r.url())});
   await pg.evaluateOnNewDocument(()=>{window.__voce=[];class U{constructor(t){this.text=t}}window.SpeechSynthesisUtterance=U;
     Object.defineProperty(window,'speechSynthesis',{value:{speaking:false,cancel(){this.speaking=false},getVoices(){return[{lang:'it-IT',localService:true}]},
@@ -112,14 +150,16 @@ if(!process.argv.includes('--senza-browser')){
   await pg.evaluate(()=>location.hash='strumenti');await sleep(150);
 
   /* D: pagina a gruppi, fascia A */
-  check(JSON.stringify(await vede())==='["read","ruler","linea","lista","timer"]','SC2: fascia A, dispositivo nuovo: Leggi per me, Righello, Linea dei numeri (0–20), Agenda, Timer (la tavola non c\'è) '+JSON.stringify(await vede()));
+  check(JSON.stringify(await vede())==='["read","foto","ruler","linea","lista","timer"]','SC2: fascia A, dispositivo nuovo: Leggi per me, Foto che parla, Righello, Linea dei numeri (0–20), Agenda, Timer (la tavola non c\'è) '+JSON.stringify(await vede()));
   check(JSON.stringify(await pg.$$eval('#stNav button',x=>x.map(e=>e.textContent)))==='["Leggere","Contare","Organizzarmi"]','R10: pulsanti solo dei gruppi con strumenti');
   check(await pg.$eval('#stMiei',e=>e.hidden),'R12: I miei strumenti vuota non si vede');
   check(!(await pg.$('[data-open-tool="font"]')),'R10: niente Lettere comode nella pagina');
   check(await pg.$$eval('#stGruppi .stT',x=>x.every(t=>t.querySelectorAll('button').length===2&&t.querySelector('.stAsc').getAttribute('aria-label').startsWith('Ascolta'))),'TA2: ogni tessera ha «ascolta» separato, con un nome');
   check(await pg.$eval('#stGruppi .stT small',e=>getComputedStyle(e).display!=='none'),'R11: in fascia A la frase sotto il nome');
   check(!(await pg.$$eval('#stGruppi',x=>/\p{Extended_Pictographic}/u.test(x[0].textContent))),'SC10: niente emoji nella pagina Strumenti');
-  const piccoli=await pg.$$eval('[data-s="strumenti"] button',x=>x.filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return [e.textContent.trim().slice(0,20),Math.round(r.width),Math.round(r.height)]}).filter(([,w,h])=>w<44||h<44));
+  /* misura a pagina ferma: appena caricata, a volte un'unica misura arriva a metà di un passaggio */
+  const misuraTocchi=()=>pg.$$eval('[data-s="strumenti"] button',x=>x.filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return [e.textContent.trim().slice(0,20),Math.round(r.width),Math.round(r.height)]}).filter(([,w,h])=>w<44||h<44));
+  let piccoli=await misuraTocchi();if(piccoli.length){await sleep(300);piccoli=await misuraTocchi()}
   check(!piccoli.length,'SC1: tocchi ≥ 44 px nella pagina Strumenti a 360 px '+JSON.stringify(piccoli));
   check(!(await pg.$$eval('[data-s="strumenti"]',x=>x[0].scrollWidth>x[0].clientWidth+1)),'Sofia 13: niente scorrimento orizzontale a 360 px');
   await click('#stGruppi [data-open-tool="read"]');await sleep(80);
@@ -272,6 +312,98 @@ if(!process.argv.includes('--senza-browser')){
   /* TM7: nessuna durata resta sul dispositivo né va nel riepilogo */
   check(!(await tmOra())&&!(await pg.evaluate(()=>Object.keys(localStorage).some(k=>/timer/.test(k)&&k!=='lu-timer-imp'))),'TM7: dopo «Ho finito» non resta nessuna durata');
   check(!(await pg.evaluate(()=>Object.keys(localStorage).filter(k=>/coda|att|legame/.test(k)).some(k=>/"d":|minuti|pausa/.test(localStorage.getItem(k))))),'TM7: nel riepilogo nessuna durata di pezzo o pausa');
+
+  /* Foto che parla (§5): le pagine di prova di §5.5 e le foto di disturbo, fatte qui come immagini */
+  {const dir=mkdtempSync(join(tmpdir(),'lu-foto-')),pp=await br.newPage();await pp.setViewport({width:1240,height:1754});
+    const css='<style>body{margin:0;background:#fff;color:#111;font-family:Georgia,serif}.p{padding:90px 100px}</style>';
+    const PAG={A:'LA LUCCIOLA LU VOLA NEL PRATO. È SERA E C\'È LA LUNA. LU ACCENDE LA SUA LUCE E SALUTA IL GUFO.',
+      B:'Bianca apre lo zaino: dentro ci sono 3 quaderni, l\'astuccio e una mela. «Perché hai portato la mela?» chiede Tommaso. «È la mia merenda» risponde lei. «Oggi c\'è ginnastica e dopo avrò fame.» Tommaso ride: anche lui ha la merenda, ma l\'ha già mangiata alle 9.',
+      C1:'L\'acqua dei mari, dei laghi e dei fiumi si scalda con il sole e diventa vapore: è l\'evaporazione. In alto il vapore si raffredda e forma le nuvole: è la conden-',
+      C2:'sazione. Quando le gocce diventano pesanti, cadono come pioggia, neve o grandine: sono le precipitazioni. L\'acqua torna nei fiumi e nel mare, e il ciclo ricomincia.',
+      R:'Parole da ricordare: evaporazione, condensazione, precipitazioni.',D:'Figura 1. Il ciclo dell\'acqua.'};
+    const HT={A:`<div class=p style="font-size:44px;line-height:1.6">${PAG.A}</div>`,B:`<div class=p style="font-size:34px;line-height:1.6">${PAG.B}</div>`,
+      C:`<div class=p style="font-size:30px;line-height:1.55"><div style="display:flex;gap:80px"><p style="flex:1;margin:0">${PAG.C1}</p><p style="flex:1;margin:0">${PAG.C2}</p></div><div style="margin-top:90px;border:3px solid #333;padding:30px">${PAG.R}</div><p style="margin-top:90px;font-style:italic">${PAG.D}</p><p style="position:absolute;bottom:60px;right:100px;margin:0">27</p></div>`,
+      gioco:'<div style="height:1754px;background:radial-gradient(circle at 50% 50%,#e44 0 200px,#4a8 200px 320px,#eee 320px)"></div>',
+      mossa:`<div class=p style="font-size:34px;line-height:1.6;filter:blur(9px)">${PAG.B}</div>`,Bgiu:`<div style="transform:rotate(180deg)"><div class=p style="font-size:34px;line-height:1.6">${PAG.B}</div></div>`};
+    for(const [k,h] of Object.entries(HT)){await pp.setContent(css+h);await pp.screenshot({path:join(dir,k+'.png')})}
+    await pp.setContent(`<canvas id=c width=1240 height=1754></canvas><script>const c=document.getElementById('c'),g=c.getContext('2d');g.fillStyle='#0b0b0b';g.fillRect(0,0,1240,1754);g.fillStyle='#121212';g.font='34px Georgia';
+      ['Bianca apre lo zaino: dentro ci sono 3 quaderni,','e una mela. «Perché hai portato la mela?»'].forEach((r,i)=>g.fillText(r,100,140+i*56));
+      const d=g.getImageData(0,0,1240,1754);for(let i=0;i<d.data.length;i+=4){const n=(Math.random()-.5)*40;d.data[i]+=n;d.data[i+1]+=n;d.data[i+2]+=n}g.putImageData(d,0,0)</script>`);await pp.screenshot({path:join(dir,'scura.png')});await pp.close();
+    /* parole giuste su 100: le parole dell'originale ritrovate nello stesso ordine */
+    const giuste=(orig,letto)=>{const a=orig.split(/\s+/).filter(Boolean),b=letto.split(/\s+/).filter(Boolean),L=Array(b.length+1).fill(0);
+      for(const x of a){let prec=0;for(let j=1;j<=b.length;j++){const t=L[j];L[j]=x===b[j-1]?prec+1:Math.max(L[j],L[j-1]);prec=t}}return Math.round(L[b.length]/a.length*100)};
+    const apriFoto=async()=>{await pg.evaluate(()=>location.hash='strumenti');await sleep(60);await pg.$$eval('[data-backtool]',x=>{const v=x.find(b=>b.offsetParent);if(v)v.click()});await sleep(30);await click('#stGruppi [data-open-tool="foto"]');await sleep(30)};
+    const carica=async k=>{const f=await pg.$('[data-tool="foto"] #fFile');await f.uploadFile(join(dir,k+'.png'));
+      await pg.waitForFunction(()=>!document.querySelector('[data-tool="foto"] .fLegge'),{timeout:120000});await sleep(50)};
+    const frasi=()=>pg.$$eval('[data-tool="foto"] .fFrase p',x=>x.map(p=>p.textContent));
+    await apriFoto();
+    check(!!(await pg.$('[data-tool="foto"] .fScatta'))&&!!(await pg.$('[data-tool="foto"] .fUsa'))&&await pg.$eval('[data-tool="foto"] .fNonSalva',e=>e.textContent)==='La foto non si salva.','FT1: «Fai la foto», «Usa una foto che hai» e «La foto non si salva»');
+    check(JSON.stringify(await frasi())==='["Fotografa una pagina del libro. Io te la leggo."]','F1');
+    /* FT3 (web): almeno 90 parole giuste su 100 */
+    const voci0=await pg.evaluate(()=>__voce.length);
+    for(const k of ['A','B']){await carica(k);if(await pg.$('.fLeggi'))await click('.fLeggi');await sleep(40);const t=await pg.$eval('#rText',e=>e.value),n=giuste(PAG[k],t);
+      check(!(await pg.$eval('[data-tool="read"]',e=>e.hidden))&&n>=90,`FT3: pagina ${k}, ${n} parole giuste su 100`);
+      check(!(await pg.$eval('#rFoto',e=>e.hidden))&&!(await pg.$eval('#rNuova',e=>e.hidden)),`A6/FT5: pagina ${k} in Leggi per me con la miniatura e «Nuova foto»`);
+      await click('#rNuova');await sleep(40)}
+    check((await pg.evaluate(()=>__voce.length))===voci0,'§5.3: Lu non legge da sola: legge quando il bambino tocca');
+    await carica('A');check(!(await pg.$('.fPezzo'))&&!(await pg.$eval('[data-tool="read"]',e=>e.hidden)),'§5.3: con un solo pezzo il passo 2 si salta');await click('#rNuova');await sleep(40);
+    /* FT4: pagina C a pezzi, ordine dei tocchi, «conden-sazione» */
+    await carica('C');const pz=await pg.$$eval('.fPezzo',x=>x.map(b=>[b.classList.contains('scelto'),b.textContent]));
+    check(pz.length>=3&&pz.every(p=>p[0])&&JSON.stringify(pz.map(p=>p[1]))===JSON.stringify(pz.map((p,i)=>String(i+1))),'FT4: pagina C, almeno 3 pezzi con contorno e numero, tutti scelti in ordine '+pz.length);
+    check(!(await pg.$$eval('.fPezzo',x=>x.some(b=>b.getAttribute('aria-label').includes('27')))),'§5.3: il numero di pagina in un angolo non è un pezzo');
+    check(await pg.$$eval('.fPezzo',x=>x.every(b=>b.getBoundingClientRect().height>=44)),'Sofia §5: ogni pezzo si tocca su almeno 44 px');
+    await click('.fTogli');await sleep(20);
+    check(JSON.stringify(await frasi())==='["Tocca i pezzi nell\'ordine che vuoi."]'&&!(await pg.$$eval('.fPezzo.scelto',x=>x.length))&&await pg.$eval('.fLeggi',e=>e.disabled),'FT4: «Togli tutti», F7');
+    await pg.$$eval('.fPezzo',x=>x[2].click());await pg.$$eval('.fPezzo',x=>x[0].click());await pg.$$eval('.fPezzo',x=>x[1].click());
+    check(JSON.stringify(await pg.$$eval('.fPezzo',x=>x.map(b=>b.textContent)))==='["2","3","1"'+',""'.repeat(pz.length-3)+']','FT4: il numero segue l\'ordine dei tocchi');
+    await click('.fLeggi');await sleep(60);const tc=await pg.$eval('#rText',e=>e.value);
+    check(tc.startsWith('Parole da ricordare')&&tc.includes('condensazione. Quando')&&!tc.includes('conden-'),'FT4: Lu legge nell\'ordine dei tocchi e «conden-sazione» diventa «condensazione»');
+    check(giuste(PAG.C1.replace('conden-','condensazione.')+' '+PAG.C2.replace(/^sazione\. /,''),tc.split('\n\n').slice(1).join(' '))>=90,'FT3: pagina C, almeno 90 parole giuste su 100');
+    /* FT5: Leggi per me con la foto: velocità, parola colorata, righello, nessuna parola segnata */
+    await click('#rGo');await sleep(150);check(!!(await pg.$('#rRate'))&&!!(await pg.$('#rRuler'))&&(await pg.$$eval('#rOut span',x=>x.length))>20&&!(await pg.$$eval('#rOut span',x=>x.some(s=>/incert|dubbi/.test(s.className)))),'FT5: testo grande con velocità, righello e parole da toccare, nessuna parola segnata');
+    await click('#stopBtn, #rStop').catch(()=>{});
+    /* §5.3: passando a un altro strumento la foto resta; tornando alla Casa si cancella (FT8) */
+    await click('[data-tool="read"] [data-backtool]');await click('#stGruppi [data-open-tool="foto"]');await sleep(30);
+    check((await pg.$$eval('.fPezzo',x=>x.length))===pz.length,'§5.3: tornando dalla lista la foto letta c\'è ancora');
+    await pg.evaluate(()=>location.hash='casa');await sleep(80);await pg.evaluate(()=>location.hash='strumenti');await sleep(60);await click('#stGruppi [data-open-tool="foto"]');await sleep(30);
+    check(!(await pg.$('.fPezzo'))&&!!(await pg.$('.fScatta'))&&!(await pg.$eval('#rText',e=>e.value.includes('evaporazione'))),'FT8: dopo il ritorno alla Casa foto e testo non ci sono più');
+    const tracce=await pg.evaluate(async()=>{const dbs=indexedDB.databases?(await indexedDB.databases()).map(d=>d.name):[];const ls=Object.keys(localStorage).map(k=>localStorage.getItem(k)).join(' ');
+      let cache=[];for(const k of await caches.keys())cache=cache.concat((await(await caches.open(k)).keys()).map(r=>r.url));return {dbs,ls,cache}});
+    check(!tracce.dbs.length&&!/Bianca|evaporazione|LUCCIOLA LU VOLA|blob:|data:image/.test(tracce.ls)&&!tracce.cache.some(u=>/blob:|\.png|\.jpe?g/.test(u)),'FT8: nessuna traccia in localStorage, IndexedDB e Cache Storage '+JSON.stringify(tracce.dbs));
+    /* §5.3: la foto girata si raddrizza da sola */
+    await carica('Bgiu');if(await pg.$('.fLeggi'))await click('.fLeggi');await sleep(40);check(giuste(PAG.B,await pg.$eval('#rText',e=>e.value))>=90,'§5.3: la pagina capovolta si legge lo stesso');await click('#rNuova');await sleep(30);
+    /* FT6: foto di disturbo. F10+F11 insieme sul giocattolo (E3), F8 al buio, F9 mossa; mai un testo inventato letto ad alta voce */
+    await carica('gioco');check(JSON.stringify(await frasi())==='["Io leggo bene le lettere stampate dei libri.","Quelle scritte a mano ancora non le so leggere."]'&&!!(await pg.$('.fRifai'))&&!!(await pg.$('.fScrivi')),'FT6: giocattolo, F10 e F11 insieme con Rifai e Scrivi il testo');
+    check(!(await pg.$eval('#rText',e=>e.value)),'FT6: nessun testo inventato');
+    await click('.fRifai');await sleep(40);
+    await carica('mossa');check(JSON.stringify(await frasi())==='["Proviamo in un altro modo: scrivi tu o chiedi a un grande?"]'&&!(await pg.$('.fRifai'))&&!!(await pg.$('.fScrivi')),'FT6: al secondo tentativo non riuscito F14, niente terza foto');
+    await click('.fAzioni .btn.w');await sleep(20);
+    await carica('mossa');check(JSON.stringify(await frasi())==='["La foto è un po\' mossa. Teniamo fermo il telefono?"]','FT6: foto mossa, F9');
+    await pg.evaluate(()=>location.hash='casa');await sleep(40);await apriFoto();
+    await carica('scura');check(JSON.stringify(await frasi())==='["La foto è un po\' scura. Proviamo con più luce?"]','FT6: foto al buio, F8');
+    /* FT7: fotocamera negata */
+    await pg.evaluate(()=>{localStorage.removeItem('lu-foto-cam-spiegato');navigator.mediaDevices.getUserMedia=()=>Promise.reject(Object.assign(new Error('no'),{name:'NotAllowedError'}))});
+    await apriFoto();await click('.fScatta');await sleep(20);check(JSON.stringify(await frasi())==='["Per fare la foto mi serve la fotocamera."]','F2: Lu spiega prima della richiesta');
+    await click('[data-tool="foto"] .fCorpo .btn.y');await sleep(60);
+    check(JSON.stringify(await frasi())==='["Senza fotocamera non posso fotografare. Chiedi a un grande."]'&&!!(await pg.$('[data-tool="foto"] .fUsa'))&&!!(await pg.$('[data-tool="foto"] .fScrivi')),'FT7: permesso negato, F3 con «Usa una foto che hai» e «Scrivi il testo»');
+    await click('[data-tool="foto"] .fScrivi');await sleep(40);check(!(await pg.$eval('[data-tool="read"]',e=>e.hidden))&&await pg.$eval('#rText',e=>e.value)==='','FT7: «Scrivi il testo» apre Leggi per me vuoto');
+    /* FT9: «Usa nei Passi del problema» solo se lo strumento c'è ed è acceso (non ancora costruito: non c'è) */
+    check(await pg.$eval('#rPassi',e=>e.hidden),'FT9: senza Passi del problema il pulsante non c\'è');
+    /* F13: la prima volta, senza rete, il modello non c'è */
+    const p2=await br.newPage();await p2.evaluateOnNewDocument(()=>{localStorage.setItem('lu-fascia','"b"')});await p2.goto(URL_APP,{waitUntil:'networkidle0'});await p2.evaluate(()=>location.hash='strumenti');await sleep(80);
+    await p2.$eval('#stGruppi [data-open-tool="foto"]',e=>e.click());await p2.setOfflineMode(true);const f2=await p2.$('[data-tool="foto"] #fFile');await f2.uploadFile(join(dir,'A.png'));
+    await p2.waitForFunction(()=>!document.querySelector('[data-tool="foto"] .fLegge'),{timeout:30000});
+    check(await p2.$eval('[data-tool="foto"] .fFrase p',e=>e.textContent)==='La prima volta mi serve internet per prepararmi. Chiedi a un grande.'&&!!(await p2.$('[data-tool="foto"] .fScrivi')),'F13: prima volta senza rete');
+    await p2.close();rmSync(dir,{recursive:true,force:true})}
+
+  /* G: sul web niente plugin, «cuffie» non si sa; nell'app Android il Timer tiene acceso lo schermo con il plugin */
+  check(await pg.evaluate(async()=>LuApp.nativo===null&&(await LuApp.cuffie())===null),'§14.1/G: sul web le cuffie non si sanno (null)');
+  {const p3=await br.newPage();await p3.evaluateOnNewDocument(()=>{localStorage.setItem('lu-fascia','"b"');window.__acceso=[];
+      window.Capacitor={Plugins:{LucciolaNativo:{tieniAcceso:o=>{window.__acceso.push(o.si);return Promise.resolve()},cuffie:()=>Promise.resolve({cuffie:true})}}}});
+    await p3.goto(URL_APP,{waitUntil:'networkidle0'});await p3.evaluate(()=>location.hash='strumenti');await sleep(80);
+    check(await p3.evaluate(async()=>(await LuApp.cuffie())===true),'G: nell\'app Android LuApp.cuffie() dice se ci sono le cuffie');
+    await p3.$eval('#stGruppi [data-open-tool="timer"]',e=>e.click());await sleep(30);await p3.$eval('.tmTempo',e=>e.click());await sleep(60);await p3.$eval('.tmFerma',e=>e.click());await sleep(60);
+    check(JSON.stringify(await p3.evaluate(()=>__acceso))==='[true,false]','G: il Timer accende e poi lascia lo schermo con il plugin');await p3.close()}
   check(!(await pg.evaluate(()=>'Notification' in window&&Notification.permission==='granted')),'AG8: nessuna notifica');
   check(!rete.length,'SC5: nessuna richiesta fuori dal sito '+JSON.stringify(rete));
   check(!errs.length,'nessun errore in console '+JSON.stringify(errs));

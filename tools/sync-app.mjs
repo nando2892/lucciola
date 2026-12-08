@@ -32,5 +32,8 @@ for(const d of ['mobile/js','mobile/testi','web/js','web/testi'])mkdirSync(p(d),
 /* moduli in file a parte (LUC-237): js/numeri.js, js/giochi/ e js/strumenti/ si copiano interi */
 const MODULI=['numeri.js',...['giochi','strumenti'].flatMap(c=>{try{return readdirSync(p('js/'+c)).filter(f=>f.endsWith('.js')).map(f=>c+'/'+f)}catch(e){return[]}})];
 for(const d of ['mobile','web']){for(const f of ['testi.js','qr.js','legame.js',...MODULI]){mkdirSync(dirname(p(d+'/js/'+f)),{recursive:true});copyFileSync(p('js/'+f),p(d+'/js/'+f))}for(const f of ['app.it.json','giochi.it.json'])copyFileSync(p('testi/'+f),p(d+'/testi/'+f))}
+/* Foto che parla: Tesseract.js e il modello italiano (docs/librerie-esterne.md), stessi file in tutte e due le app */
+const copiaDir=(da,a)=>{mkdirSync(p(a),{recursive:true});for(const f of readdirSync(p(da),{withFileTypes:true}))f.isDirectory()?copiaDir(da+'/'+f.name,a+'/'+f.name):copyFileSync(p(da+'/'+f.name),p(a+'/'+f.name))};
+for(const d of ['mobile','web'])copiaDir('js/vendor/tesseract-7.0.0',d+'/js/vendor/tesseract-7.0.0');
 mkdirSync(p('mobile/voce'),{recursive:true});for(const f of readdirSync(p('web/app/voce')))copyFileSync(p('web/app/voce/'+f),p('mobile/voce/'+f));
 console.log('mobile/ e web/app/ allineate');

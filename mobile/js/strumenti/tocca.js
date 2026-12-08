@@ -6,14 +6,16 @@
    (lu-voce-strumenti). Con «Voce no» negli strumenti non parte nessun suono: Tocca e ascolta ingrandisce il pezzo in una nuvoletta
    ferma, Leggi per me colora le parole senza voce, le frasi di Lu ({lu:true}) compaiono come fumetto.
    Alla prima voce negli strumenti, una volta per dispositivo, Lu chiede «Metti le cuffie?» (M2, lu-cuffie-chieste).
-   «Solo con le cuffie»: solo nell'app Android, se c'è window.LuNativo.cuffie() (Promise<bool>) e l'evento 'lu-cuffie' (detail: bool).
+   «Solo con le cuffie»: solo nell'app Android, quando LuApp.cuffie() risponde true o false (plugin di Matteo, LUC-236 G); sul web
+   risponde null e il terzo stato non compare. Le cuffie che si attaccano o si staccano arrivano da LuApp.nativo.addListener('cuffie').
    Sul web lo stato non c'è. Niente emoji: l'icona è «ascolta» di Sofia. Non registra mai la voce del bambino */
 (window.LuModuli=window.LuModuli||[]).push(A=>{const {$,$$,t,store,speak,zitto}=A;
 const sez=$('.scr[data-s="strumenti"]'),btn=$('#voceBtn');
 const dentro=()=>sez.classList.contains('on');
-const nativo=!!(window.LuNativo&&typeof window.LuNativo.cuffie==='function');
-let voce=store.get('voce-strumenti','si'),cuffie=false;if(voce==='cuffie'&&!nativo)voce='si';
-if(nativo){window.LuNativo.cuffie().then(c=>{cuffie=!!c}).catch(()=>{});addEventListener('lu-cuffie',e=>{cuffie=!!e.detail;if(muto())zitto()})}
+/* «solo con le cuffie» salvato vale solo quando si sa che il telefono le riconosce: fino ad allora è «Voce sì» */
+let nativo=false,voce=store.get('voce-strumenti','si'),cuffie=false;const salvata=voce;if(voce==='cuffie')voce='si';
+(A.cuffie?A.cuffie():Promise.resolve(null)).then(c=>{if(c==null)return;nativo=true;cuffie=c;if(salvata==='cuffie')voce='cuffie';dipingi();if(muto())zitto()}).catch(()=>{});
+if(A.nativo&&A.nativo.addListener)A.nativo.addListener('cuffie',r=>{cuffie=!!(r&&r.cuffie);if(muto())zitto()});
 const muto=()=>voce==='no'||(voce==='cuffie'&&!cuffie);
 /* LuApp.silenzioso(): gli altri strumenti (il suono finale del Timer) chiedono qui se possono fare rumore */
 A.silenzioso=muto;

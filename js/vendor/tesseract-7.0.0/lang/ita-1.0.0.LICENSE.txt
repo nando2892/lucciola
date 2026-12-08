@@ -1,0 +1,2 @@
+ita.traineddata.gz (modello 4.0.0_best_int) dal pacchetto npm @tesseract.js-data/ita@1.0.0, licenza MIT (campo "license" del package.json del pacchetto; il pacchetto non contiene un file LICENSE).
+Il modello viene da tesseract-ocr/tessdata_best, licenza Apache-2.0: https://github.com/tesseract-ocr/tessdata_best/blob/main/LICENSE
