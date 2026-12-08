@@ -227,7 +227,7 @@ export async function creaApp({ db, config, posta }) {
     candidature: new Candidature({ db, config, posta }),
     pareri: new Pareri({ db, config }),
     notifiche: new Notifiche({ db, config, posta, contenuti, push }),
-    domande: new Domande({ db, config, piazza }),
+    domande: new Domande({ db, config, piazza, posta }),
   };
   const tabella = rotte(piazza, colloqui, config, x);
 

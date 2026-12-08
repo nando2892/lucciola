@@ -7,12 +7,16 @@
 // - Risposta entro ORE_RISPOSTA_DOMANDE (72) ore, ORE_RISPOSTA_DELICATE (24) per la Lista B (LUC-183). Scaduta senza
 //   risposta, la domanda è in ritardo: non conta più nel limite del mese e lo psicologo può comunque rispondere.
 //   Il ritardo si registra alla prima lettura dopo la scadenza (stato, elenco, coda, report): nessun processo a parte.
+// - Per mantenere la promessa (LUC-181), controllaScadenze() ogni 10 minuti: dopo ORE_PROMEMORIA (48) ore senza risposta
+//   un promemoria agli psicologi, dopo ORE_SOSTITUTO (60) la domanda passa anche al sostituto e lo sa il responsabile
+//   della moderazione. Le delicate nella stessa proporzione delle loro 24 ore. Email senza il testo della domanda.
 // - Interruttori: DOMANDE_PSICOLOGO (spento in produzione) e FAMIGLIA_PLUS (attivo per tutti nella prova).
 //   Da spenti non si inviano domande e la coda dello psicologo è chiusa; leggere, cancellare e revocare il consenso
 //   restano sempre possibili (diritti del genitore sui suoi dati).
 import { ErroreApi } from './servizio.js';
 import { nuovoId } from './sicurezza.js';
 import { orarioItalia } from './orario.js';
+import { t } from './testi.js';
 
 export const MOTIVI_RIFIUTO = ['fuori_ambito', 'serve_specialista', 'serve_urgenza', 'dati_identificativi', 'ripetuta'];
 const datiNonValidi = () => new ErroreApi(422, 'dati_non_validi');
@@ -20,15 +24,16 @@ const pulisci = (v) => v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]
 const CAMPI_GENITORE = `d.id, d.testo, d.stato, d.risposta, d.risposta_il, p.nome_visibile as risposta_da, d.motivo_rifiuto,
   d.consenso_faq, d.creata_il, d.letta_il, d.scade_il, d.in_ritardo_il is not null as in_ritardo`;
 const CAMPI_CODA = `d.id, d.testo, d.stato, d.caso_delicato, d.consenso_faq, d.creata_il, d.presa_il, p.nome_visibile as presa_da,
-  d.scade_il, d.in_ritardo_il is not null as in_ritardo`;
+  d.scade_il, d.in_ritardo_il is not null as in_ritardo, d.sostituto_il is not null as al_sostituto`;
 // Il mese del limite è quello dell'invio, in Italia.
 const meseDi = (quando) => `${orarioItalia(new Date(quando)).giorno.slice(0, 7)}-01`;
 
 export class Domande {
-  constructor({ db, config, piazza }) {
+  constructor({ db, config, piazza, posta }) {
     this.db = db;
     this.config = config;
     this.piazza = piazza;
+    this.posta = posta;
     this.adesso = config.adesso || (() => new Date());
   }
 
@@ -236,6 +241,47 @@ export class Domande {
       if (rows[0].in_ritardo_il) return;
       await tx.query('update domanda_mese set numero = greatest(numero - 1, 0) where account_id = $1 and mese = $2', [rows[0].account_id, meseDi(rows[0].creata_il)]);
     });
+  }
+
+  // ---------- Promemoria e sostituto (LUC-181) ----------
+  // Gira ogni 10 minuti (server.js). Ogni passo parte una sola volta per domanda: la colonna si scrive dopo l'invio,
+  // quindi se l'email non parte (o mancano gli indirizzi) il controllo successivo ci riprova.
+  // Soglia = invio + (scadenza - invio) × ORE_x / ORE_RISPOSTA_DOMANDE: 48 e 60 ore per le normali, 16 e 20 per le delicate.
+  async controllaScadenze() {
+    const partite = { promemoria: [], sostituto: [] };
+    if (!this.#accese) return partite;
+    const c = this.config;
+    const passi = [
+      ['promemoria', 'promemoria_il', c.orePromemoria, c.psicologi],
+      ['sostituto', 'sostituto_il', c.oreSostituto, [...c.sostitutiPsicologo, ...c.responsabili]],
+    ];
+    for (const [passo, colonna, ore, indirizzi] of passi) {
+      const adesso = this.adesso();
+      const { rows } = await this.db.query(
+        `select id, creata_il, scade_il from domanda_psicologo
+         where stato in ('in_attesa','presa') and scade_il is not null and ${colonna} is null
+           and creata_il + (scade_il - creata_il) * $1::float8 <= $2 order by scade_il`,
+        [ore / c.oreRispostaDomande.normale, adesso]);
+      const destinatari = [...new Set(indirizzi)];
+      for (const d of rows) {
+        try {
+          if (!destinatari.length) throw new Error('nessun indirizzo configurato');
+          const valori = {
+            ore: Math.floor((adesso - new Date(d.creata_il)) / 3600_000),
+            resto: Math.max(Math.ceil((new Date(d.scade_il) - adesso) / 3600_000), 0),
+            link: `${c.urlSito}/psicologo/`,
+          };
+          for (const a of destinatari) {
+            await this.posta.invia({ a, oggetto: t(`piazza.email.domanda.${passo}.oggetto`), testo: t(`piazza.email.domanda.${passo}.corpo`, valori) });
+          }
+          await this.db.query(`update domanda_psicologo set ${colonna} = $2 where id = $1 and ${colonna} is null`, [d.id, adesso]);
+          partite[passo].push(d.id);
+        } catch (e) {
+          console.error(`[DOMANDE] ${passo} non partito: ${e.message}. Nuovo tentativo tra 10 minuti.`);
+        }
+      }
+    }
+    return partite;
   }
 
   // ---------- Report mensile (solo numeri, come i colloqui) ----------

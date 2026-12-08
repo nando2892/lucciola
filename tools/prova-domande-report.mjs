@@ -5,7 +5,7 @@
    3. PORTA=8166 API=http://127.0.0.1:8865 node tools/server-locale.mjs
    4. SITO=http://localhost:8166 SEGRETO=<secret> OUT=<cartella per i PDF> node tools/prova-domande-report.mjs
    Controlla: limiti, avviso sui dati e numeri di aiuto prima di Invia; consenso; filtro dei dati; Lista A;
-   la psicologa di prova risponde e il genitore legge; cancellazione. Report: 4 e 8 settimane, scuola e specialista,
+   la psicologa di prova risponde e il genitore legge; scuse per una risposta in ritardo (LUC-181); cancellazione. Report: 4 e 8 settimane, scuola e specialista,
    anteprima con tutto il PDF, PDF scaricato, nessuna richiesta di rete con i dati del report, note mai salvate. */
 import puppeteer from 'puppeteer-core';
 import {readdirSync,readFileSync,statSync,mkdirSync,mkdtempSync,writeFileSync} from 'node:fs';
@@ -142,6 +142,7 @@ await ok('la psicologa di prova risponde dalla coda (secondo fattore TOTP)',asyn
   assert.equal((await fetch(SITO+'/api/moderazione/secondo-fattore',{method:'POST',headers:H,body:JSON.stringify({codice:codiceTotp(SEGRETO)})})).status,204);
   const coda=await (await fetch(SITO+'/api/psicologo/domande',{headers:H})).json();
   const d=coda.domande.find(x=>x.testo===DOMANDA);assert.ok(d,'domanda nella coda dello psicologo');
+  assert.equal(d.al_sostituto,false,'appena arrivata non è ancora passata al sostituto (LUC-181)');
   assert.equal(coda.domande.some(x=>/farla finita/.test(x.testo)),false,'la Lista A non va allo psicologo');
   assert.equal((await fetch(SITO+`/api/psicologo/domande/${d.id}/prendi`,{method:'POST',headers:H})).status,204);
   assert.equal((await fetch(SITO+`/api/psicologo/domande/${d.id}/risposta`,{method:'POST',headers:H,
@@ -159,6 +160,23 @@ await ok('il genitore legge la risposta: avviso in Oggi, "nuova", poi letta',asy
   assert.ok(await visibile('#agDomUrgenze'),'urgenze anche nella lettura');
   await vai('#domande');
   assert.match(await testo('#agDomMie'),/✓ [\s\S]*Risposta arrivata/);
+});
+await ok('risposta arrivata in ritardo: prima della risposta ci scusiamo, con parole (LUC-181)',async()=>{
+  /* la domanda con la risposta (letta: dopo la lettura l'elenco va per data) */
+  const apriRisposta=async()=>{const h=await page.$$eval('#agDomMie li a',a=>a.find(x=>/Risposta arrivata/.test(x.innerText)).getAttribute('href'));await vai(h)};
+  /* in tempo: nessuna scusa */
+  await apriRisposta();
+  assert.equal(/arrivata in ritardo/.test(await testo('#agDomUna')),false);
+  /* il server segna in_ritardo dopo 72 ore: qui lo simula la risposta dell'API, solo per questa domanda */
+  await page.evaluate(()=>{const f=window.fetch;window.__fetch=f;window.fetch=async(u,o)=>{const r=await f(u,o);
+    if(!/\/api\/domande\/[0-9a-f-]{36}$/.test(String(u))||(o&&o.method&&o.method!=='GET'))return r;
+    const j=await r.json();j.domanda.in_ritardo=true;return new Response(JSON.stringify(j),{status:r.status,headers:r.headers})}});
+  await vai('#domande');await apriRisposta();
+  assert.match(await testo('#agDomUna'),/Ci scusiamo: questa risposta è arrivata in ritardo\. La domanda non conta nel tuo limite del mese\.[\s\S]*Risposta dello psicologo/);
+  assert.equal(/sta tardando/.test(await testo('#agDomUna')),false,'non il testo di quando si aspetta ancora');
+  await foto('domande-risposta-ritardo');
+  await page.evaluate(()=>{window.fetch=window.__fetch});
+  await vai('#domande');
 });
 await ok('cancellare una domanda: sparisce dall\'elenco e dal server',async()=>{
   await tocca('#agDomMie li:first-child a');await pausa(600);

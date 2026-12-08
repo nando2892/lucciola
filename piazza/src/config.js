@@ -63,6 +63,12 @@ export function leggiConfig(env = process.env) {
     domandeAlMese: Number(env.DOMANDE_AL_MESE || 2),
     // Tempo di risposta (decisione del Titolare, 8 dic: entro 3 giorni). Ore dall'invio; la Lista B (caso delicato) prima.
     oreRispostaDomande: { normale: Number(env.ORE_RISPOSTA_DOMANDE || 72), delicata: Number(env.ORE_RISPOSTA_DELICATE || 24) },
+    // Per mantenere i 3 giorni (LUC-181): ore dall'invio senza risposta. Promemoria agli psicologi (PSICOLOGI_EMAIL), poi
+    // la domanda passa anche al sostituto, con avviso al responsabile della moderazione. Per le delicate stessa proporzione
+    // sulle loro 24 ore (16 e 20 ore). Nessun testo della domanda nelle email.
+    orePromemoria: Number(env.ORE_PROMEMORIA || 48),
+    oreSostituto: Number(env.ORE_SOSTITUTO || 60),
+    sostitutiPsicologo: lista(env.SOSTITUTI_PSICOLOGO_EMAIL),
     // Provvisorio: le regole definitive di conservazione arrivano da Elena (LUC-160).
     conservazioneDomandeMesi: Number(env.CONSERVAZIONE_DOMANDE_MESI || 12),
   };

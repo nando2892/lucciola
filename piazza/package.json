@@ -9,7 +9,7 @@
   },
   "scripts": {
     "start": "node src/server.js",
-    "dev": "DOMANDE_PSICOLOGO=${DOMANDE_PSICOLOGO:-1} DATABASE_URL=${DATABASE_URL:-pglite://./var/db} COOKIE_SECURE=false REPERIBILI_EMAIL=${REPERIBILI_EMAIL:-reperibile@localhost} SECONDI_TURNO_EMAIL=${SECONDI_TURNO_EMAIL:-secondo@localhost} RESPONSABILI_EMAIL=${RESPONSABILI_EMAIL:-responsabile@localhost} PSICOLOGI_EMAIL=${PSICOLOGI_EMAIL:-psicologo@localhost} COLLOQUI_EMAIL=${COLLOQUI_EMAIL:-professionista@localhost} CANDIDATURE_EMAIL=${CANDIDATURE_EMAIL:-candidature@localhost} node src/server.js",
+    "dev": "DOMANDE_PSICOLOGO=${DOMANDE_PSICOLOGO:-1} DATABASE_URL=${DATABASE_URL:-pglite://./var/db} COOKIE_SECURE=false REPERIBILI_EMAIL=${REPERIBILI_EMAIL:-reperibile@localhost} SECONDI_TURNO_EMAIL=${SECONDI_TURNO_EMAIL:-secondo@localhost} RESPONSABILI_EMAIL=${RESPONSABILI_EMAIL:-responsabile@localhost} PSICOLOGI_EMAIL=${PSICOLOGI_EMAIL:-psicologo@localhost} SOSTITUTI_PSICOLOGO_EMAIL=${SOSTITUTI_PSICOLOGO_EMAIL:-sostituto@localhost} COLLOQUI_EMAIL=${COLLOQUI_EMAIL:-professionista@localhost} CANDIDATURE_EMAIL=${CANDIDATURE_EMAIL:-candidature@localhost} node src/server.js",
     "migra": "node scripts/migra.js",
     "pulizia": "node scripts/pulizia.js",
     "staff": "node scripts/staff.js",

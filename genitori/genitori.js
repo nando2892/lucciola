@@ -682,6 +682,8 @@ async function apriUna(id){
   art.lastChild.dataset.stato=k;
   art.appendChild(el('p','panel ag-testo-domanda',d.testo));
   if(k==='risposta'){
+    /* risposta arrivata dopo la scadenza: ci scusiamo, prima della risposta (LUC-181) */
+    if(d.in_ritardo)art.appendChild(el('p','panel',t('genitori.app.domande.ritardo.risposta')));
     art.appendChild(el('h3',null,t('genitori.app.domande.risposta.titolo')));
     if(d.risposta_da)art.appendChild(el('p','note',d.risposta_da+(d.risposta_il?' · '+dataDi(d.risposta_il):'')));
     art.appendChild(el('div','ag-risposta',d.risposta));

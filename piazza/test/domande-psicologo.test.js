@@ -388,6 +388,113 @@ test('domanda delicata: in ritardo dopo 24 ore, sempre in cima alla coda', async
   }
 });
 
+// ---------- Promemoria a 48 ore e sostituto a 60 (LUC-181) ----------
+
+test('promemoria a 48 ore e sostituto a 60: una volta sola, senza testo, nuovo tentativo se l\'email non parte', async () => {
+  const o = orologio();
+  const amb = await avviaAmbiente({ ...ACCESE, adesso: o.adesso, sostitutiPsicologo: ['sostituto@lucciola.test'] });
+  const dom = amb.app.domande;
+  const email = (a) => amb.posta.inviate.filter((m) => m.a === a && /Domande dei genitori/.test(m.oggetto));
+  try {
+    const g = await amb.iscrivi('dom-prom@esempio.it', 'Genitore Promemoria');
+    const TESTO = 'Come organizzo i compiti quando è stanco?';
+    const a = (await g.post('/api/domande', { testo: TESTO })).body.id;
+    o.avanti(1);
+    const b = (await g.post('/api/domande', { testo: 'Va bene leggere insieme la sera?' })).body.id;
+
+    // Prima delle 48 ore: niente.
+    o.avanti(47 - 1 / 60);
+    assert.deepEqual(await dom.controllaScadenze(), { promemoria: [], sostituto: [] });
+
+    // 48 ore: promemoria agli psicologi per la prima, una volta sola.
+    o.avanti(1 / 60);
+    assert.deepEqual(await dom.controllaScadenze(), { promemoria: [a], sostituto: [] });
+    assert.deepEqual(await dom.controllaScadenze(), { promemoria: [], sostituto: [] });
+    const [prom] = email('psicologo@lucciola.test');
+    assert.equal(email('psicologo@lucciola.test').length, 1);
+    assert.match(prom.testo, /da 48 ore\. Mancano 24 ore/);
+    assert.match(prom.testo, /\/psicologo\//);
+    assert.equal(prom.testo.includes(TESTO), false);
+    assert.equal(JSON.stringify(amb.posta.inviate).includes(TESTO), false);
+
+    // La seconda ha già una risposta prima delle 48 ore: niente promemoria.
+    const p = await psicologo(amb);
+    assert.equal((await p.post(`/api/psicologo/domande/${b}/risposta`, { testo: 'Sì, leggere insieme aiuta.' })).status, 204);
+
+    // 60 ore: passa anche al sostituto, lo sa il responsabile; nella coda si vede.
+    o.avanti(12);
+    assert.deepEqual(await dom.controllaScadenze(), { promemoria: [], sostituto: [a] });
+    assert.deepEqual(await dom.controllaScadenze(), { promemoria: [], sostituto: [] });
+    for (const a2 of ['sostituto@lucciola.test', 'responsabile@lucciola.test']) {
+      const m = email(a2);
+      assert.equal(m.length, 1, a2);
+      assert.match(m[0].testo, /da 60 ore\. Mancano 12 ore[\s\S]*sostituto/);
+      assert.equal(m[0].testo.includes(TESTO), false);
+    }
+    assert.equal(email('psicologo@lucciola.test').length, 1);
+    const coda = (await p.get('/api/psicologo/domande')).body.domande;
+    assert.deepEqual(coda.map((d) => [d.id, d.al_sostituto]), [[a, true]]);
+
+    // Risposta dopo la scadenza: il genitore vede che è arrivata in ritardo (app: genitori.app.domande.ritardo.risposta).
+    o.avanti(13);
+    assert.equal((await p.post(`/api/psicologo/domande/${a}/risposta`, { testo: 'Ci scusiamo per l\'attesa. Fate pause brevi.' })).status, 204);
+    const letta = (await g.get(`/api/domande/${a}`)).body.domanda;
+    assert.deepEqual([letta.stato, letta.in_ritardo], ['risposta', true]);
+    assert.equal((await g.get(`/api/domande/${b}`)).body.domanda.in_ritardo, false);
+  } finally {
+    await amb.chiudi();
+  }
+});
+
+test('promemoria e sostituto: le delicate a 16 e 20 ore; senza indirizzi o con l\'email che non parte si riprova', async () => {
+  const o = orologio();
+  const amb = await avviaAmbiente({ ...ACCESE, adesso: o.adesso, psicologi: [], sostitutiPsicologo: ['sostituto@lucciola.test'] });
+  const dom = amb.app.domande;
+  try {
+    const g = await amb.iscrivi('dom-prom-del@esempio.it', 'Genitore Delicato');
+    const d = (await g.post('/api/domande', { testo: DELICATA })).body.id;
+
+    o.avanti(16 - 1 / 60);
+    assert.deepEqual(await dom.controllaScadenze(), { promemoria: [], sostituto: [] });
+    // 16 ore: il promemoria tocca, ma PSICOLOGI_EMAIL è vuota → non parte e resta da fare.
+    o.avanti(1 / 60);
+    assert.deepEqual(await dom.controllaScadenze(), { promemoria: [], sostituto: [] });
+    amb.config.psicologi = ['psicologo@lucciola.test'];
+    assert.deepEqual(await dom.controllaScadenze(), { promemoria: [d], sostituto: [] });
+
+    // 20 ore: la prima volta l'email non parte, la seconda sì.
+    o.avanti(4);
+    const invia = amb.posta.invia;
+    amb.posta.invia = async () => { throw new Error('SMTP non raggiungibile'); };
+    assert.deepEqual(await dom.controllaScadenze(), { promemoria: [], sostituto: [] });
+    amb.posta.invia = invia;
+    assert.deepEqual(await dom.controllaScadenze(), { promemoria: [], sostituto: [d] });
+    assert.match(amb.posta.inviate.find((m) => m.a === 'sostituto@lucciola.test').testo, /da 20 ore\. Mancano 4 ore/);
+
+    // La Lista A non ha scadenza: segue i P0 dei moderatori, mai questi avvisi.
+    await g.post('/api/domande', { testo: 'Ho pensieri di suicidio.' });
+    o.avanti(100);
+    assert.deepEqual(await dom.controllaScadenze(), { promemoria: [], sostituto: [] });
+  } finally {
+    await amb.chiudi();
+  }
+});
+
+test('promemoria e sostituto: niente con le domande spente', async () => {
+  const o = orologio();
+  const amb = await avviaAmbiente({ ...ACCESE, adesso: o.adesso });
+  try {
+    const g = await amb.iscrivi('dom-prom-off@esempio.it', 'Genitore Spento');
+    await g.post('/api/domande', { testo: 'Come organizzo il diario?' });
+    amb.config.domandePsicologo = false;
+    o.avanti(70);
+    assert.deepEqual(await amb.app.domande.controllaScadenze(), { promemoria: [], sostituto: [] });
+    assert.equal(amb.posta.inviate.some((m) => /Domande dei genitori/.test(m.oggetto)), false);
+  } finally {
+    await amb.chiudi();
+  }
+});
+
 test('interruttori spenti: niente invio né coda dello psicologo; leggere, cancellare e revocare restano possibili', async () => {
   // Di default (produzione) domandePsicologo è spento.
   const amb = await avviaAmbiente({ adesso: DICEMBRE });
@@ -427,6 +534,11 @@ test('configurazione: domande spente di default, accese da DOMANDE_PSICOLOGO=1; 
   assert.deepEqual([leggiConfig({}).domandePsicologo, leggiConfig({}).famigliaPlus, leggiConfig({}).domandeAlMese], [false, true, 2]);
   const c = leggiConfig({ DOMANDE_PSICOLOGO: '1', FAMIGLIA_PLUS: '0', DOMANDE_AL_MESE: '4' });
   assert.deepEqual([c.domandePsicologo, c.famigliaPlus, c.domandeAlMese], [true, false, 4]);
+  // Tempi (LUC-181): 72 ore sono i 3 giorni promessi; promemoria a 48, sostituto a 60.
+  const d = leggiConfig({});
+  assert.deepEqual([d.oreRispostaDomande.normale, d.orePromemoria, d.oreSostituto, d.sostitutiPsicologo], [72, 48, 60, []]);
+  const s = leggiConfig({ ORE_PROMEMORIA: '36', ORE_SOSTITUTO: '54', SOSTITUTI_PSICOLOGO_EMAIL: 'a@x.it, b@x.it' });
+  assert.deepEqual([s.orePromemoria, s.oreSostituto, s.sostitutiPsicologo], [36, 54, ['a@x.it', 'b@x.it']]);
 });
 
 test('conservazione: la pulizia toglie domande scadute e conteggi dei mesi passati', async () => {
