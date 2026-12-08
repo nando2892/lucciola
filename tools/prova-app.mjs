@@ -193,7 +193,8 @@ for(const v of ['Leggere pagina 12','Tabellina del 7']){await pg.$eval('#lText',
 await pg.$$eval('#lista .ck2',x=>x[0].click());await pg.$$eval('#lista .del',x=>x[1].click());
 check(JSON.stringify(JSON.parse(await pg.evaluate(()=>localStorage.getItem('lu-lista'))))==='[{"t":"Leggere pagina 12","f":true}]','lista: aggiungi, spunta, cancella');
 check(/Tutto fatto/.test(await pg.$eval('#lMsg',e=>e.textContent)),'lista: tutto fatto');
-await click('[data-tool="lista"] [data-backtool]');await click('[data-open-tool="font"]');
+/* LUC-236: Lettere comode non è più nella lista degli strumenti, resta nel pulsante Aa */
+await click('[data-tool="lista"] [data-backtool]');check(!(await pg.$('[data-open-tool="font"]')),'lettere comode: fuori dalla lista degli strumenti');await click('#aaBtn');await sleep(100);
 await pg.$eval('#fSize',e=>{e.value=28;e.dispatchEvent(new Event('input'))});await pg.$eval('#fLine',e=>{e.value=2;e.dispatchEvent(new Event('input'))});await click('#fFam [data-v="atk"]');await click('#fCalm');
 await pg.reload({waitUntil:'networkidle0'});await sleep(300);
 const st=await pg.evaluate(()=>({fs:getComputedStyle(document.documentElement).getPropertyValue('--fs'),lh:getComputedStyle(document.body).lineHeight,fam:getComputedStyle(document.body).fontFamily,calmo:document.documentElement.classList.contains('calmo')}));
@@ -207,7 +208,7 @@ check(!piccoli.length,'tocchi ≥44px nella lista strumenti '+JSON.stringify(pic
 /* fascia A */
 await pg.evaluate(()=>{localStorage.setItem('lu-fascia','"a"');localStorage.removeItem('lu-font')});await pg.reload({waitUntil:'networkidle0'});await sleep(300);
 await pg.evaluate(()=>location.hash='strumenti');await sleep(100);
-check(await pg.$eval('[data-open-tool="pita"]',e=>e.hidden),'fascia A: tavola nascosta');
+check(!(await pg.$('[data-open-tool="pita"]')),'fascia A: la tavola non c\'è, nemmeno nascosta (SC2, TP1)');
 check(await pg.$eval('.phone',e=>getComputedStyle(e).textTransform)==='uppercase','fascia A: stampato maiuscolo');
 await pg.evaluate(()=>location.hash='giochi');await sleep(100);await click('[data-game="bdpq"]');await sleep(300);
 check(await pg.$$eval('[data-sub="bdpq"] .prog i',x=>x.length)===5,'fascia A: partita da 5 prove');

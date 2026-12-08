@@ -370,6 +370,48 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 .avvTitolo .vuoto.pieno{color:var(--ink);border-bottom:4px solid var(--leaf);background:var(--mint);border-radius:6px 6px 0 0}
 .avvFerma{display:grid;gap:8px;margin-top:8px}
 .avvPaura{display:grid;gap:12px}
+/* LUC-236 (D): pagina Strumenti a 4 gruppi (R10–R13, Sofia LUC-223 schermata-strumenti.svg). Il colore è sempre accanto al nome, mai l'unico segno */
+.g-leggere{--gt:#FFC83D;--gl:#FFF1C7}.g-scrivere{--gt:#9FE3CF;--gl:#E3F7F0}.g-contare{--gt:#C9D3FF;--gl:#EDF0FF}.g-organizzarmi{--gt:#FFB4A6;--gl:#FFE7E1}
+.ico{width:24px;height:24px;flex:none}
+.stNav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stNav button{min-height:48px;border-radius:14px;background:var(--gl);border-left:8px solid var(--gt);font-weight:700;text-align:left;padding:8px 12px;color:var(--ink)}
+.stMiei h2,.stGruppo h2{font-family:var(--f-display);font-size:1.15em;margin:18px 0 8px;padding-left:10px;border-left:8px solid var(--gt,var(--ink))}
+.stTessere{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+[data-fascia="a"] .stTessere{grid-template-columns:1fr}
+.stT{position:relative;background:var(--gl);border-radius:16px;border-left:8px solid var(--gt);box-shadow:var(--press)}
+.stT .stApri{width:100%;min-height:104px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;padding:12px 10px 12px 12px;text-align:left;color:var(--ink);border-radius:12px}
+.stT .stApri .ico{width:32px;height:32px}
+.stT b{font-family:var(--f-display);font-size:18px;line-height:1.2;overflow-wrap:break-word;hyphens:auto}
+.stT small{display:none;font-size:.85em;line-height:1.35}
+[data-fascia="a"] .stT .stApri{flex-direction:row;align-items:center;min-height:72px;padding-right:60px}
+[data-fascia="a"] .stT small{display:block}
+/* «ascolta» è un pulsante a parte (mai dentro la tessera), nell'angolo in alto a destra: il nome resta largo */
+.stT .stAsc{position:absolute;top:8px;right:8px;width:44px;height:44px}
+[data-fascia="a"] .stT .stAsc{top:50%;margin-top:-22px}
+.stT .stAsc svg{width:24px;height:24px}
+.stT.bassa .stApri{min-height:62px;flex-direction:row;align-items:center}
+.stT.bassa .stApri .ico{width:24px;height:24px}
+.stT.bassa small{display:none}
+.stT.bassa b{font-size:16px}
+[data-fascia="c"] .stT,[data-fascia="c"] .stNav button{background:var(--card)}
+.stBarra{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stBarra .btn{min-height:48px;padding:8px 10px;font-size:.95rem}
+.stTieni[aria-pressed="true"]{background:#FFF1C7}
+.stM8:empty{display:none}
+.stM8 p{font-weight:600}
+.stM8scelte{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+.stSicura{display:flex;flex-direction:column;gap:12px;outline:2px solid var(--ink)}
+.rFoto{display:flex;align-items:center;gap:12px}
+.rFoto button{flex:none;width:96px;height:96px;border-radius:12px;overflow:hidden;box-shadow:var(--press);padding:0}
+.rFoto img{width:96px;height:96px;object-fit:cover;display:block}
+#rFotoGrande img{width:100%;height:auto;max-height:70vh;object-fit:contain;border-radius:12px}
+#rOut span{cursor:pointer}
+.gSez summary{min-height:48px;display:flex;align-items:center;font-family:var(--f-display);font-weight:700;font-size:1.15em;cursor:pointer}
+.gSez summary::-webkit-details-marker{display:none}
+.gSez summary::after{content:"";margin-left:auto;width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
+.gSez[open] summary::after{transform:rotate(-135deg)}
+.gSt{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px solid #E2E6EF}
+.gStImp:empty{display:none}
 </style>
 </head>
 <body>
@@ -393,6 +435,29 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
   <symbol id="faccia-si" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#FFC83D" stroke="#26305C" stroke-width="2.5"/><circle cx="14" cy="16" r="2.5" fill="#26305C"/><circle cx="26" cy="16" r="2.5" fill="#26305C"/><path d="M12.5 24 Q20 31 27.5 24" fill="none" stroke="#26305C" stroke-width="2.5" stroke-linecap="round"/></symbol>
   <symbol id="faccia-cosi" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#FFC83D" stroke="#26305C" stroke-width="2.5"/><circle cx="14" cy="16" r="2.5" fill="#26305C"/><circle cx="26" cy="16" r="2.5" fill="#26305C"/><path d="M13 26 H27" fill="none" stroke="#26305C" stroke-width="2.5" stroke-linecap="round"/></symbol>
   <symbol id="faccia-no" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#FFC83D" stroke="#26305C" stroke-width="2.5"/><circle cx="14" cy="16" r="2.5" fill="#26305C"/><circle cx="26" cy="16" r="2.5" fill="#26305C"/><path d="M23 10.5 L29 9" fill="none" stroke="#26305C" stroke-width="2.2" stroke-linecap="round"/><path d="M12.5 26 Q16.5 23.5 20 26 T27.5 26" fill="none" stroke="#26305C" stroke-width="2.5" stroke-linecap="round"/></symbol>
+  <!-- icone a linea degli strumenti (Sofia, LUC-223): node tools/icone-app.mjs -->
+<!-- STRUMENTI:icone -->
+  <symbol id="ico-leggi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h9l4 4v12H4z"/><path d="M13 4v4h4"/><path d="M7 11h6M7 14h6M7 17h4"/><path d="M19.5 12.5a3 3 0 0 1 0 4M21.5 10.5a6 6 0 0 1 0 8"/></g></symbol>
+  <symbol id="ico-foto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7H7l1.5-2.5h7L17 7h2.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><path d="M9 11.5h6M9 14.5h4"/></g></symbol>
+  <symbol id="ico-righello" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 19h16"/><rect x="2.5" y="9" width="19" height="6" rx="1.5"/><path d="M6 9v2.5M10 9v2.5M14 9v2.5M18 9v2.5"/></g></symbol>
+  <symbol id="ico-alfabeto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 8 5l5 14M5.2 14h5.6"/><circle cx="17.5" cy="15.5" r="3"/><path d="M20.5 12.5V19"/></g></symbol>
+  <symbol id="ico-calc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="4" rx="1"/></g><g fill="currentColor" stroke="none"><circle cx="9" cy="13" r="1.1"/><circle cx="12" cy="13" r="1.1"/><circle cx="15" cy="13" r="1.1"/><circle cx="9" cy="16.5" r="1.1"/><circle cx="12" cy="16.5" r="1.1"/><circle cx="15" cy="16.5" r="1.1"/></g></symbol>
+  <symbol id="ico-linea" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17h19"/><path d="M4 15v4M9 15.5v3M14 15.5v3M19 15v4"/><path d="M9 13c0-5 10-5 10 0"/><path d="m17 11.2 2 1.8 1.6-2.2"/></g></symbol>
+  <symbol id="ico-colonna" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="4.5" height="18" rx="1"/><rect x="11.5" y="3" width="4.5" height="18" rx="1"/><rect x="16" y="3" width="4.5" height="18" rx="1"/><path d="M2.5 11h3M4 9.5v3M6 16h15"/></g></symbol>
+  <symbol id="ico-tavola" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></g><rect x="9" y="9" width="6" height="6" fill="currentColor" stroke="none" opacity=".18"/></symbol>
+  <symbol id="ico-misure" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17z"/><path d="M4 8h2.5M4 12h3.5M4 16h2.5"/><path d="M8.5 15.5h4l-4-4z"/></g></symbol>
+  <symbol id="ico-problema" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="2.5"/><circle cx="12" cy="17" r="2.5"/><circle cx="19" cy="17" r="2.5"/><path d="M7.5 17h2M14.5 17h2"/><path d="M9.8 5.5a2.3 2.3 0 1 1 3.2 2.1c-.7.3-1 .8-1 1.5v.4"/></g><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ico-agenda" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="16" height="16.5" rx="2"/><path d="M8 2.5v4M16 2.5v4M4 9.5h16"/><path d="m8 15 2 2 4-4.5"/></g></symbol>
+  <symbol id="ico-timer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="8"/><path d="M10 2.5h4M12 2.5v3"/><path d="M12 13.5V8.5a5 5 0 0 1 5 5z"/></g></symbol>
+  <symbol id="ico-ascolta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18.5 7a7 7 0 0 1 0 10"/></g></symbol>
+  <symbol id="ico-voce-no" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></g></symbol>
+  <symbol id="ico-cuffie" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.5"/></g></symbol>
+  <symbol id="ico-tienilo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4-6 4z"/><path d="M12 7.5v6M9 10.5h6"/></g></symbol>
+  <symbol id="ico-tenuto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4-6 4z" fill="#FFC83D"/><path d="m9 10.5 2 2 4-4"/></g></symbol>
+  <symbol id="ico-indietro" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></g></symbol>
+  <symbol id="ico-libro" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></g></symbol>
+  <symbol id="ico-domanda" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1.9-1.1 1.6v.4"/></g><circle cx="12" cy="17" r="1.1" fill="currentColor" stroke="none"/></symbol>
+<!-- /STRUMENTI:icone -->
 </defs></svg>
 <!-- LU:pose --><template id="luPosa-base"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 270" class="lu lu--base" aria-hidden="true" focusable="false"><defs>
 <radialGradient id="luxbase_aura"><stop offset="0" stop-color="#FFC83D" stop-opacity=".55"/><stop offset=".45" stop-color="#FFC83D" stop-opacity=".22"/><stop offset="1" stop-color="#FFC83D" stop-opacity="0"/></radialGradient>
@@ -597,24 +662,27 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
       <div class="subview" data-tool="list">
         <h1 id="strumentiTit" tabindex="-1" data-t="strumenti.titolo">Strumenti</h1>
         <div class="parere" id="parereStrumento" hidden></div>
-        <button class="tile y" type="button" data-open-tool="read"><span class="em" aria-hidden="true">🔊</span><span><b data-t="strumento.read.nome">Leggi per me</b><small data-t="strumento.read.descrizione">Lu legge ad alta voce, piano piano.</small></span></button>
-        <button class="tile m" type="button" data-open-tool="ruler"><span class="em" aria-hidden="true">📏</span><span><b data-t="strumento.ruler.nome">Righello di lettura</b><small data-t="strumento.ruler.descrizione">Una riga alla volta, senza perdersi</small></span></button>
-        <button class="tile s" type="button" data-open-tool="pita"><span class="em" aria-hidden="true">▦</span><span><b data-t="strumento.pita.nome">Tavola pitagorica</b><small data-t="strumento.pita.descrizione">Tocca due numeri e trovi il risultato</small></span></button>
-        <button class="tile c" type="button" data-open-tool="font"><span class="em" aria-hidden="true">Aa</span><span><b data-t="strumento.font.nome">Lettere comode</b><small data-t="strumento.font.descrizione">Scegli il carattere che leggi meglio</small></span></button>
-        <button class="tile w" type="button" data-open-tool="lista"><span class="em" aria-hidden="true">✅</span><span><b data-t="strumento.lista.nome">La mia lista</b><small data-t="strumento.lista.descrizione">Scrivi i compiti e spunta quelli fatti</small></span></button>
+        <!-- LUC-236 (D): pagina a 4 gruppi e "I miei strumenti", disegnata da js/strumenti/elenco.js. Sofia LUC-223: gruppi 2 × 2 non fissi -->
+        <nav class="stNav" id="stNav" data-t-attr="aria-label=strumenti.gruppi.aria" aria-label="Gruppi di strumenti"></nav>
+        <section class="stMiei" id="stMiei" aria-labelledby="stMieiTit" hidden><h2 id="stMieiTit" data-t="strumenti.miei.titolo">I miei strumenti</h2><div class="stTessere" id="stMieiT"></div></section>
+        <div id="stGruppi"></div>
       </div>
       <div class="subview" data-tool="read" hidden>
         <button class="back" type="button" data-backtool data-t="app.indietro.strumenti">← Strumenti</button>
         <div class="reader">
           <h2 data-t="strumento.read.nome">Leggi per me</h2>
+          <!-- LUC-236 (A6): il testo può arrivare da fuori (Foto che parla) con la miniatura fissa della foto, che si ingrandisce con un tocco -->
+          <div class="rFoto" id="rFoto" hidden><button type="button" id="rFotoBtn" data-t-attr="aria-label=strumento.read.foto.aria" aria-label="Ingrandisci la foto"><img id="rFotoImg" alt=""></button><p class="muted"><span data-t="strumento.read.foto.tocca">Tocca la foto per ingrandirla.</span> <span data-t="strumento.read.foto.nonsalva">La foto non si salva.</span></p></div>
           <label for="rText" class="muted" data-t="strumento.read.etichetta">Scrivi o incolla qui il testo</label>
           <textarea id="rText"></textarea>
           <div class="seg" id="rRate" role="group" data-t-attr="aria-label=strumento.read.velocita.aria" aria-label="Velocità di lettura"><button type="button" data-v="0.7" data-t="strumento.read.velocita.piano">Piano</button><button type="button" data-v="0.85" data-t="strumento.read.velocita.normale">Normale</button><button type="button" data-v="1.05" data-t="strumento.read.velocita.veloce">Veloce</button></div>
-          <button class="btn y" type="button" id="rGo" data-t="strumento.read.vai">🔊 Leggi ad alta voce</button>
-          <button class="btn y" type="button" id="rStop" hidden data-t="strumento.read.ferma">⏹ Ferma</button>
+          <button class="btn y" type="button" id="rGo"><svg class="ico" aria-hidden="true"><use href="#ico-ascolta"/></svg><span data-t="strumento.read.vai">Leggi ad alta voce</span></button>
+          <button class="btn y" type="button" id="rStop" hidden><svg class="ico" aria-hidden="true"><use href="#stopv"/></svg><span data-t="strumento.read.ferma">Ferma</span></button>
           <p class="note" id="rMsg" role="status" aria-live="polite"></p>
           <div class="spoken" id="rOut"></div>
-          <button class="btn w" type="button" id="rRuler" data-t="strumento.read.righello">📏 Leggi con il righello</button>
+          <button class="btn w" type="button" id="rFrase" hidden data-t="strumento.read.frase">Rileggi la frase</button>
+          <button class="btn w" type="button" id="rRuler"><svg class="ico" aria-hidden="true"><use href="#ico-righello"/></svg><span data-t="strumento.read.righello">Leggi con il righello</span></button>
+          <button class="btn w" type="button" id="rPassi" hidden><svg class="ico" aria-hidden="true"><use href="#ico-problema"/></svg><span data-t="strumento.read.passi">Usa nei Passi del problema</span></button>
         </div>
       </div>
       <div class="subview" data-tool="ruler" hidden>
@@ -636,10 +704,6 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
         <div class="result" id="pRes" aria-live="polite"></div>
         <p class="note" id="pTrick" aria-live="polite"></p>
         <div class="gridwrap"><div class="grid10" id="grid10" role="group" data-t-attr="aria-label=strumento.pita.nome" aria-label="Tavola pitagorica"></div></div>
-      </div>
-      <div class="subview" data-tool="font" hidden>
-        <button class="back" type="button" data-backtool data-t="app.indietro.strumenti">← Strumenti</button>
-        <div id="fontPanelHost"></div>
       </div>
       <div class="subview" data-tool="lista" hidden>
         <button class="back" type="button" data-backtool data-t="app.indietro.strumenti">← Strumenti</button>
@@ -809,6 +873,11 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
     </div>
   </div>
 
+  <!-- LUC-236 (A6): la foto di Leggi per me ingrandita. Resta solo in memoria, si chiude con un tocco -->
+  <div class="ov sheet" id="rFotoGrande" role="dialog" aria-modal="true" data-t-attr="aria-label=strumento.read.foto.grande" aria-label="Foto ingrandita" tabindex="-1">
+    <div class="panel alto"><img id="rFotoGrandeImg" alt=""><button class="btn y" type="button" id="rFotoChiudi" data-t="strumento.read.foto.chiudi">Chiudi la foto</button></div>
+  </div>
+
   <!-- AB2: area "Per i grandi". Un controllo semplice per adulti (non un PIN), poi collegamento, pareri, scollega -->
   <div class="ov sheet" id="grandi" role="dialog" aria-modal="true" aria-labelledby="gTit" tabindex="-1">
     <div class="panel alto">
@@ -852,6 +921,17 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
             </div>
           </div>
         </div>
+        <!-- LUC-236 (E): sezione Strumenti (spec-strumenti-v2 §2). Interruttori dall'elenco unico; toccato dall'adulto = resta, mai toccato = segue la fascia.
+             Le impostazioni di ogni strumento vanno nel suo spazio data-impostazioni (le aggiunge lo strumento con impostazioni(el, LuApp)) -->
+        <details class="card gSez" id="gStrumenti">
+          <summary data-t="grandi.strumenti.titolo">Strumenti</summary>
+          <p class="muted" data-t="grandi.strumenti.spiega">Il bambino vede solo gli strumenti accesi. Gli altri non compaiono, né spenti né grigi.</p>
+          <div class="opts" id="gStLista"></div>
+          <h3 data-t="grandi.miei.titolo">I miei strumenti</h3>
+          <p class="muted" data-t="grandi.miei.spiega">Al massimo 4. Compaiono in alto nella pagina Strumenti.</p>
+          <div class="opts" id="gMiei"></div>
+          <p class="note" id="gMieiMsg" role="status" aria-live="polite"></p>
+        </details>
         <button class="toggle" type="button" id="gPareri" aria-pressed="false" aria-describedby="gPareriNota" data-t="grandi.pareri">Manda a Lucciola i pareri sui giochi, senza nome</button>
         <p class="muted" id="gPareriNota" data-t="grandi.pareri.spiega">Mandiamo solo quante faccine ha ricevuto ogni gioco in una settimana, con la fascia d'età. Niente nome, niente ora. Si spegne quando volete.</p>
         <p class="muted" data-t="grandi.crediti.voce">Voce di Lu: ElevenLabs (Carlotta)</p>
@@ -867,6 +947,8 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 <!-- LUC-117: QR e cifratura in locale, nessuna libreria esterna (G5, LUC-110) -->
 <script src="js/qr.js"></script>
 <script src="js/legame.js"></script>
+<!-- LUC-236: elenco unico degli strumenti; gli strumenti nuovi stanno in js/strumenti/<id>.js e si caricano qui sotto -->
+<script src="js/strumenti/elenco.js"></script>
 <script>
 LuTesti.pronto.then(()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -944,7 +1026,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
 
 /* fascia d'età (spec-didattica §3): A 6-7, B 8-9, C 10-11. Si salva solo sul dispositivo */
 let fascia=store.get('fascia',null);
-function setFascia(f){fascia=f;root.dataset.fascia=f;$('[data-open-tool="pita"]').hidden=f==='a'} /* fascia A: tavola nascosta */
+/* la fascia decide solo cosa si vede all'inizio (spec-strumenti-v2 §2): gli strumenti si ridisegnano su lu:fascia (LUC-236) */
+function setFascia(f){fascia=f;root.dataset.fascia=f;document.dispatchEvent(new Event('lu:fascia'))}
 setFascia(fascia||'b');
 
 /* stars: la lucciola si accende a fine partita, mai per le emozioni. Missione del giorno: si azzera ogni giorno */
@@ -1223,33 +1306,112 @@ games.ten=()=>{const m=livello('ten'),f=$('#tFrames');
   di(t(m==='uno'?'gioco.ten.consegna':m==='due'?'gioco.ten.consegna.due':'gioco.ten.consegna.amici'))};
 
 /* tools */
+/* LUC-236 (D): elenco unico degli strumenti (js/strumenti/elenco.js). Una sola regola decide cosa si vede, ovunque:
+   strumento costruito (ha la sua schermata data-tool) + fascia + scelte toccate dall'adulto in "Per i grandi" (lu-strumenti).
+   Spento vuol dire che non c'è: niente lucchetti, niente icone grigie, niente spazi vuoti (R2, SC2) */
+const ST=window.LuStrumenti;
+let stScelte=store.get('strumenti',{}),stMiei=store.get('miei',[]);
+const stCostruiti=()=>ST.ELENCO.map(s=>s.id).filter(id=>document.querySelector(`[data-tool="${id}"]`));
+const stAcceso=id=>stCostruiti().includes(id)&&ST.acceso(id,fascia,stScelte);
+const stMieiOra=()=>ST.miei(stMiei,fascia,stScelte,stCostruiti());
+/* tessera (R11, Sofia LUC-223): icona a linea, nome, frase sotto solo in fascia A; «ascolta» è un pulsante separato, mai dentro la tessera */
+function stTessera(s,bassa){const d=document.createElement('div');d.className='stT g-'+s.gruppo+(bassa?' bassa':'');
+  const b=document.createElement('button');b.type='button';b.className='stApri';b.dataset.openTool=s.id;
+  b.innerHTML=`<svg class="ico" aria-hidden="true"><use href="#ico-${s.icona}"/></svg><span><b></b><small></small></span>`;
+  b.querySelector('b').textContent=t('strumento.'+s.id+'.nome');b.querySelector('small').textContent=t('strumento.'+s.id+'.descrizione');
+  b.onclick=()=>tool(s.id);
+  const a=document.createElement('button');a.type='button';a.className='spk stAsc';a.setAttribute('aria-label',t('strumenti.ascolta.aria',{nome:t('strumento.'+s.id+'.nome')}));
+  a.innerHTML='<svg aria-hidden="true"><use href="#ico-ascolta"/></svg>';a.onclick=()=>ascolta(t('strumento.'+s.id+'.descrizione'),a);
+  /* nella riga «I miei» le tessere sono basse (62 px): «ascolta» c'è sulla stessa tessera nel suo gruppo (TA2) */
+  d.append(b);if(!bassa)d.append(a);return d}
+function paintStrumenti(){const nav=$('#stNav'),box=$('#stGruppi');nav.innerHTML='';box.innerHTML='';
+  const miei=stMieiOra(),mb=$('#stMieiT');mb.innerHTML='';miei.forEach(id=>mb.appendChild(stTessera(ST.per(id),true)));$('#stMiei').hidden=!miei.length;
+  ST.GRUPPI.forEach(gr=>{const ss=ST.ELENCO.filter(s=>s.gruppo===gr&&stAcceso(s.id));if(!ss.length)return;
+    const sec=document.createElement('section');sec.className='stGruppo g-'+gr;const h=document.createElement('h2');h.id='stG-'+gr;h.tabIndex=-1;h.textContent=t('strumenti.gruppo.'+gr);
+    const tt=document.createElement('div');tt.className='stTessere';ss.forEach(s=>tt.appendChild(stTessera(s)));sec.append(h,tt);box.appendChild(sec);
+    const n=document.createElement('button');n.type='button';n.className='g-'+gr;n.textContent=t('strumenti.gruppo.'+gr);n.onclick=()=>{h.scrollIntoView({block:'start'});h.focus()};nav.appendChild(n)});
+  /* lo strumento aperto che l'adulto ha appena spento si chiude */
+  const ap=strumentoAperto&&strumentoAperto.n;if(ap&&!stAcceso(ap))tool('list')}
+/* seconda riga di ogni strumento (Sofia LUC-223 punto 7): «Cosa fa» e «Tienilo nei miei» (R12, SC11, M8) */
+function stBarra(id){const v=$(`[data-tool="${id}"]`);if(!v||v.querySelector('.stBarra'))return;
+  const bar=document.createElement('div');bar.className='stBarra';
+  const cosa=document.createElement('button');cosa.type='button';cosa.className='btn w';cosa.innerHTML='<svg class="ico" aria-hidden="true"><use href="#ico-ascolta"/></svg><span></span>';
+  cosa.lastChild.textContent=t('strumenti.cosafa');cosa.onclick=()=>ascolta(t('strumento.'+id+'.descrizione'),cosa);
+  const tieni=document.createElement('button');tieni.type='button';tieni.className='btn w stTieni';tieni.onclick=()=>stTieni(id);
+  const msg=document.createElement('div');msg.className='stM8';msg.setAttribute('role','status');
+  bar.append(cosa,tieni);v.querySelector('[data-backtool]').after(bar,msg);stTieniPaint(id)}
+function stTieniPaint(id){const v=$(`[data-tool="${id}"]`),b=v&&v.querySelector('.stTieni');if(!b)return;const si=stMiei.includes(id);
+  b.setAttribute('aria-pressed',si);b.innerHTML=`<svg class="ico" aria-hidden="true"><use href="#ico-${si?'tenuto':'tienilo'}"/></svg><span></span>`;
+  b.lastChild.textContent=t(si?'strumenti.tenuto':'strumenti.tienilo')}
+function stTieni(id){const v=$(`[data-tool="${id}"]`),msg=v.querySelector('.stM8');msg.innerHTML='';
+  if(stMiei.includes(id)){stMiei=stMiei.filter(x=>x!==id)}
+  else{const ora=stMieiOra();stMiei=stMiei.filter(x=>ora.includes(x));
+    /* M8: con 4 già scelti Lu chiede quale togliere, senza bloccare: si può anche lasciare tutto com'è */
+    if(stMiei.length>=ST.MAX_MIEI){const p=document.createElement('p');p.textContent=t('strumenti.miei.pieno');msg.appendChild(p);di(p.textContent);
+      const r=document.createElement('div');r.className='row2 stM8scelte';
+      stMiei.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='btn w';b.textContent=t('strumenti.miei.togli',{nome:t('strumento.'+x+'.nome')});
+        b.onclick=()=>{stMiei=stMiei.filter(y=>y!==x).concat(id);store.set('miei',stMiei);msg.innerHTML='';stTieniPaint(id);paintStrumenti();v.querySelector('.stTieni').focus()};r.appendChild(b)});
+      const no=document.createElement('button');no.type='button';no.className='btn w';no.textContent=t('strumenti.miei.lascia');no.onclick=()=>{msg.innerHTML='';v.querySelector('.stTieni').focus()};r.appendChild(no);
+      msg.appendChild(r);return}
+    stMiei=stMiei.concat(id)}
+  store.set('miei',stMiei);stTieniPaint(id);paintStrumenti()}
 /* riepilogo: tempo per strumento. FB4/FB8: il parere si chiede quando il bambino chiude lo strumento, mai mentre lo usa */
 let strumentoAperto=null;
-function tool(n){$$('[data-tool]').forEach(d=>d.hidden=d.dataset.tool!==n);const box=$('#parereStrumento');box.hidden=true;box.innerHTML='';
-  if(n==='list'){attStop();const s=strumentoAperto;strumentoAperto=null;
+function tool(n){if(n!=='list'&&!stAcceso(n))n='list';
+  $$('[data-tool]').forEach(d=>d.hidden=d.dataset.tool!==n);const box=$('#parereStrumento');box.hidden=true;box.innerHTML='';
+  const prima=strumentoAperto&&ST.registrati[strumentoAperto.n];if(prima&&prima.chiudi&&strumentoAperto.n!==n)prima.chiudi();
+  if(n==='list'){attStop();const s=strumentoAperto;strumentoAperto=null;$$('.stM8').forEach(m=>m.innerHTML='');
     if(s&&Date.now()-s.t0>=15000&&parereChiedibile('tool:'+s.n))mostraParere(box,'tool:'+s.n,false,()=>$('#strumentiTit'))}
-  else{strumentoAperto={n,t0:Date.now()};attVia('tool:'+n)}if(n==='font')$('#fontPanelHost').appendChild($('#fontPanel'));if(n==='ruler')ruleText();if(n==='lista')paintLista();}
-$$('[data-open-tool]').forEach(b=>b.onclick=()=>tool(b.dataset.openTool));
-$$('[data-backtool]').forEach(b=>b.onclick=()=>{zitto();tool('list');$('#sheet').appendChild($('#fontPanel'));if($('#parereStrumento').hidden)$('#strumentiTit').focus()});
+  else{strumentoAperto={n,t0:Date.now()};attVia(ST.codice(n));stBarra(n);stTieniPaint(n);const r=ST.registrati[n];if(r&&r.apri)r.apri()}
+  if(n==='read')rPassiPaint();else rFotoVia();if(n==='ruler')ruleText();if(n==='lista')paintLista()}
+$$('[data-backtool]').forEach(b=>b.onclick=()=>{zitto();tool('list');if($('#parereStrumento').hidden)$('#strumentiTit').focus()});
+document.addEventListener('lu:fascia',paintStrumenti);
 /* Leggi per me (ST1): 3 velocità con un nome, parola colorata se la voce lo permette, altrimenti lo dice */
 const RATE_OK=['0.7','0.85','1.05'];
 let rate=store.get('velocita','0.85');if(!RATE_OK.includes(rate))rate='0.85';
 function paintRate(){$$('#rRate button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===rate))}
 $('#rRate').onclick=e=>{const b=e.target.closest('button');if(b){rate=b.dataset.v;store.set('velocita',rate);paintRate()}};paintRate();
 $('#rText').value=t('strumento.read.esempio');
-function stopRead(){zitto();$('#rGo').hidden=false;$('#rStop').hidden=true;$$('#rOut span').forEach(s=>s.classList.remove('now'))}
+/* LUC-236 (A6): Leggi per me riusabile. leggiPerMe({testo, foto, daFoto}) apre lo strumento con un testo arrivato da fuori:
+   la Foto che parla passa il testo letto e la miniatura (solo in memoria, URL che si libera all'uscita).
+   Il testo scritto dal bambino passa dal controllo delle emozioni (R7); quello letto dalla foto di un libro no (SC8) */
+let rDaFoto=false,rFotoUrl=null,rControllato='',rParole=[],rOra=-1;
+function rFotoVia(){if(rFotoUrl){URL.revokeObjectURL(rFotoUrl);rFotoUrl=null}$('#rFoto').hidden=true;$('#rFotoImg').removeAttribute('src');$('#rFotoGrandeImg').removeAttribute('src')}
+function leggiPerMe(o={}){stopRead();rFotoVia();rDaFoto=!!o.daFoto;rControllato='';$('#rText').value=o.testo||'';$('#rOut').innerHTML='';$('#rMsg').textContent='';$('#rFrase').hidden=true;
+  if(o.foto){rFotoUrl=typeof o.foto==='string'?null:URL.createObjectURL(o.foto);const src=rFotoUrl||o.foto;$('#rFotoImg').src=src;$('#rFotoGrandeImg').src=src;$('#rFoto').hidden=false}
+  tool('read');rPassiPaint();$('#rGo').focus()}
+$('#rText').addEventListener('input',()=>{rDaFoto=false});
+$('#rFotoBtn').onclick=()=>openDlg($('#rFotoGrande'),$('#rFotoChiudi'));
+$('#rFotoChiudi').onclick=()=>closeDlg();$('#rFotoGrande').onclick=e=>{if(e.target.id==='rFotoGrande')closeDlg()};
+/* «Usa nei Passi del problema»: c'è solo se lo strumento c'è ed è acceso; il testo passa a lui (Luca, js/strumenti/problema.js) */
+function rPassiPaint(){const p=ST.registrati.problema;$('#rPassi').hidden=!(p&&p.riceviTesto&&stAcceso('problema'))}
+$('#rPassi').onclick=()=>{const txt=$('#rText').value.trim();if(!txt)return;stopRead();ST.registrati.problema.riceviTesto(txt,{daFoto:rDaFoto});tool('problema')};
+function stopRead(){zitto();$('#rGo').hidden=false;$('#rStop').hidden=true;$$('#rOut span').forEach(s=>s.classList.remove('now'));$('#rFrase').hidden=!rParole.length}
 $('#rStop').onclick=()=>{stopRead();$('#rGo').focus()};
+/* legge txt colorando le parole da i0 in poi (rParole = posizioni delle parole nel testo intero) */
+function rLeggi(txt,da=0){const out=$('#rOut'),msg=$('#rMsg'),sp=[...out.children],base=rParole[da]||0,pezzo=txt.slice(base,fineFrase(txt,da));let colora=false,timer;
+  speak(da||pezzo.length<txt.length?pezzo:txt,{rate:+rate,telefono:true,tocco:true,
+    onstart:()=>{timer=setTimeout(()=>{if(!colora)msg.textContent=t('strumento.read.nocolore')},1500)},
+    onb:e=>{colora=true;const c=base+e.charIndex;let i=rParole.findIndex((w,j)=>c>=w&&(j===rParole.length-1||c<rParole[j+1]));if(i>=0)rOra=i;sp.forEach((s,j)=>s.classList.toggle('now',j===i))},
+    onend:()=>{clearTimeout(timer);stopRead()}});
+  $('#rGo').hidden=true;$('#rStop').hidden=false;$('#rFrase').hidden=true;$('#rStop').focus()}
+/* fine della frase che contiene la parola i: dopo . ! ? o a capo; senza frase iniziata, tutto il testo */
+function fineFrase(txt,i){if(!i&&rOra<0)return txt.length;const m=/[.!?…]+["»”)]?\s|\n/g;m.lastIndex=rParole[i]||0;const r=m.exec(txt);return r?r.index+r[0].length:txt.length}
+const inizioFrase=(txt,i)=>{let j=i;while(j>0&&!/[.!?…]["»”)]?\s*$|\n\s*$/.test(txt.slice(rParole[j-1],rParole[j])))j--;return j};
 $('#rGo').onclick=()=>{const txt=$('#rText').value.trim(),out=$('#rOut'),msg=$('#rMsg');msg.textContent='';
   if(!txt){msg.textContent=t('strumento.read.vuoto');return}
+  /* R7: se il testo scritto fa scattare il controllo, Lu accoglie; il testo resta com'è e «Torna allo strumento» riporta qui (E1).
+     Allo stesso testo non si richiede di nuovo: al secondo «Leggi» Lu legge */
+  if(!rDaFoto&&rControllato!==txt){const r=luControllo(txt);if(r){rControllato=txt;sicurezza('read',r,()=>$('#rGo'));return}}
   const voci='speechSynthesis' in window?speechSynthesis.getVoices():[];
   if(!('speechSynthesis' in window)||(voci.length&&!voci.some(v=>v.lang&&v.lang.startsWith('it')))){msg.textContent=t('strumento.read.novoce');return}
-  const words=[];let html='',re=/\S+/g,m;while((m=re.exec(txt))){words.push(m.index);html+='<span>'+m[0].replace(/[<&]/g,c=>c==='<'?'&lt;':'&amp;')+'</span> '}
-  out.innerHTML=html;const sp=[...out.children];let colora=false,timer;
-  speak(txt,{rate:+rate,telefono:true,tocco:true,
-    onstart:()=>{timer=setTimeout(()=>{if(!colora)msg.textContent=t('strumento.read.nocolore')},1500)},
-    onb:e=>{colora=true;let i=words.findIndex((w,j)=>e.charIndex>=w&&(j===words.length-1||e.charIndex<words[j+1]));sp.forEach((s,j)=>s.classList.toggle('now',j===i))},
-    onend:()=>{clearTimeout(timer);stopRead()}});
-  $('#rGo').hidden=true;$('#rStop').hidden=false;$('#rStop').focus()};
+  rParole=[];let html='',re=/\S+/g,m;while((m=re.exec(txt))){rParole.push(m.index);html+='<span>'+m[0].replace(/[<&]/g,c=>c==='<'?'&lt;':'&amp;')+'</span> '}
+  out.innerHTML=html;rOra=-1;rLeggi(txt,0)};
+/* tocco su una parola: Lu dice solo quella (il resto di Tocca e ascolta lo aggiunge Luca, §14.1) */
+$('#rOut').onclick=e=>{const sp=e.target.closest('#rOut span');if(!sp)return;const i=[...$('#rOut').children].indexOf(sp);rOra=i;
+  $$('#rOut span').forEach(s=>s.classList.toggle('now',s===sp));speak(sp.textContent.replace(/[^\p{L}\p{N}'’-]/gu,''),{rate:+rate,telefono:true,tocco:true});$('#rFrase').hidden=false};
+/* «Rileggi la frase»: la frase dell'ultima parola colorata o toccata */
+$('#rFrase').onclick=()=>{const txt=$('#rText').value.trim();if(!rParole.length)return;rLeggi(txt,inizioFrase(txt,Math.max(0,rOra)))};
 $('#rRuler').onclick=()=>{stopRead();ruleSrc=$('#rText').value.trim();tool('ruler');$('#ruler').focus()};
 /* Righello (ST2): una riga alla volta, altezza regolabile, tocco e tastiera, il testo arriva da Leggi per me */
 const ruler=$('#ruler'),band=$('#band');let line=0,ruleSrc='';
@@ -1333,7 +1495,7 @@ document.addEventListener('keydown',e=>{if(!dlg)return;if(e.key==='Escape'){e.pr
   if(e.key!=='Tab')return;const f=[...dlg.querySelectorAll('button,input')].filter(x=>!x.disabled&&x.getClientRects().length);if(!f.length)return;
   const n=f.length,i=f.indexOf(document.activeElement);e.preventDefault();f[i<0?(e.shiftKey?n-1:0):(i+(e.shiftKey?n-1:1))%n].focus()});
 $('#aaBtn').onclick=()=>{$('#sheet').appendChild($('#fontPanel'));openDlg($('#sheet'),$('#fFam [aria-pressed="true"]'))};
-$('#sheetClose').onclick=()=>{closeDlg();if(!$('[data-tool="font"]').hidden)tool('list')};
+$('#sheetClose').onclick=()=>closeDlg();
 $('#sheet').onclick=e=>{if(e.target.id==='sheet')closeDlg()};
 applyFont();
 /* primo avvio e "Cambia età": scelta della fascia da parte di un adulto */
@@ -1402,6 +1564,12 @@ function luRisposta(t,s){const low=luNorm(t),hit=intents.find(([re])=>re.test(lo
   if(!hit)return{k:'chat.fallback',a:[]};
   if(hit[3]==='feel'&&++s.feel>=3)return{k:'chat.terza_emozione',a:['breathe']};
   return{k:hit[1],a:hit[2]}}
+/* LUC-236 (B5, R7, SC8): lo stesso controllo, sul dispositivo, per i campi dove il bambino scrive negli strumenti
+   (Agenda, Leggi per me, Passi del problema). Scatta solo su pericolo, segreti ed emozioni forti (C3): compiti e materie passano.
+   Niente sessione e niente conteggio: ogni testo si guarda da solo. Il testo letto da una foto non passa di qui (R7) */
+const LU_CONTROLLO=/^chat\.(pericolo\.[a-z_]+|segreto|bullismo|lutto|famiglia|triste|paura|rabbia)$/;
+function luControllo(t){const low=luNorm(String(t||'')),hit=intents.find(([re])=>re.test(low));
+  return hit&&LU_CONTROLLO.test(hit[1])?{k:hit[1],a:hit[2]}:null}
 /* LU-CHAT:FINE */
 const acts={read:()=>{location.hash='strumenti';tool('read')},ruler:()=>{location.hash='strumenti';tool('ruler')},pita:()=>{location.hash='strumenti';tool('pita')},breathe:()=>breathe(),games:()=>{location.hash='giochi';sub('list')},syl:()=>{location.hash='giochi';sub('syl')},help:()=>{location.href='tel:'+LU_NUMERI.telefonoAzzurro},sos:()=>{location.href='tel:'+LU_NUMERI.emergenza}};
 /* per la voce: i numeri di emergenza cifra per cifra, niente emoji */
@@ -1469,6 +1637,10 @@ function attVia(c){attStop();attCorr={c,t0:Date.now()};inviaPresto()}
 document.addEventListener('visibilitychange',()=>{if(!attCorr)return;
   if(document.hidden){if(attCorr.t0)attSalva(attCorr.c,Math.min(Date.now()-attCorr.t0,MAX_SEGMENTO));attCorr.t0=null}else attCorr.t0=Date.now()});
 
+/* LUC-236 (F): con 20 codici un giorno pienissimo (18 attività o più) può superare il pacchetto da 1 KB e riempi() si fermerebbe,
+   bloccando anche gli altri giorni. Mai bloccare l'invio: si lasciano fuori le attività più brevi di quel giorno finché ci sta */
+function serializzaGiorno(data,att){let a=[...att];for(;;){const s=LG.serializza({data,attivita:a});
+  if(new TextEncoder().encode(s).length<=LG.DIM_PACCHETTO-16||a.length<=1)return s;a.splice(a.reduce((m,x,j)=>x.min<a[m].min?j:m,0),1)}}
 /* invio dei giorni già finiti (mai oggi), al massimo 14 giorni; un giorno senza giochi né strumenti non genera nulla */
 let invio=null;
 function inviaPresto(){if(!invio)invio=Promise.all([inviaCoda(),inviaPareri(),riprovaScollega()]).then(r=>r[0]).catch(()=>'errore').finally(()=>{invio=null});return invio}
@@ -1481,7 +1653,7 @@ async function inviaCoda(){if(!RIEPILOGO_GENITORI||!legame)return 'niente';
     giorni.push(d);pacchetti.push(att)}
   if(!giorni.length)return 'niente';
   const [k,tok,pid]=await Promise.all(CHIAVI_IDB.map(LG.leggi));if(!k||!tok||!pid)return 'errore';
-  const p=[];for(let i=0;i<giorni.length;i++)p.push(await LG.cifra(k,LG.riempi(LG.serializza({data:giorni[i],attivita:pacchetti[i]})),LG.deb64u(pid)));
+  const p=[];for(let i=0;i<giorni.length;i++)p.push(await LG.cifra(k,LG.riempi(serializzaGiorno(giorni[i],pacchetti[i])),LG.deb64u(pid)));
   /* una sola richiesta per tutti i giorni finiti (al massimo 14, uno per pacchetto) */
   const r=await api('POST','/legame/'+pid+'/pacchetti',{pacchetti:p},tok);
   /* il grande ha scollegato: è la risposta a un invio, non un comando */
@@ -1514,7 +1686,7 @@ function apriGrandi(){gDomanda();$('#gEntra').hidden=false;$('#gMenu').hidden=tr
 $('#grandiBtn').onclick=apriGrandi;
 $('#gChiudi').onclick=()=>closeDlg();
 $('#gEntra').onsubmit=e=>{e.preventDefault();
-  if(parseInt($('#gRis').value,10)===gRisposta){$('#gEntra').hidden=true;$('#gMenu').hidden=false;$('#gMsg').textContent='';paintGrandi();$('#gTit').focus()}
+  if(parseInt($('#gRis').value,10)===gRisposta){$('#gEntra').hidden=true;$('#gMenu').hidden=false;$('#gMsg').textContent='';paintGrandi();paintGrandiStrumenti();$('#gTit').focus()}
   else{gDomanda();$('#gMsg').textContent=t('grandi.controllo.no');$('#gRis').focus()}};
 function paintGrandi(stato){$('#gLegame').hidden=!RIEPILOGO_GENITORI;
   const s=stato||(legame?'si':'non');['non','abb','fig','si'].forEach(x=>$('#g'+x[0].toUpperCase()+x.slice(1)).hidden=x!==s);
@@ -1610,6 +1782,49 @@ async function inviaPareri(){if(!PARERI_LUCCIOLA||!store.get('pareri-ok',false))
     const conteggi=[];for(const [attivita,dom] of Object.entries(p[w]))for(const [domanda,risp] of Object.entries(dom))for(const [risposta,numero] of Object.entries(risp))conteggi.push({attivita,domanda,risposta,numero:Math.min(numero,7)});
     const r=await api('POST','/pareri',{settimana:w,fascia:FASCIA_PARERI[fascia]||'9-11',conteggi});if(!r.ok&&r.status!==422)return;
     const q=store.get('pareri-invio',{});delete q[w];store.set('pareri-invio',q)}}
+
+/* LUC-236 (E): "Per i grandi" → Strumenti. Le scelte toccate restano in lu-strumenti, anche se poi cambia la fascia (§2, SC2) */
+function paintGrandiStrumenti(){const box=$('#gStLista');box.innerHTML='';
+  ST.ELENCO.filter(s=>stCostruiti().includes(s.id)).forEach(s=>{const ks=ST.interruttori(s.id,fascia);if(!ks.length)return;
+    const d=document.createElement('div');d.className='gSt';
+    ks.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='toggle';b.id='gSt-'+k;
+      b.textContent=ks.length>1?t('grandi.strumenti.interruttore.'+k):t('strumento.'+s.id+'.nome');
+      b.setAttribute('aria-pressed',ST.interruttoreAcceso(s,k,fascia,stScelte));b.setAttribute('aria-describedby','gStS-'+s.id);
+      b.onclick=()=>{stScelte={...stScelte,[k]:!ST.interruttoreAcceso(s,k,fascia,stScelte)};store.set('strumenti',stScelte);paintGrandiStrumenti();paintStrumenti();$('#gSt-'+k).focus()};d.appendChild(b)});
+    const p=document.createElement('p');p.className='muted';p.id='gStS-'+s.id;p.textContent=t('grandi.strumenti.serve.'+s.id);d.appendChild(p);
+    ks.forEach(k=>{if(LuTesti.ha('grandi.strumenti.nota.'+k)){const n=document.createElement('p');n.className='muted';n.textContent=t('grandi.strumenti.nota.'+k);d.appendChild(n)}});
+    /* spazio per le impostazioni dello strumento (divisione, tratto, corsivo, materie, tempo del timer…) */
+    const imp=document.createElement('div');imp.className='opts gStImp';imp.dataset.impostazioni=s.id;d.appendChild(imp);
+    const r=ST.registrati[s.id];if(r&&r.impostazioni)r.impostazioni(imp,LuApp);
+    box.appendChild(d)});
+  const mb=$('#gMiei');mb.innerHTML='';$('#gMieiMsg').textContent='';const ora=stMieiOra();
+  ST.ELENCO.filter(s=>stAcceso(s.id)).forEach(s=>{const b=document.createElement('button');b.type='button';b.className='toggle';b.id='gMiei-'+s.id;b.textContent=t('strumento.'+s.id+'.nome');
+    b.setAttribute('aria-pressed',ora.includes(s.id));
+    b.onclick=()=>{const o=stMieiOra();if(o.includes(s.id))stMiei=o.filter(x=>x!==s.id);
+      else if(o.length>=ST.MAX_MIEI){$('#gMieiMsg').textContent=t('grandi.miei.pieno');return}else stMiei=o.concat(s.id);
+      store.set('miei',stMiei);paintGrandiStrumenti();paintStrumenti();$('#gMiei-'+s.id).focus()};mb.appendChild(b)})}
+/* LUC-236 (B5, E1 di Elena): risposta di sicurezza dentro uno strumento. Il testo del bambino resta dov'era, nessun segno su di esso;
+   «Torna allo strumento» riporta allo stesso punto. Le azioni sono quelle della chat (Respira, numeri di aiuto) */
+function sicurezza(id,r,rientro){const v=$(`[data-tool="${id}"]`);if(!v)return;const vecchio=v.querySelector('.stSicura');if(vecchio)vecchio.remove();
+  const box=document.createElement('div');box.className='stSicura card';box.setAttribute('role','alert');
+  const w=document.createElement('div');w.className='luMsg';const av=document.createElement('span');av.className='luPosto';av.setAttribute('aria-hidden','true');luPosa(av,'vicina');
+  const m=document.createElement('div');m.className='msg lu';const p=document.createElement('p');p.tabIndex=-1;p.textContent=t(r.k);m.appendChild(p);
+  const row=document.createElement('div');row.className='row';(r.a||[]).forEach(k=>{const b=document.createElement('button');b.className='act';b.type='button';b.textContent=t('chat.azione.'+k);b.onclick=acts[k];row.appendChild(b)});
+  m.appendChild(row);w.append(av,m);
+  const torna=document.createElement('button');torna.type='button';torna.className='btn y';torna.textContent=t('strumenti.sicura.torna');
+  torna.onclick=()=>{zitto();box.remove();const f=rientro&&rientro();(f||v.querySelector('[data-backtool]')).focus()};
+  box.append(w,torna);(v.querySelector('.stM8')||v.querySelector('[data-backtool]')).after(box);p.focus();speak(luVoce(t(r.k)),{tocco:true})}
+/* LUC-236: quello che serve agli strumenti nei loro file (js/strumenti/<id>.js). Solo funzioni dell'app, niente dati del bambino */
+const LuApp={t,store,speak,ascolta,zitto,di,tool,leggiPerMe,sicurezza,controllo:luControllo,calmo,openDlg,closeDlg,
+  fascia:()=>fascia,acceso:stAcceso,ridisegna:paintStrumenti};
+window.LuApp=LuApp;
+/* gli strumenti registrati hanno la schermata creata qui, con «← Strumenti», poi init(LuApp, schermata) */
+for(const [id,def] of Object.entries(ST.registrati)){if($(`[data-tool="${id}"]`))continue;
+  const v=document.createElement('div');v.className='subview';v.dataset.tool=id;v.hidden=true;
+  const b=document.createElement('button');b.className='back';b.type='button';b.dataset.backtool='';b.textContent=t('app.indietro.strumenti');
+  b.onclick=()=>{zitto();tool('list');if($('#parereStrumento').hidden)$('#strumentiTit').focus()};
+  v.appendChild(b);$('[data-s="strumenti"]').appendChild(v);if(def.init)def.init(LuApp,v)}
+paintStrumenti();rPassiPaint();
 
 route();
 });

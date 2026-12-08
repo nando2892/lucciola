@@ -10,7 +10,11 @@
   const C=g.crypto,S=C.subtle,enc=new TextEncoder(),dec=new TextDecoder();
   const VERSIONE='LU1';
   /* codici fissi delle attività (§0.1.2). Respira con Lu e la chat non ci sono di proposito (§0.1.3) */
-  const CODICI=['game:bdpq','game:syl','game:ten','tool:read','tool:ruler','tool:pita','tool:font','tool:lista'];
+  /* LUC-236 (F): codici della fase 1 in un solo commit, strumenti (docs/spec-strumenti-v2.md §3) e giochi (docs/spec-giochi-v2.md §0.2).
+     Si aggiungono sempre in fondo: l'ordine fissa l'ordine nel pacchetto. tool:font resta per i giorni già salvati (Lettere comode ora è nel pulsante Aa) */
+  const CODICI=['game:bdpq','game:syl','game:ten','tool:read','tool:ruler','tool:pita','tool:font','tool:lista',
+    'tool:foto','tool:calc','tool:linea','tool:alfa','tool:colonna','tool:timer','tool:misure','tool:problema',
+    'game:parola','game:suono','game:linea','game:trucchi'];
   const ALFABETO='23456789ABCDEFGHJKMNPQRSTUVWXYZ';
   /* figure per il controllo del codice breve: codici fissi, i nomi stanno nei testi (figura.<codice>) */
   const FIGURE=['luna','foglia','stella','sole','fiore','pesce','gatto','mela','nuvola','casa','albero','barca','cuore','palla','chiave','farfalla'];

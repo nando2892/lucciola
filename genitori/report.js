@@ -11,6 +11,8 @@
 (function(g,f){if(typeof module==='object'&&module.exports)module.exports=f();else g.LuReport=f()})(typeof self!=='undefined'?self:this,()=>{
 
 /* ---------- date: solo giorni senza ora, calcolate a mezzogiorno UTC (come genitori.js) ---------- */
+/* aiuti per organizzarsi (S4): non sono strumenti compensativi, stanno in una sezione loro. Agenda e Timer con pause (LUC-236, spec-strumenti-v2 §3) */
+const ORGANIZZARSI=['tool:lista','tool:timer'];
 const piu=(iso,n)=>{const d=new Date(iso+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 const lunedi=iso=>{const d=new Date(iso+'T12:00:00Z');return piu(iso,-((d.getUTCDay()+6)%7))};
 const fmt=(iso,o)=>new Date(iso+'T12:00:00Z').toLocaleDateString('it',{timeZone:'UTC',...o});
@@ -86,7 +88,7 @@ function modello(r,opz,dip){
   const B=[];
 
   const giochi=r.usate.filter(c=>c.startsWith('game:')),strumenti=r.usate.filter(c=>c.startsWith('tool:'));
-  const compensativi=strumenti.filter(c=>c!=='tool:lista');
+  const compensativi=strumenti.filter(c=>!ORGANIZZARSI.includes(c)),organizzarsi=strumenti.filter(c=>ORGANIZZARSI.includes(c));
   const spesso=[];
   for(const [lista,uno,piu_] of [[strumenti,'strumento','strumenti'],[giochi,'gioco','giochi']]){
     const s=piuSpesso(r,lista,nomeA);if(!s)continue;
@@ -117,9 +119,9 @@ function modello(r,opz,dip){
         {x:t('genitori.app.report.pdp',{voce:t('genitori.app.report.pdp.'+c)})}])});
       B.push(P(t('genitori.app.report.scuola.norma')));
     }
-    if(r.att['tool:lista']){
+    if(organizzarsi.length){
       B.push(H('h2',t('genitori.app.report.scuola.organizzarsi.titolo')));
-      B.push({t:'ul',voci:[[{x:nomeA('tool:lista')+'.',b:true},{x:' '+serve('tool:lista')+' '+usato('tool:lista')}]]});
+      B.push({t:'ul',voci:organizzarsi.map(c=>[{x:nomeA(c)+'.',b:true},{x:' '+serve(c)+' '+usato(c)}])});
     }
     if(spesso.length)B.push(H('h2',t('genitori.app.report.spesso.titolo')),...spesso);
     if(giochi.length){
@@ -143,7 +145,7 @@ function modello(r,opz,dip){
         const nomeTab=t('genitori.app.report.tabella.regione',{da:conArticolo('dal',fmt(da1,giorno)),a:conArticolo('al',fmt(a1,giorno))});
         B.push({t:'tabella',ultima,nome:nomeTab,
           testa:[t('genitori.app.report.tabella.attivita'),...ss.map(s=>etichettaSettimana(s.inizio)),...(ultima?[t('genitori.app.report.tabella.tutto')]:[])],
-          righe:r.usate.map(c=>({th:t('genitori.app.report.tabella.'+(c==='tool:lista'?'lista':c.startsWith('game:')?'gioco':'strumento'),{nome:nomeA(c)}),
+          righe:r.usate.map(c=>({th:t('genitori.app.report.tabella.'+(ORGANIZZARSI.includes(c)?'lista':c.startsWith('game:')?'gioco':'strumento'),{nome:nomeA(c)}),
             celle:[...ss.map(s=>s.pausa?{x:t('genitori.app.report.tabella.pausa')}
               :s.att[c]?{x:String(s.att[c].min)}:{x:t('genitori.app.report.tabella.vuoto'),alt:t('genitori.app.report.tabella.vuoto.alt')}),
               ...(ultima?[{x:tempo(r.att[c].min)}]:[])]}))});

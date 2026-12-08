@@ -29,6 +29,8 @@ let mob=sost(sost(sost(readFileSync(p('app.html'),'utf8'),'<title>App di Lu</tit
 const web=mob.replace(/(href|src)="(fonts|js)\//g,'$1="../$2/').replace('data-testi="testi/app.','data-testi="../testi/app.');
 writeFileSync(p('mobile/index.html'),mob);writeFileSync(p('web/app/index.html'),web);
 for(const d of ['mobile/js','mobile/testi','web/js','web/testi'])mkdirSync(p(d),{recursive:true});
+/* LUC-236: gli strumenti nei loro file (js/strumenti/<id>.js) vanno nelle due build */
+for(const d of ['mobile/js/strumenti','web/js/strumenti']){mkdirSync(p(d),{recursive:true});for(const f of readdirSync(p('js/strumenti')))copyFileSync(p('js/strumenti/'+f),p(d+'/'+f))}
 for(const d of ['mobile','web']){for(const f of ['testi.js','qr.js','legame.js'])copyFileSync(p('js/'+f),p(d+'/js/'+f));for(const f of ['app.it.json','giochi.it.json'])copyFileSync(p('testi/'+f),p(d+'/testi/'+f))}
 mkdirSync(p('mobile/voce'),{recursive:true});for(const f of readdirSync(p('web/app/voce')))copyFileSync(p('web/app/voce/'+f),p('mobile/voce/'+f));
 console.log('mobile/ e web/app/ allineate');

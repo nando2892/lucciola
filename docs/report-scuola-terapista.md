@@ -24,7 +24,7 @@ Fonte: un oggetto per giorno in IndexedDB (`genitore:giorno:<data>`), tenuto 56 
 | Dato | Cosa è | Nel report |
 |---|---|---|
 | `data` | giorno (senza ora) | Solo per sommare per settimana. Il giorno non si mostra mai |
-| `c` | codice attività, uno di 8: `game:bdpq`, `game:syl`, `game:ten`, `tool:read`, `tool:ruler`, `tool:pita`, `tool:font`, `tool:lista` | Sì, con nome e frase "a cosa serve" dai testi |
+| `c` | codice attività, uno della lista fissa `CODICI` di `js/legame.js` (8 fino alla v1: `game:bdpq`, `game:syl`, `game:ten`, `tool:read`, `tool:ruler`, `tool:pita`, `tool:font`, `tool:lista`; 12 in più dalla fase 1, LUC-236: vedi la tabella sotto) | Sì, con nome e frase "a cosa serve" dai testi |
 | `min` | minuti nel giorno, arrotondati a 5 (5-240) | Sì, sommati per settimana e per periodo |
 | `fatte` | per i giochi: partite arrivate alla fine | Solo versione specialista, come "partite finite" |
 | `lucciole` | lucciole accese (solo giochi) | **No** (regola 6) |
@@ -58,9 +58,21 @@ Le frasi "a cosa serve" sono quelle già approvate (`genitori.attivita.<codice>.
 | `tool:pita` | Tavola pitagorica | Dà i risultati delle tabelline, così può pensare al problema senza fermarsi sul calcolo. | **Strumento compensativo** | **Tabelle** (esempio delle Linee guida). Nel PDP: "tavola pitagorica". Va tra gli strumenti compensativi |
 | `tool:font` | Lettere comode | Permette di scegliere il carattere, la grandezza e lo spazio tra le lettere più comodi per leggere. | **Strumento compensativo** (testi accessibili) | Non citato per nome. Nei PDP si scrive "testi con carattere ad alta leggibilità, più grande e più spaziato", anche nelle verifiche. Va tra gli strumenti compensativi |
 | `tool:lista` | La mia lista | Aiuta a mettere in ordine i compiti e a vedere quelli già fatti. | **Aiuto per organizzarsi**, non strumento compensativo in senso stretto | Non sostituisce un'abilità toccata dal DSA. Nel PDP va tra le **strategie per organizzare lo studio** (diario, elenco dei compiti), **non** nella lista degli strumenti compensativi. Vedi nota sotto |
+| `tool:foto` | Foto che parla | Legge ad alta voce la pagina fotografata, così può studiare dal libro anche quando leggere stanca. | **Strumento compensativo** | Sintesi vocale con lettura del testo da foto (riconoscimento del testo sul dispositivo). Fase 1, LUC-236 |
+| `tool:calc` | Calcolatrice che parla | Fa il calcolo e lo dice ad alta voce, così può pensare al problema senza fermarsi sul conto. | **Strumento compensativo** | Calcolatrice (con sintesi vocale). Fase 1 |
+| `tool:linea` | Linea dei numeri | Mostra i numeri in fila, per contare avanti e indietro e fare i calcoli a salti. | **Strumento compensativo** | Linea dei numeri. Fase 1 |
+| `tool:alfa` | Alfabetiere | Mostra le lettere nei quattro caratteri e i suoni difficili, da guardare mentre scrive. | **Strumento compensativo** | Tabella dell'alfabeto nei 4 caratteri e dei suoni difficili. Fase 1 |
+| `tool:colonna` | Incolonnare | Mette le cifre nelle colonne giuste, così fa le operazioni scritte senza perdersi tra i numeri. | **Strumento compensativo** | Schema per le operazioni in colonna. Fase 1 |
+| `tool:misure` | Misure e formule | Mostra le misure e le formule di geometria, da guardare mentre fa gli esercizi. | **Strumento compensativo** | Tabella delle misure e formulario di geometria (**formulari**, esempio delle Linee guida). Fase 1 |
+| `tool:problema` | Passi del problema | Legge il problema e lo divide in passi. Il ragionamento e la risposta restano suoi. | **Strumento compensativo** | Schema guida per la soluzione dei problemi, con lettura del testo. Fase 1 |
+| `tool:timer` | Timer con pause | Divide i compiti in pezzi brevi con una pausa, per fare fatica un po' alla volta. | **Aiuto per organizzarsi** | Come `tool:lista`: "Altro che usa per organizzarsi", fuori dall'elenco del PDP. Tempi più lunghi e pause sono misure della scuola, non dell'app. Fase 1 |
 | `game:bdpq` | Specchio | Allena a riconoscere le lettere che si somigliano: b, d, p e q. | **Gioco** | Non è uno strumento compensativo e non è un trattamento. Nel PDP non va tra gli strumenti. Si può citare tra le "attività svolte a casa", se il team lo vuole |
 | `game:syl` | Treno delle sillabe | Allena ad ascoltare una parola e a mettere in fila le sue sillabe. | **Gioco** | Come sopra |
 | `game:ten` | Cornice del 10 | Allena a vedere le quantità a colpo d'occhio, a gruppi di cinque e di dieci. | **Gioco** | Come sopra |
+| `game:parola` | Completa la parola | Allena l'ortografia: le doppie, i suoni che si scrivono con più lettere, l'h, l'apostrofo e l'accento. | **Gioco** (fase 1) | Come sopra |
+| `game:suono` | Pesca il suono | Allena ad ascoltare i suoni delle parole: unirli, trovare il primo, contarli. Si gioca con l'udito e le figure. | **Gioco** (fase 1) | Come sopra |
+| `game:linea` | Salta sulla linea | Allena il senso del numero: capire quanto è grande un numero e dove sta sulla linea. | **Gioco** (fase 1) | Come sopra |
+| `game:trucchi` | Calcolo con i trucchi | Allena il calcolo a mente con i trucchi: doppi, passaggio dal 10, +9 come +10 −1. | **Gioco** (fase 1) | Come sopra |
 | `game:orecchio` | Orecchio fino | Allena ad ascoltare i suoni che si somigliano, come in pala e palla. | **Gioco** (dopo la v1) | Come sopra |
 | `game:pezzetti` | Parole a pezzetti | Allena a unire i pezzi di una parola per leggerla tutta intera. | **Gioco** (dopo la v1) | Come sopra |
 | `game:rana` | Salta la rana | Allena a capire dove sta un numero sulla linea dei numeri. | **Gioco** (dopo la v1) | Come sopra |
@@ -109,7 +121,7 @@ Per insegnanti e team del PDP. Linguaggio semplice, niente tabelle per settimana
 | S1 | Titolo | "Lucciola: cosa ha usato a casa" + periodo ("dal {inizio} al {fine}") + nome solo se il genitore lo scrive (D2) | date del periodo; campo nome |
 | S2 | Apertura (fissa) | Frase "non è una valutazione" (§5.1) | — |
 | S3 | **Strumenti compensativi usati a casa** | Per ogni strumento compensativo usato nel periodo (read, ruler, pita, font): nome, frase "a cosa serve", "In {n} settimane su {tot}". Sotto, la **voce per il PDP** (§2). Sotto la sezione, la frase fissa sulla norma (§5.3) | codici `tool:*` tranne `lista`; settimane con uso |
-| S4 | Altro che usa per organizzarsi | Solo se `tool:lista` compare: nome, frase, settimane | `tool:lista` |
+| S4 | Altro che usa per organizzarsi | Solo se `tool:lista` o `tool:timer` compaiono: nome, frase, settimane | `tool:lista`, `tool:timer` |
 | S5 | Cosa ha usato più spesso | Le frasi del §3 | settimane, minuti |
 | S6 | Giochi | Per ogni gioco usato: nome, frase "a cosa serve", "circa {tempo} in tutto". Nota fissa: "I giochi non sono strumenti compensativi: allenano, e si usano quando se ne ha voglia." | codici `game:*`, minuti |
 | S7 | Note del genitore | Solo se il genitore le scrive (D1) | note |

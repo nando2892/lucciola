@@ -116,6 +116,10 @@ Schema: telefono del bambino → pacchetto **cifrato** → server UE (solo passa
 |---|---|---|---|
 | Data (senza ora) | `2027-01-14` | raggruppare per settimana | telefono del genitore, 8 settimane |
 | Codice attività | `game:bdpq`, `tool:read` (lista fissa) | mostrare cosa usa e a cosa serve | telefono del genitore, 8 settimane |
+
+**Lista fissa dei codici** (`CODICI` in `js/legame.js`, 20 codici). Fino alla v1: `game:bdpq`, `game:syl`, `game:ten`, `tool:read`, `tool:ruler`, `tool:pita`, `tool:font`, `tool:lista`. Fase 1 (LUC-236, `docs/spec-strumenti-v2.md` §3 e `docs/spec-giochi-v2.md` §0.2): `tool:foto`, `tool:calc`, `tool:linea`, `tool:alfa`, `tool:colonna`, `tool:timer`, `tool:misure`, `tool:problema`, `game:parola`, `game:suono`, `game:linea`, `game:trucchi`. Per gli strumenti passano **solo codice e minuti** (niente testo, foto, numeri, compiti, risultati, durate dei pezzi del timer). Non si registra mai se il bambino ha usato la voce, il modo silenzioso o «Nascondi i risultati». `tool:font` resta solo per i giorni già salvati: Lettere comode ora sta nel pulsante Aa e non conta il tempo.
+
+Se in un giorno ci sono così tante attività che il pacchetto supera 1 KB (18 o più), si lasciano fuori le più brevi di quel giorno: l'invio non si blocca e niente di nuovo esce (`serializzaGiorno()` in `app.html`).
 | Minuti per attività, arrotondati a 5 | `15` | tempo d'uso indicativo | telefono del genitore, 8 settimane |
 | Attività completate e lucciole accese | `2`, `3` | progresso solo positivo | telefono del genitore, 8 settimane |
 
@@ -137,6 +141,8 @@ Chat con Lu (testi, pulsanti, durata, anche solo il fatto che sia stata usata) �
 |---|---|---|
 | `lu-link` | identificativo casuale dell'abbinamento, token per il server e chiave di cifratura (in IndexedDB, chiave non esportabile) | si cancella scollegando o quando il server risponde "abbinamento chiuso" |
 | `lu-coda` | riepiloghi giornalieri non ancora inviati | massimo 14 giorni, poi cancellati |
+| `lu-strumenti` | interruttori degli strumenti toccati dall'adulto in "Per i grandi" (`{"pita":true}`) | solo sul dispositivo, mai nel riepilogo (LUC-236) |
+| `lu-miei` | "I miei strumenti" scelti (al massimo 4 id, es. `["read","lista"]`) | solo sul dispositivo, mai nel riepilogo (LUC-236) |
 
 L'app del bambino **non** chiede il permesso della fotocamera se è lei a mostrare il QR (soluzione consigliata).
 
