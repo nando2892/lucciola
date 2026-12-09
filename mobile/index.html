@@ -159,7 +159,9 @@ html:not([data-fascia="a"]) .paParola{font-size:32px}
 html[data-fascia="a"] [data-game="trucchi"]{display:none}
 .trOp{margin:0;font-family:var(--lc-f-letter);font-weight:700;font-size:clamp(1.8rem,10vw,2.6rem);line-height:1.2;color:var(--ink);text-transform:none}
 .trRisposte{display:flex;gap:10px;justify-content:center;width:100%;box-sizing:border-box;padding:0 12px}
-.trRisp{flex:0 1 100px;min-width:0;height:64px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 2px var(--ink),var(--press);font-family:var(--lc-f-letter);font-weight:700;font-size:32px;color:var(--ink)}
+.trPosto{flex:0 1 100px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.trAscolta{min-width:44px;min-height:44px;padding:0;display:grid;place-items:center}.trAscolta .ico{width:22px;height:22px}
+.trRisp{width:100%;flex:none;min-width:0;height:64px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 2px var(--ink),var(--press);font-family:var(--lc-f-letter);font-weight:700;font-size:32px;color:var(--ink)}
 .trRisp:disabled{opacity:1}
 .trRisp.giusta{position:relative;box-shadow:inset 0 0 0 6px #FFC83D,0 0 0 2px var(--ink),var(--press)}
 .trRisp.giusta::after{content:"";position:absolute;top:-10px;right:-10px;width:24px;height:24px;background:#FFC83D;border:2px solid var(--ink);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
@@ -1687,7 +1689,8 @@ $('#avvPezzi').addEventListener('click',e=>{const b=e.target.closest('.chip');if
   if(b.dataset.v===it.b)return avvMetti(b,false);
   b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');const n=++T3.err,giusto=[...$$('#avvPezzi .chip')].find(x=>x.dataset.v===it.b);
   /* aiuto 1 per famiglia (spec-giochi §1.5): doppie e suoni difficili si scandiscono piano, h, apostrofo e accenti hanno il trucco */
-  if(n===1){const a1=t('gioco.parola.aiuto1.'+it.fam),piano=it.fam==='D'||it.fam==='S';hint('#avvHint',a1);di(a1,piano?{onend:()=>speak(avvParola(it),{rate:.55})}:undefined)}
+  /* H: il prototipo tiene il testo del suo mp3 («ci vuole la h») finché non si registra quello nuovo di Paolo (LUC-253, lotto 1 di LUC-219) */
+  if(n===1){const a1=it.fam==='H'?t('avv.parola.aiuto1.H'):t('gioco.parola.aiuto1.'+it.fam),piano=it.fam==='D'||it.fam==='S';hint('#avvHint',a1);di(a1,piano?{onend:()=>speak(avvParola(it),{rate:.55})}:undefined)}
   else if(n===2){hint('#avvHint',t('avv.aiuto2'));di(t('avv.aiuto2'));giusto.classList.add('show')}
   else avvMetti(giusto,true)});
 function avvMetti(b,daLu){const cur=T3,it=cur.it;cur.fatto=true;const v=$('#avvTitolo .vuoto');v.textContent=it.b.trim();v.classList.add('pieno');
@@ -2386,7 +2389,7 @@ function sceltaGrandi(el,titolo,chiave,opzioni,pred){const p=document.createElem
   opzioni.forEach(([v,e])=>{const b=document.createElement('button');b.type='button';b.dataset.v=String(v);b.textContent=e;b.onclick=()=>{store.set(chiave,v);dip()};g.appendChild(b)});
   el.append(p,g);dip()}
 const LuApp={$,$$,t,store,root,sceltaGrandi,sub,fineGioco,gioco:d=>{giochi2[d.id]=d},speak,ascolta,zitto,parla,di,hint,tool,leggiPerMe,sicurezza,controllo:luControllo,calmo,openDlg,closeDlg,
-  shuffle,pick,voceHa,vocePronta,annuncia,win,luPosa,luVola,attVia,attStop,attConta,parereChiedibile,mostraParere,
+  shuffle,pick,voceHa,vocePronta,voceUrl:k=>VOCE_K[k]?VOCE_DIR+VOCE_K[k]:null,annuncia,win,luPosa,luVola,attVia,attStop,attConta,parereChiedibile,mostraParere,
   alApri:(id,f)=>{alApri[id]=f},filtroVoce:f=>{filtroVoce=f},numeri:window.LuNumeri,motore:window.LuMotore,item:()=>itemPronti.then(()=>ITEM),
   fascia:()=>fascia,acceso:stAcceso,ridisegna:paintStrumenti,respira:()=>breathe(),
   /* modo silenzioso degli strumenti (§14.1): tocca.js la sostituisce con lo stato del pulsante Voce; il Timer la usa per il suono finale */

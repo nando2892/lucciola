@@ -21,7 +21,7 @@ check(!tutti.some(it=>(it.suoni||[]).includes('piuma')||it.parola==='piuma'||it.
 const figure=[...new Set(tutti.flatMap(it=>it.figure||[]))];
 check(figure.every(f=>FIG[f]&&FIG[f].alt===f),'il nome di ogni figura è la sua chiave (dati/figure.json alt), quello che dice il gioco dopo la risposta');
 check(SU.serve(item('A1-1')).length===0&&SU.serve(item('A2-1')).length===0&&SU.serve(item('A3-1')).join()==='gioco.suono.fon.sole'&&
-  SU.serve(item('B2-1')).join()==='gioco.suono.fon.ape'&&SU.serve(item('B3-1')).join()==='gioco.suono.fon.cane,gioco.suono.c.B3.1','SU3: A3, B1, B2, B3 hanno bisogno dei file dei suoni; A1 e A2 no');
+  SU.serve(item('B2-1')).join()==='gioco.suono.fon.ape'&&SU.serve(item('B3-1')).join()==='gioco.suono.c.B3.1','SU3: A3, B1, B2 hanno bisogno dei file dei suoni, B3 della consegna (suoni dentro); A1 e A2 no (LUC-253: B3 senza fon)');
 check(JSON.stringify(SU.livelli(D,()=>false))==='{"a":["A1","A2"],"b":[],"c":[]}','SU3: senza i suoni approvati restano solo A1 e A2');
 check(JSON.stringify(SU.livelli(D,()=>true))===JSON.stringify(D.livelli),'con tutti i file ci sono tutti i livelli');
 check(SU.usabili(D,'A3',k=>k!=='gioco.suono.fon.sole').every(it=>it.parola!=='sole')&&SU.usabili(D,'A3',k=>k!=='gioco.suono.fon.sole').length===12,'SU3: un suono che non ha passato l\'ascolto toglie il suo item');
@@ -29,16 +29,17 @@ check(SU.usabili(D,'A3',k=>k!=='gioco.suono.fon.sole').every(it=>it.parola!=='so
   check(a.testo==='ca … ne'&&!a.solo&&a.chiave==='gioco.suono.sil.cane','A1: Lu dice «ca … ne» (sillabe: se manca il file, la voce del telefono)');
   check(b.testo==='s … o … l … e'&&b.solo&&c.solo&&c.testo==='Cambia p con c in pane. Cosa senti?','A3 e B3: suoni isolati senza ripiego');
   check(d.testo==='Tocca la figura che comincia come sole.'&&d.chiave==='gioco.suono.c.A2.1'&&e.testo==='Quanti suoni senti in ape?','§2.7: consegne per item c.<livello>.<n>')}
-{const a=SU.aiuto3(item('A1-1'),t),b=SU.aiuto3(item('A2-1'),t),c=SU.aiuto3(item('B3-1'),t);
-  check(t('gioco.suono.aiuto3',a)==='Ascolta con me: cane, ca … ne.'&&t('gioco.suono.aiuto3',b)==='Ascolta con me: sole, sedia.'&&t('gioco.suono.aiuto3',c)==='Ascolta con me: cane, c … a … n … e.'&&c.pezzo.solo,
-    '§2.5 scalino 3: la parola e i suoni (A1 le sillabe, A2 il modello e la parola giusta)')}
+{const a=SU.aiuto3(item('A1-1'),t),b=SU.aiuto3(item('A2-1'),t),c=SU.aiuto3(item('B3-1'),t),d=SU.aiuto3(item('A3-1'),t);
+  check(t('gioco.suono.aiuto3',a)==='Ascolta con me: cane, ca … ne.'&&t('gioco.suono.aiuto3',d)==='Ascolta con me: sole, s … o … l … e.'&&d.pezzo.solo,'§2.5 scalino 3: la parola e i suoni (A1 le sillabe)');
+  check(t('gioco.suono.aiuto3',b)+' '+b.dopo.testo==='Ascolta con me: sole, sedia. Cominciano uguali.'&&b.dopo.chiave==='gioco.suono.aiuto3.uguali','LUC-253: A2 scalino 3 «Ascolta con me: sole, sedia. Cominciano uguali.»');
+  check(t('gioco.suono.aiuto3',c)==='Ascolta con me: pane, cane.'&&!c.pezzo.solo,'LUC-253: B3 scalino 3 le due parole intere, «Ascolta con me: pane, cane.»')}
 check(SU.nomePrima(item('A2-1'))&&SU.nomePrima(item('B3-1'))&&!['A1-1','A3-1','B1-1','B2-1'].some(id=>SU.nomePrima(item(id))),'SU5: il nome prima della risposta solo in A2 e B3');
 check(T['gioco.suono.fine']==='Hai ascoltato fino in fondo. Accendi la lucciola.','G2 di Elena: «Hai ascoltato fino in fondo.»');
 const testi=Object.keys(T).filter(k=>k.startsWith('gioco.suono.'));
 check(!testi.some(k=>/sbagliat|errore|veloce|bravo|orecchio/i.test(T[k])),'GI: niente «sbagliato», niente lodi al talento nei testi');
 
 /* ---- nel browser ---- */
-const fon={};for(const it of tutti){fon['_f'+it.id]=`gioco.suono.fon.${it.parola}.mp3`;if(it.liv==='B3')fon['_c'+it.id]=`gioco.suono.c.B3.${it.n}.mp3`}
+const fon={};for(const it of tutti){if(['A3','B1','B2'].includes(it.liv))fon['_f'+it.id]=`gioco.suono.fon.${it.parola}.mp3`;if(it.liv==='B3')fon['_c'+it.id]=`gioco.suono.c.B3.${it.n}.mp3`}
 const URL_APP=process.argv[2]||'http://localhost:8099/app.html';
 const b=await puppeteer.launch({executablePath:process.env.CHROME||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:'new',args:['--no-sandbox']});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -108,7 +109,7 @@ const isolatoAlTelefono=v=>v.some(x=>!x.startsWith('mp3:')&&/(^|\s)\S … \S( |$
   check(s.hint===T['gioco.suono.consegna.ascolta'],'§2.1: il modello non si scrive');
   await pg.$eval(`[data-sub="suono"] .suAscolta[data-nome="${it.figure[1]}"]`,e=>e.click());await sleep(100);v=await voce(pg);s=await stato(pg);
   check(v.includes(it.figure[1])&&s.item===it.id&&s.scelte.every(y=>!/giusta|acceso/.test(y.cl))&&s.hint===T['gioco.suono.consegna.ascolta'],'SU5: «Ascolta» dice il nome e non conta come risposta');
-  const a3=t('gioco.suono.aiuto3',{parola:it.modello,suoni:it.parola});
+  const a3=t('gioco.suono.aiuto3',{parola:it.modello,suoni:it.parola})+' '+T['gioco.suono.aiuto3.uguali'];
   for(let k=0;k<3;k++)await tocca(pg,it.figure[1]);s=await finche(pg,y=>y.hint===a3);
   check(s.hint===a3,'A2 scalino 3: «'+a3+'»');
   check(pg.errs.length===0,'nessun errore in pagina (A2): '+pg.errs.join(' | '));await pg.close()}

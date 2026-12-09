@@ -92,7 +92,7 @@ for(const f of ['a','b','c']){
       const sb=it.s.find(x=>x!==it.b);
       await tocca(sb);await sleep(60);
       if((await stato()).vuoto.trim())maiSbagliata=false;
-      const a1=T['gioco.parola.aiuto1.'+it.fam];check(await pg.$eval('#avvHint',e=>e.textContent)===a1&&await voce()===norm(a1),`fascia ${f}: aiuto 1 di Paolo per la famiglia ${it.fam}`);
+      const a1=T[it.fam==='H'?'avv.parola.aiuto1.H':'gioco.parola.aiuto1.'+it.fam];check(await pg.$eval('#avvHint',e=>e.textContent)===a1&&await voce()===norm(a1),`fascia ${f}: aiuto 1 di Paolo per la famiglia ${it.fam}`);
       if(it.fam==='D'||it.fam==='S')check(await aspetta(w=>__voce.slice(-1)[0]?.includes(w),2000,it.leggi.toLowerCase()==='luna'?'parola.luna':'parola.'),`fascia ${f}: dopo l'aiuto 1 Lu ridice la parola piano`);
       await tocca(sb);await sleep(60);
       check(await pg.$eval('#avvHint',e=>e.textContent)===T['avv.aiuto2']&&await pg.evaluate(b=>[...document.querySelectorAll('#avvPezzi .chip')].find(c=>c.dataset.v===b).classList.contains('show'),it.b),`fascia ${f}: aiuto 2, il pezzo giusto si accende`);

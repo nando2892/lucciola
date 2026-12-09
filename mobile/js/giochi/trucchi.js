@@ -85,7 +85,10 @@ g.LuTrucchi=api;if(typeof module==='object'&&module.exports){module.exports=api;
   function mostra(){S.progresso(P);S.gioco.dataset.item=it.id;
     q('.trOp').textContent=scritta(it,t)+'\u00a0=\u00a0?';cor.hidden=true;cor.innerHTML='';av.hidden=true;
     /* le 3 risposte in ordine che cambia (TR1) */
-    box.innerHTML=A.shuffle(it.risposte).map(n=>`<button class="trRisp" type="button" data-n="${n}" aria-label="${t('gioco.trucchi.risposta.aria',{n})}">${n}</button>`).join('');
+    /* TR7 (LUC-253): sotto ogni risposta «Ascolta» dice solo il numero; non risponde, non è uno scalino, non si registra.
+       Solo con il file del numero (gioco.trucchi.n.<n>, o numero.<n> della Linea): niente voce del telefono per i numeri */
+    box.innerHTML=A.shuffle(it.risposte).map(n=>{const k=chiaveNumero(n);return`<div class="trPosto"><button class="trRisp" type="button" data-n="${n}" aria-label="${t('gioco.trucchi.risposta.aria',{n})}">${n}</button>`+
+      (k?`<button class="btn w trAscolta" type="button" data-k="${k}" data-n="${n}" aria-label="${t('gioco.trucchi.ascolta.aria',{numero:n})}"><svg class="ico" aria-hidden="true"><use href="#ico-ascolta"/></svg></button>`:'')+'</div>'}).join('');
     const cons=t('gioco.trucchi.consegna');S.hint(cons);
     const op=detta(it,t),ch=['gioco.trucchi.op.'+it.id];
     /* alla prima prova Lu dice il trucco del giorno, poi l'operazione */
@@ -96,7 +99,10 @@ g.LuTrucchi=api;if(typeof module==='object'&&module.exports){module.exports=api;
   function mostraCornice(){cor.innerHTML=disegno(it);cor.hidden=false;cor.setAttribute('role','img');cor.setAttribute('aria-label',t('gioco.trucchi.aiuto1.'+it.id))}
   /* fine della prova: la cornice resta, si va avanti solo con «Avanti» (TR3) */
   function chiudi(){mostraCornice();box.querySelectorAll('.trRisp').forEach(b=>{b.disabled=true;b.classList.toggle('giusta',+b.dataset.n===it.ris)});av.hidden=false;av.focus()}
-  box.addEventListener('click',e=>{const b=e.target.closest('.trRisp');if(!b||!it||!P||P.chiusa)return;
+  const chiaveNumero=n=>['gioco.trucchi.n.'+n,'numero.'+n].find(A.voceHa)||null;
+  box.addEventListener('click',e=>{const as=e.target.closest('.trAscolta');
+    if(as){A.ascolta(String(as.dataset.n),as,{chiavi:[as.dataset.k],testi:[N.inParole(+as.dataset.n)],senzaRipiego:true});return}
+    const b=e.target.closest('.trRisp');if(!b||!it||!P||P.chiusa)return;
     if(+b.dataset.n===it.ris){P.giusta();S.lu('felice');const k='gioco.trucchi.giusto.'+it.id;
       S.hint(t('gioco.trucchi.giusto',{op:scritta(it,t),ris:it.ris}));S.parla(t('gioco.trucchi.giusto',{op:detta(it,t),ris:N.inParole(it.ris)}),[k]);chiudi();return}
     /* non giusta: niente colore, niente scossa (G3); sale lo scalino */

@@ -51,14 +51,14 @@ for(const it of tutti)for(const k of ['aiuto1','aiuto3'])for(const w of TR.aVoce
 const URL_APP=process.argv[2]||'http://localhost:8099/app.html';
 const b=await puppeteer.launch({executablePath:process.env.CHROME||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:'new',args:['--no-sandbox']});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function apri(fascia,i){const pg=await b.newPage();await pg.setViewport({width:360,height:800,isMobile:true,hasTouch:true});const errs=[];pg.on('pageerror',e=>errs.push(e.message));
+async function apri(fascia,i,ind=indice){const pg=await b.newPage();await pg.setViewport({width:360,height:800,isMobile:true,hasTouch:true});const errs=[];pg.on('pageerror',e=>errs.push(e.message));
   pg.on('console',m=>{if(/chiave mancante/.test(m.text()))errs.push(m.text())});
   await pg.evaluateOnNewDocument((f,i,indice)=>{window.__voce=[];localStorage.setItem('lu-fascia',JSON.stringify(f));
     if(i!=null)localStorage.setItem('lu-giochi2',JSON.stringify({['trucchi-'+f]:{liv:i}}));
     const fe=window.fetch;window.fetch=(x,...r)=>/voce\/indice\.json/.test(String(x))?Promise.resolve(new Response(JSON.stringify(indice))):fe(x,...r);
     window.Audio=class{constructor(src){this.src=src}play(){window.__voce.push('mp3:'+this.src.split('/').pop().split('?')[0]);setTimeout(()=>this.onended&&this.onended(),20);return Promise.resolve()}pause(){}};
     class U{constructor(t){this.text=t}}window.SpeechSynthesisUtterance=U;
-    Object.defineProperty(window,'speechSynthesis',{value:{speaking:false,cancel(){},getVoices(){return[{lang:'it-IT',localService:true}]},speak(u){window.__voce.push(u.text);setTimeout(()=>u.onend&&u.onend(),20)}}})},fascia,i,indice);
+    Object.defineProperty(window,'speechSynthesis',{value:{speaking:false,cancel(){},getVoices(){return[{lang:'it-IT',localService:true}]},speak(u){window.__voce.push(u.text);setTimeout(()=>u.onend&&u.onend(),20)}}})},fascia,i,ind);
   await pg.goto(URL_APP+'#giochi',{waitUntil:'networkidle0'});await pg.mouse.click(5,5);pg.errs=errs;return pg}
 const gioca=async pg=>{await pg.$eval('[data-game="trucchi"]',e=>e.click());await finche(pg,s=>s.item);return pg};
 const stato=pg=>pg.evaluate(()=>{const v=document.querySelector('[data-sub="trucchi"]'),r=[...v.querySelectorAll('.trRisp')];
@@ -133,6 +133,18 @@ for(const [i,l] of [[0,'C1'],[1,'C2'],[2,'C3']]){const pg=await gioca(await apri
   const riga=await pg.evaluate(()=>document.fonts.ready.then(()=>{const o=document.querySelector('[data-sub="trucchi"] .trOp');return o.getBoundingClientRect().height<parseFloat(getComputedStyle(o).fontSize)*1.6}));
   check(s.cornice&&larg&&riga,l+': la cornice si vede, niente esce di lato, l\'operazione sta su una riga a 360 px ('+s.op+')');
   check(pg.errs.length===0,'nessun errore in pagina ('+l+'): '+pg.errs.join(' | '));await pg.close()}
+/* TR7 (LUC-253): «Ascolta» sotto ogni risposta, solo con il file del numero; dice il numero e non risponde */
+{let pg=await gioca(await apri('b',0));check((await pg.$$('[data-sub="trucchi"] .trAscolta')).length===0,'TR7: senza i file dei numeri niente «Ascolta» (niente voce del telefono)');await pg.close();
+  const ind2={...indice};for(const it of tutti)for(const n of it.risposte)ind2['_n'+n]=`gioco.trucchi.n.${n}.mp3`;
+  pg=await gioca(await apri('b',0,ind2));let s=await stato(pg);const it=item(s.item);
+  const m=await pg.$$eval('[data-sub="trucchi"] .trPosto',r=>r.map(p=>{const a=p.querySelector('.trRisp').getBoundingClientRect(),b=p.querySelector('.trAscolta').getBoundingClientRect();
+    return{w:b.width,h:b.height,gap:b.top-a.bottom,aria:p.querySelector('.trAscolta').getAttribute('aria-label'),n:p.querySelector('.trRisp').dataset.n}}));
+  check(m.length===3&&m.every(x=>x.w>=44&&x.h>=44&&x.gap>=8&&x.aria==='Ascolta '+x.n),'TR7: sotto ogni risposta «Ascolta» di almeno 44 px, a 8 px o più, «Ascolta {numero}» ('+m.map(x=>Math.round(x.w)+'×'+Math.round(x.h)+'/'+Math.round(x.gap)).join(' ')+')');
+  check(await pg.$eval('[data-sub="trucchi"]',e=>e.scrollWidth<=e.clientWidth+1),'TR7: 360 px, niente esce di lato');
+  await sleep(200);await voce(pg);const x=it.risposte[1];await pg.$eval(`[data-sub="trucchi"] .trAscolta[data-n="${x}"]`,e=>e.click());await sleep(120);
+  const v=await voce(pg);s=await stato(pg);
+  check(v.includes(`mp3:gioco.trucchi.n.${x}.mp3`)&&!s.giusta.length&&!s.spente&&!s.cornice&&s.item===it.id,'TR7: «Ascolta» dice il numero e non risponde, non è uno scalino ('+v.join(' | ')+')');
+  check(pg.errs.length===0,'nessun errore in pagina (TR7): '+pg.errs.join(' | '));await pg.close()}
 await b.close();
 for(const m of ko)console.log('✗',m);
 console.log(`${ok.length} ok, ${ko.length} ko`);process.exit(ko.length?1:0);

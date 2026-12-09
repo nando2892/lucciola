@@ -45,9 +45,8 @@ check(pochi.length===0||pochi.every(k=>['S3'].includes(k)),'PA3: ogni famiglia h
 /* PA9: consegne ≤ 12 parole, aiuti ≤ 10 */
 const parole=s=>s.replace(/\{[^}]+\}/g,'X').split(/\s+/).filter(w=>/\p{L}/u.test(w)).length;
 for(const k of ['nome','descrizione','consegna','consegna.frase','fine'])check(parole(T['gioco.parola.'+k])<=12,'PA9: consegna '+k+' ≤ 12 parole');
-/* aiuto1.H è il testo di Paolo in §1.5: 11 parole se si conta la "h" da sola. Lo segnalo a Paolo e Giorgio, non lo cambio io */
-const PA9_DA_DECIDERE=['gioco.parola.aiuto1.H'];
-for(const k of Object.keys(T).filter(k=>/^gioco\.parola\.(aiuto|giusto)/.test(k)))check(parole(T[k])<=(PA9_DA_DECIDERE.includes(k)?11:10),'PA9: aiuto '+k+' ≤ 10 parole');
+/* aiuto1.H: testo nuovo di 10 parole («serve la h», decisione LUC-253) */
+for(const k of Object.keys(T).filter(k=>/^gioco\.parola\.(aiuto|giusto)/.test(k)))check(parole(T[k])<=10,'PA9: aiuto '+k+' ≤ 10 parole');
 check(!Object.keys(T).filter(k=>k.startsWith('gioco.parola.')).some(k=>/veloce|presto|record|sbagliat|errore|\bno!/i.test(T[k])),'GI: niente parole di velocità o di errore');
 check(T['gioco.parola.famiglia.D']==='Doppie'&&!/grandi/i.test(Object.keys(T).filter(k=>k.startsWith('gioco.parola.liv')).map(k=>T[k]).join()),'G4: D3 si vede solo come «Doppie»');
 
