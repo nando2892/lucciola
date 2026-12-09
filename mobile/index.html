@@ -406,8 +406,8 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 .stSicura{display:flex;flex-direction:column;gap:12px;outline:2px solid var(--ink)}
 /* B3 (pre-QA di Davide): miniatura fissa in alto anche quando la pagina scorre (§5.3, Sofia §5) */
 .rFoto{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:3;background:var(--card);padding:6px 0;margin:-6px 0}
-.rFoto button{flex:none;width:96px;height:96px;border-radius:12px;overflow:hidden;box-shadow:var(--press);padding:0}
-.rFoto img{width:96px;height:96px;object-fit:cover;display:block}
+.rFoto button{flex:none;width:96px;height:96px;border-radius:12px;overflow:hidden;box-shadow:var(--press);padding:0;border:2px solid var(--ink)}
+.rFoto img{width:100%;height:100%;object-fit:cover;display:block}
 #rFotoGrande img{width:100%;height:auto;max-height:70vh;object-fit:contain;border-radius:12px}
 #rOut span{cursor:pointer}
 .gSez summary{min-height:48px;display:flex;align-items:center;font-family:var(--f-display);font-weight:700;font-size:1.15em;cursor:pointer}
@@ -471,6 +471,11 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 [data-s="strumenti"]{position:relative}
 .tmMini{position:absolute;top:0;right:0;z-index:2;width:44px;height:44px;padding:8px;border:0;background:none;border-radius:50%}
 .tmMini .tmDisco{width:28px;border-width:3px}
+/* N2 (Sofia, LUC-256): due lancette navy segnano il confine tra parte piena e vuota; seguono --p senza transizioni */
+.tmDisco{position:relative}
+.tmDisco::before,.tmDisco::after{content:"";position:absolute;left:calc(50% - 1.5px);top:0;width:3px;height:50%;background:var(--ink);border-radius:2px;transform-origin:50% 100%}
+.tmDisco::after{transform:rotate(calc(var(--p)*360deg))}
+.tmMini .tmDisco::before,.tmMini .tmDisco::after{left:calc(50% - 1px);width:2px}
 .tmMini:not([hidden])~.subview>.back{margin-right:52px}
 .agTesta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .agTesta .btn{min-height:48px;padding:8px 10px}
@@ -768,7 +773,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
           <div class="rFoto" id="rFoto" hidden><button type="button" id="rFotoBtn" data-t-attr="aria-label=strumento.read.foto.aria" aria-label="Ingrandisci la foto"><img id="rFotoImg" alt=""></button><p class="muted"><span data-t="strumento.read.foto.tocca">Tocca la foto per ingrandirla.</span> <span data-t="strumento.read.foto.nonsalva">La foto non si salva.</span></p></div>
           <label for="rText" class="muted" data-t="strumento.read.etichetta">Scrivi o incolla qui il testo</label>
           <textarea id="rText"></textarea>
-          <div class="seg" id="rRate" role="group" data-t-attr="aria-label=strumento.read.velocita.aria" aria-label="Velocità di lettura"><button type="button" data-v="0.7" data-t="strumento.read.velocita.piano">Piano</button><button type="button" data-v="0.85" data-t="strumento.read.velocita.normale">Normale</button><button type="button" data-v="1.05" data-t="strumento.read.velocita.veloce">Svelta</button></div>
+          <div class="seg" id="rRate" role="group" data-t-attr="aria-label=strumento.read.velocita.aria" aria-label="Velocità di lettura"><button type="button" data-v="0.7" data-t="strumento.read.velocita.piano">Piano</button><button type="button" data-v="0.85" data-t="strumento.read.velocita.normale">Normale</button><button type="button" data-v="1.05" data-t="strumento.read.velocita.veloce">Vivace</button></div>
           <button class="btn y" type="button" id="rGo"><svg class="ico" aria-hidden="true"><use href="#ico-ascolta"/></svg><span data-t="strumento.read.vai">Leggi ad alta voce</span></button>
           <button class="btn y" type="button" id="rStop" hidden><svg class="ico" aria-hidden="true"><use href="#stopv"/></svg><span data-t="strumento.read.ferma">Ferma</span></button>
           <p class="note" id="rMsg" role="status" aria-live="polite"></p>
