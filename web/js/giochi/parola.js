@@ -19,6 +19,11 @@ const parola={
   /* audio con la voce di Lu (§1.9): parola normale e parola piano per D e S, frase intera per H, AP, AC */
   voce:it=>it.fam==='D'||it.fam==='S'?'gioco.parola.w.'+it.parola.toLowerCase():'gioco.parola.f.'+it.id,
   piano:it=>it.fam==='D'||it.fam==='S'?'gioco.parola.piano.'+it.parola.toLowerCase():null,
+  /* nome del pezzo per il lettore di schermo, lettera per lettera (pre-QA B2, LUC-252): letto intero, «ho» e «o», «un'» e «un», «è» e «e»
+     suonano uguali. nomi: le lettere dell'Alfabetiere (giochi.it.json → alfa_lettere); "acca, o", "u, enne, apostrofo", "e con l'accento" */
+  compita:(pezzo,nomi,t)=>[...pezzo.normalize('NFC')].map(c=>{if(c==="'"||c==='’')return t('gioco.parola.pezzo.apostrofo');
+    const base=c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),n=nomi[base]||base;
+    return base!==c.toLowerCase()?t('gioco.parola.pezzo.accento',{l:n}):n}).join(', '),
   /* livelli (famiglie) di una fascia, dai dati */
   items:(dati,liv)=>(dati&&dati.item&&dati.item[liv])||[]};
 g.LuParola=parola;if(typeof module==='object'&&module.exports){module.exports=parola;return}
@@ -26,7 +31,7 @@ g.LuParola=parola;if(typeof module==='object'&&module.exports){module.exports=pa
 (window.LuModuli=window.LuModuli||[]).push(A=>{const {$$,t}=A;
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const motore=A.motore.crea(A.store);
-  let D=null,P=null,it=null,scelta=null,primo=true;
+  let D=null,P=null,it=null,scelta=null,primo=true,nomi={};
   /* nomi delle famiglie per il bambino: D3 e S3 solo "Doppie" e "Suoni difficili" (G4 di Elena) */
   const SOTTO=['D1','D2','S1','S2'],nomeLiv=l=>t('gioco.parola.famiglia.'+l.replace(/\d$/,''))+(SOTTO.includes(l)?' · '+t('gioco.parola.liv.'+l):'');
   const S=A.schermoGioco({id:'parola',def:()=>D.livelli,nomeLiv,scegliTit:t('gioco.parola.famiglia.scegli'),
@@ -38,7 +43,7 @@ g.LuParola=parola;if(typeof module==='object'&&module.exports){module.exports=pa
   const fisso=()=>{const x=A.store.get('parola-famiglia','');const {propri}=A.motore.livelliDi(D.livelli,A.fascia());return propri.includes(x)?x:null};
 
   /* una partita nuova: famiglia fissata dal grande, scelta dal bambino o proposta dal motore */
-  function avvia(){A.item().then(I=>{D=I.parola;if(!D)return;const f=fisso();
+  function avvia(){A.item().then(I=>{D=I.parola;if(!D)return;nomi=Object.fromEntries(((I.alfa_lettere||{}).lettere||[]).map(x=>[x.l,x.nome]));const f=fisso();
     P=motore.partita({id:'parola',fascia:A.fascia(),def:D.livelli,fisso:f,livello:f?null:scelta,items:l=>parola.items(D,l),semplice:parola.semplice});
     S.inizio(P,f);primo=true;prossima()})}
 
@@ -55,7 +60,7 @@ g.LuParola=parola;if(typeof module==='object'&&module.exports){module.exports=pa
     const [,unito,resto]=post.match(/^(\s?\S*)([\s\S]*)$/);
     q('.paParola').innerHTML=`<span>${esc(pre)}</span><span class="paUnito"><span class="paBuco" role="img" aria-label="${esc(t('gioco.parola.buco.aria'))}"></span>${esc(unito)}</span><span>${esc(resto)}</span>`;
     const pz=A.shuffle(it.pezzi);pezziBox.classList.toggle('tre',pz.length>2);
-    pezziBox.innerHTML=pz.map(x=>`<button class="paPezzo" type="button" data-v="${esc(x)}" aria-label="${esc(t('gioco.parola.pezzo.aria',{pezzo:x}))}">${esc(x)}</button>`).join('');
+    pezziBox.innerHTML=pz.map(x=>`<button class="paPezzo" type="button" data-v="${esc(x)}" aria-label="${esc(t('gioco.parola.pezzo.aria',{pezzo:parola.compita(x,nomi,t)}))}">${esc(x)}</button>`).join('');
     /* le lettere di Atkinson possono arrivare dopo: si rimisura quando ci sono */
     larghezza();const ora=it;if(document.fonts)document.fonts.load(getComputedStyle(q('.paParola')).font).then(()=>{if(it===ora&&!q('.paBuco.pieno'))larghezza()},()=>{});
     const cons=t(it.frase?'gioco.parola.consegna.frase':'gioco.parola.consegna');hint(cons);

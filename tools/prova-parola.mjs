@@ -11,6 +11,11 @@ const PA=require('../js/giochi/parola.js'),M=require('../js/giochi/motore.js');
 const G=JSON.parse(readFileSync(u('testi/giochi.it.json'),'utf8')).parola,T=JSON.parse(readFileSync(u('testi/app.it.json'),'utf8'));
 const FIG=JSON.parse(readFileSync(u('dati/figure.json'),'utf8')).figure;
 const ok=[],ko=[];const check=(c,m)=>(c?ok:ko).push(m);
+/* pre-QA B2 (LUC-252): il nome dei pezzi per il lettore di schermo, lettera per lettera */
+{const T0=JSON.parse(readFileSync(new URL('../testi/app.it.json',import.meta.url),'utf8')),G0=JSON.parse(readFileSync(new URL('../testi/giochi.it.json',import.meta.url),'utf8'));
+  const t0=(k,v={})=>T0[k].replace(/\{(\w+)\}/g,(_,x)=>v[x]),nomi=Object.fromEntries(G0.alfa_lettere.lettere.map(x=>[x.l,x.nome])),c=x=>PA.compita(x,nomi,t0);
+  check(c('ho')==='acca, o'&&c('o')==='o'&&c("un'")==='u, enne, apostrofo'&&c('è')==="e con l'accento"&&c('tt')==='ti, ti','pre-QA B2: pezzi lettera per lettera per il lettore di schermo («acca, o», «u, enne, apostrofo», «e con l\'accento»)');
+  check([...new Set(Object.values(G0.parola.item).flat().flatMap(x=>x.pezzi))].every(p=>!/undefined|\{/.test(c(p))),'pre-QA B2: ogni pezzo degli item ha un nome compitato')}
 const tutti=Object.values(G.item).flat();
 
 /* ---- dati e modello ---- */

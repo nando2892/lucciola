@@ -155,12 +155,15 @@ g.LuSalta=api;if(typeof module==='object'&&module.exports){module.exports=api;re
   /* tocco sulla striscia */
   svg.addEventListener('click',e=>{if(!it||occupato||P.chiusa)return;const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width;
     const v=tocco(L,(x-PAD)/(W-2*PAD));if(L.segnaposto)metti(v);else salta(v)});
-  /* tastiera, in tutti i livelli: le frecce muovono il segnaposto, Invio è «Salta qui» */
+  /* tastiera, in tutti i livelli: le frecce muovono il segnaposto, Invio è «Salta qui».
+     Nei livelli dove il tocco fa saltare subito, appena il segnaposto si muove con i tasti compaiono anche ‹ › e «Salta qui»:
+     con VoiceOver e TalkBack il tocco arriva al centro della striscia, e senza «Salta qui» si potrebbe rispondere solo il centro (pre-QA B1, LUC-252) */
+  const passo=d=>d*(L.tacche?1:(L.max-L.min)/20);
   svg.addEventListener('keydown',e=>{if(!it||occupato)return;const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];
-    if(d){e.preventDefault();metti(sposta(L,posto!=null?posto:lu,d*(L.tacche?1:(L.max-L.min)/20)))}
+    if(d){e.preventDefault();q('.slComandi').hidden=false;metti(sposta(L,posto!=null?posto:lu,passo(d)))}
     else if((e.key==='Enter'||e.key===' ')&&posto!=null){e.preventDefault();salta(posto)}});
-  q('.slMeno').onclick=()=>{if(it&&!occupato)metti(sposta(L,posto!=null?posto:lu,-1))};
-  q('.slPiu').onclick=()=>{if(it&&!occupato)metti(sposta(L,posto!=null?posto:lu,1))};
+  q('.slMeno').onclick=()=>{if(it&&!occupato)metti(sposta(L,posto!=null?posto:lu,passo(-1)))};
+  q('.slPiu').onclick=()=>{if(it&&!occupato)metti(sposta(L,posto!=null?posto:lu,passo(1)))};
   q('.slSalta').onclick=()=>{if(posto!=null)salta(posto)};
 
   A.gioco({id:'linea',avvia,lascia:()=>{S.ferma();P=null;it=null;scelta=null}});

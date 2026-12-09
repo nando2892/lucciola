@@ -148,6 +148,15 @@ const lontanoDa=(liv,n)=>{const x=L[liv],d=x.max-x.min;return n-x.min>d/2?x.min+
   for(let i=0;i<Math.round(Math.abs(n-v)/5);i++)await pg.keyboard.press(n>v?'ArrowRight':'ArrowLeft');
   await pg.keyboard.press('Enter');
   check((await finche(pg,x=>x.segno)).segno,'LI7: frecce (di 5) e Invio anche in B1');
+  /* pre-QA B1 (LUC-252): con VoiceOver e TalkBack il tocco arriva al centro, quindi dopo le frecce servono ‹ › e «Salta qui» */
+  s=await aspetta(pg,'B1:'+n);
+  if(!s.fine&&!s.toste){n=numero(s);check(await pg.$eval('.slComandi',e=>e.hidden),'B1: senza tastiera niente ‹ › e «Salta qui» (il tocco salta subito)');
+    await pg.$eval('.slLinea',e=>e.focus());await pg.keyboard.press('ArrowRight');await sleep(30);
+    check(!(await pg.$eval('.slComandi',e=>e.hidden))&&!(await pg.$eval('.slSalta',e=>e.disabled)),'pre-QA B1: dopo le frecce compaiono ‹ › e «Salta qui» anche in B1');
+    const w=+(await pg.$eval('.slLinea',e=>e.getAttribute('aria-valuenow')));
+    for(let i=0;i<Math.round(Math.abs(n-w)/5);i++)await pg.$eval(n>w?'.slPiu':'.slMeno',e=>e.click());
+    await pg.$eval('.slSalta',e=>e.click());
+    check((await finche(pg,x=>x.segno)).segno,'pre-QA B1: ‹ › di 5 e «Salta qui» rispondono senza tastiera ('+n+')')}
   check(pg.errs.length===0,'nessun errore in pagina (B1): '+pg.errs.join(' | '));await pg.close()}
 
 /* C3: «È come il termometro» una volta all'inizio; C2: ‹ › di 0,05 fino a 0,25 */
