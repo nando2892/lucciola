@@ -45,7 +45,10 @@ A.schermoGioco=o=>{const id=o.id,v=document.createElement('div');v.className='su
     /* Lu parla: con i file della voce di Lu se ci sono tutti, se no con la voce del telefono (§0.1) */
     parla:(testo,chiavi,opt={})=>A.speak(testo,{...opt,...(chiavi&&chiavi.length&&chiavi.every(A.voceHa)?{chiavi,testi:[testo]}:{})}),
     /* partita nuova: il livello si vede sul pulsante, che sparisce se il grande l'ha fissato */
-    inizio:(p,fisso)=>{P=p;btn.hidden=!!fisso;btn.textContent=o.nomeLiv(p.livello);btn.setAttribute('aria-expanded','false');liv.hidden=true;toste.hidden=true;gioco.hidden=false},
+    inizio:(p,fisso)=>{P=p;btn.hidden=!!fisso;q('.gsRiascolta').hidden=false;q('.luHint').hidden=false;btn.textContent=o.nomeLiv(p.livello);btn.setAttribute('aria-expanded','false');liv.hidden=true;toste.hidden=true;gioco.hidden=false},
+    /* nessun livello della fascia da giocare (Pesca il suono in C, o senza i suoni approvati): si apre la lista con il Ripasso */
+    scegli:()=>{P=null;btn.hidden=true;btn.setAttribute('aria-expanded','true');q('.gsRiascolta').hidden=true;q('.luHint').hidden=true;toste.hidden=true;gioco.hidden=true;
+      q('.prog').innerHTML='';lista();liv.hidden=false;const b=liv.querySelector('button');if(b)b.focus()},
     progresso:p=>{q('.prog').innerHTML=[...Array(p.tot)].map((_,i)=>`<i class="${i<p.n?'ok':''}"></i>`).join('');
       q('.prova').textContent=t('gioco.comune.prova.aria',{n:p.n+1,totale:p.tot});S.lu('base')},
     /* G1 di Elena: dopo 3 prove di fila chiuse da Lu, una proposta sola (pausa, cambio gioco o si continua) */

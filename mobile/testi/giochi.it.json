@@ -582,224 +582,1152 @@
     ]
   },
   "suono": {
-    "_nota": "Pesca il suono B1 (spec-giochi-v2 §2.6, decisione LUC-240). Prima figura = giusta. Le riserve R1 e R2 entrano solo se un item non passa la prova delle figure di Sofia. Audio: gioco.suono.fon.<parola> e gioco.suono.w.<parola>.",
-    "B1": [
-      {
-        "id": "B1-1",
-        "suoni": [
-          "t",
-          "r",
-          "e",
-          "n",
-          "o"
-        ],
-        "figure": [
-          "treno",
-          "trono",
-          "tetto"
-        ]
-      },
-      {
-        "id": "B1-2",
-        "suoni": [
-          "t",
-          "r",
-          "o",
-          "m",
-          "b",
-          "a"
-        ],
-        "figure": [
-          "tromba",
-          "torta",
-          "gamba"
-        ]
-      },
-      {
-        "id": "B1-3",
-        "suoni": [
-          "b",
-          "r",
-          "u",
-          "c",
-          "o"
-        ],
-        "figure": [
-          "bruco",
-          "barca",
-          "ruota"
-        ]
-      },
-      {
-        "id": "B1-4",
-        "suoni": [
-          "p",
-          "a",
-          "n",
-          "d",
-          "a"
-        ],
-        "figure": [
-          "panda",
-          "pane",
-          "tenda"
-        ]
-      },
-      {
-        "id": "B1-5",
-        "suoni": [
-          "f",
-          "i",
-          "o",
-          "r",
-          "e"
-        ],
-        "figure": [
-          "fiore",
-          "fiamma",
-          "cuore"
-        ]
-      },
-      {
-        "id": "B1-6",
-        "suoni": [
-          "v",
-          "o",
-          "l",
-          "p",
-          "e"
-        ],
-        "figure": [
-          "volpe",
-          "vela",
-          "polpo"
-        ]
-      },
-      {
-        "id": "B1-7",
-        "suoni": [
-          "p",
-          "o",
-          "l",
-          "p",
-          "o"
-        ],
-        "figure": [
-          "polpo",
-          "volpe",
-          "pollo"
-        ]
-      },
-      {
-        "id": "B1-8",
-        "suoni": [
-          "d",
-          "r",
-          "a",
-          "g",
-          "o"
-        ],
-        "figure": [
-          "drago",
-          "ragno",
-          "trono"
-        ]
-      },
-      {
-        "id": "B1-9",
-        "suoni": [
-          "s",
-          "p",
-          "a",
-          "d",
-          "a"
-        ],
-        "figure": [
-          "spada",
-          "spugna",
-          "pala"
-        ]
-      },
-      {
-        "id": "B1-10",
-        "suoni": [
-          "c",
-          "a",
-          "s",
-          "c",
-          "o"
-        ],
-        "figure": [
-          "casco",
-          "cesto",
-          "mosca"
-        ]
-      },
-      {
-        "id": "B1-11",
-        "suoni": [
-          "f",
-          "l",
-          "a",
-          "u",
-          "t",
-          "o"
-        ],
-        "figure": [
-          "flauto",
-          "foca",
-          "lupo"
-        ]
-      },
-      {
-        "id": "B1-12",
-        "suoni": [
-          "s",
-          "c",
-          "a",
-          "r",
-          "p",
-          "a"
-        ],
-        "figure": [
-          "scarpa",
-          "scala",
-          "sciarpa"
-        ]
-      }
-    ],
-    "B1_riserve": [
-      {
-        "id": "R1",
-        "suoni": [
-          "p",
-          "i",
-          "u",
-          "m",
-          "a"
-        ],
-        "figure": [
-          "piuma",
-          "piede",
-          "puma"
-        ]
-      },
-      {
-        "id": "R2",
-        "suoni": [
-          "t",
-          "i",
-          "g",
-          "r",
-          "e"
-        ],
-        "figure": [
-          "tigre",
-          "topo",
-          "capra"
-        ]
-      }
-    ]
+    "_nota": "Pesca il suono (LUC-237): generato da tools/suono-item.mjs dalle tabelle di docs/spec-giochi-v2.md §2.6, non modificare a mano. figure[0] è la giusta. sillabe (A1) e suoni (A3, B1): i pezzi che dice Lu; conta (B2): quanti suoni. Le riserve R1 e R2 entrano solo con l'ok di Paolo (GI4). Audio: gioco.suono.sil.<parola>, fon.<parola>, c.<livello>.<n>, w.<parola> (§2.7).",
+    "livelli": {
+      "a": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "b": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "c": []
+    },
+    "item": {
+      "A1": [
+        {
+          "id": "A1-1",
+          "liv": "A1",
+          "n": 1,
+          "parola": "cane",
+          "sillabe": [
+            "ca",
+            "ne"
+          ],
+          "figure": [
+            "cane",
+            "casa",
+            "nave"
+          ]
+        },
+        {
+          "id": "A1-2",
+          "liv": "A1",
+          "n": 2,
+          "parola": "luna",
+          "sillabe": [
+            "lu",
+            "na"
+          ],
+          "figure": [
+            "luna",
+            "lupo",
+            "pane"
+          ]
+        },
+        {
+          "id": "A1-3",
+          "liv": "A1",
+          "n": 3,
+          "parola": "mela",
+          "sillabe": [
+            "me",
+            "la"
+          ],
+          "figure": [
+            "mela",
+            "mare",
+            "vela"
+          ]
+        },
+        {
+          "id": "A1-4",
+          "liv": "A1",
+          "n": 4,
+          "parola": "topo",
+          "sillabe": [
+            "to",
+            "po"
+          ],
+          "figure": [
+            "topo",
+            "torta",
+            "lupo"
+          ]
+        },
+        {
+          "id": "A1-5",
+          "liv": "A1",
+          "n": 5,
+          "parola": "sole",
+          "sillabe": [
+            "so",
+            "le"
+          ],
+          "figure": [
+            "sole",
+            "sedia",
+            "mela"
+          ]
+        },
+        {
+          "id": "A1-6",
+          "liv": "A1",
+          "n": 6,
+          "parola": "rana",
+          "sillabe": [
+            "ra",
+            "na"
+          ],
+          "figure": [
+            "rana",
+            "rosa",
+            "lana"
+          ]
+        },
+        {
+          "id": "A1-7",
+          "liv": "A1",
+          "n": 7,
+          "parola": "vaso",
+          "sillabe": [
+            "va",
+            "so"
+          ],
+          "figure": [
+            "vaso",
+            "vela",
+            "naso"
+          ]
+        },
+        {
+          "id": "A1-8",
+          "liv": "A1",
+          "n": 8,
+          "parola": "pera",
+          "sillabe": [
+            "pe",
+            "ra"
+          ],
+          "figure": [
+            "pera",
+            "pane",
+            "mela"
+          ]
+        },
+        {
+          "id": "A1-9",
+          "liv": "A1",
+          "n": 9,
+          "parola": "gatto",
+          "sillabe": [
+            "gat",
+            "to"
+          ],
+          "figure": [
+            "gatto",
+            "gallo",
+            "tetto"
+          ]
+        },
+        {
+          "id": "A1-10",
+          "liv": "A1",
+          "n": 10,
+          "parola": "fata",
+          "sillabe": [
+            "fa",
+            "ta"
+          ],
+          "figure": [
+            "fata",
+            "foca",
+            "patata"
+          ]
+        },
+        {
+          "id": "A1-11",
+          "liv": "A1",
+          "n": 11,
+          "parola": "farfalla",
+          "sillabe": [
+            "far",
+            "fal",
+            "la"
+          ],
+          "figure": [
+            "farfalla",
+            "formica",
+            "palla"
+          ]
+        },
+        {
+          "id": "A1-12",
+          "liv": "A1",
+          "n": 12,
+          "parola": "pallone",
+          "sillabe": [
+            "pal",
+            "lo",
+            "ne"
+          ],
+          "figure": [
+            "pallone",
+            "palla",
+            "limone"
+          ]
+        },
+        {
+          "id": "A1-13",
+          "liv": "A1",
+          "n": 13,
+          "parola": "patata",
+          "sillabe": [
+            "pa",
+            "ta",
+            "ta"
+          ],
+          "figure": [
+            "patata",
+            "pane",
+            "fata"
+          ]
+        },
+        {
+          "id": "A1-14",
+          "liv": "A1",
+          "n": 14,
+          "parola": "nave",
+          "sillabe": [
+            "na",
+            "ve"
+          ],
+          "figure": [
+            "nave",
+            "naso",
+            "luna"
+          ]
+        }
+      ],
+      "A2": [
+        {
+          "id": "A2-1",
+          "liv": "A2",
+          "n": 1,
+          "modello": "sole",
+          "parola": "sedia",
+          "figure": [
+            "sedia",
+            "luna",
+            "mela"
+          ]
+        },
+        {
+          "id": "A2-2",
+          "liv": "A2",
+          "n": 2,
+          "modello": "mela",
+          "parola": "mano",
+          "figure": [
+            "mano",
+            "rana",
+            "vaso"
+          ]
+        },
+        {
+          "id": "A2-3",
+          "liv": "A2",
+          "n": 3,
+          "modello": "luna",
+          "parola": "lupo",
+          "figure": [
+            "lupo",
+            "nave",
+            "sole"
+          ]
+        },
+        {
+          "id": "A2-4",
+          "liv": "A2",
+          "n": 4,
+          "modello": "nave",
+          "parola": "naso",
+          "figure": [
+            "naso",
+            "mela",
+            "fata"
+          ]
+        },
+        {
+          "id": "A2-5",
+          "liv": "A2",
+          "n": 5,
+          "modello": "rana",
+          "parola": "rosa",
+          "figure": [
+            "rosa",
+            "lana",
+            "topo"
+          ]
+        },
+        {
+          "id": "A2-6",
+          "liv": "A2",
+          "n": 6,
+          "modello": "fata",
+          "parola": "foca",
+          "figure": [
+            "foca",
+            "luna",
+            "nave"
+          ]
+        },
+        {
+          "id": "A2-7",
+          "liv": "A2",
+          "n": 7,
+          "modello": "vaso",
+          "parola": "vela",
+          "figure": [
+            "vela",
+            "casa",
+            "luna"
+          ]
+        },
+        {
+          "id": "A2-8",
+          "liv": "A2",
+          "n": 8,
+          "modello": "sedia",
+          "parola": "sale",
+          "figure": [
+            "sale",
+            "mano",
+            "rana"
+          ]
+        },
+        {
+          "id": "A2-9",
+          "liv": "A2",
+          "n": 9,
+          "modello": "mare",
+          "parola": "mucca",
+          "figure": [
+            "mucca",
+            "sole",
+            "nave"
+          ]
+        },
+        {
+          "id": "A2-10",
+          "liv": "A2",
+          "n": 10,
+          "modello": "lana",
+          "parola": "limone",
+          "figure": [
+            "limone",
+            "rosa",
+            "mela"
+          ]
+        }
+      ],
+      "A3": [
+        {
+          "id": "A3-1",
+          "liv": "A3",
+          "n": 1,
+          "parola": "sole",
+          "suoni": [
+            "s",
+            "o",
+            "l",
+            "e"
+          ],
+          "figure": [
+            "sole",
+            "sedia",
+            "luna"
+          ]
+        },
+        {
+          "id": "A3-2",
+          "liv": "A3",
+          "n": 2,
+          "parola": "luna",
+          "suoni": [
+            "l",
+            "u",
+            "n",
+            "a"
+          ],
+          "figure": [
+            "luna",
+            "lupo",
+            "naso"
+          ]
+        },
+        {
+          "id": "A3-3",
+          "liv": "A3",
+          "n": 3,
+          "parola": "mela",
+          "suoni": [
+            "m",
+            "e",
+            "l",
+            "a"
+          ],
+          "figure": [
+            "mela",
+            "mare",
+            "mano"
+          ]
+        },
+        {
+          "id": "A3-4",
+          "liv": "A3",
+          "n": 4,
+          "parola": "nave",
+          "suoni": [
+            "n",
+            "a",
+            "v",
+            "e"
+          ],
+          "figure": [
+            "nave",
+            "naso",
+            "mela"
+          ]
+        },
+        {
+          "id": "A3-5",
+          "liv": "A3",
+          "n": 5,
+          "parola": "rana",
+          "suoni": [
+            "r",
+            "a",
+            "n",
+            "a"
+          ],
+          "figure": [
+            "rana",
+            "rosa",
+            "lana"
+          ]
+        },
+        {
+          "id": "A3-6",
+          "liv": "A3",
+          "n": 6,
+          "parola": "naso",
+          "suoni": [
+            "n",
+            "a",
+            "s",
+            "o"
+          ],
+          "figure": [
+            "naso",
+            "nave",
+            "vaso"
+          ]
+        },
+        {
+          "id": "A3-7",
+          "liv": "A3",
+          "n": 7,
+          "parola": "vaso",
+          "suoni": [
+            "v",
+            "a",
+            "s",
+            "o"
+          ],
+          "figure": [
+            "vaso",
+            "vela",
+            "naso"
+          ]
+        },
+        {
+          "id": "A3-8",
+          "liv": "A3",
+          "n": 8,
+          "parola": "fata",
+          "suoni": [
+            "f",
+            "a",
+            "t",
+            "a"
+          ],
+          "figure": [
+            "fata",
+            "foca",
+            "rana"
+          ]
+        },
+        {
+          "id": "A3-9",
+          "liv": "A3",
+          "n": 9,
+          "parola": "mare",
+          "suoni": [
+            "m",
+            "a",
+            "r",
+            "e"
+          ],
+          "figure": [
+            "mare",
+            "mano",
+            "pane"
+          ]
+        },
+        {
+          "id": "A3-10",
+          "liv": "A3",
+          "n": 10,
+          "parola": "ape",
+          "suoni": [
+            "a",
+            "p",
+            "e"
+          ],
+          "figure": [
+            "ape",
+            "uva",
+            "oca"
+          ]
+        },
+        {
+          "id": "A3-11",
+          "liv": "A3",
+          "n": 11,
+          "parola": "uva",
+          "suoni": [
+            "u",
+            "v",
+            "a"
+          ],
+          "figure": [
+            "uva",
+            "ape",
+            "luna"
+          ]
+        },
+        {
+          "id": "A3-12",
+          "liv": "A3",
+          "n": 12,
+          "parola": "oca",
+          "suoni": [
+            "o",
+            "c",
+            "a"
+          ],
+          "figure": [
+            "oca",
+            "ape",
+            "uva"
+          ]
+        },
+        {
+          "id": "A3-13",
+          "liv": "A3",
+          "n": 13,
+          "parola": "lupo",
+          "suoni": [
+            "l",
+            "u",
+            "p",
+            "o"
+          ],
+          "figure": [
+            "lupo",
+            "luna",
+            "topo"
+          ]
+        }
+      ],
+      "B1": [
+        {
+          "id": "B1-1",
+          "liv": "B1",
+          "n": 1,
+          "parola": "treno",
+          "suoni": [
+            "t",
+            "r",
+            "e",
+            "n",
+            "o"
+          ],
+          "figure": [
+            "treno",
+            "trono",
+            "tetto"
+          ]
+        },
+        {
+          "id": "B1-2",
+          "liv": "B1",
+          "n": 2,
+          "parola": "tromba",
+          "suoni": [
+            "t",
+            "r",
+            "o",
+            "m",
+            "b",
+            "a"
+          ],
+          "figure": [
+            "tromba",
+            "torta",
+            "gamba"
+          ]
+        },
+        {
+          "id": "B1-3",
+          "liv": "B1",
+          "n": 3,
+          "parola": "bruco",
+          "suoni": [
+            "b",
+            "r",
+            "u",
+            "c",
+            "o"
+          ],
+          "figure": [
+            "bruco",
+            "barca",
+            "ruota"
+          ]
+        },
+        {
+          "id": "B1-4",
+          "liv": "B1",
+          "n": 4,
+          "parola": "panda",
+          "suoni": [
+            "p",
+            "a",
+            "n",
+            "d",
+            "a"
+          ],
+          "figure": [
+            "panda",
+            "pane",
+            "tenda"
+          ]
+        },
+        {
+          "id": "B1-5",
+          "liv": "B1",
+          "n": 5,
+          "parola": "fiore",
+          "suoni": [
+            "f",
+            "i",
+            "o",
+            "r",
+            "e"
+          ],
+          "figure": [
+            "fiore",
+            "fiamma",
+            "cuore"
+          ]
+        },
+        {
+          "id": "B1-6",
+          "liv": "B1",
+          "n": 6,
+          "parola": "volpe",
+          "suoni": [
+            "v",
+            "o",
+            "l",
+            "p",
+            "e"
+          ],
+          "figure": [
+            "volpe",
+            "vela",
+            "polpo"
+          ]
+        },
+        {
+          "id": "B1-7",
+          "liv": "B1",
+          "n": 7,
+          "parola": "polpo",
+          "suoni": [
+            "p",
+            "o",
+            "l",
+            "p",
+            "o"
+          ],
+          "figure": [
+            "polpo",
+            "volpe",
+            "pollo"
+          ]
+        },
+        {
+          "id": "B1-8",
+          "liv": "B1",
+          "n": 8,
+          "parola": "drago",
+          "suoni": [
+            "d",
+            "r",
+            "a",
+            "g",
+            "o"
+          ],
+          "figure": [
+            "drago",
+            "ragno",
+            "trono"
+          ]
+        },
+        {
+          "id": "B1-9",
+          "liv": "B1",
+          "n": 9,
+          "parola": "spada",
+          "suoni": [
+            "s",
+            "p",
+            "a",
+            "d",
+            "a"
+          ],
+          "figure": [
+            "spada",
+            "spugna",
+            "pala"
+          ]
+        },
+        {
+          "id": "B1-10",
+          "liv": "B1",
+          "n": 10,
+          "parola": "casco",
+          "suoni": [
+            "c",
+            "a",
+            "s",
+            "c",
+            "o"
+          ],
+          "figure": [
+            "casco",
+            "cesto",
+            "mosca"
+          ]
+        },
+        {
+          "id": "B1-11",
+          "liv": "B1",
+          "n": 11,
+          "parola": "flauto",
+          "suoni": [
+            "f",
+            "l",
+            "a",
+            "u",
+            "t",
+            "o"
+          ],
+          "figure": [
+            "flauto",
+            "foca",
+            "lupo"
+          ]
+        },
+        {
+          "id": "B1-12",
+          "liv": "B1",
+          "n": 12,
+          "parola": "scarpa",
+          "suoni": [
+            "s",
+            "c",
+            "a",
+            "r",
+            "p",
+            "a"
+          ],
+          "figure": [
+            "scarpa",
+            "scala",
+            "sciarpa"
+          ]
+        }
+      ],
+      "B2": [
+        {
+          "id": "B2-1",
+          "liv": "B2",
+          "n": 1,
+          "parola": "ape",
+          "conta": 3,
+          "carte": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "B2-2",
+          "liv": "B2",
+          "n": 2,
+          "parola": "uva",
+          "conta": 3,
+          "carte": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "B2-3",
+          "liv": "B2",
+          "n": 3,
+          "parola": "tre",
+          "conta": 3,
+          "carte": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "B2-4",
+          "liv": "B2",
+          "n": 4,
+          "parola": "blu",
+          "conta": 3,
+          "carte": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "B2-5",
+          "liv": "B2",
+          "n": 5,
+          "parola": "mare",
+          "conta": 4,
+          "carte": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "B2-6",
+          "liv": "B2",
+          "n": 6,
+          "parola": "sole",
+          "conta": 4,
+          "carte": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "B2-7",
+          "liv": "B2",
+          "n": 7,
+          "parola": "luna",
+          "conta": 4,
+          "carte": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "B2-8",
+          "liv": "B2",
+          "n": 8,
+          "parola": "nave",
+          "conta": 4,
+          "carte": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "B2-9",
+          "liv": "B2",
+          "n": 9,
+          "parola": "pane",
+          "conta": 4,
+          "carte": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "B2-10",
+          "liv": "B2",
+          "n": 10,
+          "parola": "treno",
+          "conta": 5,
+          "carte": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "B2-11",
+          "liv": "B2",
+          "n": 11,
+          "parola": "piano",
+          "conta": 5,
+          "carte": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "B2-12",
+          "liv": "B2",
+          "n": 12,
+          "parola": "fiore",
+          "conta": 5,
+          "carte": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "B2-13",
+          "liv": "B2",
+          "n": 13,
+          "parola": "lampo",
+          "conta": 5,
+          "carte": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "B2-14",
+          "liv": "B2",
+          "n": 14,
+          "parola": "mondo",
+          "conta": 5,
+          "carte": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "id": "B2-15",
+          "liv": "B2",
+          "n": 15,
+          "parola": "sedia",
+          "conta": 5,
+          "carte": [
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "B3": [
+        {
+          "id": "B3-1",
+          "liv": "B3",
+          "n": 1,
+          "da": "pane",
+          "a": "p",
+          "b": "c",
+          "parola": "cane",
+          "figure": [
+            "cane",
+            "pane",
+            "casa"
+          ]
+        },
+        {
+          "id": "B3-2",
+          "liv": "B3",
+          "n": 2,
+          "da": "mela",
+          "a": "m",
+          "b": "v",
+          "parola": "vela",
+          "figure": [
+            "vela",
+            "mela",
+            "vaso"
+          ]
+        },
+        {
+          "id": "B3-3",
+          "liv": "B3",
+          "n": 3,
+          "da": "rana",
+          "a": "r",
+          "b": "l",
+          "parola": "lana",
+          "figure": [
+            "lana",
+            "rana",
+            "luna"
+          ]
+        },
+        {
+          "id": "B3-4",
+          "liv": "B3",
+          "n": 4,
+          "da": "naso",
+          "a": "n",
+          "b": "v",
+          "parola": "vaso",
+          "figure": [
+            "vaso",
+            "naso",
+            "nave"
+          ]
+        },
+        {
+          "id": "B3-5",
+          "liv": "B3",
+          "n": 5,
+          "da": "torta",
+          "a": "t",
+          "b": "p",
+          "parola": "porta",
+          "figure": [
+            "porta",
+            "torta",
+            "pera"
+          ]
+        },
+        {
+          "id": "B3-6",
+          "liv": "B3",
+          "n": 6,
+          "da": "letto",
+          "a": "l",
+          "b": "t",
+          "parola": "tetto",
+          "figure": [
+            "tetto",
+            "letto",
+            "torta"
+          ]
+        },
+        {
+          "id": "B3-7",
+          "liv": "B3",
+          "n": 7,
+          "da": "notte",
+          "a": "n",
+          "b": "b",
+          "parola": "botte",
+          "figure": [
+            "botte",
+            "notte",
+            "bocca"
+          ]
+        },
+        {
+          "id": "B3-8",
+          "liv": "B3",
+          "n": 8,
+          "da": "foto",
+          "a": "f",
+          "b": "m",
+          "parola": "moto",
+          "figure": [
+            "moto",
+            "foto",
+            "mano"
+          ]
+        },
+        {
+          "id": "B3-9",
+          "liv": "B3",
+          "n": 9,
+          "da": "cane",
+          "a": "c",
+          "b": "p",
+          "parola": "pane",
+          "figure": [
+            "pane",
+            "cane",
+            "pera"
+          ]
+        },
+        {
+          "id": "B3-10",
+          "liv": "B3",
+          "n": 10,
+          "da": "vela",
+          "a": "v",
+          "b": "m",
+          "parola": "mela",
+          "figure": [
+            "mela",
+            "vela",
+            "mare"
+          ]
+        },
+        {
+          "id": "B3-11",
+          "liv": "B3",
+          "n": 11,
+          "da": "porta",
+          "a": "p",
+          "b": "t",
+          "parola": "torta",
+          "figure": [
+            "torta",
+            "porta",
+            "tetto"
+          ]
+        },
+        {
+          "id": "B3-12",
+          "liv": "B3",
+          "n": 12,
+          "da": "tetto",
+          "a": "t",
+          "b": "l",
+          "parola": "letto",
+          "figure": [
+            "letto",
+            "tetto",
+            "lana"
+          ]
+        }
+      ]
+    }
   },
   "alfa_suoni": {
     "_nota": "Alfabetiere, Suoni difficili (spec-strumenti-v2 §8.5, nota 3, decisione LUC-240). Una parola per sillaba, sempre scritta e da ascoltare. null = casella vuota (scio, gliu). solo: true = sola parola, senza figura (quota). Le doppie: Lu dice le due parole, la doppia allungata.",

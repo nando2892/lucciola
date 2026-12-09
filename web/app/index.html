@@ -173,6 +173,27 @@ html[data-fascia="a"] [data-game="trucchi"]{display:none}
 .tFreccia{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.tMeta{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5}
 .tTorna{animation:tTorna .3s ease-out both}@keyframes tTorna{from{transform:translateX(-28px)}to{transform:none}}
 .trAvanti{min-height:64px;min-width:200px;font-size:1.2rem}
+/* Pesca il suono (LUC-237): 3 figure ferme (in A su un laghetto con le ninfee, in B carte su sfondo neutro), niente lettere (SU1).
+   La luce di Lu "pesca" la figura giusta dopo il tocco, 300 ms, ferma con il movimento ridotto (nota di Sofia) */
+.suCampo{width:100%;box-sizing:border-box;padding:16px 12px;border-radius:24px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.suCampo.suLago{background:radial-gradient(120% 90% at 50% 40%,#DDF1FB 0 60%,#C3E6F5 100%);box-shadow:inset 0 0 0 2px #9CCFE6}
+.suScelte{display:flex;gap:8px;justify-content:center;width:100%}
+.suPosto{flex:0 1 112px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.suScelta{position:relative;width:100%;aspect-ratio:1;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 2px var(--ink),var(--press);padding:8px;display:grid;place-items:center}
+.suFig img{width:100%;height:100%}
+.suLago .suFig{border-radius:50%;box-shadow:0 10px 0 -2px #8CCB7E,0 10px 0 0 var(--ink),inset 0 0 0 2px var(--ink)}
+.suCarta{flex:0 1 104px;aspect-ratio:104/120;min-width:0;padding:4px 7px}
+.suCampo:has(.suCarta){padding-inline:0}
+/* pallini da 16 px in fila (Sofia); a 360 px la carta è larga circa 90 px e i 5 pallini scendono a circa 13 px, sempre in fila */
+.suCarta{display:flex;align-items:center;justify-content:center}.suPallini{width:100%}.suCarta .suPallini i{flex:none;width:calc((100% - 12px)/5);max-width:16px;height:auto;aspect-ratio:1}
+.suPallini,.suConta{display:flex;gap:3px;justify-content:center;flex-wrap:nowrap}
+.suPallini i,.suConta i{width:16px;height:16px;border-radius:50%;background:#7E95F7;box-shadow:inset 0 0 0 2px var(--ink);flex:none}
+.suConta{min-height:24px}.suConta[hidden]{display:none}.suConta i{width:20px;height:20px;background:#FFC83D}
+.suScelta.acceso,.suScelta.giusta{box-shadow:inset 0 0 0 6px #FFC83D,0 0 0 2px var(--ink),var(--press)}
+.suLago .suScelta.acceso,.suLago .suScelta.giusta{box-shadow:inset 0 0 0 6px #FFC83D,0 0 0 2px var(--ink),0 10px 0 -2px #8CCB7E}
+.suScelta.giusta::after{content:"";position:absolute;top:-8px;right:-6px;width:24px;height:24px;background:#FFC83D;border:2px solid var(--ink);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.suScelta.pesca{animation:suPesca .3s ease-out}@keyframes suPesca{from{filter:drop-shadow(0 0 0 #FFC83D)}50%{filter:drop-shadow(0 0 14px #FFC83D)}to{filter:none}}
+.suAscolta{min-width:48px;min-height:48px;padding:0;display:grid;place-items:center}.suAscolta .ico{width:24px;height:24px}
 .paMisura{position:absolute;visibility:hidden;white-space:pre}
 .paPezzi{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .paPezzo{position:relative;width:120px;height:88px;border-radius:18px;background:var(--glow);box-shadow:var(--press);font-family:var(--lc-f-letter);font-weight:700;font-size:2rem;letter-spacing:.08em;color:var(--ink);touch-action:none;transition:transform .25s ease-out}
@@ -375,7 +396,7 @@ textarea{width:100%;min-height:110px;font:inherit;letter-spacing:inherit;word-sp
 .luPosto .lu-volo,.luPosto .lu-ombra,.luPosto .lu-aura,.luPosto .lu-luce,.luPosto .lu-punte,.luPosto .lu-ala{animation:none!important}
 /* Lu accanto al saluto (Casa, scelta dell'età), LUC-139: stessa regola. La raffica d'ali (.lu--vola, 2.5s) resta permessa */
 .hello .lu-volo,.hello .lu-ombra,.hello .lu-aura,.hello .lu-luce,.hello .lu-punte,.hello .lu:not(.lu--vola) .lu-ala{animation:none!important}
-.luHint{display:flex;align-items:center;gap:8px;width:100%}
+.luHint{display:flex;align-items:center;gap:8px;width:100%}.luHint[hidden],.gsRiascolta[hidden]{display:none}
 .luHint .hintbox{flex:1;min-width:0}
 .luMsg{display:flex;align-items:flex-end;gap:6px;align-self:flex-start;max-width:94%}
 .luMsg .msg.lu{max-width:none}
@@ -981,6 +1002,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
         <button class="tile m" type="button" data-game="parola"><span class="em" aria-hidden="true">Aa</span><span><b data-t="gioco.parola.nome">Completa la parola</b><small data-t="gioco.parola.descrizione">Ascolta e scegli il pezzo che manca.</small></span></button>
         <button class="tile c" type="button" data-game="linea"><span class="em" aria-hidden="true">0–10</span><span><b data-t="gioco.linea.nome">Salta sulla linea</b><small data-t="gioco.linea.descrizione">Dove sta il numero?</small></span></button>
         <button class="tile y" type="button" data-game="trucchi"><span class="em" aria-hidden="true">8+5</span><span><b data-t="gioco.trucchi.nome">Calcolo con i trucchi</b><small data-t="gioco.trucchi.descrizione">Fai i conti con i trucchi di Lu.</small></span></button>
+        <button class="tile s" type="button" data-game="suono"><span class="em" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#ico-ascolta"/></svg></span><span><b data-t="gioco.suono.nome">Pesca il suono</b><small data-t="gioco.suono.descrizione">Ascolta i suoni e trova la parola.</small></span></button>
         <a class="tile s" href="#avventura-prova"><span class="em" aria-hidden="true">🦸</span><span><b data-t="giochi.avventura.nome">Squadra Scintilla</b><small data-t="giochi.avventura.descrizione">Nuova avventura in prova: crea il tuo supereroe</small></span></a>
       </div>
       <div class="subview" data-sub="bdpq" hidden>
@@ -1469,6 +1491,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 <script src="../js/giochi/parola.js"></script>
 <script src="../js/giochi/linea.js"></script>
 <script src="../js/giochi/trucchi.js"></script>
+<script src="../js/giochi/suono.js"></script>
 <script src="../js/strumenti/pita.js"></script>
 <script src="../js/strumenti/calc.js"></script>
 <script src="../js/strumenti/linea.js"></script>
