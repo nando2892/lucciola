@@ -20,7 +20,7 @@
   /* «lunedì» è il prossimo lunedì dopo domani (oggi e domani hanno i loro pulsanti) */
   function prossimo(oggi,gs){let d=piu(oggi,2);while(settimana(d)!==gs)d=piu(d,1);return d}
 
-  /* pulizia del giorno: i fatti restano 3 giorni, i passati non spuntati 7 giorni, poi si mettono da parte senza messaggio (AG3, AG4) */
+  /* pulizia del giorno: i fatti restano 3 giorni, i passati non spuntati 7 giorni, poi si tolgono senza messaggio e non si riprendono (LUC-260) (AG3, AG4) */
   const pulisci=(compiti,oggi)=>compiti.filter(c=>c.fatto?tra(c.fatto,oggi)<GIORNI_FATTI:!(c.g&&tra(c.g,oggi)>GIORNI_PASSATI));
   /* gruppi della vista (AG2). E5: i passati vanno in fondo a Per oggi, dal più vecchio; la domanda G2 solo sul primo */
   function gruppi(compiti,oggi){const r={oggi:[],domani:[],avanti:[],fatti:[],passati:[]},dom=piu(oggi,1);

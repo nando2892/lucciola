@@ -632,7 +632,7 @@ Alla fine Lu rilegge: «Matematica, esercizi, pagina 34, per domani.» (frase co
 
 **Fatto:** spunta con **una piccola luce** sulla casella (niente lodi, niente numeri). Il compito va in «Già fatti» e lì resta **3 giorni**, poi si toglie da solo.
 
-**Compito con il giorno passato e senza spunta:** resta nel suo posto in cima a **Per oggi**, **stesso colore** degli altri. Sotto c'è la domanda di Lu con due pulsanti, **«Toglilo»** e **«Tienilo»**. Se nessuno risponde per 7 giorni si mette da parte da solo, senza messaggio.
+**Compito con il giorno passato e senza spunta:** resta nel suo posto in cima a **Per oggi**, **stesso colore** degli altri. Sotto c'è la domanda di Lu con due pulsanti, **«Toglilo»** e **«Tienilo»**. Se nessuno risponde per 7 giorni, il compito si toglie da solo dalla lista, senza messaggio. Non si può riprendere (decisione di Paolo, LUC-260).
 - Lu: «Lo togliamo dalla lista?» (G2)
 
 **Zaino per domani** (pulsante in alto): mostra le **icone delle materie** che hanno compiti per domani e, se l'adulto ha scritto l'**orario della settimana** in Per i grandi, quelle dell'orario di domani; più gli **oggetti fissi** scelti (astuccio, diario, merenda, borraccia, tuta di ginnastica, flauto). Il bambino tocca ogni cosa quando l'ha messa nello zaino: la casella si accende. Domani mattina lo zaino si svuota da solo.
