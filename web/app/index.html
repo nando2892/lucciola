@@ -154,6 +154,25 @@ html:not([data-fascia="a"]) .paParola{font-size:32px}
 .slComandi[hidden]{display:none}
 .slMeno,.slPiu{min-width:56px;min-height:48px;font-size:1.6rem;font-weight:800}
 .slSalta{min-height:48px}
+/* Calcolo con i trucchi (LUC-237): 3 risposte 100 × 64 con cifre 32 px; cornice con la tavolozza h-da-u (u blu, da pesca), cifre navy */
+[data-sub="trucchi"]{--lc-f-letter:"Atkinson Hyperlegible","Verdana",sans-serif}
+html[data-fascia="a"] [data-game="trucchi"]{display:none}
+.trOp{margin:0;font-family:var(--lc-f-letter);font-weight:700;font-size:clamp(1.8rem,10vw,2.6rem);line-height:1.2;color:var(--ink);text-transform:none}
+.trRisposte{display:flex;gap:10px;justify-content:center;width:100%;box-sizing:border-box;padding:0 12px}
+.trRisp{flex:0 1 100px;min-width:0;height:64px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 2px var(--ink),var(--press);font-family:var(--lc-f-letter);font-weight:700;font-size:32px;color:var(--ink)}
+.trRisp:disabled{opacity:1}
+.trRisp.giusta{position:relative;box-shadow:inset 0 0 0 6px #FFC83D,0 0 0 2px var(--ink),var(--press)}
+.trRisp.giusta::after{content:"";position:absolute;top:-10px;right:-10px;width:24px;height:24px;background:#FFC83D;border:2px solid var(--ink);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.trCornice{width:100%}.trCornice[hidden],.trAvanti[hidden]{display:none}
+.tSvg{width:100%;max-width:360px;height:auto}
+.tCornice{fill:#fff;stroke:var(--ink);stroke-width:3}.tDecina{stroke:#FFB4A6;stroke-width:6}
+.tPu{fill:#7E95F7;stroke:var(--ink);stroke-width:2}.tPn{fill:#C9D3FF;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:3 2}
+.tPvuoto{fill:#F2F6F0;stroke:#C9CDD8;stroke-width:1.5}.tPvia{fill:#fff;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 2}.tX{stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+.tDa,.tDaB,.tEt{fill:var(--ink);font:700 15px var(--lc-f-letter);text-anchor:end}.tDaB{text-anchor:middle;font-size:11px;writing-mode:vertical-rl}.tEt{text-anchor:middle;font-size:17px}
+.tBarra rect{fill:#FFB4A6;stroke:var(--ink);stroke-width:2}.tBarra.tn rect{stroke-dasharray:4 3;stroke-width:2.5}.tBarra.tvia rect{fill:#fff;stroke:var(--muted);stroke-dasharray:4 3}.tBarra.tvia text{fill:var(--muted)}
+.tFreccia{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.tMeta{stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5}
+.tTorna{animation:tTorna .3s ease-out both}@keyframes tTorna{from{transform:translateX(-28px)}to{transform:none}}
+.trAvanti{min-height:64px;min-width:200px;font-size:1.2rem}
 .paMisura{position:absolute;visibility:hidden;white-space:pre}
 .paPezzi{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .paPezzo{position:relative;width:120px;height:88px;border-radius:18px;background:var(--glow);box-shadow:var(--press);font-family:var(--lc-f-letter);font-weight:700;font-size:2rem;letter-spacing:.08em;color:var(--ink);touch-action:none;transition:transform .25s ease-out}
@@ -961,6 +980,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
         <button class="tile c" type="button" data-game="ten"><span class="em" aria-hidden="true">●●</span><span><b data-t="gioco.ten.nome">Cornice del 10</b><small data-t="gioco.ten.descrizione">Quanti pallini vedi?</small></span></button>
         <button class="tile m" type="button" data-game="parola"><span class="em" aria-hidden="true">Aa</span><span><b data-t="gioco.parola.nome">Completa la parola</b><small data-t="gioco.parola.descrizione">Ascolta e scegli il pezzo che manca.</small></span></button>
         <button class="tile c" type="button" data-game="linea"><span class="em" aria-hidden="true">0–10</span><span><b data-t="gioco.linea.nome">Salta sulla linea</b><small data-t="gioco.linea.descrizione">Dove sta il numero?</small></span></button>
+        <button class="tile y" type="button" data-game="trucchi"><span class="em" aria-hidden="true">8+5</span><span><b data-t="gioco.trucchi.nome">Calcolo con i trucchi</b><small data-t="gioco.trucchi.descrizione">Fai i conti con i trucchi di Lu.</small></span></button>
         <a class="tile s" href="#avventura-prova"><span class="em" aria-hidden="true">🦸</span><span><b data-t="giochi.avventura.nome">Squadra Scintilla</b><small data-t="giochi.avventura.descrizione">Nuova avventura in prova: crea il tuo supereroe</small></span></a>
       </div>
       <div class="subview" data-sub="bdpq" hidden>
@@ -1448,6 +1468,7 @@ html[data-fascia="c"] .avvTitolo{font-size:1.7rem}
 <script src="../js/giochi/schermo.js"></script>
 <script src="../js/giochi/parola.js"></script>
 <script src="../js/giochi/linea.js"></script>
+<script src="../js/giochi/trucchi.js"></script>
 <script src="../js/strumenti/pita.js"></script>
 <script src="../js/strumenti/calc.js"></script>
 <script src="../js/strumenti/linea.js"></script>

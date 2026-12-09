@@ -261,6 +261,7 @@
   "gioco.trucchi.op.per": "per",
   "gioco.trucchi.op.meta": "metà di {n}",
   "gioco.trucchi.risposta.aria": "Risposta {n}",
+  "gioco.trucchi.livello.scegli": "Scegli il trucco.",
   "gioco.trucchi.livello.B1": "Doppi e quasi doppi",
   "gioco.trucchi.consegna.trucco.B1": "Oggi il trucco è: doppi e quasi doppi.",
   "gioco.trucchi.livello.B2": "Passo dal 10",
