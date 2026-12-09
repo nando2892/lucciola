@@ -3,10 +3,10 @@
 <defs><marker id="p-min-z" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 9 5 1 9z" fill="#FFC83D" stroke="#1C2340" stroke-width="1.2" stroke-linejoin="round"/></marker></defs>
 <g class="rigo"><rect x="0" y="150" width="200" height="50" fill="#FFEDB5"/><path d="M0 80H200M0 250H200" stroke="#5B6280" stroke-width="1" stroke-dasharray="4 4"/><path d="M0 150H200" stroke="#5B6280" stroke-width="1.5"/><path d="M0 200H200" stroke="#5B6280" stroke-width="2.5"/></g>
 <g class="lettera">
-<path class="tratto" data-n="1" d="M78 156C88 148 100 150 112 152L80 198C92 194 106 198 122 192" fill="none" stroke="#1C2340" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="tratto" data-n="1" d="M56 200C76 196 79 168 82 152C94 151 106 152 117 152C118 160 90 186 85 196C90 198 97 197 103 197C125 200 135 202 144 177" fill="none" stroke="#1C2340" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
 </g><g class="frecce">
-<path d="M78 156C88 148 100 150 112 152L80 198C92 194 106 198 122 192" fill="none" stroke="#FFC83D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#p-min-z)"/>
-<path d="M78 156L59.6 174.4" stroke="#1C2340" stroke-width="1.5"/>
-<circle cx="78" cy="156" r="5" fill="#FFFFFF" stroke="#1C2340" stroke-width="2.5"/>
-<circle cx="59.6" cy="174.4" r="12" fill="#FFC83D" stroke="#1C2340" stroke-width="2"/><text x="59.6" y="179.4" text-anchor="middle" font-family="Lexend,Verdana,sans-serif" font-size="14" font-weight="600" fill="#1C2340">1</text>
+<path d="M56 200C76 196 79 168 82 152C94 151 106 152 117 152C118 160 90 186 85 196C90 198 97 197 103 197C125 200 135 202 144 177" fill="none" stroke="#FFC83D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#p-min-z)"/>
+<path d="M56 200L56 226" stroke="#1C2340" stroke-width="1.5"/>
+<circle cx="56" cy="200" r="5" fill="#FFFFFF" stroke="#1C2340" stroke-width="2.5"/>
+<circle cx="56" cy="226" r="12" fill="#FFC83D" stroke="#1C2340" stroke-width="2"/><text x="56" y="231" text-anchor="middle" font-family="Lexend,Verdana,sans-serif" font-size="14" font-weight="600" fill="#1C2340">1</text>
 </g></svg>

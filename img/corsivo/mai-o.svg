@@ -3,10 +3,10 @@
 <defs><marker id="p-mai-o" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 9 5 1 9z" fill="#FFC83D" stroke="#1C2340" stroke-width="1.2" stroke-linejoin="round"/></marker></defs>
 <g class="rigo"><rect x="0" y="150" width="200" height="50" fill="#FFEDB5"/><path d="M0 80H200M0 250H200" stroke="#5B6280" stroke-width="1" stroke-dasharray="4 4"/><path d="M0 150H200" stroke="#5B6280" stroke-width="1.5"/><path d="M0 200H200" stroke="#5B6280" stroke-width="2.5"/></g>
 <g class="lettera">
-<path class="tratto" data-n="1" d="M101 82C75 82 63 110 63 140C63 176 79 202 101 202C123 202 137 176 137 140C137 108 123 82 101 82" fill="none" stroke="#1C2340" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="tratto" data-n="1" d="M75 100C60 126 50 186 87 198C96 201 106 200 114 197C156 180 138 78 104 83C90 86 84 104 81 116" fill="none" stroke="#1C2340" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
 </g><g class="frecce">
-<path d="M101 82C75 82 63 110 63 140C63 176 79 202 101 202C123 202 137 176 137 140C137 108 123 82 101 82" fill="none" stroke="#FFC83D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#p-mai-o)"/>
-<path d="M101 82L101 108" stroke="#1C2340" stroke-width="1.5"/>
-<circle cx="101" cy="82" r="5" fill="#FFFFFF" stroke="#1C2340" stroke-width="2.5"/>
-<circle cx="101" cy="108" r="12" fill="#FFC83D" stroke="#1C2340" stroke-width="2"/><text x="101" y="113" text-anchor="middle" font-family="Lexend,Verdana,sans-serif" font-size="14" font-weight="600" fill="#1C2340">1</text>
+<path d="M75 100C60 126 50 186 87 198C96 201 106 200 114 197C156 180 138 78 104 83C90 86 84 104 81 116" fill="none" stroke="#FFC83D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#p-mai-o)"/>
+<path d="M75 100L56.6 81.6" stroke="#1C2340" stroke-width="1.5"/>
+<circle cx="75" cy="100" r="5" fill="#FFFFFF" stroke="#1C2340" stroke-width="2.5"/>
+<circle cx="56.6" cy="81.6" r="12" fill="#FFC83D" stroke="#1C2340" stroke-width="2"/><text x="56.6" y="86.6" text-anchor="middle" font-family="Lexend,Verdana,sans-serif" font-size="14" font-weight="600" fill="#1C2340">1</text>
 </g></svg>

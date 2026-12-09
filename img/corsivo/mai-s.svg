@@ -3,10 +3,10 @@
 <defs><marker id="p-mai-s" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 9 5 1 9z" fill="#FFC83D" stroke="#1C2340" stroke-width="1.2" stroke-linejoin="round"/></marker></defs>
 <g class="rigo"><rect x="0" y="150" width="200" height="50" fill="#FFEDB5"/><path d="M0 80H200M0 250H200" stroke="#5B6280" stroke-width="1" stroke-dasharray="4 4"/><path d="M0 150H200" stroke="#5B6280" stroke-width="1.5"/><path d="M0 200H200" stroke="#5B6280" stroke-width="2.5"/></g>
 <g class="lettera">
-<path class="tratto" data-n="1" d="M130 96C122 82 104 78 90 86C74 96 78 122 102 134C124 146 130 168 122 186C112 204 82 204 70 188" fill="none" stroke="#1C2340" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="tratto" data-n="1" d="M58 199C64 199 69 198 73 194C87 183 103 141 103 123C103 110 95 98 96 85C97 80 99 72 105 75C111 77 110 86 110 91C110 99 104 111 106 119C111 143 152 161 140 187C137 192 132 196 126 198C116 202 105 199 96 192" fill="none" stroke="#1C2340" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
 </g><g class="frecce">
-<path d="M130 96C122 82 104 78 90 86C74 96 78 122 102 134C124 146 130 168 122 186C112 204 82 204 70 188" fill="none" stroke="#FFC83D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#p-mai-s)"/>
-<path d="M130 96L156 96" stroke="#1C2340" stroke-width="1.5"/>
-<circle cx="130" cy="96" r="5" fill="#FFFFFF" stroke="#1C2340" stroke-width="2.5"/>
-<circle cx="156" cy="96" r="12" fill="#FFC83D" stroke="#1C2340" stroke-width="2"/><text x="156" y="101" text-anchor="middle" font-family="Lexend,Verdana,sans-serif" font-size="14" font-weight="600" fill="#1C2340">1</text>
+<path d="M58 199C64 199 69 198 73 194C87 183 103 141 103 123C103 110 95 98 96 85C97 80 99 72 105 75C111 77 110 86 110 91C110 99 104 111 106 119C111 143 152 161 140 187C137 192 132 196 126 198C116 202 105 199 96 192" fill="none" stroke="#FFC83D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#p-mai-s)"/>
+<path d="M58 199L58 225" stroke="#1C2340" stroke-width="1.5"/>
+<circle cx="58" cy="199" r="5" fill="#FFFFFF" stroke="#1C2340" stroke-width="2.5"/>
+<circle cx="58" cy="225" r="12" fill="#FFC83D" stroke="#1C2340" stroke-width="2"/><text x="58" y="230" text-anchor="middle" font-family="Lexend,Verdana,sans-serif" font-size="14" font-weight="600" fill="#1C2340">1</text>
 </g></svg>

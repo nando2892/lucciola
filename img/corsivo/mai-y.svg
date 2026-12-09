@@ -3,15 +3,15 @@
 <defs><marker id="p-mai-y" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 9 5 1 9z" fill="#FFC83D" stroke="#1C2340" stroke-width="1.2" stroke-linejoin="round"/></marker></defs>
 <g class="rigo"><rect x="0" y="150" width="200" height="50" fill="#FFEDB5"/><path d="M0 80H200M0 250H200" stroke="#5B6280" stroke-width="1" stroke-dasharray="4 4"/><path d="M0 150H200" stroke="#5B6280" stroke-width="1.5"/><path d="M0 200H200" stroke="#5B6280" stroke-width="2.5"/></g>
 <g class="lettera">
-<path class="tratto" data-n="1" d="M68 96C72 84 82 82 84 96L84 136C84 152 94 158 108 158C122 158 132 150 132 136L132 84" fill="none" stroke="#1C2340" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<path class="tratto" data-n="2" d="M132 84L132 226C132 252 98 254 94 232" fill="none" stroke="#1C2340" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="tratto" data-n="1" d="M47 103C50 96 53 86 60 84C83 77 67 166 74 183C77 189 83 192 89 193C102 194 115 184 118 171C121 163 120 96 119 84" fill="none" stroke="#1C2340" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="tratto" data-n="2" d="M119 84C120 105 121 224 116 237C114 244 108 248 100 247C97 247 94 245 92 243C90 239 90 235 90 231C91 230 91 229 91 228C100 198 143 200 154 174" fill="none" stroke="#1C2340" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
 </g><g class="frecce">
-<path d="M68 96C72 84 82 82 84 96L84 136C84 152 94 158 108 158C122 158 132 150 132 136L132 84" fill="none" stroke="#FFC83D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#p-mai-y)"/>
-<path d="M132 84L132 226C132 252 98 254 94 232" fill="none" stroke="#FFC83D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#p-mai-y)"/>
-<path d="M68 96L58.1 120" stroke="#1C2340" stroke-width="1.5"/>
-<circle cx="68" cy="96" r="5" fill="#FFFFFF" stroke="#1C2340" stroke-width="2.5"/>
-<circle cx="58.1" cy="120" r="12" fill="#FFC83D" stroke="#1C2340" stroke-width="2"/><text x="58.1" y="125" text-anchor="middle" font-family="Lexend,Verdana,sans-serif" font-size="14" font-weight="600" fill="#1C2340">1</text>
-<path d="M132 84L158 84" stroke="#1C2340" stroke-width="1.5"/>
-<circle cx="132" cy="84" r="5" fill="#FFFFFF" stroke="#1C2340" stroke-width="2.5"/>
-<circle cx="158" cy="84" r="12" fill="#FFC83D" stroke="#1C2340" stroke-width="2"/><text x="158" y="89" text-anchor="middle" font-family="Lexend,Verdana,sans-serif" font-size="14" font-weight="600" fill="#1C2340">2</text>
+<path d="M47 103C50 96 53 86 60 84C83 77 67 166 74 183C77 189 83 192 89 193C102 194 115 184 118 171C121 163 120 96 119 84" fill="none" stroke="#FFC83D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#p-mai-y)"/>
+<path d="M119 84C120 105 121 224 116 237C114 244 108 248 100 247C97 247 94 245 92 243C90 239 90 235 90 231C91 230 91 229 91 228C100 198 143 200 154 174" fill="none" stroke="#FFC83D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#p-mai-y)"/>
+<path d="M47 103L47 129" stroke="#1C2340" stroke-width="1.5"/>
+<circle cx="47" cy="103" r="5" fill="#FFFFFF" stroke="#1C2340" stroke-width="2.5"/>
+<circle cx="47" cy="129" r="12" fill="#FFC83D" stroke="#1C2340" stroke-width="2"/><text x="47" y="134" text-anchor="middle" font-family="Lexend,Verdana,sans-serif" font-size="14" font-weight="600" fill="#1C2340">1</text>
+<path d="M119 84L93 84" stroke="#1C2340" stroke-width="1.5"/>
+<circle cx="119" cy="84" r="5" fill="#FFFFFF" stroke="#1C2340" stroke-width="2.5"/>
+<circle cx="93" cy="84" r="12" fill="#FFC83D" stroke="#1C2340" stroke-width="2"/><text x="93" y="89" text-anchor="middle" font-family="Lexend,Verdana,sans-serif" font-size="14" font-weight="600" fill="#1C2340">2</text>
 </g></svg>
