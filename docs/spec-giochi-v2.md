@@ -104,7 +104,7 @@ Circa **1 item su 3 ha la risposta "semplice"** (una sola consonante, nessuna h,
 |---|---|---|
 | D | C'è un suono lungo? Ascolta piano: {parola_piano} | La doppia si sente **allungata** ("gat··to") |
 | S | Quale suono senti? Ascolta piano: {parola_piano} | Il suono difficile un po' più lungo |
-| H | Trucco: se puoi dire «avevo» o «aveva», ci vuole la h. | Il trucco della scuola: cambiare il tempo del verbo |
+| H | Trucco: se puoi dire «avevo» o «aveva», serve la h. | Il trucco della scuola: cambiare il tempo del verbo. 10 parole (PA9, decisione LUC-253) |
 | AP (un/un') | Trucco: se puoi dire «una», ci vuole l'apostrofo. | per «un'ape» si può dire «una»; per «un orso» no |
 | AP (c'è/ce) | Trucco: c'è vuol dire «ci è». | |
 | AP (l'/l) | Guarda la figura: è una cosa o due parole? | lago / l'ago |
@@ -431,7 +431,10 @@ Lu dice qualcosa (una parola a pezzi, una parola intera, una domanda). Compaiono
 | `aiuto1` | Ascolta di nuovo, più piano. | 5 |
 | `aiuto1.conta` | Ascolta: ogni suono accende un pallino. | 7 |
 | `aiuto2` | Guarda: la figura giusta si accende. | 6 |
-| `aiuto3` | Ascolta con me: {parola}, {suoni}. | 4 + parola e suoni |
+| `aiuto3` | Ascolta con me: {parola}, {suoni}. | 4 + parola e suoni (A1, A3, B1, B2) |
+| `aiuto3` in A2 | Ascolta con me: {modello}, {parola}. Cominciano uguali. | 8 (es. «Ascolta con me: sole, sedia. Cominciano uguali.») |
+| `aiuto3.uguali` | Cominciano uguali. | 2 (solo A2, dopo le due parole) |
+| `aiuto3` in B3 | Ascolta con me: {parola}, {nuova}. | 5 (es. «Ascolta con me: pane, cane.») |
 | `fine` | Che orecchio! Accendi la lucciola. | 5 |
 
 ### 2.5 Aiuti a 3 scalini
@@ -439,6 +442,10 @@ Lu dice qualcosa (una parola a pezzi, una parola intera, una domanda). Compaiono
 1. Lu ridice più piano (B2: Lu ridice e **un pallino si accende a ogni suono**, senza contarli ad alta voce).
 2. La figura (o la carta) giusta si accende.
 3. Lu dice la parola intera e poi i suoni uno alla volta, la figura giusta si illumina, si va avanti.
+   - **A2:** non ci sono suoni isolati. Lu dice il modello e la parola giusta, poi «Cominciano uguali.»: il bambino sente le due parole vicine e Lu nomina il confronto (decisione LUC-253).
+   - **B3:** Lu dice la parola di partenza e la parola nuova («pane, cane»), **non** i suoni uno alla volta. Il compito è sentire *quale* suono cambia: due parole vicine lo fanno sentire meglio di cinque suoni in fila, e si evitano le doppie (tetto, letto, botte), che suono per suono confondono come in B2 (decisione LUC-253).
+
+**B2, scalino 1: quando si accendono i pallini.** Ogni pallino si accende **insieme al suono** che rappresenta, non a tempo fisso: un pallino che arriva prima o dopo il suono insegna a contare male. Nei dati di ogni file `fon.<parola>` di B2 c'è l'elenco dei momenti di inizio dei suoni (in ms), preso da ElevenLabs (risposta con i tempi dei caratteri) o misurato a mano. Finché un file non ha i suoi tempi, il pallino k si accende a k × (durata del file ÷ numero dei suoni), non a 0,75 s fissi. Alla fine dell'audio i pallini accesi sono **sempre** quanti sono i suoni. All'ascolto di controllo (LUC-243) chi ascolta segna anche «i pallini vanno con i suoni: sì / no»; un «no» si corregge nei tempi, non si toglie l'item (decisione LUC-253).
 
 ### 2.6 Item
 
@@ -566,11 +573,13 @@ Riserve e sostituzioni le approvo io (GI4); nessun'altra parola entra senza il m
 
 | Cosa | Quanti | Chiave |
 |---|---|---|
-| Frasi fisse (§2.4) | 10 | `gioco.suono.<chiave>` |
+| Frasi fisse (§2.4, con `aiuto3.uguali`) | 11 | `gioco.suono.<chiave>` |
 | Parole a sillabe (A1) | 14 | `gioco.suono.sil.<parola>` |
-| Parole suono per suono (A3, B1) | 25 | `gioco.suono.fon.<parola>` |
+| Parole suono per suono (A3, B1, B2) | 32 | `gioco.suono.fon.<parola>` |
 | Consegne per item: "Tocca la figura che comincia come sole." (A2), "Quanti suoni senti in mare?" (B2), "Cambia p con c in pane. Cosa senti?" (B3) | 37 | `gioco.suono.c.<livello>.<n>` |
 | Parole intere (tutte le figure, giuste e non, per "Sì! Era …" e per "tocca e ascolta" sulle figure) | circa 75 | `gioco.suono.w.<parola>` |
+
+**Suono per suono per B2 (decisione LUC-253):** l'aiuto 1 e lo scalino 3 di B2 dicono la parola suono per suono, quindi ogni parola di B2 ha il suo `fon.<parola>`. 8 parole ci sono già (ape, uva, mare, sole, luna, nave da A3; treno, fiore da B1); **si aggiungono 7 file:** `fon.tre`, `fon.blu`, `fon.pane`, `fon.piano`, `fon.lampo`, `fon.mondo`, `fon.sedia`. Per «piano» i suoni sono 5 (p … i … a … n … o), come conta la scuola. Le 9 parole solo di B3 (cane, vela, lana, porta, tetto, botte, moto, torta, letto) **non** hanno `fon`: in B3 lo scalino 3 usa le due parole intere (§2.5). Gli item di B2 restano legati a SU3: senza ok all'ascolto del suo `fon`, l'item non compare.
 
 Note per chi genera gli audio:
 - Suoni separati da **pausa di circa 0,6 secondi**; i suoni che si allungano detti lunghi ("sss", "mmm"), quelli a scoppio **senza vocale dopo** ("p", non "pe"). Se ElevenLabs non li dice bene, si prova la sillaba spezzata più lenta; se non va ancora, **l'item si toglie** (§0.1).
@@ -696,6 +705,8 @@ Per chi: discalculia. Fasce **B e C** (in A la Cornice del 10 basta).
 ### 4.2 Come si gioca
 
 Compare l'operazione, grande (`8 + 5`), e Lu la legge ("otto più cinque"). Sotto ci sono **3 risultati** da toccare (niente tastiera: scrivere i numeri è un'altra fatica). Giusto: Lu dice l'operazione intera ("otto più cinque fa tredici") e la **cornice mostra il trucco**, anche quando il bambino ha risposto giusto: così il trucco si vede sempre, non solo dopo un errore. **La cornice con il trucco resta ferma finché il bambino tocca «Avanti»** (pulsante da 64 px sotto le risposte); niente passaggio automatico, niente conto alla rovescia. Vale anche dopo lo scalino 3. Chi capisce e legge più piano guarda il trucco quanto gli serve (nota di Sofia, decisione LUC-240).
+
+**Ascoltare un numero senza rispondere (decisione LUC-253).** Toccare un numero vuol dire rispondere, quindi il «tocca e ascolta» non sta sul numero. Sotto ogni risposta c'è un pulsante **«Ascolta»** da 44 px (icona ascolta a linea, come in Pesca il suono A2), lontano almeno 8 px dalla risposta: Lu dice solo il numero («sessantatré»). Serve a chi fatica a passare dalle cifre al nome del numero (63 e 36, 54 e 45 in C1-8). Vale in B e C, prima e dopo la risposta; non è uno scalino e non si registra. Testo per il lettore di schermo: «Ascolta {numero}».
 
 **Un trucco per partita.** Lu non dice mai "a mente veloce" né "senza contare": se il bambino conta con le dita va benissimo.
 
@@ -853,7 +864,7 @@ Nella cornice di C1 il risultato scritto ha le cifre con la tavolozza h-da-u sol
 | Giusto ("otto più cinque fa tredici") | 72 | `gioco.trucchi.giusto.<id>` |
 | Trucco (scalino 1) | 72 | `gioco.trucchi.aiuto1.<id>` |
 | Passi e risultato (scalino 3) | 72 | `gioco.trucchi.aiuto3.<id>` |
-| Numeri delle risposte, per "tocca e ascolta" (da 7 a 100) | circa 60 | `gioco.trucchi.n.<numero>` (si possono riusare quelli della Linea) |
+| Numeri delle risposte, per il pulsante «Ascolta» sotto ogni risposta (da 6 a 100) | circa 60 | `gioco.trucchi.n.<numero>` (si possono riusare quelli della Linea) |
 
 Nei testi per la voce i segni si scrivono a parole ("più", "meno", "per"), altrimenti la sintesi può leggerli male.
 
@@ -865,6 +876,7 @@ Nei testi per la voce i segni si scrivono a parole ("più", "meno", "per"), altr
 - [ ] **TR4.** Lu non usa mai "veloce", "a mente", "senza contare", "facile"; dice una volta "Puoi contare anche con le dita".
 - [ ] **TR5.** Colori della cornice e lettere "u", "da" come §6.5 di LUC-185; il colore non è mai l'unico segno.
 - [ ] **TR6.** Aiuti nell'ordine di §4.5; il genitore vede solo "ha giocato a Calcolo con i trucchi"; GI1–GI6 rispettati.
+- [ ] **TR7.** Sotto ogni risposta c'è «Ascolta» (44 px, almeno 8 px dalla risposta): toccarlo fa sentire il numero e **non** risponde, non conta come aiuto, non si registra (§4.2). Senza il file `n.<numero>` approvato il pulsante non compare (niente voce del dispositivo per i numeri, come §0.1).
 
 ---
 
@@ -873,7 +885,7 @@ Nei testi per la voce i segni si scrivono a parole ("più", "meno", "per"), altr
 | Gioco | File da registrare (circa) |
 |---|---|
 | Completa la parola | 250 |
-| Pesca il suono | 160 |
+| Pesca il suono | 170 |
 | Salta sulla linea | 225 |
 | Calcolo con i trucchi | 360 |
 | **Totale** | **circa 1.000 file**, quasi tutti di 1–3 secondi |
@@ -1021,3 +1033,17 @@ Gli audio dei 4 giochi **non sono ancora generati** (8 dicembre): Luca prima scr
 **Esito:** scrivo nel task di Luca l'elenco dei file con **ok / rifare / togliere** e il motivo.
 
 **Audio del prototipo (LUC-231):** i 18 `ortografia.aiuto1.<id>.mp3` e le parole `parola.torre`, `parola.piazza` ecc. del commit 0cc00ec vengono dalla lista tolta e **non si usano più**. Con la lista di §1.11 l'aiuto 1 è quello per famiglia di §1.5; le parole nuove (palla, mela, tazza, luna, cavallo, ragno, foglia, funghi, cipolla e le 5 frasi di C) passano dallo stesso ascolto. Un file "togliere" toglie l'item dai dati; un suono isolato senza ok non entra nell'app (SU3).
+
+## Decisioni di Paolo sulle scelte di Luca (LUC-253)
+
+> Paolo (Esperto DSA), 9 dicembre 2026. Luca ha costruito i 4 giochi (ramo `luca/luc-237`, commit fef1e24) e mi ha chiesto 5 scelte. Le decisioni sono già scritte nei paragrafi indicati: questa tabella è il riassunto per Luca.
+
+| # | Punto | Decisione | Dove |
+|---|---|---|---|
+| 1 | Pesca il suono, A2, scalino 3 | Ok al modello + parola giusta, con una frase in più: «Ascolta con me: sole, sedia. Cominciano uguali.» Nuovo file fisso `gioco.suono.aiuto3.uguali`. | §2.4, §2.5, §2.7 |
+| 2 | Pesca il suono, file dei suoni in più | **Solo 7, non 16.** B2 ha bisogno del suono per suono: si aggiungono `fon.tre`, `blu`, `pane`, `piano`, `lampo`, `mondo`, `sedia` (le altre 8 parole di B2 ci sono già). **B3 cambia lo scalino 3:** «Ascolta con me: pane, cane.», le due parole intere, niente suoni. Le 9 parole solo di B3 non hanno `fon`. | §2.5, §2.7 |
+| 3 | Pesca il suono, B2, tempo dei pallini | Niente 0,75 s fissi: ogni pallino va **con il suono**. Tempi per file nei dati (da ElevenLabs o misurati); senza tempi, durata del file ÷ numero dei suoni. All'ascolto di LUC-243 si controlla anche questo (lo fa l'orecchio umano, io decido sugli esiti). | §2.5 |
+| 4 | Calcolo con i trucchi, numeri da ascoltare | **Resta, in un altro modo:** pulsante «Ascolta» da 44 px sotto ogni risposta, come Pesca il suono A2. Toccarlo non risponde, non è uno scalino, non si registra. Nuovo criterio TR7. | §4.2, §4.7, TR7 |
+| 5 | Completa la parola, aiuto della famiglia H | **Cambia il testo, la regola PA9 resta:** «Trucco: se puoi dire «avevo» o «aveva», serve la h.» (10 parole). | §1.5 |
+
+Conti audio aggiornati: Pesca il suono passa da circa 160 a circa 170 file (+7 `fon`, +1 frase fissa); i 16 file chiesti nel lotto 4 (LUC-219) scendono a 7.
