@@ -1086,7 +1086,7 @@ Paolo me l'ha chiesto: **va bene**. È il bambino che sceglie, niente si conta, 
 8. **Lettere e formule in Atkinson Hyperlegible** (`--lc-f-letter`, già usato per le lettere dei giochi). In Lexend la **l** minuscola è un'asta uguale alla **I** maiuscola e simile all'**1**: in «P = l × 4» o nelle carte delle gemelle è un problema vero. Il testo normale resta Lexend.
 9. **Colori dei gruppi e tavolozza h-da-u:** pervinca (Contare) è anche la tinta di **u**, pesca (Organizzarmi) quella di **da**. Dentro gli strumenti di matematica la tinta del gruppo resta **solo sulla tessera della pagina Strumenti**, mai nell'area di lavoro.
 10. **Fascia C, «Lu compare solo quando parla» (R13):** sparisce la figura di Lu; il **pulsante** di Lu nella barra resta sempre (R8).
-11. **Velocità di Leggi per me:** oggi il testo è «Veloce», che SC7 vieta. Propongo **«Piano · Normale · Svelta»** (per Giorgio, da confermare con Elena).
+11. **Velocità di Leggi per me:** oggi il testo è «Veloce», che SC7 vieta. Testo finale: **«Piano · Normale · Vivace»** (Giorgio, con ok di Elena in LUC-259: «Svelta» suona come «sbrigati»). Quando Lu spiega i pulsanti dice solo «Scegli come parla Lu», senza «più veloce» o «più lenta».
 12. **Tocca e ascolta (§14.1):** il pezzo toccato ha sfondo giallo chiaro e sottolineatura navy mentre Lu parla. Con «Voce no» il pezzo si **ingrandisce in una nuvoletta ferma** sopra (×1,5), che si chiude con un tocco fuori: niente zoom animato.
 13. **Schermi bassi:** su telefoni con meno di 740 px di altezza utile (es. iPhone SE) gli strumenti con molti comandi non stanno in una schermata. Si scorre **in verticale** (mai in orizzontale); le eccezioni sono nelle schede sotto.
 
