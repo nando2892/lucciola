@@ -2360,7 +2360,8 @@ function paintGrandiStrumenti(){const box=$('#gStLista');box.innerHTML='';
       else if(o.length>=ST.MAX_MIEI){$('#gMieiMsg').textContent=t('grandi.miei.pieno');return}else stMiei=o.concat(s.id);
       store.set('miei',stMiei);paintGrandiStrumenti();paintStrumenti();$('#gMiei-'+s.id).focus()};mb.appendChild(b)})}
 /* LUC-236 (B5, E1 di Elena): risposta di sicurezza dentro uno strumento. Il testo del bambino resta dov'era, nessun segno su di esso;
-   «Torna allo strumento» riporta allo stesso punto. Le azioni sono quelle della chat (Respira, numeri di aiuto) */
+   «Torna allo strumento» riporta allo stesso punto. Le azioni sono quelle della chat (Respira, numeri di aiuto)
+   {sicura:true}: si sente subito, «Metti le cuffie?» aspetta la prossima voce normale (U1, LUC-275) */
 function sicurezza(id,r,rientro){const v=$(`[data-tool="${id}"]`);if(!v)return;const vecchio=v.querySelector('.stSicura');if(vecchio)vecchio.remove();
   const box=document.createElement('div');box.className='stSicura card';box.setAttribute('role','alert');
   const w=document.createElement('div');w.className='luMsg';const av=document.createElement('span');av.className='luPosto';av.setAttribute('aria-hidden','true');luPosa(av,'vicina');
@@ -2369,7 +2370,7 @@ function sicurezza(id,r,rientro){const v=$(`[data-tool="${id}"]`);if(!v)return;c
   m.appendChild(row);w.append(av,m);
   const torna=document.createElement('button');torna.type='button';torna.className='btn y';torna.textContent=t('strumenti.sicura.torna');
   torna.onclick=()=>{zitto();box.remove();const f=rientro&&rientro();(f||v.querySelector('[data-backtool]')).focus()};
-  box.append(w,torna);(v.querySelector('.stM8')||v.querySelector('[data-backtool]')).after(box);p.focus();speak(luVoce(t(r.k)),{tocco:true})}
+  box.append(w,torna);(v.querySelector('.stM8')||v.querySelector('[data-backtool]')).after(box);p.focus();speak(luVoce(t(r.k)),{tocco:true,sicura:true})}
 /* LUC-236: quello che serve agli strumenti nei loro file (js/strumenti/<id>.js). Solo funzioni dell'app, niente dati del bambino.
    LUC-237: anche i moduli in file a parte (strumenti in js/strumenti/<id>.js, giochi v2 in js/giochi/<id>.js) mettono in LuModuli
    una funzione che riceve LuApp, così non serve toccare app.html per ogni strumento nuovo */

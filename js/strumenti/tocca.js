@@ -54,10 +54,11 @@ box.querySelector('#cuffieTogli').onclick=()=>{const a=chiudiCuffie();voce='no';
   A.annuncia(t('strumento.comune.voce.no.aria'));if(a)speak(a.text,a.opt)};
 box.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();box.querySelector('#cuffieOk').click()}});
 
-/* prima che Lu parli (app.html, speak): fuori dagli strumenti non cambia niente */
+/* prima che Lu parli (app.html, speak): fuori dagli strumenti non cambia niente
+   la risposta di sicurezza ({sicura:true}) non aspetta «Metti le cuffie?»: la domanda resta per la prossima voce (U1, LUC-275) */
 const filtro=(text,opt)=>{if(!dentro())return;
   if(muto()){if(opt.onb)senzaVoce(text,opt);else if(opt.lu)fumetto(text);else opt.onend&&opt.onend();return false}
-  if(!store.get('cuffie-chieste',false)){store.set('cuffie-chieste',true);chiediCuffie(text,opt);return false}};
+  if(!opt.sicura&&!store.get('cuffie-chieste',false)){store.set('cuffie-chieste',true);chiediCuffie(text,opt);return false}};
 /* zitto() ferma anche le parole colorate senza voce (Stop di Leggi per me, Indietro, cambio di schermata) */
 filtro.ferma=()=>{if(finto){clearTimeout(finto);finto=null}};A.filtroVoce(filtro);
 
