@@ -840,6 +840,10 @@
   "testo": "ro"
  },
  {
+  "id": "avv.parola.aiuto1.H",
+  "testo": "Trucco: se puoi dire «avevo» o «aveva», ci vuole la h."
+ },
+ {
   "id": "avv.crea.nome",
   "testo": "Scegli il nome"
  },
@@ -1069,7 +1073,7 @@
  },
  {
   "id": "gioco.parola.aiuto1.H",
-  "testo": "Trucco: se puoi dire «avevo» o «aveva», ci vuole la h."
+  "testo": "Trucco: se puoi dire «avevo» o «aveva», serve la h."
  },
  {
   "id": "gioco.parola.aiuto1.S",
@@ -2006,5 +2010,3881 @@
  {
   "id": "pita.trucco.10x9",
   "testo": "Lo sai? 10 per 9 è uguale a 9 per 10!"
+ },
+ {
+  "id": "gioco.parola.nome",
+  "testo": "Completa la parola",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.descrizione",
+  "testo": "Ascolta e scegli il pezzo che manca.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.consegna",
+  "testo": "Ascolta la parola e scegli il pezzo che manca.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.consegna.frase",
+  "testo": "Ascolta la frase e scegli la parola che manca.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.aiuto2",
+  "testo": "Guarda: il pezzo giusto si accende.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.fine",
+  "testo": "Parole complete! Accendi la lucciola.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.famiglia.D",
+  "testo": "Doppie",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.famiglia.S",
+  "testo": "Suoni difficili",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.famiglia.H",
+  "testo": "L'h di avere",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.famiglia.AP",
+  "testo": "Apostrofo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.famiglia.AC",
+  "testo": "Accenti",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.giusto.1",
+  "testo": "Sì! Ascolta:",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.giusto.2",
+  "testo": "Ci sei:",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.aiuto3",
+  "testo": "Lo metto io. Ascolta con me:",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.aiuto1.AC.e",
+  "testo": "Trucco: se puoi dire «era», ci vuole l'accento.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.aiuto1.AC.finale",
+  "testo": "Ascolta dove batte la voce: alla fine?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.aiuto1.AP.ce",
+  "testo": "Trucco: c'è vuol dire «ci è».",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.aiuto1.AP.lago",
+  "testo": "Guarda la figura: è un ago o un lago?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.aiuto1.AP.un",
+  "testo": "Trucco: se puoi dire «una», ci vuole l'apostrofo.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.aiuto1.D",
+  "testo": "C'è un suono lungo? Ascolta piano:",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.aiuto1.D.zione",
+  "testo": "Trucco: prima di -ione la z è una sola.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.aiuto1.S.aquila",
+  "testo": "Aquila e aquilone sono diversi: solo qu.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.aiuto1.S.cqu",
+  "testo": "Trucco: la famiglia di acqua vuole cqu.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.palla",
+  "testo": "palla",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.pala",
+  "testo": "pala",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.notte",
+  "testo": "notte",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.note",
+  "testo": "note",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.torri",
+  "testo": "torri",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.tori",
+  "testo": "tori",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.gatto",
+  "testo": "gatto",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.gallo",
+  "testo": "gallo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.latte",
+  "testo": "latte",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.tazza",
+  "testo": "tazza",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.sasso",
+  "testo": "sasso",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.penna",
+  "testo": "penna",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.mucca",
+  "testo": "mucca",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.mela",
+  "testo": "mela",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.luna",
+  "testo": "luna",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.cane",
+  "testo": "cane",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.topo",
+  "testo": "topo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.rosa",
+  "testo": "rosa",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.cavallo",
+  "testo": "cavallo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.cappello",
+  "testo": "cappello",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.ombrello",
+  "testo": "ombrello",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.farfalla",
+  "testo": "farfalla",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.pallone",
+  "testo": "pallone",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.bottone",
+  "testo": "bottone",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.gallina",
+  "testo": "gallina",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.cammello",
+  "testo": "cammello",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.occhiali",
+  "testo": "occhiali",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.pattini",
+  "testo": "pattini",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.patata",
+  "testo": "patata",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.matita",
+  "testo": "matita",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.gelato",
+  "testo": "gelato",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.carota",
+  "testo": "carota",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.finestra",
+  "testo": "finestra",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.capello",
+  "testo": "capello",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.bottiglia",
+  "testo": "bottiglia",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.mozzarella",
+  "testo": "mozzarella",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.spazzolino",
+  "testo": "spazzolino",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.pappagallo",
+  "testo": "pappagallo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.coccodrillo",
+  "testo": "coccodrillo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.ippopotamo",
+  "testo": "ippopotamo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.scoiattolo",
+  "testo": "scoiattolo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.accappatoio",
+  "testo": "accappatoio",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.giraffa",
+  "testo": "giraffa",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.elefante",
+  "testo": "elefante",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.galassia",
+  "testo": "galassia",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.piramide",
+  "testo": "piramide",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.stazione",
+  "testo": "stazione",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.lezione",
+  "testo": "lezione",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.pozione",
+  "testo": "pozione",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.ragno",
+  "testo": "ragno",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.cigno",
+  "testo": "cigno",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.legno",
+  "testo": "legno",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.lavagna",
+  "testo": "lavagna",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.castagna",
+  "testo": "castagna",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.montagna",
+  "testo": "montagna",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.foglia",
+  "testo": "foglia",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.coniglio",
+  "testo": "coniglio",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.aglio",
+  "testo": "aglio",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.olio",
+  "testo": "olio",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.italia",
+  "testo": "italia",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.pesce",
+  "testo": "pesce",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.pesche",
+  "testo": "pesche",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.sciarpa",
+  "testo": "sciarpa",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.piscina",
+  "testo": "piscina",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.cuscino",
+  "testo": "cuscino",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.maschera",
+  "testo": "maschera",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.chiave",
+  "testo": "chiave",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.chitarra",
+  "testo": "chitarra",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.forchetta",
+  "testo": "forchetta",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.lumache",
+  "testo": "lumache",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.cipolla",
+  "testo": "cipolla",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.ciliegia",
+  "testo": "ciliegia",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.funghi",
+  "testo": "funghi",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.spaghetti",
+  "testo": "spaghetti",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.ghianda",
+  "testo": "ghianda",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.quadro",
+  "testo": "quadro",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.quaderno",
+  "testo": "quaderno",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.squalo",
+  "testo": "squalo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.cuore",
+  "testo": "cuore",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.cuoco",
+  "testo": "cuoco",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.scuola",
+  "testo": "scuola",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.acqua",
+  "testo": "acqua",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.acquario",
+  "testo": "acquario",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.subacqueo",
+  "testo": "subacqueo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.aquilone",
+  "testo": "aquilone",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.aquila",
+  "testo": "aquila",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.geranio",
+  "testo": "geranio",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.scienziata",
+  "testo": "scienziata",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.ascensore",
+  "testo": "ascensore",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.conchiglia",
+  "testo": "conchiglia",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.cuoio",
+  "testo": "cuoio",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.squadra",
+  "testo": "squadra",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.ingegnere",
+  "testo": "ingegnere",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.w.medaglia",
+  "testo": "medaglia",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.palla",
+  "testo": "palla (piano)",
+  "dire": "pal... la",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.pala",
+  "testo": "pala (piano)",
+  "dire": "pa... la",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.notte",
+  "testo": "notte (piano)",
+  "dire": "not... te",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.note",
+  "testo": "note (piano)",
+  "dire": "no... te",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.torri",
+  "testo": "torri (piano)",
+  "dire": "tor... ri",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.tori",
+  "testo": "tori (piano)",
+  "dire": "to... ri",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.gatto",
+  "testo": "gatto (piano)",
+  "dire": "gat... to",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.gallo",
+  "testo": "gallo (piano)",
+  "dire": "gal... lo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.latte",
+  "testo": "latte (piano)",
+  "dire": "lat... te",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.tazza",
+  "testo": "tazza (piano)",
+  "dire": "taz... za",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.sasso",
+  "testo": "sasso (piano)",
+  "dire": "sas... so",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.penna",
+  "testo": "penna (piano)",
+  "dire": "pen... na",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.mucca",
+  "testo": "mucca (piano)",
+  "dire": "muc... ca",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.mela",
+  "testo": "mela (piano)",
+  "dire": "me... la",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.luna",
+  "testo": "luna (piano)",
+  "dire": "lu... na",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.cane",
+  "testo": "cane (piano)",
+  "dire": "ca... ne",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.topo",
+  "testo": "topo (piano)",
+  "dire": "to... po",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.rosa",
+  "testo": "rosa (piano)",
+  "dire": "ro... sa",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.cavallo",
+  "testo": "cavallo (piano)",
+  "dire": "caval... lo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.cappello",
+  "testo": "cappello (piano)",
+  "dire": "cap... pello",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.ombrello",
+  "testo": "ombrello (piano)",
+  "dire": "ombrel... lo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.farfalla",
+  "testo": "farfalla (piano)",
+  "dire": "farfal... la",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.pallone",
+  "testo": "pallone (piano)",
+  "dire": "pal... lone",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.bottone",
+  "testo": "bottone (piano)",
+  "dire": "bot... tone",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.gallina",
+  "testo": "gallina (piano)",
+  "dire": "gal... lina",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.cammello",
+  "testo": "cammello (piano)",
+  "dire": "cam... mello",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.occhiali",
+  "testo": "occhiali (piano)",
+  "dire": "oc... chiali",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.pattini",
+  "testo": "pattini (piano)",
+  "dire": "pat... tini",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.patata",
+  "testo": "patata (piano)",
+  "dire": "pa... tata",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.matita",
+  "testo": "matita (piano)",
+  "dire": "ma... tita",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.gelato",
+  "testo": "gelato (piano)",
+  "dire": "ge... lato",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.carota",
+  "testo": "carota (piano)",
+  "dire": "ca... rota",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.finestra",
+  "testo": "finestra (piano)",
+  "dire": "fi... nestra",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.capello",
+  "testo": "capello (piano)",
+  "dire": "ca... pello",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.bottiglia",
+  "testo": "bottiglia (piano)",
+  "dire": "bot... tiglia",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.mozzarella",
+  "testo": "mozzarella (piano)",
+  "dire": "moz... zarella",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.spazzolino",
+  "testo": "spazzolino (piano)",
+  "dire": "spaz... zolino",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.pappagallo",
+  "testo": "pappagallo (piano)",
+  "dire": "pappagal... lo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.coccodrillo",
+  "testo": "coccodrillo (piano)",
+  "dire": "coccodril... lo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.ippopotamo",
+  "testo": "ippopotamo (piano)",
+  "dire": "ip... popotamo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.scoiattolo",
+  "testo": "scoiattolo (piano)",
+  "dire": "scoiat... tolo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.accappatoio",
+  "testo": "accappatoio (piano)",
+  "dire": "accap... patoio",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.giraffa",
+  "testo": "giraffa (piano)",
+  "dire": "giraf... fa",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.elefante",
+  "testo": "elefante (piano)",
+  "dire": "ele... fante",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.galassia",
+  "testo": "galassia (piano)",
+  "dire": "galas... sia",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.piramide",
+  "testo": "piramide (piano)",
+  "dire": "pi... ramide",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.stazione",
+  "testo": "stazione (piano)",
+  "dire": "sta... zione",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.lezione",
+  "testo": "lezione (piano)",
+  "dire": "le... zione",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.pozione",
+  "testo": "pozione (piano)",
+  "dire": "po... zione",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.ragno",
+  "testo": "ragno (piano)",
+  "dire": "ra... gno",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.cigno",
+  "testo": "cigno (piano)",
+  "dire": "ci... gno",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.legno",
+  "testo": "legno (piano)",
+  "dire": "le... gno",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.lavagna",
+  "testo": "lavagna (piano)",
+  "dire": "lava... gna",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.castagna",
+  "testo": "castagna (piano)",
+  "dire": "casta... gna",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.montagna",
+  "testo": "montagna (piano)",
+  "dire": "monta... gna",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.foglia",
+  "testo": "foglia (piano)",
+  "dire": "fo... glia",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.coniglio",
+  "testo": "coniglio (piano)",
+  "dire": "coni... glio",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.aglio",
+  "testo": "aglio (piano)",
+  "dire": "a... glio",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.olio",
+  "testo": "olio (piano)",
+  "dire": "o... lio",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.italia",
+  "testo": "italia (piano)",
+  "dire": "ita... lia",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.pesce",
+  "testo": "pesce (piano)",
+  "dire": "pe... sce",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.pesche",
+  "testo": "pesche (piano)",
+  "dire": "pe... sche",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.sciarpa",
+  "testo": "sciarpa (piano)",
+  "dire": "sciar... pa",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.piscina",
+  "testo": "piscina (piano)",
+  "dire": "pi... scina",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.cuscino",
+  "testo": "cuscino (piano)",
+  "dire": "cu... scino",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.maschera",
+  "testo": "maschera (piano)",
+  "dire": "ma... schera",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.chiave",
+  "testo": "chiave (piano)",
+  "dire": "chia... ve",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.chitarra",
+  "testo": "chitarra (piano)",
+  "dire": "chi... tarra",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.forchetta",
+  "testo": "forchetta (piano)",
+  "dire": "for... chetta",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.lumache",
+  "testo": "lumache (piano)",
+  "dire": "luma... che",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.cipolla",
+  "testo": "cipolla (piano)",
+  "dire": "ci... polla",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.ciliegia",
+  "testo": "ciliegia (piano)",
+  "dire": "ci... liegia",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.funghi",
+  "testo": "funghi (piano)",
+  "dire": "fun... ghi",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.spaghetti",
+  "testo": "spaghetti (piano)",
+  "dire": "spa... ghetti",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.ghianda",
+  "testo": "ghianda (piano)",
+  "dire": "ghian... da",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.quadro",
+  "testo": "quadro (piano)",
+  "dire": "qua... dro",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.quaderno",
+  "testo": "quaderno (piano)",
+  "dire": "qua... derno",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.squalo",
+  "testo": "squalo (piano)",
+  "dire": "s... qualo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.cuore",
+  "testo": "cuore (piano)",
+  "dire": "cuo... re",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.cuoco",
+  "testo": "cuoco (piano)",
+  "dire": "cuo... co",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.scuola",
+  "testo": "scuola (piano)",
+  "dire": "s... cuola",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.acqua",
+  "testo": "acqua (piano)",
+  "dire": "a... cqua",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.acquario",
+  "testo": "acquario (piano)",
+  "dire": "a... cquario",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.subacqueo",
+  "testo": "subacqueo (piano)",
+  "dire": "suba... cqueo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.aquilone",
+  "testo": "aquilone (piano)",
+  "dire": "a... quilone",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.aquila",
+  "testo": "aquila (piano)",
+  "dire": "a... quila",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.geranio",
+  "testo": "geranio (piano)",
+  "dire": "gera... nio",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.scienziata",
+  "testo": "scienziata (piano)",
+  "dire": "scien... ziata",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.ascensore",
+  "testo": "ascensore (piano)",
+  "dire": "a... scensore",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.conchiglia",
+  "testo": "conchiglia (piano)",
+  "dire": "con... chiglia",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.cuoio",
+  "testo": "cuoio (piano)",
+  "dire": "cuoio",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.squadra",
+  "testo": "squadra (piano)",
+  "dire": "s... quadra",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.ingegnere",
+  "testo": "ingegnere (piano)",
+  "dire": "inge... gnere",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.piano.medaglia",
+  "testo": "medaglia (piano)",
+  "dire": "meda... glia",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.H-01",
+  "testo": "Io ho un cane.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.H-02",
+  "testo": "Vuoi la pizza o la pasta?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.H-03",
+  "testo": "Lu ha una luce gialla.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.H-04",
+  "testo": "Vado a scuola a piedi.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.H-05",
+  "testo": "I gatti hanno fame.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.H-06",
+  "testo": "Un anno ha dodici mesi.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.H-07",
+  "testo": "Hai freddo?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.H-08",
+  "testo": "Do il latte ai gatti.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.H-09",
+  "testo": "Tu hai una bici nuova.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.H-10",
+  "testo": "La maestra ha un libro sui pianeti.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.H-11",
+  "testo": "Domani ho la gita.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.H-12",
+  "testo": "Penso a te.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.AP-01",
+  "testo": "Un'ape vola sul fiore.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.AP-02",
+  "testo": "Nel bosco c'è un orso.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.AP-03",
+  "testo": "Mangio un'arancia.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.AP-04",
+  "testo": "Ho disegnato un albero.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.AP-05",
+  "testo": "Un'amica mi aspetta.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.AP-06",
+  "testo": "Oggi c'è il sole.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.AP-07",
+  "testo": "Ce l'ho fatta!",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.AP-08",
+  "testo": "Nel cielo c'è un aereo.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.AP-09",
+  "testo": "l'ago, per cucire",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.AP-10",
+  "testo": "il lago",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.AC-01",
+  "testo": "Il cielo è blu.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.AC-02",
+  "testo": "Pane e latte.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.AC-03",
+  "testo": "Lu è una lucciola.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.AC-04",
+  "testo": "Il mare è calmo.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.AC-05",
+  "testo": "Cane e gatto.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.AC-06",
+  "testo": "città",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.AC-07",
+  "testo": "caffè",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.AC-08",
+  "testo": "colibrì",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.AC-09",
+  "testo": "venerdì",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.AC-10",
+  "testo": "Bevo un tè caldo.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.AC-11",
+  "testo": "Il gatto è là, sul muro.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.parola.f.AC-12",
+  "testo": "Rispondo di sì.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.nome",
+  "testo": "Salta sulla linea",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.descrizione",
+  "testo": "Dove sta il numero?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.giusto.1",
+  "testo": "Ci sei!",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.giusto.2",
+  "testo": "Proprio lì!",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.aiuto2",
+  "testo": "Il numero sta in questa parte. Tocca ancora.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.fine",
+  "testo": "Ogni numero ha trovato il suo posto. Accendi la lucciola.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.termometro",
+  "testo": "È come il termometro: sotto lo zero fa freddo.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.A1.1",
+  "testo": "Dove sta l'1? Tocca la linea.",
+  "dire": "Dove sta l'uno? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.A1.2",
+  "testo": "Dove sta il 2? Tocca la linea.",
+  "dire": "Dove sta il due? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.A1.3",
+  "testo": "Dove sta il 3? Tocca la linea.",
+  "dire": "Dove sta il tre? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.A1.4",
+  "testo": "Dove sta il 4? Tocca la linea.",
+  "dire": "Dove sta il quattro? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.A1.6",
+  "testo": "Dove sta il 6? Tocca la linea.",
+  "dire": "Dove sta il sei? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.A1.7",
+  "testo": "Dove sta il 7? Tocca la linea.",
+  "dire": "Dove sta il sette? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.A1.8",
+  "testo": "Dove sta l'8? Tocca la linea.",
+  "dire": "Dove sta l'otto? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.A1.9",
+  "testo": "Dove sta il 9? Tocca la linea.",
+  "dire": "Dove sta il nove? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.A2.3",
+  "testo": "Dove sta il 3? Tocca la linea.",
+  "dire": "Dove sta il tre? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.A2.6",
+  "testo": "Dove sta il 6? Tocca la linea.",
+  "dire": "Dove sta il sei? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.A2.7",
+  "testo": "Dove sta il 7? Tocca la linea.",
+  "dire": "Dove sta il sette? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.A2.9",
+  "testo": "Dove sta il 9? Tocca la linea.",
+  "dire": "Dove sta il nove? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.A2.11",
+  "testo": "Dove sta l'11? Tocca la linea.",
+  "dire": "Dove sta l'undici? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.A2.12",
+  "testo": "Dove sta il 12? Tocca la linea.",
+  "dire": "Dove sta il dodici? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.A2.13",
+  "testo": "Dove sta il 13? Tocca la linea.",
+  "dire": "Dove sta il tredici? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.A2.14",
+  "testo": "Dove sta il 14? Tocca la linea.",
+  "dire": "Dove sta il quattordici? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.A2.15",
+  "testo": "Dove sta il 15? Tocca la linea.",
+  "dire": "Dove sta il quindici? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.A2.16",
+  "testo": "Dove sta il 16? Tocca la linea.",
+  "dire": "Dove sta il sedici? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.A2.18",
+  "testo": "Dove sta il 18? Tocca la linea.",
+  "dire": "Dove sta il diciotto? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.A2.19",
+  "testo": "Dove sta il 19? Tocca la linea.",
+  "dire": "Dove sta il diciannove? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.B.8",
+  "testo": "Dove sta l'8? Tocca la linea.",
+  "dire": "Dove sta l'otto? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.B.13",
+  "testo": "Dove sta il 13? Tocca la linea.",
+  "dire": "Dove sta il tredici? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.B.18",
+  "testo": "Dove sta il 18? Tocca la linea.",
+  "dire": "Dove sta il diciotto? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.B.25",
+  "testo": "Dove sta il 25? Tocca la linea.",
+  "dire": "Dove sta il venticinque? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.B.29",
+  "testo": "Dove sta il 29? Tocca la linea.",
+  "dire": "Dove sta il ventinove? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.B.35",
+  "testo": "Dove sta il 35? Tocca la linea.",
+  "dire": "Dove sta il trentacinque? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.B.40",
+  "testo": "Dove sta il 40? Tocca la linea.",
+  "dire": "Dove sta il quaranta? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.B.47",
+  "testo": "Dove sta il 47? Tocca la linea.",
+  "dire": "Dove sta il quarantasette? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.B.56",
+  "testo": "Dove sta il 56? Tocca la linea.",
+  "dire": "Dove sta il cinquantasei? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.B.61",
+  "testo": "Dove sta il 61? Tocca la linea.",
+  "dire": "Dove sta il sessantuno? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.B.66",
+  "testo": "Dove sta il 66? Tocca la linea.",
+  "dire": "Dove sta il sessantasei? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.B.72",
+  "testo": "Dove sta il 72? Tocca la linea.",
+  "dire": "Dove sta il settantadue? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.B.77",
+  "testo": "Dove sta il 77? Tocca la linea.",
+  "dire": "Dove sta il settantasette? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.B.83",
+  "testo": "Dove sta l'83? Tocca la linea.",
+  "dire": "Dove sta l'ottantatré? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.B.90",
+  "testo": "Dove sta il 90? Tocca la linea.",
+  "dire": "Dove sta il novanta? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.B.94",
+  "testo": "Dove sta il 94? Tocca la linea.",
+  "dire": "Dove sta il novantaquattro? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.B.4",
+  "testo": "Dove sta il 4? Tocca la linea.",
+  "dire": "Dove sta il quattro? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.B.33",
+  "testo": "Dove sta il 33? Tocca la linea.",
+  "dire": "Dove sta il trentatré? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.B.58",
+  "testo": "Dove sta il 58? Tocca la linea.",
+  "dire": "Dove sta il cinquantotto? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.B.87",
+  "testo": "Dove sta l'87? Tocca la linea.",
+  "dire": "Dove sta l'ottantasette? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.B.97",
+  "testo": "Dove sta il 97? Tocca la linea.",
+  "dire": "Dove sta il novantasette? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C1.45",
+  "testo": "Dove sta il 45? Tocca la linea.",
+  "dire": "Dove sta il quarantacinque? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C1.90",
+  "testo": "Dove sta il 90? Tocca la linea.",
+  "dire": "Dove sta il novanta? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C1.150",
+  "testo": "Dove sta il 150? Tocca la linea.",
+  "dire": "Dove sta il centocinquanta? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C1.240",
+  "testo": "Dove sta il 240? Tocca la linea.",
+  "dire": "Dove sta il duecentoquaranta? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C1.350",
+  "testo": "Dove sta il 350? Tocca la linea.",
+  "dire": "Dove sta il trecentocinquanta? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C1.380",
+  "testo": "Dove sta il 380? Tocca la linea.",
+  "dire": "Dove sta il trecentottanta? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C1.470",
+  "testo": "Dove sta il 470? Tocca la linea.",
+  "dire": "Dove sta il quattrocentosettanta? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C1.530",
+  "testo": "Dove sta il 530? Tocca la linea.",
+  "dire": "Dove sta il cinquecentotrenta? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C1.610",
+  "testo": "Dove sta il 610? Tocca la linea.",
+  "dire": "Dove sta il seicentodieci? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C1.700",
+  "testo": "Dove sta il 700? Tocca la linea.",
+  "dire": "Dove sta il settecento? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C1.820",
+  "testo": "Dove sta l'820? Tocca la linea.",
+  "dire": "Dove sta l'ottocentoventi? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C1.930",
+  "testo": "Dove sta il 930? Tocca la linea.",
+  "dire": "Dove sta il novecentotrenta? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C2.0_1",
+  "testo": "Dove sta lo 0,1? Tocca la linea.",
+  "dire": "Dove sta lo zero virgola uno? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C2.0_2",
+  "testo": "Dove sta lo 0,2? Tocca la linea.",
+  "dire": "Dove sta lo zero virgola due? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C2.0_3",
+  "testo": "Dove sta lo 0,3? Tocca la linea.",
+  "dire": "Dove sta lo zero virgola tre? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C2.0_4",
+  "testo": "Dove sta lo 0,4? Tocca la linea.",
+  "dire": "Dove sta lo zero virgola quattro? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C2.0_6",
+  "testo": "Dove sta lo 0,6? Tocca la linea.",
+  "dire": "Dove sta lo zero virgola sei? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C2.0_7",
+  "testo": "Dove sta lo 0,7? Tocca la linea.",
+  "dire": "Dove sta lo zero virgola sette? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C2.0_8",
+  "testo": "Dove sta lo 0,8? Tocca la linea.",
+  "dire": "Dove sta lo zero virgola otto? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C2.0_9",
+  "testo": "Dove sta lo 0,9? Tocca la linea.",
+  "dire": "Dove sta lo zero virgola nove? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C2.0_25",
+  "testo": "Dove sta lo 0,25? Tocca la linea.",
+  "dire": "Dove sta lo zero virgola venticinque, un quarto? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C2.0_75",
+  "testo": "Dove sta lo 0,75? Tocca la linea.",
+  "dire": "Dove sta lo zero virgola settantacinque, tre quarti? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C3.-8",
+  "testo": "Dove sta il −8? Tocca la linea.",
+  "dire": "Dove sta il meno otto? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C3.-6",
+  "testo": "Dove sta il −6? Tocca la linea.",
+  "dire": "Dove sta il meno sei? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C3.-5",
+  "testo": "Dove sta il −5? Tocca la linea.",
+  "dire": "Dove sta il meno cinque? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C3.-3",
+  "testo": "Dove sta il −3? Tocca la linea.",
+  "dire": "Dove sta il meno tre? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C3.-1",
+  "testo": "Dove sta il −1? Tocca la linea.",
+  "dire": "Dove sta il meno uno? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C3.2",
+  "testo": "Dove sta il 2? Tocca la linea.",
+  "dire": "Dove sta il due? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C3.4",
+  "testo": "Dove sta il 4? Tocca la linea.",
+  "dire": "Dove sta il quattro? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C3.5",
+  "testo": "Dove sta il 5? Tocca la linea.",
+  "dire": "Dove sta il cinque? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C3.7",
+  "testo": "Dove sta il 7? Tocca la linea.",
+  "dire": "Dove sta il sette? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.linea.consegna.C3.9",
+  "testo": "Dove sta il 9? Tocca la linea.",
+  "dire": "Dove sta il nove? Tocca la linea.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.nome",
+  "testo": "Calcolo con i trucchi",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.descrizione",
+  "testo": "Fai i conti con i trucchi di Lu.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.consegna",
+  "testo": "Quanto fa? Tocca il numero.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.aiuto2",
+  "testo": "Guarda la cornice: il trucco si vede.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.fine",
+  "testo": "Trucchi usati! Accendi la lucciola.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.dita",
+  "testo": "Puoi contare anche con le dita.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.consegna.trucco.B1",
+  "testo": "Oggi il trucco è: doppi e quasi doppi.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.consegna.trucco.B2",
+  "testo": "Oggi il trucco è: passo dal 10.",
+  "dire": "Oggi il trucco è: passo dal dieci.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.consegna.trucco.B3",
+  "testo": "Oggi il trucco è: scendo al 10.",
+  "dire": "Oggi il trucco è: scendo al dieci.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.consegna.trucco.C1",
+  "testo": "Oggi il trucco è: tabelline con i trucchi.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.consegna.trucco.C2",
+  "testo": "Oggi il trucco è: più 9, meno 9.",
+  "dire": "Oggi il trucco è: più nove, meno nove.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.consegna.trucco.C3",
+  "testo": "Oggi il trucco è: doppi e metà grandi.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B1-1",
+  "testo": "6 + 6",
+  "dire": "sei più sei",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B1-2",
+  "testo": "7 + 7",
+  "dire": "sette più sette",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B1-3",
+  "testo": "8 + 8",
+  "dire": "otto più otto",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B1-4",
+  "testo": "9 + 9",
+  "dire": "nove più nove",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B1-5",
+  "testo": "6 + 7",
+  "dire": "sei più sette",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B1-6",
+  "testo": "7 + 8",
+  "dire": "sette più otto",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B1-7",
+  "testo": "8 + 9",
+  "dire": "otto più nove",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B1-8",
+  "testo": "5 + 6",
+  "dire": "cinque più sei",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B1-9",
+  "testo": "7 + 6",
+  "dire": "sette più sei",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B1-10",
+  "testo": "9 + 8",
+  "dire": "nove più otto",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B1-11",
+  "testo": "4 + 5",
+  "dire": "quattro più cinque",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B1-12",
+  "testo": "6 + 8",
+  "dire": "sei più otto",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B2-1",
+  "testo": "8 + 5",
+  "dire": "otto più cinque",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B2-2",
+  "testo": "9 + 4",
+  "dire": "nove più quattro",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B2-3",
+  "testo": "8 + 6",
+  "dire": "otto più sei",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B2-4",
+  "testo": "9 + 7",
+  "dire": "nove più sette",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B2-5",
+  "testo": "7 + 5",
+  "dire": "sette più cinque",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B2-6",
+  "testo": "9 + 3",
+  "dire": "nove più tre",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B2-7",
+  "testo": "8 + 4",
+  "dire": "otto più quattro",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B2-8",
+  "testo": "7 + 4",
+  "dire": "sette più quattro",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B2-9",
+  "testo": "9 + 6",
+  "dire": "nove più sei",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B2-10",
+  "testo": "8 + 7",
+  "dire": "otto più sette",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B2-11",
+  "testo": "6 + 5",
+  "dire": "sei più cinque",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B2-12",
+  "testo": "7 + 6",
+  "dire": "sette più sei",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B3-1",
+  "testo": "13 − 5",
+  "dire": "tredici meno cinque",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B3-2",
+  "testo": "12 − 4",
+  "dire": "dodici meno quattro",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B3-3",
+  "testo": "14 − 6",
+  "dire": "quattordici meno sei",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B3-4",
+  "testo": "15 − 7",
+  "dire": "quindici meno sette",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B3-5",
+  "testo": "11 − 3",
+  "dire": "undici meno tre",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B3-6",
+  "testo": "16 − 8",
+  "dire": "sedici meno otto",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B3-7",
+  "testo": "12 − 5",
+  "dire": "dodici meno cinque",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B3-8",
+  "testo": "14 − 5",
+  "dire": "quattordici meno cinque",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B3-9",
+  "testo": "13 − 6",
+  "dire": "tredici meno sei",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B3-10",
+  "testo": "11 − 4",
+  "dire": "undici meno quattro",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B3-11",
+  "testo": "15 − 6",
+  "dire": "quindici meno sei",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.B3-12",
+  "testo": "17 − 9",
+  "dire": "diciassette meno nove",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C1-1",
+  "testo": "6 × 5",
+  "dire": "sei per cinque",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C1-2",
+  "testo": "8 × 5",
+  "dire": "otto per cinque",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C1-3",
+  "testo": "7 × 5",
+  "dire": "sette per cinque",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C1-4",
+  "testo": "9 × 5",
+  "dire": "nove per cinque",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C1-5",
+  "testo": "7 × 9",
+  "dire": "sette per nove",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C1-6",
+  "testo": "4 × 9",
+  "dire": "quattro per nove",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C1-7",
+  "testo": "8 × 9",
+  "dire": "otto per nove",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C1-8",
+  "testo": "6 × 9",
+  "dire": "sei per nove",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C1-9",
+  "testo": "3 × 9",
+  "dire": "tre per nove",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C1-10",
+  "testo": "6 × 4",
+  "dire": "sei per quattro",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C1-11",
+  "testo": "7 × 4",
+  "dire": "sette per quattro",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C1-12",
+  "testo": "8 × 4",
+  "dire": "otto per quattro",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C2-1",
+  "testo": "34 + 9",
+  "dire": "trentaquattro più nove",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C2-2",
+  "testo": "57 + 9",
+  "dire": "cinquantasette più nove",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C2-3",
+  "testo": "45 + 9",
+  "dire": "quarantacinque più nove",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C2-4",
+  "testo": "68 + 9",
+  "dire": "sessantotto più nove",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C2-5",
+  "testo": "23 + 19",
+  "dire": "ventitré più diciannove",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C2-6",
+  "testo": "52 + 29",
+  "dire": "cinquantadue più ventinove",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C2-7",
+  "testo": "41 − 9",
+  "dire": "quarantuno meno nove",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C2-8",
+  "testo": "63 − 9",
+  "dire": "sessantatré meno nove",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C2-9",
+  "testo": "75 − 19",
+  "dire": "settantacinque meno diciannove",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C2-10",
+  "testo": "36 + 40",
+  "dire": "trentasei più quaranta",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C2-11",
+  "testo": "58 + 30",
+  "dire": "cinquantotto più trenta",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C2-12",
+  "testo": "82 − 9",
+  "dire": "ottantadue meno nove",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C3-1",
+  "testo": "25 + 25",
+  "dire": "venticinque più venticinque",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C3-2",
+  "testo": "35 + 35",
+  "dire": "trentacinque più trentacinque",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C3-3",
+  "testo": "45 + 45",
+  "dire": "quarantacinque più quarantacinque",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C3-4",
+  "testo": "15 + 16",
+  "dire": "quindici più sedici",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C3-5",
+  "testo": "24 + 25",
+  "dire": "ventiquattro più venticinque",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C3-6",
+  "testo": "40 + 41",
+  "dire": "quaranta più quarantuno",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C3-7",
+  "testo": "metà di 60",
+  "dire": "metà di sessanta",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C3-8",
+  "testo": "metà di 48",
+  "dire": "metà di quarantotto",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C3-9",
+  "testo": "metà di 90",
+  "dire": "metà di novanta",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C3-10",
+  "testo": "metà di 36",
+  "dire": "metà di trentasei",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C3-11",
+  "testo": "metà di 70",
+  "dire": "metà di settanta",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.op.C3-12",
+  "testo": "12 + 13",
+  "dire": "dodici più tredici",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B1-1",
+  "testo": "6 + 6 fa 12.",
+  "dire": "sei più sei fa dodici.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B1-2",
+  "testo": "7 + 7 fa 14.",
+  "dire": "sette più sette fa quattordici.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B1-3",
+  "testo": "8 + 8 fa 16.",
+  "dire": "otto più otto fa sedici.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B1-4",
+  "testo": "9 + 9 fa 18.",
+  "dire": "nove più nove fa diciotto.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B1-5",
+  "testo": "6 + 7 fa 13.",
+  "dire": "sei più sette fa tredici.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B1-6",
+  "testo": "7 + 8 fa 15.",
+  "dire": "sette più otto fa quindici.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B1-7",
+  "testo": "8 + 9 fa 17.",
+  "dire": "otto più nove fa diciassette.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B1-8",
+  "testo": "5 + 6 fa 11.",
+  "dire": "cinque più sei fa undici.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B1-9",
+  "testo": "7 + 6 fa 13.",
+  "dire": "sette più sei fa tredici.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B1-10",
+  "testo": "9 + 8 fa 17.",
+  "dire": "nove più otto fa diciassette.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B1-11",
+  "testo": "4 + 5 fa 9.",
+  "dire": "quattro più cinque fa nove.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B1-12",
+  "testo": "6 + 8 fa 14.",
+  "dire": "sei più otto fa quattordici.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B2-1",
+  "testo": "8 + 5 fa 13.",
+  "dire": "otto più cinque fa tredici.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B2-2",
+  "testo": "9 + 4 fa 13.",
+  "dire": "nove più quattro fa tredici.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B2-3",
+  "testo": "8 + 6 fa 14.",
+  "dire": "otto più sei fa quattordici.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B2-4",
+  "testo": "9 + 7 fa 16.",
+  "dire": "nove più sette fa sedici.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B2-5",
+  "testo": "7 + 5 fa 12.",
+  "dire": "sette più cinque fa dodici.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B2-6",
+  "testo": "9 + 3 fa 12.",
+  "dire": "nove più tre fa dodici.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B2-7",
+  "testo": "8 + 4 fa 12.",
+  "dire": "otto più quattro fa dodici.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B2-8",
+  "testo": "7 + 4 fa 11.",
+  "dire": "sette più quattro fa undici.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B2-9",
+  "testo": "9 + 6 fa 15.",
+  "dire": "nove più sei fa quindici.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B2-10",
+  "testo": "8 + 7 fa 15.",
+  "dire": "otto più sette fa quindici.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B2-11",
+  "testo": "6 + 5 fa 11.",
+  "dire": "sei più cinque fa undici.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B2-12",
+  "testo": "7 + 6 fa 13.",
+  "dire": "sette più sei fa tredici.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B3-1",
+  "testo": "13 − 5 fa 8.",
+  "dire": "tredici meno cinque fa otto.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B3-2",
+  "testo": "12 − 4 fa 8.",
+  "dire": "dodici meno quattro fa otto.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B3-3",
+  "testo": "14 − 6 fa 8.",
+  "dire": "quattordici meno sei fa otto.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B3-4",
+  "testo": "15 − 7 fa 8.",
+  "dire": "quindici meno sette fa otto.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B3-5",
+  "testo": "11 − 3 fa 8.",
+  "dire": "undici meno tre fa otto.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B3-6",
+  "testo": "16 − 8 fa 8.",
+  "dire": "sedici meno otto fa otto.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B3-7",
+  "testo": "12 − 5 fa 7.",
+  "dire": "dodici meno cinque fa sette.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B3-8",
+  "testo": "14 − 5 fa 9.",
+  "dire": "quattordici meno cinque fa nove.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B3-9",
+  "testo": "13 − 6 fa 7.",
+  "dire": "tredici meno sei fa sette.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B3-10",
+  "testo": "11 − 4 fa 7.",
+  "dire": "undici meno quattro fa sette.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B3-11",
+  "testo": "15 − 6 fa 9.",
+  "dire": "quindici meno sei fa nove.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.B3-12",
+  "testo": "17 − 9 fa 8.",
+  "dire": "diciassette meno nove fa otto.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C1-1",
+  "testo": "6 × 5 fa 30.",
+  "dire": "sei per cinque fa trenta.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C1-2",
+  "testo": "8 × 5 fa 40.",
+  "dire": "otto per cinque fa quaranta.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C1-3",
+  "testo": "7 × 5 fa 35.",
+  "dire": "sette per cinque fa trentacinque.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C1-4",
+  "testo": "9 × 5 fa 45.",
+  "dire": "nove per cinque fa quarantacinque.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C1-5",
+  "testo": "7 × 9 fa 63.",
+  "dire": "sette per nove fa sessantatré.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C1-6",
+  "testo": "4 × 9 fa 36.",
+  "dire": "quattro per nove fa trentasei.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C1-7",
+  "testo": "8 × 9 fa 72.",
+  "dire": "otto per nove fa settantadue.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C1-8",
+  "testo": "6 × 9 fa 54.",
+  "dire": "sei per nove fa cinquantaquattro.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C1-9",
+  "testo": "3 × 9 fa 27.",
+  "dire": "tre per nove fa ventisette.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C1-10",
+  "testo": "6 × 4 fa 24.",
+  "dire": "sei per quattro fa ventiquattro.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C1-11",
+  "testo": "7 × 4 fa 28.",
+  "dire": "sette per quattro fa ventotto.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C1-12",
+  "testo": "8 × 4 fa 32.",
+  "dire": "otto per quattro fa trentadue.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C2-1",
+  "testo": "34 + 9 fa 43.",
+  "dire": "trentaquattro più nove fa quarantatré.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C2-2",
+  "testo": "57 + 9 fa 66.",
+  "dire": "cinquantasette più nove fa sessantasei.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C2-3",
+  "testo": "45 + 9 fa 54.",
+  "dire": "quarantacinque più nove fa cinquantaquattro.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C2-4",
+  "testo": "68 + 9 fa 77.",
+  "dire": "sessantotto più nove fa settantasette.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C2-5",
+  "testo": "23 + 19 fa 42.",
+  "dire": "ventitré più diciannove fa quarantadue.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C2-6",
+  "testo": "52 + 29 fa 81.",
+  "dire": "cinquantadue più ventinove fa ottantuno.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C2-7",
+  "testo": "41 − 9 fa 32.",
+  "dire": "quarantuno meno nove fa trentadue.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C2-8",
+  "testo": "63 − 9 fa 54.",
+  "dire": "sessantatré meno nove fa cinquantaquattro.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C2-9",
+  "testo": "75 − 19 fa 56.",
+  "dire": "settantacinque meno diciannove fa cinquantasei.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C2-10",
+  "testo": "36 + 40 fa 76.",
+  "dire": "trentasei più quaranta fa settantasei.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C2-11",
+  "testo": "58 + 30 fa 88.",
+  "dire": "cinquantotto più trenta fa ottantotto.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C2-12",
+  "testo": "82 − 9 fa 73.",
+  "dire": "ottantadue meno nove fa settantatré.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C3-1",
+  "testo": "25 + 25 fa 50.",
+  "dire": "venticinque più venticinque fa cinquanta.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C3-2",
+  "testo": "35 + 35 fa 70.",
+  "dire": "trentacinque più trentacinque fa settanta.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C3-3",
+  "testo": "45 + 45 fa 90.",
+  "dire": "quarantacinque più quarantacinque fa novanta.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C3-4",
+  "testo": "15 + 16 fa 31.",
+  "dire": "quindici più sedici fa trentuno.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C3-5",
+  "testo": "24 + 25 fa 49.",
+  "dire": "ventiquattro più venticinque fa quarantanove.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C3-6",
+  "testo": "40 + 41 fa 81.",
+  "dire": "quaranta più quarantuno fa ottantuno.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C3-7",
+  "testo": "metà di 60 fa 30.",
+  "dire": "metà di sessanta fa trenta.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C3-8",
+  "testo": "metà di 48 fa 24.",
+  "dire": "metà di quarantotto fa ventiquattro.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C3-9",
+  "testo": "metà di 90 fa 45.",
+  "dire": "metà di novanta fa quarantacinque.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C3-10",
+  "testo": "metà di 36 fa 18.",
+  "dire": "metà di trentasei fa diciotto.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C3-11",
+  "testo": "metà di 70 fa 35.",
+  "dire": "metà di settanta fa trentacinque.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.giusto.C3-12",
+  "testo": "12 + 13 fa 25.",
+  "dire": "dodici più tredici fa venticinque.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.23",
+  "testo": "23",
+  "dire": "ventitré",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.24",
+  "testo": "24",
+  "dire": "ventiquattro",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.25",
+  "testo": "25",
+  "dire": "venticinque",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.26",
+  "testo": "26",
+  "dire": "ventisei",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.27",
+  "testo": "27",
+  "dire": "ventisette",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.28",
+  "testo": "28",
+  "dire": "ventotto",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.30",
+  "testo": "30",
+  "dire": "trenta",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.31",
+  "testo": "31",
+  "dire": "trentuno",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.32",
+  "testo": "32",
+  "dire": "trentadue",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.33",
+  "testo": "33",
+  "dire": "trentatré",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.35",
+  "testo": "35",
+  "dire": "trentacinque",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.36",
+  "testo": "36",
+  "dire": "trentasei",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.40",
+  "testo": "40",
+  "dire": "quaranta",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.41",
+  "testo": "41",
+  "dire": "quarantuno",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.42",
+  "testo": "42",
+  "dire": "quarantadue",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.43",
+  "testo": "43",
+  "dire": "quarantatré",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.44",
+  "testo": "44",
+  "dire": "quarantaquattro",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.45",
+  "testo": "45",
+  "dire": "quarantacinque",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.48",
+  "testo": "48",
+  "dire": "quarantotto",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.49",
+  "testo": "49",
+  "dire": "quarantanove",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.50",
+  "testo": "50",
+  "dire": "cinquanta",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.52",
+  "testo": "52",
+  "dire": "cinquantadue",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.53",
+  "testo": "53",
+  "dire": "cinquantatré",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.54",
+  "testo": "54",
+  "dire": "cinquantaquattro",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.55",
+  "testo": "55",
+  "dire": "cinquantacinque",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.56",
+  "testo": "56",
+  "dire": "cinquantasei",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.60",
+  "testo": "60",
+  "dire": "sessanta",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.63",
+  "testo": "63",
+  "dire": "sessantatré",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.65",
+  "testo": "65",
+  "dire": "sessantacinque",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.66",
+  "testo": "66",
+  "dire": "sessantasei",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.67",
+  "testo": "67",
+  "dire": "sessantasette",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.70",
+  "testo": "70",
+  "dire": "settanta",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.71",
+  "testo": "71",
+  "dire": "settantuno",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.72",
+  "testo": "72",
+  "dire": "settantadue",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.73",
+  "testo": "73",
+  "dire": "settantatré",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.74",
+  "testo": "74",
+  "dire": "settantaquattro",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.76",
+  "testo": "76",
+  "dire": "settantasei",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.77",
+  "testo": "77",
+  "dire": "settantasette",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.78",
+  "testo": "78",
+  "dire": "settantotto",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.80",
+  "testo": "80",
+  "dire": "ottanta",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.81",
+  "testo": "81",
+  "dire": "ottantuno",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.82",
+  "testo": "82",
+  "dire": "ottantadue",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.86",
+  "testo": "86",
+  "dire": "ottantasei",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.88",
+  "testo": "88",
+  "dire": "ottantotto",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.90",
+  "testo": "90",
+  "dire": "novanta",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.98",
+  "testo": "98",
+  "dire": "novantotto",
+  "chiave": true
+ },
+ {
+  "id": "gioco.trucchi.n.100",
+  "testo": "100",
+  "dire": "cento",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.nome",
+  "testo": "Pesca il suono",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.descrizione",
+  "testo": "Ascolta i suoni e trova la parola.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.consegna.sillabe",
+  "testo": "Ascolta i pezzi e tocca la figura giusta.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.consegna.suoni",
+  "testo": "Ascolta suono per suono e tocca la figura.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.aiuto1",
+  "testo": "Ascolta di nuovo, più piano.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.aiuto1.conta",
+  "testo": "Ascolta: ogni suono accende un pallino.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.aiuto2",
+  "testo": "Guarda: la figura giusta si accende.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.aiuto3.uguali",
+  "testo": "Cominciano uguali.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fine",
+  "testo": "Hai ascoltato fino in fondo. Accendi la lucciola.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.giusto.1",
+  "testo": "Sì! Era",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.aiuto3",
+  "testo": "Ascolta con me:",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.sil.cane",
+  "testo": "ca … ne",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.sil.luna",
+  "testo": "lu … na",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.sil.mela",
+  "testo": "me … la",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.sil.topo",
+  "testo": "to … po",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.sil.sole",
+  "testo": "so … le",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.sil.rana",
+  "testo": "ra … na",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.sil.vaso",
+  "testo": "va … so",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.sil.pera",
+  "testo": "pe … ra",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.sil.gatto",
+  "testo": "gat … to",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.sil.fata",
+  "testo": "fa … ta",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.sil.farfalla",
+  "testo": "far … fal … la",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.sil.pallone",
+  "testo": "pal … lo … ne",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.sil.patata",
+  "testo": "pa … ta … ta",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.sil.nave",
+  "testo": "na … ve",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.sole",
+  "testo": "s … o … l … e",
+  "dire": "sss … o … lll … e",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.luna",
+  "testo": "l … u … n … a",
+  "dire": "lll … u … nnn … a",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.mela",
+  "testo": "m … e … l … a",
+  "dire": "mmm … e … lll … a",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.nave",
+  "testo": "n … a … v … e",
+  "dire": "nnn … a … vvv … e",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.rana",
+  "testo": "r … a … n … a",
+  "dire": "rrr … a … nnn … a",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.naso",
+  "testo": "n … a … s … o",
+  "dire": "nnn … a … sss … o",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.vaso",
+  "testo": "v … a … s … o",
+  "dire": "vvv … a … sss … o",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.fata",
+  "testo": "f … a … t … a",
+  "dire": "fff … a … t … a",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.mare",
+  "testo": "m … a … r … e",
+  "dire": "mmm … a … rrr … e",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.ape",
+  "testo": "a … p … e",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.uva",
+  "testo": "u … v … a",
+  "dire": "u … vvv … a",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.oca",
+  "testo": "o … c … a",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.lupo",
+  "testo": "l … u … p … o",
+  "dire": "lll … u … p … o",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.treno",
+  "testo": "t … r … e … n … o",
+  "dire": "t … rrr … e … nnn … o",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.tromba",
+  "testo": "t … r … o … m … b … a",
+  "dire": "t … rrr … o … mmm … b … a",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.bruco",
+  "testo": "b … r … u … c … o",
+  "dire": "b … rrr … u … c … o",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.panda",
+  "testo": "p … a … n … d … a",
+  "dire": "p … a … nnn … d … a",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.fiore",
+  "testo": "f … i … o … r … e",
+  "dire": "fff … i … o … rrr … e",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.volpe",
+  "testo": "v … o … l … p … e",
+  "dire": "vvv … o … lll … p … e",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.polpo",
+  "testo": "p … o … l … p … o",
+  "dire": "p … o … lll … p … o",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.drago",
+  "testo": "d … r … a … g … o",
+  "dire": "d … rrr … a … g … o",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.spada",
+  "testo": "s … p … a … d … a",
+  "dire": "sss … p … a … d … a",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.casco",
+  "testo": "c … a … s … c … o",
+  "dire": "c … a … sss … c … o",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.flauto",
+  "testo": "f … l … a … u … t … o",
+  "dire": "fff … lll … a … u … t … o",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.scarpa",
+  "testo": "s … c … a … r … p … a",
+  "dire": "sss … c … a … rrr … p … a",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.tre",
+  "testo": "t … r … e",
+  "dire": "t … rrr … e",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.blu",
+  "testo": "b … l … u",
+  "dire": "b … lll … u",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.pane",
+  "testo": "p … a … n … e",
+  "dire": "p … a … nnn … e",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.piano",
+  "testo": "p … i … a … n … o",
+  "dire": "p … i … a … nnn … o",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.lampo",
+  "testo": "l … a … m … p … o",
+  "dire": "lll … a … mmm … p … o",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.mondo",
+  "testo": "m … o … n … d … o",
+  "dire": "mmm … o … nnn … d … o",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.fon.sedia",
+  "testo": "s … e … d … i … a",
+  "dire": "sss … e … d … i … a",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.A2.1",
+  "testo": "Tocca la figura che comincia come sole.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.A2.2",
+  "testo": "Tocca la figura che comincia come mela.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.A2.3",
+  "testo": "Tocca la figura che comincia come luna.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.A2.4",
+  "testo": "Tocca la figura che comincia come nave.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.A2.5",
+  "testo": "Tocca la figura che comincia come rana.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.A2.6",
+  "testo": "Tocca la figura che comincia come fata.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.A2.7",
+  "testo": "Tocca la figura che comincia come vaso.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.A2.8",
+  "testo": "Tocca la figura che comincia come sedia.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.A2.9",
+  "testo": "Tocca la figura che comincia come mare.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.A2.10",
+  "testo": "Tocca la figura che comincia come lana.",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B2.1",
+  "testo": "Quanti suoni senti in ape?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B2.2",
+  "testo": "Quanti suoni senti in uva?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B2.3",
+  "testo": "Quanti suoni senti in tre?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B2.4",
+  "testo": "Quanti suoni senti in blu?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B2.5",
+  "testo": "Quanti suoni senti in mare?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B2.6",
+  "testo": "Quanti suoni senti in sole?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B2.7",
+  "testo": "Quanti suoni senti in luna?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B2.8",
+  "testo": "Quanti suoni senti in nave?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B2.9",
+  "testo": "Quanti suoni senti in pane?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B2.10",
+  "testo": "Quanti suoni senti in treno?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B2.11",
+  "testo": "Quanti suoni senti in piano?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B2.12",
+  "testo": "Quanti suoni senti in fiore?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B2.13",
+  "testo": "Quanti suoni senti in lampo?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B2.14",
+  "testo": "Quanti suoni senti in mondo?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B2.15",
+  "testo": "Quanti suoni senti in sedia?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B3.1",
+  "testo": "Cambia p con c in pane. Cosa senti?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B3.2",
+  "testo": "Cambia m con v in mela. Cosa senti?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B3.3",
+  "testo": "Cambia r con l in rana. Cosa senti?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B3.4",
+  "testo": "Cambia n con v in naso. Cosa senti?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B3.5",
+  "testo": "Cambia t con p in torta. Cosa senti?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B3.6",
+  "testo": "Cambia l con t in letto. Cosa senti?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B3.7",
+  "testo": "Cambia n con b in notte. Cosa senti?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B3.8",
+  "testo": "Cambia f con m in foto. Cosa senti?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B3.9",
+  "testo": "Cambia c con p in cane. Cosa senti?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B3.10",
+  "testo": "Cambia v con m in vela. Cosa senti?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B3.11",
+  "testo": "Cambia p con t in porta. Cosa senti?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.c.B3.12",
+  "testo": "Cambia t con l in tetto. Cosa senti?",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.cane",
+  "testo": "cane",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.casa",
+  "testo": "casa",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.nave",
+  "testo": "nave",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.luna",
+  "testo": "luna",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.lupo",
+  "testo": "lupo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.pane",
+  "testo": "pane",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.mela",
+  "testo": "mela",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.mare",
+  "testo": "mare",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.vela",
+  "testo": "vela",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.topo",
+  "testo": "topo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.torta",
+  "testo": "torta",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.sole",
+  "testo": "sole",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.sedia",
+  "testo": "sedia",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.rana",
+  "testo": "rana",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.rosa",
+  "testo": "rosa",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.lana",
+  "testo": "lana",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.vaso",
+  "testo": "vaso",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.naso",
+  "testo": "naso",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.pera",
+  "testo": "pera",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.gatto",
+  "testo": "gatto",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.gallo",
+  "testo": "gallo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.tetto",
+  "testo": "tetto",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.fata",
+  "testo": "fata",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.foca",
+  "testo": "foca",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.patata",
+  "testo": "patata",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.farfalla",
+  "testo": "farfalla",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.formica",
+  "testo": "formica",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.palla",
+  "testo": "palla",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.pallone",
+  "testo": "pallone",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.limone",
+  "testo": "limone",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.mano",
+  "testo": "mano",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.sale",
+  "testo": "sale",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.mucca",
+  "testo": "mucca",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.ape",
+  "testo": "ape",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.uva",
+  "testo": "uva",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.oca",
+  "testo": "oca",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.treno",
+  "testo": "treno",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.trono",
+  "testo": "trono",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.tromba",
+  "testo": "tromba",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.gamba",
+  "testo": "gamba",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.bruco",
+  "testo": "bruco",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.barca",
+  "testo": "barca",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.ruota",
+  "testo": "ruota",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.panda",
+  "testo": "panda",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.tenda",
+  "testo": "tenda",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.fiore",
+  "testo": "fiore",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.fiamma",
+  "testo": "fiamma",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.cuore",
+  "testo": "cuore",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.volpe",
+  "testo": "volpe",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.polpo",
+  "testo": "polpo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.pollo",
+  "testo": "pollo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.drago",
+  "testo": "drago",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.ragno",
+  "testo": "ragno",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.spada",
+  "testo": "spada",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.spugna",
+  "testo": "spugna",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.pala",
+  "testo": "pala",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.casco",
+  "testo": "casco",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.cesto",
+  "testo": "cesto",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.mosca",
+  "testo": "mosca",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.flauto",
+  "testo": "flauto",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.scarpa",
+  "testo": "scarpa",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.scala",
+  "testo": "scala",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.sciarpa",
+  "testo": "sciarpa",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.tre",
+  "testo": "tre",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.blu",
+  "testo": "blu",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.piano",
+  "testo": "piano",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.lampo",
+  "testo": "lampo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.mondo",
+  "testo": "mondo",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.porta",
+  "testo": "porta",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.letto",
+  "testo": "letto",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.botte",
+  "testo": "botte",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.notte",
+  "testo": "notte",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.bocca",
+  "testo": "bocca",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.moto",
+  "testo": "moto",
+  "chiave": true
+ },
+ {
+  "id": "gioco.suono.w.foto",
+  "testo": "foto",
+  "chiave": true
  }
 ]
